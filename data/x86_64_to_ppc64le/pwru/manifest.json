@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "pwru",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "pwru": "https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz"
+    },
+    "version": "1.0.12"
+  },
+  "environment": "pwru-power9",
+  "version": 1
+}

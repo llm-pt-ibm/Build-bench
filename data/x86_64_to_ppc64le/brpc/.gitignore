@@ -1,0 +1,5 @@
+# sources downloaded by make new-case; make fetch downloads them again
+/brpc/
+/gflags/
+/leveldb/
+/deps/

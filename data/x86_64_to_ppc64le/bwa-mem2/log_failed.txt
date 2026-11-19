@@ -1,0 +1,281 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment tools-power9 cce318f90590 in /home/multiarq/.local/share/build-bench/envs/tools-power9
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/tools-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/tools-power9/build/lib
+LDFLAGS=-Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/tools-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/bwa-mem2/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/bwa-mem2/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running ./build.sh
+rm -f src/*.o libbwa.a; cd ext/safestringlib/ && make clean;
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+rm -f obj/*.o *~ core /*~ objtest/*.o
+rm -f libsafestring.a
+rm -f safestringtest
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+make arch=sse41    EXE=bwa-mem2.sse41    CXX=g++ all
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/fastmap.cpp -o src/fastmap.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bwtindex.cpp -o src/bwtindex.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/utils.cpp -o src/utils.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/memcpy_bwamem.cpp -o src/memcpy_bwamem.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/kthread.cpp -o src/kthread.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/kstring.cpp -o src/kstring.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/ksw.cpp -o src/ksw.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bntseq.cpp -o src/bntseq.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bwamem.cpp -o src/bwamem.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/profiling.cpp -o src/profiling.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bandedSWA.cpp -o src/bandedSWA.o
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/FMI_search.cpp -o src/FMI_search.o
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/read_index_ele.cpp -o src/read_index_ele.o
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse2'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bwamem_pair.cpp -o src/bwamem_pair.o
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/kswv.cpp -o src/kswv.o
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse3'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bwa.cpp -o src/bwa.o
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/bwamem_extra.cpp -o src/bwamem_extra.o
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse2'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/kopen.cpp -o src/kopen.o
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse'
+cd ext/safestringlib/ && make clean && make CC=gcc directories libsafestring.a
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse3'
+g++ -c -g -O3 -fpermissive -msse -msse2 -msse3 -mssse3 -msse4.1  -DENABLE_PREFETCH -DV17=1 -DMATE_SORT=0 -DSAIS=1  -Isrc -Iext/safestringlib/include src/main.cpp -o src/main.o
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-mssse3'
+make[1]: *** [Makefile:99: src/bwtindex.o] Error 1
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse2'
+make[1]: *** Waiting for unfinished jobs....
+g++: error: unrecognized command-line option '-msse'
+make[1]: *** [Makefile:99: src/fastmap.o] Error 1
+make[1]: *** [Makefile:99: src/utils.o] Error 1
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse2'
+make[1]: *** [Makefile:99: src/memcpy_bwamem.o] Error 1
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse3'
+make[1]: *** [Makefile:99: src/kthread.o] Error 1
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+make[1]: *** [Makefile:99: src/ksw.o] Error 1
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse4.1'
+make[1]: *** [Makefile:99: src/bwamem.o] Error 1
+make[1]: *** [Makefile:99: src/kstring.o] Error 1
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse'
+make[1]: *** [Makefile:99: src/profiling.o] Error 1
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-mssse3'
+make[1]: *** [Makefile:99: src/bandedSWA.o] Error 1
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-mssse3'
+make[2]: Entering directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+rm -f obj/*.o *~ core /*~ objtest/*.o
+g++: error: unrecognized command-line option '-msse3'
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-mssse3'
+make[1]: *** [Makefile:99: src/FMI_search.o] Error 1
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse'
+make[1]: *** [Makefile:99: src/read_index_ele.o] Error 1
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse2'
+make[1]: *** [Makefile:99: src/bwamem_pair.o] Error 1
+g++: error: unrecognized command-line option '-msse4.1'
+make[1]: *** [Makefile:99: src/kswv.o] Error 1
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse3'
+make[1]: *** [Makefile:99: src/bwa.o] Error 1
+g++: error: unrecognized command-line option '-msse4.1'
+g++: error: unrecognized command-line option '-msse4.1'
+make[1]: *** [Makefile:99: src/kopen.o] Error 1
+make[1]: *** [Makefile:99: src/bntseq.o] Error 1
+g++: error: unrecognized command-line option '-mssse3'
+g++: error: unrecognized command-line option '-msse4.1'
+make[1]: *** [Makefile:99: src/bwamem_extra.o] Error 1
+rm -f libsafestring.a
+g++: error: unrecognized command-line option '-msse4.1'
+make[1]: *** [Makefile:99: src/main.o] Error 1
+rm -f safestringtest
+make[2]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+make[2]: Entering directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+mkdir -p obj
+mkdir -p objtest
+gcc -z noexecstack -z relo -z now -c -o obj/abort_handler_s.o safeclib/abort_handler_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/stpcpy_s.o safeclib/stpcpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strlastsame_s.o safeclib/strlastsame_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/ignore_handler_s.o safeclib/ignore_handler_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/stpncpy_s.o safeclib/stpncpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strljustify_s.o safeclib/strljustify_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memcmp16_s.o safeclib/memcmp16_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcasecmp_s.o safeclib/strcasecmp_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strncat_s.o safeclib/strncat_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memcmp32_s.o safeclib/memcmp32_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcasestr_s.o safeclib/strcasestr_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strncpy_s.o safeclib/strncpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memcmp_s.o safeclib/memcmp_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcat_s.o safeclib/strcat_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strnlen_s.o safeclib/strnlen_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memcpy16_s.o safeclib/memcpy16_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcmpfld_s.o safeclib/strcmpfld_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strnterminate_s.o safeclib/strnterminate_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memcpy32_s.o safeclib/memcpy32_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcmp_s.o safeclib/strcmp_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strpbrk_s.o safeclib/strpbrk_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memcpy_s.o safeclib/memcpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcpyfldin_s.o safeclib/strcpyfldin_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strprefix_s.o safeclib/strprefix_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memmove16_s.o safeclib/memmove16_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcpyfldout_s.o safeclib/strcpyfldout_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strremovews_s.o safeclib/strremovews_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memmove32_s.o safeclib/memmove32_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcpyfld_s.o safeclib/strcpyfld_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strspn_s.o safeclib/strspn_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memmove_s.o safeclib/memmove_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcpy_s.o safeclib/strcpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strstr_s.o safeclib/strstr_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/mem_primitives_lib.o safeclib/mem_primitives_lib.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strcspn_s.o safeclib/strcspn_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strtok_s.o safeclib/strtok_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strfirstchar_s.o safeclib/strfirstchar_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strtolowercase_s.o safeclib/strtolowercase_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memset16_s.o safeclib/memset16_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strfirstdiff_s.o safeclib/strfirstdiff_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strtouppercase_s.o safeclib/strtouppercase_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memset32_s.o safeclib/memset32_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strfirstsame_s.o safeclib/strfirstsame_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strzero_s.o safeclib/strzero_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memset_s.o safeclib/memset_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strisalphanumeric_s.o safeclib/strisalphanumeric_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wcpcpy_s.o safeclib/wcpcpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memzero16_s.o safeclib/memzero16_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strisascii_s.o safeclib/strisascii_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wcscat_s.o safeclib/wcscat_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memzero32_s.o safeclib/memzero32_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strisdigit_s.o safeclib/strisdigit_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wcscpy_s.o safeclib/wcscpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/memzero_s.o safeclib/memzero_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strishex_s.o safeclib/strishex_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wcsncat_s.o safeclib/wcsncat_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strislowercase_s.o safeclib/strislowercase_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wcsncpy_s.o safeclib/wcsncpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/safe_mem_constraint.o safeclib/safe_mem_constraint.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strismixedcase_s.o safeclib/strismixedcase_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wcsnlen_s.o safeclib/wcsnlen_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strispassword_s.o safeclib/strispassword_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wmemcmp_s.o safeclib/wmemcmp_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/safe_str_constraint.o safeclib/safe_str_constraint.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strisuppercase_s.o safeclib/strisuppercase_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wmemcpy_s.o safeclib/wmemcpy_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strlastchar_s.o safeclib/strlastchar_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wmemmove_s.o safeclib/wmemmove_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/snprintf_support.o safeclib/snprintf_support.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/strlastdiff_s.o safeclib/strlastdiff_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+gcc -z noexecstack -z relo -z now -c -o obj/wmemset_s.o safeclib/wmemset_s.c -Iinclude -fstack-protector-strong -fPIE -fPIC -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security
+safeclib/strcasecmp_s.c: In function 'strcasecmp_s':
+safeclib/strcasecmp_s.c:132:13: error: implicit declaration of function 'toupper' [-Wimplicit-function-declaration]
+  132 |         if (toupper(*udest) != toupper(*usrc)) {
+      |             ^~~~~~~
+safeclib/strcasecmp_s.c:35:1: note: include '<ctype.h>' or provide a declaration of 'toupper'
+   34 | #include "safe_str_lib.h"
+  +++ |+#include <ctype.h>
+   35 | 
+make[2]: *** [makefile:33: obj/strcasecmp_s.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+In file included from safeclib/abort_handler_s.c:32:
+safeclib/abort_handler_s.c: In function 'abort_handler_s':
+safeclib/safeclib_private.h:80:23: error: implicit declaration of function 'abort' [-Wimplicit-function-declaration]
+   80 | #define slabort()     abort()
+      |                       ^~~~~
+safeclib/abort_handler_s.c:72:9: note: in expansion of macro 'slabort'
+   72 |         slabort();
+      |         ^~~~~~~
+safeclib/abort_handler_s.c:33:1: note: include '<stdlib.h>' or provide a declaration of 'abort'
+   32 | #include "safeclib_private.h"
+  +++ |+#include <stdlib.h>
+   33 | 
+safeclib/safeclib_private.h:80:23: warning: incompatible implicit declaration of built-in function 'abort' [-Wbuiltin-declaration-mismatch]
+   80 | #define slabort()     abort()
+      |                       ^~~~~
+safeclib/abort_handler_s.c:72:9: note: in expansion of macro 'slabort'
+   72 |         slabort();
+      |         ^~~~~~~
+safeclib/safeclib_private.h:80:23: note: include '<stdlib.h>' or provide a declaration of 'abort'
+   80 | #define slabort()     abort()
+      |                       ^~~~~
+safeclib/abort_handler_s.c:72:9: note: in expansion of macro 'slabort'
+   72 |         slabort();
+      |         ^~~~~~~
+make[2]: *** [makefile:33: obj/abort_handler_s.o] Error 1
+safeclib/strcasestr_s.c: In function 'strcasestr_s':
+safeclib/strcasestr_s.c:156:17: error: implicit declaration of function 'toupper' [-Wimplicit-function-declaration]
+  156 |             if (toupper(dest[i]) != toupper(src[i])) {
+      |                 ^~~~~~~
+safeclib/strcasestr_s.c:35:1: note: include '<ctype.h>' or provide a declaration of 'toupper'
+   34 | #include "safe_str_lib.h"
+  +++ |+#include <ctype.h>
+   35 | 
+make[2]: *** [makefile:33: obj/strcasestr_s.o] Error 1
+make[1]: *** [Makefile:124: ext/safestringlib/libsafestring.a] Error 2
+make: *** [Makefile:105: multi] Error 2
+make[2]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2'

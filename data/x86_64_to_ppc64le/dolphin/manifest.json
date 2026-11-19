@@ -1,0 +1,12 @@
+{
+  "task": {
+    "package": "dolphin",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "dolphin": "https://github.com/dolphin-emu/dolphin/archive/refs/tags/2609b.tar.gz"
+    }
+  },
+  "environment": "dolphin-power9",
+  "version": 1
+}

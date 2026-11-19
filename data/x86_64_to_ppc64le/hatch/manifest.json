@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "hatch",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "hatch": "https://github.com/pypa/hatch/archive/refs/tags/hatch-v1.18.0.tar.gz"
+    },
+    "version": "1.18.0"
+  },
+  "environment": "py-power9",
+  "version": 1
+}

@@ -1,0 +1,21 @@
+{
+  "task": {
+    "package": "giada",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "giada": "https://github.com/monocasual/giada/archive/refs/tags/1.6.0.tar.gz",
+      "deps-juce": "https://github.com/juce-framework/JUCE/archive/29396c22c93392d6738e021b83196283d6e4d850.tar.gz",
+      "deps-rtaudio": "https://github.com/monocasual/rtaudio/archive/0f18dfd15d4f7d03503e13926ad2a16731829582.tar.gz",
+      "deps-geompp": "https://github.com/monocasual/geompp/archive/b7ef442fa1a965f6b7fa1dbcb165cd9b70bd7c08.tar.gz",
+      "deps-mcl-audio-buffer": "https://github.com/monocasual/mcl-audio-buffer/archive/de184d09c6e89efd7c407bfcc90bda04f0764c71.tar.gz",
+      "deps-mcl-atomic-swapper": "https://github.com/monocasual/mcl-atomic-swapper/archive/4aa864cf8ed87401e2a07e83a2c8078d9ded80b5.tar.gz",
+      "deps-fltk": "https://github.com/fltk/fltk/archive/a9b1113516ffd15fc7602a6d425a317df30f4720.tar.gz",
+      "deps-concurrentqueue": "https://github.com/cameron314/concurrentqueue/archive/6dd38b8a1dbaa7863aa907045f32308a56a6ff5d.tar.gz",
+      "deps-mcl-utils": "https://github.com/monocasual/mcl-utils/archive/ea5b1b5b71c80435a36940632e757bcd11c99a74.tar.gz"
+    },
+    "version": "1.6.0"
+  },
+  "environment": "giada-power9",
+  "version": 1
+}

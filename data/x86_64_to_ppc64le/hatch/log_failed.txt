@@ -1,0 +1,504 @@
+=== the build succeeded; output of the acceptance test:
+=== build environment: env
+environment py-power9 c7a487f382d0 in /home/multiarq/.local/share/build-bench/envs/py-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/py-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/py-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/py-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/hatch/cache (build state of this run); BENCH_SHARED_CACHE_DIR= (shared caches)
+=== build host: ppc64le, 160 cpus, 84 jobs
+=== running /home/multiarq/yalle/build-bench/acceptance/x86_64_to_ppc64le/hatch.sh
+bringing up nodes...
+bringing up nodes...
+
+ss.........................................ssssss...............sssss... [  2%]
+.sssssss..................................................sssss......... [  5%]
+..............s.................s.s.......s............................. [  8%]
+.........................ss............................................s [ 11%]
+...............s.....s.............................s........s.......s... [ 13%]
+................s...............s....................................... [ 16%]
+.s...s..........s........s..s......s.................................... [ 19%]
+.s..................................s................................... [ 22%]
+........................................................................ [ 25%]
+.................s...............................s................s..... [ 27%]
+........................................................................ [ 30%]
+.............................................................ss......... [ 33%]
+.........sssss....sss...........s.s...s.s.......ss......s.s.....s.s..... [ 36%]
+s.s......s...........s...s..............ssss.....s.....sss.s.........s.. [ 39%]
+..........ssss............................ss.......ss...ss...sssssssss.. [ 41%]
+............ssss.ssss....s.....s..............sss.ss...s................ [ 44%]
+.....ss...........s.......ssss......s................................s.s [ 47%]
+.............s......sss........s....s...s.............s............s.... [ 50%]
+...s...s.........................s...s...................s.........ss... [ 52%]
+.........................s.....................................s........ [ 55%]
+s....sss....s...sss....s.......s.....sss................................ [ 58%]
+.......................................................sss.............. [ 61%]
+......s..s..s........................................................... [ 64%]
+..s.............s..................s.................................... [ 66%]
+.....................................................s.......s........s. [ 69%]
+........................................................................ [ 72%]
+...............................s........................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+....................s.ss.s.ss.s........s...s.ss.s..s.....s....s......... [ 94%]
+.......s...s.s....ssssss.....s......s...........ssss......s............. [ 97%]
+....s.s.......s.......s..s..ssssssF.F...FFF....s...FFF.s........         [100%]
+=================================== FAILURES ===================================
+____________________ TestDistributionPaths.test_pypy_custom ____________________
+[gw77] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+self = <tests.python.test_resolve.TestDistributionPaths object at 0x7fff9596ac00>
+
+    def test_pypy_custom(self):
+        name = "pypy3.10"
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_resolve.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'pypy3.10', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.10' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+_________________________ test_custom_source[pypy3.10] _________________________
+[gw32] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+platform = <hatch.utils.platform.Platform object at 0x7fff8ad918b0>
+current_arch = 'ppc64le', name = 'pypy3.10'
+
+    @pytest.mark.parametrize("name", ORDERED_DISTRIBUTIONS)
+    def test_custom_source(platform, current_arch, name):
+        if platform.name == "macos" and current_arch == "arm64" and name == "3.7":
+            pytest.skip("No macOS 3.7 distribution for ARM")
+    
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_core.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'pypy3.10', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.10' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+___________________________ test_custom_source[3.8] ____________________________
+[gw64] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+platform = <hatch.utils.platform.Platform object at 0x7fff7d6e18b0>
+current_arch = 'ppc64le', name = '3.8'
+
+    @pytest.mark.parametrize("name", ORDERED_DISTRIBUTIONS)
+    def test_custom_source(platform, current_arch, name):
+        if platform.name == "macos" and current_arch == "arm64" and name == "3.7":
+            pytest.skip("No macOS 3.7 distribution for ARM")
+    
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_core.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '3.8', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='3.8' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+___________________________ test_custom_source[3.7] ____________________________
+[gw56] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+platform = <hatch.utils.platform.Platform object at 0x7fffa0a818b0>
+current_arch = 'ppc64le', name = '3.7'
+
+    @pytest.mark.parametrize("name", ORDERED_DISTRIBUTIONS)
+    def test_custom_source(platform, current_arch, name):
+        if platform.name == "macos" and current_arch == "arm64" and name == "3.7":
+            pytest.skip("No macOS 3.7 distribution for ARM")
+    
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_core.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '3.7', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='3.7' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+_________________________ test_custom_source[pypy3.9] __________________________
+[gw4] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+platform = <hatch.utils.platform.Platform object at 0x7fffa05818b0>
+current_arch = 'ppc64le', name = 'pypy3.9'
+
+    @pytest.mark.parametrize("name", ORDERED_DISTRIBUTIONS)
+    def test_custom_source(platform, current_arch, name):
+        if platform.name == "macos" and current_arch == "arm64" and name == "3.7":
+            pytest.skip("No macOS 3.7 distribution for ARM")
+    
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_core.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'pypy3.9', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.9' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+_________________________ test_custom_source[pypy2.7] __________________________
+[gw60] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+platform = <hatch.utils.platform.Platform object at 0x7fffa81b1760>
+current_arch = 'ppc64le', name = 'pypy2.7'
+
+    @pytest.mark.parametrize("name", ORDERED_DISTRIBUTIONS)
+    def test_custom_source(platform, current_arch, name):
+        if platform.name == "macos" and current_arch == "arm64" and name == "3.7":
+            pytest.skip("No macOS 3.7 distribution for ARM")
+    
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_core.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'pypy2.7', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy2.7' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+_________________________ test_custom_source[pypy3.11] _________________________
+[gw40] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+platform = <hatch.utils.platform.Platform object at 0x7fff81f51760>
+current_arch = 'ppc64le', name = 'pypy3.11'
+
+    @pytest.mark.parametrize("name", ORDERED_DISTRIBUTIONS)
+    def test_custom_source(platform, current_arch, name):
+        if platform.name == "macos" and current_arch == "arm64" and name == "3.7":
+            pytest.skip("No macOS 3.7 distribution for ARM")
+    
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_core.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'pypy3.11', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.11' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+__________________ TestDistributionVersions.test_pypy_custom ___________________
+[gw8] linux -- Python 3.12.16 /home/multiarq/yalle/stage/hatch/cache/venv/bin/python
+
+self = <tests.python.test_resolve.TestDistributionVersions object at 0x7fffa64be750>
+
+    def test_pypy_custom(self):
+        name = "pypy3.10"
+>       dist = get_distribution(name)
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+/home/multiarq/yalle/build-bench/temp_workspace/hatch/hatch/tests/python/test_resolve.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'pypy3.10', source = '', variant_cpu = '', variant_gil = ''
+
+    def get_distribution(name: str, source: str = "", variant_cpu: str = "", variant_gil: str = "") -> Distribution:
+        if source:
+            return _get_distribution_class(source)(name, source)
+    
+        distribution_name = normalize_distribution_name(name)
+        if distribution_name not in DISTRIBUTIONS:
+            message = f"Unknown distribution: {name}"
+            raise PythonDistributionUnknownError(message)
+    
+        arch = platform.machine().lower()
+        if sys.platform == "win32":
+            system = "windows"
+            abi = "msvc"
+        elif sys.platform == "darwin":
+            system = "macos"
+            abi = ""
+        else:
+            system = "linux"
+            abi = "gnu" if any(platform.libc_ver()) else "musl"
+    
+        if not variant_cpu:
+            variant_cpu = _get_default_variant_cpu(distribution_name, system, arch)
+    
+        if distribution_name != name:
+            variant_gil = FREETHREADED_GIL_VARIANT
+        elif not variant_gil:
+            variant_gil = _get_default_variant_gil()
+    
+        key = (system, arch, abi, variant_cpu, variant_gil)
+    
+        keys: dict[tuple, str] = DISTRIBUTIONS[distribution_name]
+        if key not in keys:
+            message = f"Could not find a default source for {name=} {system=} {arch=} {abi=} {variant_cpu=} {variant_gil=}"
+>           raise PythonDistributionResolutionError(message)
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.10' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+
+/home/multiarq/yalle/stage/hatch/cache/venv/lib/python3.12/site-packages/hatch/python/resolve.py:219: PythonDistributionResolutionError
+=========================== short test summary info ============================
+FAILED tests/python/test_resolve.py::TestDistributionPaths::test_pypy_custom
+FAILED tests/python/test_core.py::test_custom_source[pypy3.10] - hatch.errors...
+FAILED tests/python/test_core.py::test_custom_source[3.8] - hatch.errors.Pyth...
+FAILED tests/python/test_core.py::test_custom_source[3.7] - hatch.errors.Pyth...
+FAILED tests/python/test_core.py::test_custom_source[pypy3.9] - hatch.errors....
+FAILED tests/python/test_core.py::test_custom_source[pypy2.7] - hatch.errors....
+FAILED tests/python/test_core.py::test_custom_source[pypy3.11] - hatch.errors...
+FAILED tests/python/test_resolve.py::TestDistributionVersions::test_pypy_custom
+8 failed, 2358 passed, 218 skipped in 19.80s

@@ -1,0 +1,131 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment rust-power9 180cc3b6d71f in /home/multiarq/.local/share/build-bench/envs/rust-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/rust-power9/test/bin/python
+CLANG=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/bin/clang (clang version 23.1.5 (https://github.com/conda-forge/clangdev-feedstock 30fd4e93e83162141ae372db80ef9db7baa31094))
+CC=gcc
+CXX=g++
+CARGO_TARGET_POWERPC64LE_UNKNOWN_LINUX_GNU_LINKER=gcc
+LIBCLANG_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+CPATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/rust-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/gxhash/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/gxhash/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running ./build.sh
+    Updating crates.io index
+     Locking 91 packages to highest compatible versions
+      Adding criterion v0.5.1 (available: v0.8.2)
+      Adding itertools v0.12.1 (available: v0.15.0)
+      Adding rand v0.8.8 (available: v0.10.4)
+      Adding twox-hash v1.6.3 (available: v2.1.5)
+ Downloading crates ...
+  Downloaded rand_core v0.6.4
+  Downloaded seahash v4.1.0
+  Downloaded lazy_static v1.5.1
+  Downloaded rustversion v1.0.23
+  Downloaded rustc_version v0.4.1
+  Downloaded wasm-bindgen-shared v0.2.130
+  Downloaded fnv v1.0.7
+  Downloaded itoa v1.0.19
+  Downloaded wasm-bindgen-macro v0.2.130
+  Downloaded plotters-backend v0.3.7
+  Downloaded futures-task v0.3.34
+  Downloaded plotters-svg v0.3.7
+  Downloaded cfg-if v1.0.5
+  Downloaded rand_chacha v0.3.1
+  Downloaded windows-link v0.2.1
+  Downloaded same-file v1.0.6
+  Downloaded cast v0.3.0
+  Downloaded is-terminal v0.4.17
+  Downloaded ciborium-ll v0.2.2
+  Downloaded version_check v0.9.5
+  Downloaded winapi-util v0.1.11
+  Downloaded clap_lex v1.1.2
+  Downloaded crunchy v0.2.4
+  Downloaded ciborium-io v0.2.2
+  Downloaded static_assertions v1.1.0
+  Downloaded autocfg v1.5.1
+  Downloaded futures-core v0.3.34
+  Downloaded either v1.19.0
+  Downloaded twox-hash v1.6.3
+  Downloaded quote v1.0.47
+  Downloaded highway v1.3.0
+  Downloaded walkdir v2.5.0
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded tinytemplate v1.2.1
+  Downloaded oorandom v11.1.5
+  Downloaded getrandom v0.2.17
+  Downloaded anes v0.1.6
+  Downloaded slab v0.4.12
+  Downloaded pin-project-lite v0.2.17
+  Downloaded zmij v1.0.23
+  Downloaded hermit-abi v0.5.3
+  Downloaded anstyle v1.0.14
+  Downloaded unicode-ident v1.0.27
+  Downloaded semver v1.0.28
+  Downloaded crossbeam-deque v0.8.8
+  Downloaded wasi v0.11.1+wasi-snapshot-preview1
+  Downloaded criterion-plot v0.5.0
+  Downloaded crossbeam-epoch v0.9.21
+  Downloaded ahash v0.8.12
+  Downloaded proc-macro2 v1.0.107
+  Downloaded crossbeam-utils v0.8.23
+  Downloaded clap v4.6.8
+  Downloaded once_cell v1.21.4
+  Downloaded ciborium v0.2.2
+  Downloaded half v2.7.1
+  Downloaded getrandom v0.3.4
+  Downloaded serde_core v1.0.229
+  Downloaded r-efi v5.3.0
+  Downloaded num-traits v0.2.19
+  Downloaded wasm-bindgen v0.2.130
+  Downloaded wit-bindgen v0.57.1
+  Downloaded serde_derive v1.0.229
+  Downloaded rand v0.8.8
+  Downloaded rayon-core v1.13.0
+  Downloaded criterion v0.5.1
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded bumpalo v3.20.4
+  Downloaded itertools v0.10.5
+  Downloaded wasm-bindgen-macro-support v0.2.130
+  Downloaded zerocopy-derive v0.8.63
+  Downloaded itertools v0.12.1
+  Downloaded wasip2 v1.0.4+wasi-0.2.12
+  Downloaded serde_json v1.0.154
+  Downloaded plotters v0.3.7
+  Downloaded regex v1.13.2
+  Downloaded rayon v1.12.0
+  Downloaded js-sys v0.3.107
+  Downloaded futures-util v0.3.34
+  Downloaded aho-corasick v1.1.5
+  Downloaded clap_builder v4.6.7
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded zerocopy v0.8.63
+  Downloaded regex-syntax v0.8.12
+  Downloaded metrohash v1.0.7
+  Downloaded web-sys v0.3.107
+  Downloaded regex-automata v0.4.19
+  Downloaded libc v0.2.191
+  Downloaded t1ha v0.1.2
+  Downloaded windows-sys v0.61.2
+   Compiling rustversion v1.0.23
+   Compiling gxhash v3.5.0 (/home/multiarq/yalle/build-bench/temp_workspace/gxhash/gxhash)
+error[E0432]: unresolved import `platform`
+ --> src/gxhash/platform/mod.rs:9:9
+  |
+9 | pub use platform::*;
+  |         ^^^^^^^^
+  |
+  = note: `use` statements changed in Rust 2018; read more at <https://doc.rust-lang.org/edition-guide/rust-2018/module-system/path-clarity.html>
+help: a similar path exists
+  |
+9 | pub use crate::platform::*;
+  |         +++++++
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `gxhash` (lib) due to 1 previous error

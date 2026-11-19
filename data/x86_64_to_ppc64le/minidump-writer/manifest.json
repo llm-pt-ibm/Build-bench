@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "minidump-writer",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "minidump-writer": "https://github.com/rust-minidump/minidump-writer/archive/refs/tags/0.13.0.tar.gz"
+    },
+    "version": "0.13.0"
+  },
+  "environment": "rust-power9",
+  "version": 1
+}

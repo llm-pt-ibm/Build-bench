@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "uftrace",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "uftrace": "https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz"
+    },
+    "version": "0.20"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

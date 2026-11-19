@@ -1,0 +1,10 @@
+# sources downloaded by make new-case; make fetch downloads them again
+/giada/
+/deps-juce/
+/deps-rtaudio/
+/deps-geompp/
+/deps-mcl-audio-buffer/
+/deps-mcl-atomic-swapper/
+/deps-fltk/
+/deps-concurrentqueue/
+/deps-mcl-utils/

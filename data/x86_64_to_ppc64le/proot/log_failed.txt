@@ -1,0 +1,755 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/proot/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/proot/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running ./build.sh
+Setting top to                           : /home/multiarq/yalle/build-bench/temp_workspace/proot/talloc 
+Setting out to                           : /home/multiarq/yalle/build-bench/temp_workspace/proot/talloc/bin 
+Checking for 'gcc' (C compiler)          : gcc 
+Checking for program 'git'               : not found 
+Checking for c flags '-MMD'              : yes 
+Checking for program 'gdb'               : not found 
+Checking for header sys/utsname.h        : yes 
+Checking uname sysname type              : Linux 
+Checking uname machine type              : ppc64le 
+Checking uname release type              : 4.18.0-553.139.1.el8_10.ppc64le 
+Checking uname version type              : #1 SMP Tue Jun 30 22:27:17 UTC 2026 
+Checking for header stdio.h              : yes 
+Checking simple C program                : ok 
+Checking compiler accepts ['-Werror']    : yes 
+Checking linker accepts ['-Wl,-rpath,.'] : yes 
+Checking for rpath library support       : yes 
+Checking for -Wl,--version-script support : yes 
+Checking compiler accepts ['-fvisibility=hidden'] : yes 
+Checking for HAVE_VISIBILITY_ATTR                 : ok 
+Checking for library constructor support          : ok 
+Checking for library destructor support           : ok 
+Checking for __attribute__                        : ok 
+Checking compiler accepts ['-fPIC']               : yes 
+Checking for inline                               : inline 
+Checking for program 'pkg-config'                 : /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/pkg-config 
+Checking for pkg-config version >= '0.0.0'        : yes 
+Checking compiler accepts ['-D__STDC_WANT_LIB_EXT1__=1'] : yes 
+Checking compiler accepts ['']                           : yes 
+Checking for header sys/types.h                          : yes 
+Checking for header sys/stat.h                           : yes 
+Checking for header stdlib.h                             : yes 
+Checking for header stddef.h                             : yes 
+Checking for header memory.h                             : yes 
+Checking for header string.h                             : yes 
+Checking for header strings.h                            : yes 
+Checking for header inttypes.h                           : yes 
+Checking for header stdint.h                             : yes 
+Checking for header unistd.h                             : yes 
+Checking for header minix/config.h                       : no 
+Checking for header ctype.h                              : yes 
+Checking for header standards.h                          : no 
+Checking for header stdbool.h                            : yes 
+Checking for header stdarg.h                             : yes 
+Checking for header vararg.h                             : no 
+Checking for header limits.h                             : yes 
+Checking for header assert.h                             : yes 
+Checking getconf LFS_CFLAGS                              : not found 
+Checking getconf large file support flags work           : ok 
+Checking for large file support without additional flags : ok 
+Checking for header sys/time.h                           : yes 
+Checking for header time.h                               : yes 
+Checking for header endian.h                             : yes 
+Checking for header sys/endian.h                         : no 
+Checking for HAVE_LITTLE_ENDIAN                          : ok 
+Checking for HAVE_BIG_ENDIAN                             : not found 
+Checking for header signal.h                             : yes 
+Checking if signal handlers return int                   : not found 
+Checking for variable __FUNCTION__                       : ok 
+Checking for va_copy                                     : ok 
+Checking for header linux/types.h                        : yes 
+Checking for header crypt.h                              : yes 
+Checking for header locale.h                             : yes 
+Checking for header acl/libacl.h                         : no 
+Checking for header compat.h                             : no 
+Checking for header attr/xattr.h                         : no 
+Checking for header dustat.h                             : no 
+Checking for header fcntl.h                              : yes 
+Checking for header fnmatch.h                            : yes 
+Checking for header glob.h                               : yes 
+Checking for header history.h                            : no 
+Checking for header krb5.h                               : yes 
+Checking for header langinfo.h                           : yes 
+Checking for header ndir.h                               : no 
+Checking for header pwd.h                                : yes 
+Checking for header shadow.h                             : yes 
+Checking for header sys/acl.h                            : no 
+Checking for header sys/attributes.h                     : no 
+Checking for header attr/attributes.h                    : no 
+Checking for header sys/capability.h                     : yes 
+Checking for header sys/dir.h                            : yes 
+Checking for header sys/epoll.h                          : yes 
+Checking for header sys/fcntl.h                          : yes 
+Checking for header sys/filio.h                          : no 
+Checking for header sys/filsys.h                         : no 
+Checking for header sys/fs/s5param.h                     : no 
+Checking for header sys/id.h                             : no 
+Checking for header sys/ioctl.h                          : yes 
+Checking for header sys/ipc.h                            : yes 
+Checking for header sys/mman.h                           : yes 
+Checking for header sys/mode.h                           : no 
+Checking for header sys/ndir.h                           : no 
+Checking for header sys/priv.h                           : no 
+Checking for header sys/resource.h                       : yes 
+Checking for header sys/security.h                       : no 
+Checking for header sys/shm.h                            : yes 
+Checking for header sys/statfs.h                         : yes 
+Checking for header sys/statvfs.h                        : yes 
+Checking for header sys/termio.h                         : no 
+Checking for header sys/vfs.h                            : yes 
+Checking for header sys/xattr.h                          : yes 
+Checking for header termio.h                             : yes 
+Checking for header termios.h                            : yes 
+Checking for header sys/file.h                           : yes 
+Checking for header sys/ucontext.h                       : yes 
+Checking for header sys/wait.h                           : yes 
+Checking for declaration of malloc                       : ok 
+Checking for header grp.h                                : yes 
+Checking for header sys/select.h                         : yes 
+Checking for header setjmp.h                             : yes 
+Checking for header utime.h                              : yes 
+Checking for header sys/syslog.h                         : yes 
+Checking for header syslog.h                             : yes 
+Checking for header sys/mount.h                          : yes 
+Checking for header mntent.h                             : yes 
+Checking for header stropts.h                            : no 
+Checking for header unix.h                               : no 
+Checking for header sys/param.h                          : yes 
+Checking for header sys/socket.h                         : yes 
+Checking for header netinet/in.h                         : yes 
+Checking for header netdb.h                              : yes 
+Checking for header arpa/inet.h                          : yes 
+Checking for header netinet/in_systm.h                   : yes 
+Checking for header netinet/ip.h                         : yes 
+Checking for header netinet/tcp.h                        : yes 
+Checking for header netinet/in_ip.h                      : no 
+Checking for header sys/sockio.h                         : no 
+Checking for header sys/un.h                             : yes 
+Checking for header sys/uio.h                            : yes 
+Checking for header ifaddrs.h                            : yes 
+Checking for header direct.h                             : no 
+Checking for header dirent.h                             : yes 
+Checking for header windows.h                            : no 
+Checking for header winsock2.h                           : no 
+Checking for header ws2tcpip.h                           : no 
+Checking for header errno.h                              : yes 
+Checking for header getopt.h                             : yes 
+Checking for header iconv.h                              : yes 
+Checking for header nss.h                                : yes 
+Checking for header sasl/sasl.h                          : no 
+Checking for header linux/openat2.h                      : yes 
+Checking for inotify_init                                : ok 
+Checking for header security/pam_appl.h                  : no 
+Checking for header zlib.h                               : yes 
+Checking for header asm/unistd.h                         : yes 
+Checking for header sys/unistd.h                         : yes 
+Checking for header alloca.h                             : yes 
+Checking for header float.h                              : yes 
+Checking for header rpc/rpc.h                            : no 
+Checking for header rpc/nettype.h                        : no 
+Checking for tirpc rpc headers in default system path    : not found 
+Checking for libtirpc headers                            : not found 
+Checking for libntirpc headers                           : not found 
+Checking for header sys/sysctl.h                         : No rpc/rpc.h header found, tirpc or libntirpc missing?
+ok 
+Checking for header sys/fileio.h                         : no 
+Checking for header sys/filesys.h                        : no 
+Checking for header sys/dustat.h                         : no 
+Checking for header sys/sysmacros.h                      : yes 
+Checking for header xfs/libxfs.h                         : no 
+Checking for header netgroup.h                           : no 
+Checking for header valgrind.h                           : no 
+Checking for header valgrind/valgrind.h                  : no 
+Checking for header valgrind/memcheck.h                  : no 
+Checking for header valgrind/helgrind.h                  : no 
+Checking for header valgrind/callgrind.h                 : no 
+Checking for header nss_common.h                         : no 
+Checking for header nsswitch.h                           : no 
+Checking for header ns_api.h                             : no 
+Checking for header sys/extattr.h                        : no 
+Checking for header sys/ea.h                             : no 
+Checking for header sys/proplist.h                       : no 
+Checking for header sys/cdefs.h                          : yes 
+Checking for header utmp.h                               : yes 
+Checking for header utmpx.h                              : yes 
+Checking for header lastlog.h                            : yes 
+Checking for header syscall.h                            : yes 
+Checking for header sys/syscall.h                        : yes 
+Checking for header sys/atomic.h                         : no 
+Checking for header stdatomic.h                          : yes 
+Checking for header libgen.h                             : yes 
+Checking compiler accepts -Wno-format-truncation         : yes 
+Checking compiler accepts -Wno-unused-function           : yes 
+Checking compiler accepts -Wno-strict-overflow           : yes 
+Checking compiler accepts -Wno-unused-but-set-variable   : yes 
+Checking compiler accepts -Wuse-after-free=1             : yes 
+Checking for header sys/prctl.h                          : yes 
+Checking for prctl syscall                               : ok 
+Checking for O_DIRECT flag to open(2)                    : ok 
+Checking for long long                                   : ok 
+Checking for intptr_t                                    : ok 
+Checking for uintptr_t                                   : ok 
+Checking for ptrdiff_t                                   : ok 
+Checking for comparison_fn_t                             : ok 
+Checking for bool                                        : ok 
+Checking for int8_t                                      : ok 
+Checking for uint8_t                                     : ok 
+Checking for int16_t                                     : ok 
+Checking for uint16_t                                    : ok 
+Checking for int32_t                                     : ok 
+Checking for uint32_t                                    : ok 
+Checking for int64_t                                     : ok 
+Checking for uint64_t                                    : ok 
+Checking for size_t                                      : ok 
+Checking for ssize_t                                     : ok 
+Checking for ino_t                                       : ok 
+Checking for loff_t                                      : ok 
+Checking for offset_t                                    : not found 
+Checking for volatile int                                : ok 
+Checking for uint_t                                      : not found 
+Checking for blksize_t                                   : ok 
+Checking for blkcnt_t                                    : ok 
+Checking if size of bool == 1                            : ok 
+Checking if size of char == 1                            : ok 
+Checking if size of int == 1                             : not found 
+Checking if size of int == 2                             : not found 
+Checking if size of int == 4                             : ok 
+Checking if size of long long == 1                       : not found 
+Checking if size of long long == 2                       : not found 
+Checking if size of long long == 4                       : not found 
+Checking if size of long long == 8                       : ok 
+Checking if size of long == 1                            : not found 
+Checking if size of long == 2                            : not found 
+Checking if size of long == 4                            : not found 
+Checking if size of long == 8                            : ok 
+Checking if size of short == 1                           : not found 
+Checking if size of short == 2                           : ok 
+Checking if size of size_t == 1                          : not found 
+Checking if size of size_t == 2                          : not found 
+Checking if size of size_t == 4                          : not found 
+Checking if size of size_t == 8                          : ok 
+Checking if size of ssize_t == 1                         : not found 
+Checking if size of ssize_t == 2                         : not found 
+Checking if size of ssize_t == 4                         : not found 
+Checking if size of ssize_t == 8                         : ok 
+Checking if size of int8_t == 1                          : ok 
+Checking if size of uint8_t == 1                         : ok 
+Checking if size of int16_t == 1                         : not found 
+Checking if size of int16_t == 2                         : ok 
+Checking if size of uint16_t == 1                        : not found 
+Checking if size of uint16_t == 2                        : ok 
+Checking if size of int32_t == 1                         : not found 
+Checking if size of int32_t == 2                         : not found 
+Checking if size of int32_t == 4                         : ok 
+Checking if size of uint32_t == 1                        : not found 
+Checking if size of uint32_t == 2                        : not found 
+Checking if size of uint32_t == 4                        : ok 
+Checking if size of int64_t == 1                         : not found 
+Checking if size of int64_t == 2                         : not found 
+Checking if size of int64_t == 4                         : not found 
+Checking if size of int64_t == 8                         : ok 
+Checking if size of uint64_t == 1                        : not found 
+Checking if size of uint64_t == 2                        : not found 
+Checking if size of uint64_t == 4                        : not found 
+Checking if size of uint64_t == 8                        : ok 
+Checking if size of void* == 1                           : not found 
+Checking if size of void* == 2                           : not found 
+Checking if size of void* == 4                           : not found 
+Checking if size of void* == 8                           : ok 
+Checking if size of off_t == 1                           : not found 
+Checking if size of off_t == 2                           : not found 
+Checking if size of off_t == 4                           : not found 
+Checking if size of off_t == 8                           : ok 
+Checking if size of dev_t == 1                           : not found 
+Checking if size of dev_t == 2                           : not found 
+Checking if size of dev_t == 4                           : not found 
+Checking if size of dev_t == 8                           : ok 
+Checking if size of ino_t == 1                           : not found 
+Checking if size of ino_t == 2                           : not found 
+Checking if size of ino_t == 4                           : not found 
+Checking if size of ino_t == 8                           : ok 
+Checking if size of time_t == 1                          : not found 
+Checking if size of time_t == 2                          : not found 
+Checking if size of time_t == 4                          : not found 
+Checking if size of time_t == 8                          : ok 
+Checking for socklen_t                                   : ok 
+Checking for struct ifaddrs                              : ok 
+Checking for struct addrinfo                             : ok 
+Checking for struct sockaddr                             : ok 
+Checking for HAVE_STRUCT_SOCKADDR_IN6                    : ok 
+Checking for struct sockaddr_storage                     : ok 
+Checking for sa_family_t                                 : ok 
+Checking for sig_atomic_t                                : ok 
+Checking for sigsetmask                                  : ok 
+Checking for siggetmask                                  : ok 
+Checking for sigprocmask                                 : ok 
+Checking for sigblock                                    : ok 
+Checking for sigaction                                   : ok 
+Checking for sigset                                      : ok 
+Checking for inet_ntoa                                   : ok 
+Checking for inet_aton                                   : ok 
+Checking for inet_ntop                                   : ok 
+Checking for inet_pton                                   : ok 
+Checking for connect                                     : ok 
+Checking for gethostbyname                               : ok 
+Checking for getaddrinfo                                 : ok 
+Checking for getnameinfo                                 : ok 
+Checking for freeaddrinfo                                : ok 
+Checking for gai_strerror                                : ok 
+Checking for socketpair                                  : ok 
+Checking for memset_s                                    : not found 
+Checking for memset_explicit                             : not found 
+Checking for volatile memory protection                  : ok 
+Checking for variable IPV6_V6ONLY                        : ok 
+Checking for header net/if.h                             : yes 
+Checking for HAVE_IPV6                                   : ok 
+Checking whether we have ucontext_t                      : ok 
+Checking for __sync_fetch_and_add compiler builtin       : ok 
+Checking for __sync_add_and_fetch compiler builtin       : ok 
+Checking for atomic_add_32 compiler builtin              : not found 
+Checking for __atomic_add_fetch compiler builtin         : ok 
+Checking for __atomic_load compiler builtin              : ok 
+Checking for atomic_thread_fence(memory_order_seq_cst) in stdatomic.h : ok 
+Checking for fallthrough attribute                                    : ok 
+Checking for strdup                                                   : ok 
+Checking for memmem                                                   : ok 
+Checking for printf                                                   : ok 
+Checking for memset                                                   : ok 
+Checking for memcpy                                                   : ok 
+Checking for memmove                                                  : ok 
+Checking for strcpy                                                   : ok 
+Checking for strncpy                                                  : ok 
+Checking for bzero                                                    : ok 
+Checking for shl_load                                                 : not found 
+Checking for shl_unload                                               : not found 
+Checking for shl_findsym                                              : not found 
+Checking for pipe                                                     : ok 
+Checking for strftime                                                 : ok 
+Checking for srandom                                                  : ok 
+Checking for random                                                   : ok 
+Checking for srand                                                    : ok 
+Checking for rand                                                     : ok 
+Checking for usleep                                                   : ok 
+Checking for setbuffer                                                : ok 
+Checking for lstat                                                    : ok 
+Checking for getpgrp                                                  : ok 
+Checking for utime                                                    : ok 
+Checking for utimes                                                   : ok 
+Checking for setuid                                                   : ok 
+Checking for seteuid                                                  : ok 
+Checking for setreuid                                                 : ok 
+Checking for setresuid                                                : ok 
+Checking for setgid                                                   : ok 
+Checking for setegid                                                  : ok 
+Checking for setregid                                                 : ok 
+Checking for setresgid                                                : ok 
+Checking for chroot                                                   : ok 
+Checking for strerror                                                 : ok 
+Checking for vsyslog                                                  : ok 
+Checking for setlinebuf                                               : ok 
+Checking for mktime                                                   : ok 
+Checking for ftruncate                                                : ok 
+Checking for chsize                                                   : not found 
+Checking for rename                                                   : ok 
+Checking for waitpid                                                  : ok 
+Checking for wait4                                                    : ok 
+Checking for initgroups                                               : ok 
+Checking for pread                                                    : ok 
+Checking for pwrite                                                   : ok 
+Checking for strndup                                                  : ok 
+Checking for strcasestr                                               : ok 
+Checking for strsep                                                   : ok 
+Checking for strtok_r                                                 : ok 
+Checking for mkdtemp                                                  : ok 
+Checking for dup2                                                     : ok 
+Checking for dprintf                                                  : ok 
+Checking for vdprintf                                                 : ok 
+Checking for isatty                                                   : ok 
+Checking for chown                                                    : ok 
+Checking for lchown                                                   : ok 
+Checking for link                                                     : ok 
+Checking for readlink                                                 : ok 
+Checking for symlink                                                  : ok 
+Checking for realpath                                                 : ok 
+Checking for snprintf                                                 : ok 
+Checking for vsnprintf                                                : ok 
+Checking for asprintf                                                 : ok 
+Checking for vasprintf                                                : ok 
+Checking for setenv                                                   : ok 
+Checking for unsetenv                                                 : ok 
+Checking for strnlen                                                  : ok 
+Checking for strtoull                                                 : ok 
+Checking for __strtoull                                               : not found 
+Checking for strtouq                                                  : ok 
+Checking for strtoll                                                  : ok 
+Checking for __strtoll                                                : not found 
+Checking for strtoq                                                   : ok 
+Checking for memalign                                                 : ok 
+Checking for posix_memalign                                           : ok 
+Checking for fmemopen                                                 : ok 
+Checking for header malloc.h                                          : yes 
+Checking for declaration of memalign                                  : ok 
+Checking for posix_fallocate-capable libc                             : ok 
+Checking for posix_fallocate                                          : ok 
+Checking for prctl                                                    : ok 
+Checking for dirname                                                  : ok 
+Checking for basename                                                 : ok 
+Checking for strlcpy                                                  : not found 
+Checking for strlcat                                                  : not found 
+Checking for strlcpy                                                  : not found 
+Checking for strlcat                                                  : not found 
+Checking for library bsd                                              : no 
+Checking for strlcpy                                                  : not found 
+Checking for strlcat                                                  : not found 
+Checking for getpeereid                                               : not found 
+Checking for library bsd                                              : no 
+Checking for getpeereid                                               : not found 
+Checking for library setproctitle                                     : no 
+Checking for setproctitle                                             : not found 
+Checking for library bsd                                              : no 
+Checking for setproctitle                                             : not found 
+Checking for setproctitle_init                                        : not found 
+Checking for library bsd                                              : no 
+Checking for setproctitle_init                                        : not found 
+Checking for closefrom                                                : not found 
+Checking for library bsd                                              : no 
+Checking for closefrom                                                : not found 
+Checking whether we can use SO_PEERCRED to get socket credentials     : ok 
+Checking correct behavior of strtoll                                  : not found 
+Checking for if_nameindex                                             : ok 
+Checking for if_nametoindex                                           : ok 
+Checking for strerror_r                                               : ok 
+Checking for syslog                                                   : ok 
+Checking for gai_strerror                                             : ok 
+Checking for get_current_dir_name                                     : ok 
+Checking for timegm                                                   : ok 
+Checking for getifaddrs                                               : ok 
+Checking for freeifaddrs                                              : ok 
+Checking for mmap                                                     : ok 
+Checking for setgroups                                                : ok 
+Checking for syscall                                                  : ok 
+Checking for setsid                                                   : ok 
+Checking for getgrent_r                                               : ok 
+Checking for getgrgid_r                                               : ok 
+Checking for getgrnam_r                                               : ok 
+Checking for getgrouplist                                             : ok 
+Checking for getpagesize                                              : ok 
+Checking for getpwent_r                                               : ok 
+Checking for getpwnam_r                                               : ok 
+Checking for getpwuid_r                                               : ok 
+Checking for epoll_create1                                            : ok 
+Checking for getprogname                                              : not found 
+Checking for copy_file_range                                          : ok 
+Checking for getxattr                                                 : ok 
+Checking whether xattr interface takes additional options             : not found 
+Checking for dlopen                                                   : not found 
+Checking for dlsym                                                    : not found 
+Checking for dlerror                                                  : not found 
+Checking for dlclose                                                  : not found 
+Checking for library dl                                               : yes 
+Checking for dlopen in dl                                             : ok 
+Checking for dlsym in dl                                              : ok 
+Checking for dlerror in dl                                            : ok 
+Checking for dlclose in dl                                            : ok 
+Checking for declaration of dlopen                                    : ok 
+Checking C prototype for dlopen                                       : not found 
+Checking for fdatasync                                                : ok 
+Checking for declaration of fdatasync                                 : ok 
+Checking for clock_gettime                                            : ok 
+Checking whether the clock_gettime clock ID CLOCK_MONOTONIC is available : ok 
+Checking whether the clock_gettime clock ID CLOCK_PROCESS_CPUTIME_ID is available : ok 
+Checking whether the clock_gettime clock ID CLOCK_REALTIME is available           : ok 
+Checking for struct timespec                                                      : ok 
+Checking for header arpa/nameser.h                                                : yes 
+Checking for header resolv.h                                                      : yes 
+Checking for res_search                                                           : not found 
+Checking for library resolv                                                       : yes 
+Checking for res_search in resolv                                                 : ok 
+Checking for header libintl.h                                                     : yes 
+Checking for library intl                                                         : no 
+Checking for declaration of dgettext                                              : ok 
+Checking for declaration of gettext                                               : ok 
+Checking for declaration of bindtextdomain                                        : ok 
+Checking for declaration of textdomain                                            : ok 
+Checking for declaration of bind_textdomain_codeset                               : ok 
+Checking for bindtextdomain                                                       : ok 
+Checking for textdomain                                                           : ok 
+Checking for bind_textdomain_codeset                                              : ok 
+Checking for dgettext                                                             : ok 
+Checking for gettext                                                              : ok 
+Checking for pthread_create                                                       : ok 
+Checking for pthread_attr_init                                                    : ok 
+Checking for pthread_mutexattr_setrobust                                          : ok 
+Checking for declaration of PTHREAD_MUTEX_ROBUST                                  : not found 
+Checking for declaration of PTHREAD_MUTEX_ROBUST (as enum)                        : ok 
+Checking for pthread_mutex_consistent                                             : ok 
+Checking for __thread local storage                                               : ok 
+Checking for crypt                                                                : not found 
+Checking for library crypt                                                        : yes 
+Checking for crypt in crypt                                                       : ok 
+Checking for crypt_r                                                              : not found 
+Checking for crypt_r in crypt                                                     : ok 
+Checking for crypt_rn                                                             : not found 
+Checking for crypt_rn in crypt                                                    : ok 
+Checking for header readline.h                                                    : no 
+Checking for header readline/readline.h                                           : yes 
+Checking for header readline/history.h                                            : yes 
+Checking for variable rl_event_hook                                               : ok 
+Checking for variable program_invocation_short_name                               : ok 
+Checking for declaration of snprintf                                              : ok 
+Checking for declaration of vsnprintf                                             : ok 
+Checking for declaration of asprintf                                              : ok 
+Checking for declaration of vasprintf                                             : ok 
+Checking for declaration of errno                                                 : ok 
+Checking for declaration of EWOULDBLOCK                                           : ok 
+Checking for declaration of environ                                               : ok 
+Checking for declaration of getgrent_r                                            : ok 
+Checking for declaration of getpwent_r                                            : ok 
+Checking for declaration of pread                                                 : ok 
+Checking for declaration of pwrite                                                : ok 
+Checking for declaration of setenv                                                : ok 
+Checking for declaration of setresgid                                             : ok 
+Checking for declaration of setresuid                                             : ok 
+Checking for eventfd                                                              : ok 
+Checking for header poll.h                                                        : yes 
+Checking for poll                                                                 : ok 
+Checking for strptime                                                             : ok 
+Checking for declaration of strptime                                              : ok 
+Checking for working strptime                                                     : ok 
+Checking for declaration of gettimeofday                                          : ok 
+Checking C prototype for gettimeofday                                             : ok 
+Checking C prototype for gettimeofday                                             : not found 
+Checking for C99 vsnprintf                                                        : ok 
+Checking for HAVE_SHARED_MMAP                                                     : ok 
+Checking for HAVE_MREMAP                                                          : ok 
+Checking for HAVE_INCOHERENT_MMAP                                                 : not found 
+Checking for HAVE_IMMEDIATE_STRUCTURES                                            : ok 
+Checking for HAVE_MKDIR_MODE                                                      : ok 
+Checking for member st_rdev in struct stat                                        : ok 
+Checking for member st_rdev in struct stat                                        : ok 
+Checking for member ss_family in struct sockaddr_storage                          : ok 
+Checking for member __ss_family in struct sockaddr_storage                        : not found 
+Checking for member sa_len in struct sockaddr                                     : not found 
+Checking for member sin_len in struct sockaddr_in                                 : not found 
+Checking for member sin6_len in struct sockaddr_in6                               : not found 
+Checking for HAVE_UNIXSOCKET                                                      : ok 
+Checking for HAVE_SECURE_MKSTEMP                                                  : ok 
+Checking for HAVE_IFACE_GETIFADDRS                                                : not found 
+Checking for HAVE_IFACE_AIX                                                       : not found 
+Checking for HAVE_IFACE_IFCONF                                                    : not found 
+Checking for HAVE_IFACE_IFREQ                                                     : not found 
+Checking for declaration of getpwent_r                                            : ok 
+Checking C prototype for getpwent_r                                               : not found 
+Checking for declaration of getgrent_r                                            : ok 
+Checking C prototype for getgrent_r                                               : not found 
+Checking C prototype for getpwent_r                                               : not found 
+Checking C prototype for getgrent_r                                               : not found 
+Checking for strerror_r                                                           : ok 
+Checking for XSI (rather than GNU) prototype for strerror_r                       : not found 
+Checking for program 'xsltproc'                                                   : not found 
+Checking for header sys/auxv.h                                                    : yes 
+Checking for getauxval                                                            : ok 
+Checking if compiler accepts -fstack-protector-strong                             : no 
+Checking if compiler accepts -fstack-protector                                    : no 
+Checking if compiler accepts -fstack-clash-protection                             : yes 
+Checking linker accepts -Wl,-no-undefined                                         : yes 
+Checking linker accepts ['-undefined', 'dynamic_lookup']                          : no 
+Checking for program 'python3'                                                    : /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python 
+Checking for program 'python'                                                     : /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python 
+Checking for program 'python3'                                                    : /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python3 
+Checking for python version >= 3.6.0                                              : 3.12.16 
+python headers                                                                    : Check disabled due to --disable-python 
+'configure' finished successfully (41.297s)
+PYTHONHASHSEED=1 WAF_MAKE=1 /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python `PATH=buildtools/bin:../../buildtools/bin:$PATH which waf` build
+Waf: Entering directory `/home/multiarq/yalle/build-bench/temp_workspace/proot/talloc/bin/default'
+Checking project rules ...
+Project rules pass
+[1/2] Creating bin/default/lib/replace/replace.empty.c
+[2/2] Compiling talloc.pc.in
+[3/4] Compiling lib/replace/closefrom.c
+[4/4] Compiling lib/replace/replace.c
+[5/5] Processing talloc.vscript: ABI/talloc-2.0.2.sigs ABI/talloc-2.0.3.sigs ABI/talloc-2.0.4.sigs ABI/talloc-2.0.5.sigs ABI/talloc-2.0.6.sigs ABI/talloc-2.0.7.sigs ABI/talloc-2.0.8.sigs ABI/talloc-2.1.0.sigs ABI/talloc-2.1.1.sigs ABI/talloc-2.1.2.sigs ABI/talloc-2.1.3.sigs ABI/talloc-2.1.4.sigs ABI/talloc-2.1.5.sigs ABI/talloc-2.1.6.sigs ABI/talloc-2.1.7.sigs ABI/talloc-2.1.8.sigs ABI/talloc-2.1.9.sigs ABI/talloc-2.1.10.sigs ABI/talloc-2.1.11.sigs ABI/talloc-2.1.12.sigs ABI/talloc-2.1.13.sigs ABI/talloc-2.1.14.sigs ABI/talloc-2.1.15.sigs ABI/talloc-2.1.16.sigs ABI/talloc-2.2.0.sigs ABI/talloc-2.3.0.sigs ABI/talloc-2.3.1.sigs ABI/talloc-2.3.2.sigs ABI/talloc-2.3.3.sigs ABI/talloc-2.3.4.sigs ABI/talloc-2.3.5.sigs ABI/talloc-2.4.0.sigs ABI/talloc-2.4.1.sigs ABI/talloc-2.4.2.sigs -> bin/default/talloc.vscript
+[6/7] Compiling lib/replace/closefrom.c
+[7/7] Compiling lib/replace/replace.c
+[ 8/23] Compiling talloc.c
+[ 9/23] Compiling lib/replace/tests/getifaddrs.c
+[10/23] Compiling lib/replace/tests/strptime.c
+[11/23] Compiling lib/replace/tests/os2_delete.c
+[12/23] Compiling lib/replace/tests/testsuite.c
+[13/23] Compiling lib/replace/tests/main.c
+[14/23] Compiling testsuite_main.c
+[15/23] Compiling testsuite.c
+[16/23] Compiling test_magic_differs_helper.c
+[17/23] Compiling bin/default/lib/replace/replace.empty.c
+[18/23] Compiling talloc.c
+[19/23] Linking bin/default/libtalloc.so
+[20/23] Linking bin/default/talloc_test_magic_differs_helper
+../../testsuite.c: In function 'test_autofree':
+../../testsuite.c:1282:9: warning: 'talloc_autofree_context' is deprecated [-Wdeprecated-declarations]
+ 1282 |         p = talloc_autofree_context();
+      |         ^
+In file included from ../../testsuite.c:28:
+../../talloc.h:1084:16: note: declared here
+ 1084 | _PUBLIC_ void *talloc_autofree_context(void) _DEPRECATED_;
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1285:9: warning: 'talloc_autofree_context' is deprecated [-Wdeprecated-declarations]
+ 1285 |         p = talloc_autofree_context();
+      |         ^
+../../talloc.h:1084:16: note: declared here
+ 1084 | _PUBLIC_ void *talloc_autofree_context(void) _DEPRECATED_;
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+../../testsuite.c: In function 'test_memlimit':
+../../testsuite.c:1628:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1628 |         torture_assert("memlimit", talloc_set_memlimit(l1, 2048) == 0,
+      |         ^~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1688:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1688 |         torture_assert("memlimit", talloc_set_memlimit(l3, 1024) == 0,
+      |         ^~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1701:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1701 |         torture_assert("memlimit", talloc_set_memlimit(l4, 512) == 0,
+      |         ^~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1735:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1735 |         torture_assert("memlimit", talloc_set_memlimit(l4, 512) == 0,
+      |         ^~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1768:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1768 |         talloc_set_memlimit(pool, 10*1024);
+      |         ^~~~~~~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1821:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1821 |         talloc_set_memlimit(pool, 11*1024);
+      |         ^~~~~~~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1833:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1833 |         talloc_set_memlimit(pool, 21*1024);
+      |         ^~~~~~~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1871:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1871 |         talloc_set_memlimit(pool, 1024);
+      |         ^~~~~~~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+../../testsuite.c:1892:9: warning: 'talloc_set_memlimit' is deprecated [-Wdeprecated-declarations]
+ 1892 |         talloc_set_memlimit(pool, 10*1024);
+      |         ^~~~~~~~~~~~~~~~~~~
+../../talloc.h:1951:14: note: declared here
+ 1951 | _PUBLIC_ int talloc_set_memlimit(const void *ctx, size_t max_size) _DEPRECATED_;
+      |              ^~~~~~~~~~~~~~~~~~~
+
+[21/23] Linking bin/default/talloc_testsuite
+[22/23] Linking bin/default/lib/replace/replace_testsuite
+[23/23] Symlinking bin/default/libtalloc.so
+Waf: Leaving directory `/home/multiarq/yalle/build-bench/temp_workspace/proot/talloc/bin/default'
+Build commands will be stored in bin/default/compile_commands.json
+'build' finished successfully (1.092s)
+PYTHONHASHSEED=1 WAF_MAKE=1 /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python `PATH=buildtools/bin:../../buildtools/bin:$PATH which waf` install
+Waf: Entering directory `/home/multiarq/yalle/build-bench/temp_workspace/proot/talloc/bin/default'
++ install /home/multiarq/yalle/build-bench/temp_workspace/proot/deps/lib/pkgconfig/talloc.pc (from bin/default/talloc.pc)
+[11/29] Linking bin/default/libtalloc.inst.so
+[17/29] Linking bin/default/lib/replace/replace_testsuite.inst
+[20/29] Linking bin/default/talloc_testsuite.inst
+[22/29] Linking bin/default/talloc_test_magic_differs_helper.inst
++ symlink /home/multiarq/yalle/build-bench/temp_workspace/proot/deps/lib/libtalloc.so.2 (to libtalloc.so.2.4.2)
++ symlink /home/multiarq/yalle/build-bench/temp_workspace/proot/deps/lib/libtalloc.so (to libtalloc.so.2.4.2)
+[27/29] Symlinking bin/default/libtalloc.inst.so
++ install /home/multiarq/yalle/build-bench/temp_workspace/proot/deps/lib/libtalloc.so.2.4.2 (from bin/default/libtalloc.inst.so)
++ install /home/multiarq/yalle/build-bench/temp_workspace/proot/deps/include/talloc.h (from talloc.h)
+Waf: Leaving directory `/home/multiarq/yalle/build-bench/temp_workspace/proot/talloc/bin/default'
+'install' finished successfully (0.179s)
+make: Entering directory '/home/multiarq/yalle/build-bench/temp_workspace/proot/proot/src'
+.//arch.h:55:2: error: #error "Unsupported architecture"
+   55 | #error "Unsupported architecture"
+      |  ^~~~~
+.//arch.h:175:2: error: #error "Unsupported architecture"
+  175 | #error "Unsupported architecture"
+      |  ^~~~~
+.//arch.h:55:2: error: #error "Unsupported architecture"
+   55 | #error "Unsupported architecture"
+      |  ^~~~~
+.//arch.h:175:2: error: #error "Unsupported architecture"
+  175 | #error "Unsupported architecture"
+      |  ^~~~~
+.//arch.h:55:2: error: #error "Unsupported architecture"
+   55 | #error "Unsupported architecture"
+      |  ^~~~~
+.//arch.h:175:2: error: #error "Unsupported architecture"
+  175 | #error "Unsupported architecture"
+      |  ^~~~~
+  CC	loader/loader.o
+In file included from ./loader/script.h:26,
+                 from ./loader/loader.c:26:
+./arch.h:55:2: error: #error "Unsupported architecture"
+   55 | #error "Unsupported architecture"
+      |  ^~~~~
+./arch.h:175:2: error: #error "Unsupported architecture"
+  175 | #error "Unsupported architecture"
+      |  ^~~~~
+./loader/loader.c:47:2: error: #error "Unsupported architecture"
+   47 | #error "Unsupported architecture"
+      |  ^~~~~
+./loader/loader.c: In function '_start':
+./loader/loader.c:133:22: error: implicit declaration of function 'SYSCALL' [-Wimplicit-function-declaration]
+  133 |             status = SYSCALL(CLOSE, 1, fd);
+      |                      ^~~~~~~
+./loader/loader.c:133:30: error: 'CLOSE' undeclared (first use in this function)
+  133 |             status = SYSCALL(CLOSE, 1, fd);
+      |                              ^~~~~
+./loader/loader.c:133:30: note: each undeclared identifier is reported only once for each function it appears in
+./loader/loader.c:55:25: error: 'EXIT' undeclared (first use in this function)
+   55 |                 SYSCALL(EXIT, 1, 182);                          \
+      |                         ^~~~
+./loader/loader.c:135:17: note: in expansion of macro 'FATAL'
+  135 |                 FATAL();
+      |                 ^~~~~
+./loader/loader.c:142:26: error: 'OPENAT' undeclared (first use in this function)
+  142 |             fd = SYSCALL(OPENAT, 4, AT_FDCWD,
+      |                          ^~~~~~
+./loader/loader.c:155:25: error: 'MMAP' undeclared (first use in this function)
+  155 |                 SYSCALL(MMAP, 6, stmt->mmap.addr,
+      |                         ^~~~
+./loader/loader.c:187:21: error: 'MPROTECT' undeclared (first use in this function)
+  187 |             SYSCALL(MPROTECT, 3,
+      |                     ^~~~~~~~
+./loader/loader.c:262:25: error: 'PRCTL' undeclared (first use in this function)
+  262 |                 SYSCALL(PRCTL, 3, PR_SET_NAME, name, 0);
+      |                         ^~~~~
+./loader/loader.c:265:29: error: 'EXECVE' undeclared (first use in this function)
+  265 |                     SYSCALL(EXECVE, 6, 1,
+      |                             ^~~~~~
+./loader/loader.c:269:21: error: implicit declaration of function 'BRANCH' [-Wimplicit-function-declaration]
+  269 |                     BRANCH(stmt->start.stack_pointer,
+      |                     ^~~~~~
+make: *** [GNUmakefile:314: loader/loader.o] Error 1
+make: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/proot/proot/src'

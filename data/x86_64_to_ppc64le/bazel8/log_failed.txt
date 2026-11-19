@@ -1,0 +1,464 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment bazel-power9 c201f5a874ea in /home/multiarq/.local/share/build-bench/envs/bazel-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/bazel-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/bazel-power9/test/bin/python
+JAVA_HOME=/home/multiarq/.local/share/build-bench/envs/bazel-power9/tools/lib/jvm
+CC=gcc
+CXX=g++
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/bazel8/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/bazel8/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running ./build.sh
+Building Bazel from scratch......
+Building Bazel with Bazel.
+.OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+[35mWARNING: [0mbazel has been started with an unsupported encoding (US-ASCII) and may not support Unicode filenames. Make sure that the C.UTF-8 or en_US.UTF-8 locale is installed on your system and restart bazel.
+[32mComputing main repo mapping:[0m 
+[1A[K[32mComputing main repo mapping:[0m 
+[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@rules_python+; starting
+[1A[K[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@rules_python+; starting
+    Fetching .../external/rules_python+; Extracting rules_python-0.40.0.tar.gz
+[1A[K[1A[K[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@rules_python+; Patching repository
+[1A[K[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@rules_java+; starting
+[1A[K[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@protobuf+; starting
+    Fetching ..._Km67fpmS/out/external/protobuf+; Extracting protobuf-29.0.zip
+    Fetching repository @@bazel_features+; Patching repository
+    Fetching https://bcr.bazel.build/...ODULE.bazel; Checking in SHA-256 cache
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@protobuf+; starting
+    Fetching ..._Km67fpmS/out/external/protobuf+; Extracting protobuf-29.0.zip
+[1A[K[1A[K[1A[K[32mComputing main repo mapping:[0m 
+    Fetching repository @@protobuf+; starting
+    Fetching https://bcr.bazel.build/...ODULE.bazel; Checking in SHA-256 cache
+[1A[K[1A[K[1A[K[32mComputing main repo mapping:[0m 
+[1A[K[32mLoading:[0m 
+[1A[K[32mLoading:[0m 1 packages loaded
+[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+    Fetching ...nsion @@rules_python+//python/extensions:pip.bzl%pip; starting
+    Fetching repository @@grpc+; starting
+    Fetching ...p/bazel_Km67fpmS/out/external/grpc+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+    Fetching ...nsion @@rules_python+//python/extensions:pip.bzl%pip; starting
+    Fetching repository @@grpc+; starting
+    Fetching ...p/bazel_Km67fpmS/out/external/grpc+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+    Fetching ...nsion @@rules_python+//python/extensions:pip.bzl%pip; starting
+    Fetching repository @@grpc+; starting
+    Fetching ...p/bazel_Km67fpmS/out/external/grpc+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+    Fetching ...nsion @@rules_python+//python/extensions:pip.bzl%pip; starting
+    Fetching repository @@grpc+; starting
+    Fetching ...p/bazel_Km67fpmS/out/external/grpc+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+    Fetching ...on @@rules_python+//python/extensions:pip.bzl%pip; starting 4s
+    Fetching repository @@grpc+; Patching repository 4s
+[1A[K[1A[K[1A[K[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+    Fetching ...on @@rules_python+//python/extensions:pip.bzl%pip; starting 4s
+    Fetching repository @@rules_fuzzing+; starting
+[1A[K[1A[K[1A[K[1A[K[32mLoading:[0m 1 packages loaded
+    currently loading: src
+[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (5 packages loaded)
+[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (5 packages loaded, 5 targets configured)
+[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (5 packages loaded, 5 targets configured)
+
+[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (6 packages loaded, 8 targets configured)
+    currently loading: src/conditions ... (2 packages)
+
+[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (98 packages loaded, 450 targets configure\
+d)
+    currently loading: @@rules_java++toolchains+remotejdk11_linux_ppc64le_tool\
+chain_config_repo// ... (3 packages)
+    Fetching repository @@apple_support+; starting
+    Fetching repository @@rules_kotlin+; starting
+    Fetching repository @@rules_graalvm+; starting
+    Fetching repository @@rules_go+; starting
+    Fetching repository @@rules_foreign_cc+; starting
+    Fetching ...xternal/apple_support+; Extracting apple_support.1.18.1.tar.gz
+    Fetching ...l/rules_foreign_cc+; Extracting rules_foreign_cc-0.10.1.tar.gz
+    Fetching ...graalvm+; Extracting rules_graalvm-0.11.1.zip ... (34 fetches)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (130 packages loaded, 466 targets configur\
+ed)
+    Fetching repository @@rules_kotlin+; starting
+    Fetching repository @@rules_graalvm+; Patching repository
+    Fetching repository @@rules_go+; starting
+    Fetching repository @@rules_foreign_cc+; starting
+    Fetching ...l/rules_foreign_cc+; Extracting rules_foreign_cc-0.10.1.tar.gz
+    Fetching ...67fpmS/out/external/rules_go+; Extracting rules_go-v0.48.0.zip
+    Fetching repository @@rules_java++toolchains+local_jdk; starting
+    Fetching .../external/rules_kotlin+; Extracting rules_kotlin-v1.9.6.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (136 packages loaded, 466 targets configur\
+ed)
+    Fetching repository @@rules_kotlin+; starting
+    Fetching repository @@rules_go+; starting
+    Fetching ...67fpmS/out/external/rules_go+; Extracting rules_go-v0.48.0.zip
+    Fetching .../external/rules_kotlin+; Extracting rules_kotlin-v1.9.6.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (136 packages loaded, 466 targets configur\
+ed)
+    currently loading: @@rules_kotlin+//kotlin/internal
+    Fetching repository @@rules_go+; starting
+    Fetching ...67fpmS/out/external/rules_go+; Extracting rules_go-v0.48.0.zip
+    Fetching ...+rules_kotlin_extensions+com_github_jetbrains_kotlin; starting
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (144 packages loaded, 636 targets configur\
+ed)
+    currently loading: @@rules_python+//python/runtime_env_toolchains ... (4 p\
+ackages)
+
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (152 packages loaded, 1684 targets configu\
+red)
+    currently loading: @@protobuf+//
+
+[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (238 packages loaded, 2802 targets configu\
+red)
+    currently loading: @@rules_python+//python/private ... (25 packages)
+    Fetching ...y @@rules_cc++cc_configure_extension+local_config_cc; starting
+    Fetching repository @@abseil-cpp+; starting
+    Fetching repository @@zlib+; starting
+    Fetching repository @@rules_jvm_external+; starting
+    Fetching ...azel_Km67fpmS/out/external/zlib+; Extracting zlib-1.3.1.tar.gz
+    Fetching repository @@rules_apple+; starting
+    Fetching repository @@rules_proto+; starting
+    Fetching ...l-cpp+; Extracting abseil-cpp-20240722.0.tar.gz ... (11 fetche\
+s)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (324 packages loaded, 4575 targets configu\
+red)
+    currently loading: @@rules_python+//python/private ... (20 packages)
+    Fetching ...y @@rules_cc++cc_configure_extension+local_config_cc; starting
+    Fetching repository @@abseil-cpp+; starting
+    Fetching repository @@zlib+; starting
+    Fetching repository @@rules_jvm_external+; starting
+    Fetching ...azel_Km67fpmS/out/external/zlib+; Extracting zlib-1.3.1.tar.gz
+    Fetching repository @@rules_apple+; starting
+    Fetching .../external/abseil-cpp+; Extracting abseil-cpp-20240722.0.tar.gz
+    Fetching repository @@googleapis+; starting ... (14 fetches)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (355 packages loaded, 7147 targets configu\
+red)
+    currently loading: @@grpc+// ... (4 packages)
+    Fetching ...y @@rules_cc++cc_configure_extension+local_config_cc; starting
+    Fetching repository @@abseil-cpp+; starting
+    Fetching repository @@rules_jvm_external+; Patching repository
+    Fetching repository @@rules_apple+; starting
+    Fetching .../external/abseil-cpp+; Extracting abseil-cpp-20240722.0.tar.gz
+    Fetching repository @@googleapis+; starting
+    Fetching repository @@chicory+; starting
+    Fetching repository @@zstd-jni+; starting ... (12 fetches)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[33mDEBUG: [0m/home/multiarq/yalle/stage/bazel8/cache/tmp/bazel_Km67fpmS/out/external/rules_jvm_external+/private/extensions/maven.bzl:146:14: The maven repository 'maven' is used in two different bazel modules, originally in 'bazel' and now in 'grpc-java'
+[32mAnalyzing:[0m target //src:bazel_nojdk (356 packages loaded, 7147 targets configu\
+red)
+    currently loading: @@grpc+// ... (3 packages)
+    Fetching ...y @@rules_cc++cc_configure_extension+local_config_cc; starting
+    Fetching repository @@abseil-cpp+; starting
+    Fetching repository @@rules_apple+; starting
+    Fetching .../external/abseil-cpp+; Extracting abseil-cpp-20240722.0.tar.gz
+    Fetching repository @@googleapis+; starting
+    Fetching repository @@chicory+; starting
+    Fetching repository @@zstd-jni+; starting
+    Fetching ..._apple+; Extracting rules_apple.3.16.0.tar.gz ... (12 fetches)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[33mDEBUG: [0m/home/multiarq/yalle/stage/bazel8/cache/tmp/bazel_Km67fpmS/out/external/rules_jvm_external+/private/extensions/maven.bzl:146:14: The maven repository 'maven' is used in two different bazel modules, originally in 'bazel' and now in 'protobuf'
+[32mAnalyzing:[0m target //src:bazel_nojdk (356 packages loaded, 7147 targets configu\
+red)
+    currently loading: @@grpc+// ... (3 packages)
+    Fetching ...y @@rules_cc++cc_configure_extension+local_config_cc; starting
+    Fetching repository @@abseil-cpp+; starting
+    Fetching repository @@rules_apple+; starting
+    Fetching .../external/abseil-cpp+; Extracting abseil-cpp-20240722.0.tar.gz
+    Fetching repository @@googleapis+; starting
+    Fetching repository @@chicory+; starting
+    Fetching repository @@zstd-jni+; starting
+    Fetching ..._apple+; Extracting rules_apple.3.16.0.tar.gz ... (12 fetches)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (363 packages loaded, 7547 targets configu\
+red)
+    currently loading: @@grpc+// ... (2 packages)
+    Fetching ...y @@rules_cc++cc_configure_extension+local_config_cc; starting
+    Fetching repository @@abseil-cpp+; starting
+    Fetching repository @@rules_apple+; starting
+    Fetching .../external/abseil-cpp+; Extracting abseil-cpp-20240722.0.tar.gz
+    Fetching repository @@googleapis+; starting
+    Fetching repository @@chicory+; starting
+    Fetching ...ut/external/rules_apple+; Extracting rules_apple.3.16.0.tar.gz
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz ... (11 fetches)
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (386 packages loaded, 8074 targets configu\
+red)
+    currently loading: @@grpc+// ... (22 packages)
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+    Fetching repository @@rules_swift+; starting
+    Fetching ...out/external/rules_swift+; Extracting rules_swift.2.1.1.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (413 packages loaded, 8865 targets configu\
+red)
+    currently loading: @@grpc+// ... (2 packages)
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (425 packages loaded, 9765 targets configu\
+red)
+    currently loading: @@grpc+//src/core
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+    Fetching repository @@c-ares+; starting
+    Fetching ...Km67fpmS/out/external/c-ares+; Extracting c-ares-1.15.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[35mWARNING: [0m/home/multiarq/yalle/stage/bazel8/cache/tmp/bazel_Km67fpmS/out/external/c-ares+/BUILD.bazel:42:10: in _copy_file rule @@c-ares+//:ares_build_h: target '@@c-ares+//:ares_build_h' depends on deprecated target '@@bazel_tools//src/conditions:host_windows_x64_constraint': No longer used by Bazel and will be removed in the future. Migrate to toolchains or define your own version of this setting.
+[32mAnalyzing:[0m target //src:bazel_nojdk (427 packages loaded, 10080 targets config\
+ured)
+    currently loading: @@grpc+//src/core
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[35mWARNING: [0m/home/multiarq/yalle/stage/bazel8/cache/tmp/bazel_Km67fpmS/out/external/c-ares+/BUILD.bazel:48:10: in _copy_file rule @@c-ares+//:ares_config_h: target '@@c-ares+//:ares_config_h' depends on deprecated target '@@bazel_tools//src/conditions:host_windows_x64_constraint': No longer used by Bazel and will be removed in the future. Migrate to toolchains or define your own version of this setting.
+[32mAnalyzing:[0m target //src:bazel_nojdk (427 packages loaded, 10081 targets config\
+ured)
+    currently loading: @@grpc+//src/core
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (431 packages loaded, 10956 targets config\
+ured)
+    currently loading: @@protobuf+//upb/message ... (4 packages)
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (439 packages loaded, 11914 targets config\
+ured)
+    currently loading: @@grpc++grpc_repo_deps_ext+com_github_cncf_xds//xds/ser\
+vice/orca/v3 ... (2 packages)
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+    Fetching ...ps_ext+com_envoyproxy_protoc_gen_validate; Patching repository
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[33mDEBUG: [0m/home/multiarq/yalle/stage/bazel8/cache/tmp/bazel_Km67fpmS/out/external/protobuf+/protobuf.bzl:650:10: The py_proto_library macro is deprecated and will be removed in the 30.x release. switch to the rule defined by rules_python or the one in bazel/py_proto_library.bzl.
+[32mAnalyzing:[0m target //src:bazel_nojdk (442 packages loaded, 11959 targets config\
+ured)
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+    Fetching repository @@grpc-java+; starting
+    Fetching ...el_Km67fpmS/out/external/grpc-java+; Extracting v1.66.0.tar.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (452 packages loaded, 12530 targets config\
+ured)
+    Fetching repository @@googleapis+; starting
+    Fetching ...eapis+; Extracting fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.ta\
+r.gz
+[1A[K[1A[K[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (452 packages loaded, 12530 targets config\
+ured)
+    Fetching repository @@googleapis+; Patching repository
+[1A[K[1A[K[1A[K[32mAnalyzing:[0m target //src:bazel_nojdk (458 packages loaded, 12874 targets config\
+ured)
+
+[1A[K[1A[K[1A[K[32mINFO: [0mAnalyzed target //src:bazel_nojdk (458 packages loaded, 13002 targets configured).
+
+[1A[K[32m[358 / 3,281][0m 80 actions, 66 running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling src/main/tools/logging.cc; 0s local
+    Compiling absl/base/internal/raw_logging.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling third_party/utf8_range/utf8_range.c; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling absl/debugging/internal/utf8_for_code_point.cc; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[656 / 5,002][0m 95 actions, 92 running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling absl/base/internal/raw_logging.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 0s local
+    Compiling absl/types/bad_variant_access.cc; 0s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[716 / 5,004][0m 96 actions, 95 running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling absl/base/internal/raw_logging.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 0s local
+    Compiling absl/types/bad_variant_access.cc; 0s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[762 / 5,005][0m 96 actions, 94 running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling absl/base/internal/raw_logging.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 0s local
+    Compiling absl/types/bad_variant_access.cc; 0s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mINFO: [0mFrom Compiling upb/message/internal/compare_unknown.c:
+In file included from external/protobuf+/upb/wire/reader.h:13,
+                 from external/protobuf+/upb/message/internal/compare_unknown.c:15:
+In function 'upb_WireReader_GetWireType',
+    inlined from 'upb_UnknownFields_DoBuild' at external/protobuf+/upb/message/internal/compare_unknown.c:133:21:
+external/protobuf+/upb/wire/internal/reader.h:52:14: warning: 'tag' may be used uninitialized [-Wmaybe-uninitialized]
+   52 |   return tag & kUpb_WireReader_WireTypeMask;
+      |              ^
+external/protobuf+/upb/message/internal/compare_unknown.c: In function 'upb_UnknownFields_DoBuild':
+external/protobuf+/upb/message/internal/compare_unknown.c:130:14: note: 'tag' was declared here
+  130 |     uint32_t tag;
+      |              ^~~
+external/protobuf+/upb/message/internal/compare_unknown.c:159:15: warning: 'size' may be used uninitialized [-Wmaybe-uninitialized]
+  159 |         ptr = upb_EpsCopyInputStream_ReadStringAliased(&ctx->stream, &s_ptr,
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  160 |                                                        size);
+      |                                                        ~~~~~
+external/protobuf+/upb/message/internal/compare_unknown.c:156:13: note: 'size' was declared here
+  156 |         int size;
+      |             ^~~~
+[32m[772 / 5,005][0m 97 actions running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 0s local
+    Compiling absl/types/bad_variant_access.cc; 0s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/file.cc [for tool]; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mINFO: [0mFrom Compiling c/blake3_dispatch.c:
+external/blake3+/c/blake3_dispatch.c:115:5: warning: 'get_cpu_features' defined but not used [-Wunused-function]
+  115 |     get_cpu_features(void) {
+      |     ^~~~~~~~~~~~~~~~
+[32m[775 / 5,005][0m 97 actions running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 0s local
+    Compiling absl/types/bad_variant_access.cc; 0s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/file.cc [for tool]; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mINFO: [0mFrom Compiling upb/message/internal/compare_unknown.c [for tool]:
+In file included from external/protobuf+/upb/wire/reader.h:13,
+                 from external/protobuf+/upb/message/internal/compare_unknown.c:15:
+In function 'upb_WireReader_GetWireType',
+    inlined from 'upb_UnknownFields_DoBuild' at external/protobuf+/upb/message/internal/compare_unknown.c:133:21:
+external/protobuf+/upb/wire/internal/reader.h:52:14: warning: 'tag' may be used uninitialized [-Wmaybe-uninitialized]
+   52 |   return tag & kUpb_WireReader_WireTypeMask;
+      |              ^
+external/protobuf+/upb/message/internal/compare_unknown.c: In function 'upb_UnknownFields_DoBuild':
+external/protobuf+/upb/message/internal/compare_unknown.c:130:14: note: 'tag' was declared here
+  130 |     uint32_t tag;
+      |              ^~~
+external/protobuf+/upb/message/internal/compare_unknown.c:159:15: warning: 'size' may be used uninitialized [-Wmaybe-uninitialized]
+  159 |         ptr = upb_EpsCopyInputStream_ReadStringAliased(&ctx->stream, &s_ptr,
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  160 |                                                        size);
+      |                                                        ~~~~~
+external/protobuf+/upb/message/internal/compare_unknown.c:156:13: note: 'size' was declared here
+  156 |         int size;
+      |             ^~~~
+[32m[778 / 5,005][0m 97 actions, 96 running
+    Compiling absl/base/log_severity.cc; 0s local
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 0s local
+    Compiling absl/base/log_severity.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 0s local
+    Compiling absl/types/bad_variant_access.cc; 0s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 0s local
+    Compiling src/main/cpp/util/file.cc [for tool]; 0s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[809 / 5,014][0m 98 actions, 97 running
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 1s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 1s local
+    Compiling absl/base/log_severity.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 1s local
+    Compiling absl/types/bad_variant_access.cc; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/file.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32mINFO: [0mFrom Compiling c/blake3.c:
+external/blake3+/c/blake3.c: In function 'compress_subtree_to_parent_node':
+external/blake3+/c/blake3.c:341:10: warning: unused variable 'num_cvs' [-Wunused-variable]
+  341 |   size_t num_cvs = blake3_compress_subtree_wide(input, input_len, key,
+      |          ^~~~~~~
+[32m[836 / 5,017][0m 98 actions running
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 1s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/file.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling third_party/ijar/platform_utils.cc [for tool]; 1s local
+    Compiling absl/time/internal/cctz/src/time_zone_fixed.cc; 1s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[877 / 5,017][0m 98 actions, 97 running
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 1s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/file.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling third_party/ijar/platform_utils.cc [for tool]; 1s local
+    Compiling absl/time/internal/cctz/src/time_zone_fixed.cc; 1s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[908 / 5,017][0m 98 actions, 97 running
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 1s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling third_party/ijar/platform_utils.cc [for tool]; 1s local
+    Compiling absl/time/internal/cctz/src/time_zone_fixed.cc; 1s local
+    Compiling src/main/cpp/util/strings.cc; 1s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[943 / 5,020][0m 98 actions, 96 running
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 1s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 1s local
+    Compiling third_party/ijar/platform_utils.cc [for tool]; 1s local
+    Compiling src/tools/singlejar/options.cc [for tool]; 1s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 1s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[31m[1mERROR: [0m/home/multiarq/yalle/build-bench/temp_workspace/bazel8/bazel/src/main/java/net/starlark/java/eval/BUILD:107:10: Compiling src/main/java/net/starlark/java/eval/cpu_profiler_posix.cc failed: (Exit 1): gcc failed: error executing CppCompile command (from target //src/main/java/net/starlark/java/eval:libcpu_profiler.so) 
+  (cd /home/multiarq/yalle/stage/bazel8/cache/tmp/bazel_Km67fpmS/out/execroot/_main && \
+  exec env - \
+    LD_LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/bazel-power9/runtime-lib \
+    PATH=/home/multiarq/.local/share/build-bench/envs/bazel-power9/bin:/home/multiarq/.local/share/build-bench/envs/bazel-power9/build/bin:/home/multiarq/.local/share/build-bench/envs/bazel-power9/tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    PWD=/proc/self/cwd \
+  /home/multiarq/.local/share/build-bench/envs/bazel-power9/build/bin/gcc -U_FORTIFY_SOURCE -fstack-protector -Wall -Wunused-but-set-parameter -Wno-free-nonheap-object -fno-omit-frame-pointer -g0 -O2 '-D_FORTIFY_SOURCE=1' -DNDEBUG -ffunction-sections -fdata-sections '-std=c++17' -MD -MF bazel-out/ppc-opt/bin/src/main/java/net/starlark/java/eval/_objs/libcpu_profiler.so/cpu_profiler_posix.pic.d '-frandom-seed=bazel-out/ppc-opt/bin/src/main/java/net/starlark/java/eval/_objs/libcpu_profiler.so/cpu_profiler_posix.pic.o' -fPIC -iquote . -iquote bazel-out/ppc-opt/bin -iquote external/rules_java+ -iquote bazel-out/ppc-opt/bin/external/rules_java+ -isystem external/rules_java+/toolchains/include -isystem bazel-out/ppc-opt/bin/external/rules_java+/toolchains/include '-std=c++17' -c src/main/java/net/starlark/java/eval/cpu_profiler_posix.cc -o bazel-out/ppc-opt/bin/src/main/java/net/starlark/java/eval/_objs/libcpu_profiler.so/cpu_profiler_posix.pic.o -fno-canonical-system-headers -Wno-builtin-macro-redefined '-D__DATE__="redacted"' '-D__TIMESTAMP__="redacted"' '-D__TIME__="redacted"')
+# Configuration: 471bcbddef4b01b8efc35eb9efaafba1f04c67216ac6db81f4d736772f0d2d29
+# Execution platform: //:default_host_platform
+In file included from src/main/java/net/starlark/java/eval/cpu_profiler_posix.cc:20:
+bazel-out/ppc-opt/bin/external/rules_java+/toolchains/include/jni.h:45:10: fatal error: jni_md.h: No such file or directory
+   45 | #include "jni_md.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+[32m[959 / 5,020][0m 98 actions running
+    Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 2s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 2s local
+    Compiling src/main/cpp/util/path_posix.cc [for tool]; 2s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 2s local
+    Compiling src/main/cpp/util/logging.cc [for tool]; 2s local
+    Compiling src/tools/singlejar/options.cc [for tool]; 2s local
+    Compiling src/main/cpp/util/strings.cc [for tool]; 2s local
+    Compiling tools/cpp/modules_tools/aggregate-ddi/main.cc; 2s local ...
+[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[32m[1,059 / 5,020][0m checking cached actions
+[1A[KTarget //src:bazel_nojdk failed to build
+[32m[1,059 / 5,020][0m checking cached actions
+[1A[K[32mINFO: [0mElapsed time: 17.493s, Critical Path: 2.19s
+[32m[1,059 / 5,020][0m checking cached actions
+[1A[K[32mINFO: [0m1059 processes: 800 internal, 259 local.
+[32m[1,059 / 5,020][0m checking cached actions
+[1A[K[31m[1mERROR: [0mBuild did NOT complete successfully
+[0m
+ERROR: Could not build Bazel

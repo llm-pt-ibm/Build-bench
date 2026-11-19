@@ -1,0 +1,14 @@
+{
+  "task": {
+    "package": "breakpad",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "breakpad": "https://github.com/google/breakpad/archive/refs/tags/v2024.02.16.tar.gz",
+      "lss": "https://chromium.googlesource.com/linux-syscall-support/+archive/9719c1e1e676814c456b55f5f070eabad6709d31.tar.gz"
+    },
+    "version": "2024.02.16"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

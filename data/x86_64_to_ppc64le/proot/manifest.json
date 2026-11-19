@@ -1,0 +1,14 @@
+{
+  "task": {
+    "package": "proot",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "proot": "https://github.com/proot-me/proot/archive/refs/tags/v5.5.0.tar.gz",
+      "talloc": "https://deb.debian.org/debian/pool/main/t/talloc/talloc_2.4.2.orig.tar.gz"
+    },
+    "version": "5.5.0"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

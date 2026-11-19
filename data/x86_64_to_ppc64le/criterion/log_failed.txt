@@ -1,0 +1,426 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/criterion/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/criterion/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running ./build.sh
+The Meson build system
+Version: 1.12.1
+Source dir: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion
+Build dir: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build
+Build type: native build
+Project name: criterion
+Project version: 2.5.0
+C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+C linker for the host machine: gcc ld.bfd 2.46.1
+Host machine cpu family: ppc64
+Host machine cpu: ppc64le
+Program git found: NO
+C++ compiler for the host machine: g++ (gcc 16.2.0 "g++ (conda-forge gcc 16.2.0-7) 16.2.0")
+C++ linker for the host machine: g++ ld.bfd 2.46.1
+Compiler for C supports arguments -Wno-unused-parameter: YES 
+Compiler for C supports arguments -Wno-unused-value: YES 
+Compiler for C supports arguments -fvisibility=hidden: YES 
+Compiler for C supports arguments -fexceptions: YES 
+Compiler for C supports arguments /SAFESEH:NO: NO 
+Compiler for C supports arguments /source-charset:utf-8: NO 
+Checking for function "clock_gettime" : YES 
+Checking for function "fopencookie" : YES 
+Checking for function "funopen" : NO 
+Checking for function "getcwd" : YES 
+Checking for function "isatty" : YES 
+Checking for function "nl_langinfo" : YES 
+Checking for function "open_memstream" : YES 
+Checking for function "strtok_r" : YES 
+Checking for function "strtok_s" : NO 
+Header "time.h" has symbol "CLOCK_MONOTONIC_RAW" : YES 
+Checking for function "GetCurrentDirectory" : NO 
+Checking for function "PathIsRelative" : NO 
+Has header "synchapi.h" : NO 
+Program gettext found: NO
+Found pkg-config: YES (/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/pkg-config) 0.29.2
+Found CMake: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake (4.4.5)
+Run-time dependency debugbreak found: NO  (tried pkg-config and cmake)
+Looking for a fallback subproject for the dependency debugbreak
+
+Executing subproject debugbreak for machine: host 
+
+debugbreak| Project name: debugbreak
+debugbreak| Project version: undefined
+debugbreak| C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+debugbreak| C linker for the host machine: gcc ld.bfd 2.46.1
+debugbreak| Build targets in project: 0
+debugbreak| Subproject debugbreak finished.
+
+Dependency debugbreak for host machine from subproject subprojects/debugbreak found: YES undefined
+Has header "khash.h" : NO 
+Run-time dependency klib found: NO  (tried pkg-config and cmake)
+Looking for a fallback subproject for the dependency klib
+
+Executing subproject klib for machine: host 
+
+klib| Project name: klib
+klib| Project version: undefined
+klib| C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+klib| C linker for the host machine: gcc ld.bfd 2.46.1
+klib| Build targets in project: 0
+klib| Subproject klib finished.
+
+Dependency klib for host machine from subproject subprojects/klib found: YES undefined
+Run-time dependency threads found: YES
+Run-time dependency nanomsg found: NO  (tried pkg-config and cmake)
+Compiler for C supports arguments -Wno-error=incompatible-pointer-types: YES 
+
+Executing subproject nanomsg-cmake method cmake for machine: host 
+
+
+| Configuring the build directory with CMake version 4.4.5
+| Running CMake with: -G Ninja -DCMAKE_MAKE_PROGRAM=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/ninja -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib64 -DCMAKE_C_FLAGS=-Wno-error=incompatible-pointer-types -DNN_TESTS=False -DNN_TOOLS=False -DNN_STATIC_LIB=True -DBUILD_SHARED_LIBS=False -DCMAKE_POSITION_INDEPENDENT_CODE=True -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_DEFAULT_CMP0219=NEW -DCMAKE_BUILD_TYPE=Release
+| - build directory:          /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanomsg/__CMake_build
+| - source directory:         /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/subprojects/nanomsg
+| - toolchain file:           /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanomsg/__CMake_build/CMakeMesonToolchainFile.cmake
+| - preload file:             /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/python3.12/site-packages/mesonbuild/cmake/data/preload.cmake
+| - trace args:               --trace-expand --trace-format=json-v1 --no-warn-unused-cli --trace-redirect=cmake_trace.txt
+| - disabled policy warnings: [CMP0025, CMP0047, CMP0056, CMP0060, CMP0065, CMP0066, CMP0067, CMP0082, CMP0089, CMP0102]
+
+| Put cmake in trace mode, but with variables expanded.
+| Put cmake in trace mode and sets the trace output format.
+| The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+| Put cmake in trace mode and redirect trace output to a file instead of stderr.
+| Trace will be written to cmake_trace.txt
+| CMake Warning (deprecated) at CMakeLists.txt:27 (cmake_minimum_required):
+| Compatibility with CMake < 3.10 will be removed from a future version of
+| CMake.
+
+| Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+| to tell CMake that the project requires at least <min> but has been updated
+| to work with policies introduced by <max> or earlier.
+| This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+| to suppress it.
+
+| -- The C compiler identification is GNU 16.2.0
+| -- Detecting C compiler ABI info
+| -- Detecting C compiler ABI info - done
+| -- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+| -- Detecting C compile features
+| -- Detecting C compile features - done
+| -- Detected nanomsg ABI v6 (v6.0.1)
+| -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+| -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+| -- Found Threads: TRUE
+| -- OS System is Linux
+| -- OS Version is 4.18.0-553.139.1.el8_10.ppc64le
+| -- Looking for gethrtime
+| -- Looking for gethrtime - not found
+| -- Looking for socketpair
+| -- Looking for socketpair - found
+| -- Looking for eventfd
+| -- Looking for eventfd - found
+| -- Looking for pipe
+| -- Looking for pipe - found
+| -- Looking for pipe2
+| -- Looking for pipe2 - found
+| -- Looking for accept4
+| -- Looking for accept4 - found
+| -- Looking for epoll_create
+| -- Looking for epoll_create - found
+| -- Looking for kqueue
+| -- Looking for kqueue - not found
+| -- Looking for poll
+| -- Looking for poll - found
+| -- Looking for getaddrinfo_a in anl
+| -- Looking for getaddrinfo_a in anl - found
+| -- Looking for clock_gettime in rt
+| -- Looking for clock_gettime in rt - found
+| -- Looking for sem_wait in rt
+| -- Looking for sem_wait in rt - found
+| -- Looking for sem_wait in pthread
+| -- Looking for sem_wait in pthread - found
+| -- Looking for gethostbyname in nsl
+| -- Looking for gethostbyname in nsl - found
+| -- Looking for socket in socket
+| -- Looking for socket in socket - not found
+| -- Looking for CLOCK_MONOTONIC
+| -- Looking for CLOCK_MONOTONIC - found
+| -- Looking for atomic_cas_32
+| -- Looking for atomic_cas_32 - not found
+| -- Looking for AF_UNIX
+| -- Looking for AF_UNIX - found
+| -- Looking for backtrace_symbols_fd
+| -- Looking for backtrace_symbols_fd - found
+| -- Performing Test NN_HAVE_MSG_CONTROL
+| -- Performing Test NN_HAVE_MSG_CONTROL - Success
+| -- Performing Test NN_HAVE_GCC_ATOMIC_BUILTINS
+| -- Performing Test NN_HAVE_GCC_ATOMIC_BUILTINS - Success
+| CMake Warning at CMakeLists.txt:294 (message):
+| Could not find asciidoctor: skipping docs
+
+
+| -- Configuring done (2.7s)
+| CMake Warning (policy) at src/CMakeLists.txt:340 (add_library):
+| Policy CMP0156 is not set: De-duplicate libraries on link lines based on
+| linker capabilities.  Run "cmake --help-policy CMP0156" for policy details.
+| Use the cmake_policy command to set the policy and suppress this warning.
+
+| Since the policy is not set, legacy libraries de-duplication strategy will
+| be applied.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- Generating done (0.0s)
+| CMake Warning (policy) in CMakeLists.txt:
+| Policy CMP0200 is not set: Location and configuration selection for
+| imported targets is more consistent.  Run "cmake --help-policy CMP0200" for
+| policy details.  Use the cmake_policy command to set the policy and
+| suppress this warning.
+
+| Configuration selection for imported target "Threads::Threads" selected
+| configuration "(none)", but would select configuration "RELEASE" under the
+| NEW policy.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- Build files have been written to: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanomsg/__CMake_build
+
+nanomsg-cmake| CMake configuration: SUCCEEDED
+nanomsg-cmake| CMake project nanomsg  has 2 build targets.
+nanomsg-cmake| Generated Meson AST: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanomsg/meson.build
+nanomsg-cmake| Project name: nanomsg
+nanomsg-cmake| Project version: undefined
+nanomsg-cmake| C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+nanomsg-cmake| C linker for the host machine: gcc ld.bfd 2.46.1
+nanomsg-cmake| Build targets in project: 2
+nanomsg-cmake| Subproject nanomsg-cmake finished.
+
+Library anl found: YES
+Library ws2_32 found: NO
+Library mswsock found: NO
+Run-time dependency nanopb found: NO  (tried cmake)
+
+Executing subproject nanopb-cmake method cmake for machine: host 
+
+
+| Configuring the build directory with CMake version 4.4.5
+| Running CMake with: -G Ninja -DCMAKE_MAKE_PROGRAM=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/ninja -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib64 -Dnanopb_BUILD_GENERATOR=False -DBUILD_SHARED_LIBS=False -DCMAKE_C_FLAGS=-DPB_ENABLE_MALLOC=1 -DPB_NO_PACKED_STRUCTS=1 -DCMAKE_POSITION_INDEPENDENT_CODE=True -DCMAKE_BUILD_TYPE=Release
+| - build directory:          /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanopb/__CMake_build
+| - source directory:         /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/subprojects/nanopb
+| - toolchain file:           /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanopb/__CMake_build/CMakeMesonToolchainFile.cmake
+| - preload file:             /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/python3.12/site-packages/mesonbuild/cmake/data/preload.cmake
+| - trace args:               --trace-expand --trace-format=json-v1 --no-warn-unused-cli --trace-redirect=cmake_trace.txt
+| - disabled policy warnings: [CMP0025, CMP0047, CMP0056, CMP0060, CMP0065, CMP0066, CMP0067, CMP0082, CMP0089, CMP0102]
+
+| Put cmake in trace mode, but with variables expanded.
+| Put cmake in trace mode and sets the trace output format.
+| The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+| Put cmake in trace mode and redirect trace output to a file instead of stderr.
+| Trace will be written to cmake_trace.txt
+| -- The C compiler identification is GNU 16.2.0
+| -- Detecting C compiler ABI info
+| -- Detecting C compiler ABI info - done
+| -- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+| -- Detecting C compile features
+| -- Detecting C compile features - done
+| -- Configuring done (0.5s)
+| CMake Warning (policy) at CMakeLists.txt:156 (add_library):
+| Policy CMP0156 is not set: De-duplicate libraries on link lines based on
+| linker capabilities.  Run "cmake --help-policy CMP0156" for policy details.
+| Use the cmake_policy command to set the policy and suppress this warning.
+
+| Since the policy is not set, legacy libraries de-duplication strategy will
+| be applied.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- Generating done (0.0s)
+| -- Build files have been written to: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanopb/__CMake_build
+
+nanopb-cmake| CMake configuration: SUCCEEDED
+nanopb-cmake| CMake project nanopb 0.4.9.2 has 1 build targets.
+nanopb-cmake| Generated Meson AST: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/nanopb/meson.build
+nanopb-cmake| Project name: nanopb
+nanopb-cmake| Project version: 0.4.9.2
+nanopb-cmake| C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+nanopb-cmake| C linker for the host machine: gcc ld.bfd 2.46.1
+nanopb-cmake| Build targets in project: 3
+nanopb-cmake| Subproject nanopb-cmake finished.
+
+Run-time dependency libgit2 found: NO  (tried pkg-config and cmake)
+
+Executing subproject libgit2-cmake method cmake for machine: host 
+
+
+| Configuring the build directory with CMake version 4.4.5
+| Running CMake with: -G Ninja -DCMAKE_MAKE_PROGRAM=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/ninja -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib64 -DBUILD_SHARED_LIBS=False -DBUILD_CLAR=False -DUSE_ICONV=False -DUSE_SSH=False -DUSE_GSSAPI=False -DUSE_OPENSSL=False -DVALGRIND=False -DCURL=False -DWINHTTP=False -DCMAKE_DISABLE_FIND_PACKAGE_HTTP_Parser=True -DCMAKE_DISABLE_FIND_PACKAGE_ZLIB=True -DCMAKE_DISABLE_FIND_PACKAGE_Iconv=True -DCMAKE_DISABLE_FIND_PACKAGE_Security=True -DCMAKE_POSITION_INDEPENDENT_CODE=True -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release
+| - build directory:          /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/libgit2/__CMake_build
+| - source directory:         /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/subprojects/libgit2
+| - toolchain file:           /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/libgit2/__CMake_build/CMakeMesonToolchainFile.cmake
+| - preload file:             /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/python3.12/site-packages/mesonbuild/cmake/data/preload.cmake
+| - trace args:               --trace-expand --trace-format=json-v1 --no-warn-unused-cli --trace-redirect=cmake_trace.txt
+| - disabled policy warnings: [CMP0025, CMP0047, CMP0056, CMP0060, CMP0065, CMP0066, CMP0067, CMP0082, CMP0089, CMP0102]
+
+| Put cmake in trace mode, but with variables expanded.
+| Put cmake in trace mode and sets the trace output format.
+| The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+| Put cmake in trace mode and redirect trace output to a file instead of stderr.
+| Trace will be written to cmake_trace.txt
+| CMake Warning (author) at CMakeLists.txt:14 (PROJECT):
+| cmake_minimum_required() should be called prior to this top-level project()
+| call.  Please see the cmake-commands(7) manual for usage documentation of
+| both commands.
+| This warning is for project developers.  Use -Wno-author to suppress it.
+
+| -- The C compiler identification is GNU 16.2.0
+| -- Detecting C compiler ABI info
+| -- Detecting C compiler ABI info - done
+| -- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+| -- Detecting C compile features
+| -- Detecting C compile features - done
+| CMake Warning (deprecated) at CMakeLists.txt:15 (CMAKE_MINIMUM_REQUIRED):
+| Compatibility with CMake < 3.10 will be removed from a future version of
+| CMake.
+
+| Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+| to tell CMake that the project requires at least <min> but has been updated
+| to work with policies introduced by <max> or earlier.
+| This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+| to suppress it.
+
+| -- Found PkgConfig: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/pkg-config (found version "0.29.2")
+| -- Performing Test HAVE_STRUCT_STAT_ST_MTIM
+| -- Performing Test HAVE_STRUCT_STAT_ST_MTIM - Success
+| -- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC
+| -- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC - Failed
+| -- Performing Test HAVE_STRUCT_STAT_MTIME_NSEC
+| -- Performing Test HAVE_STRUCT_STAT_MTIME_NSEC - Failed
+| -- Performing Test HAVE_STRUCT_STAT_NSEC
+| -- Performing Test HAVE_STRUCT_STAT_NSEC - Success
+| CMake Warning (policy) at CMakeLists.txt:197 (FILE):
+| Policy CMP0159 is not set: file(STRINGS) with REGEX updates
+| CMAKE_MATCH_<n>.  Run "cmake --help-policy CMP0159" for policy details.
+| Use the cmake_policy command to set the policy and suppress this warning.
+
+| For compatibility, CMake is leaving CMAKE_MATCH_<n> unchanged.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| CMake Warning (policy) at CMakeLists.txt:204 (FILE):
+| Policy CMP0159 is not set: file(STRINGS) with REGEX updates
+| CMAKE_MATCH_<n>.  Run "cmake --help-policy CMP0159" for policy details.
+| Use the cmake_policy command to set the policy and suppress this warning.
+
+| For compatibility, CMake is leaving CMAKE_MATCH_<n> unchanged.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- http-parser was not found or is too old; using bundled 3rd-party sources.
+| -- zlib was not found; using bundled 3rd-party sources.
+| -- LIBSSH2 not found. Set CMAKE_PREFIX_PATH if it is installed outside of the default search path.
+| -- Performing Test IS_WDOCUMENTATION_SUPPORTED
+| -- Performing Test IS_WDOCUMENTATION_SUPPORTED - Failed
+| CMake Warning (policy) at /home/multiarq/.local/share/build-bench/envs/c-power9/build/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake:112 (set):
+| Policy CMP0126 is not set: set(CACHE) does not remove a normal variable of
+| the same name.  Run "cmake --help-policy CMP0126" for policy details.  Use
+| the cmake_policy command to set the policy and suppress this warning.
+
+| For compatibility with older versions of CMake, normal variable
+| "IS_WDOCUMENTATION_SUPPORTED" will be removed from the current scope.
+| Call Stack (most recent call first):
+| /home/multiarq/.local/share/build-bench/envs/c-power9/build/share/cmake-4.4/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)
+| /home/multiarq/.local/share/build-bench/envs/c-power9/build/share/cmake-4.4/Modules/CheckCCompilerFlag.cmake:105 (cmake_check_compiler_flag)
+| cmake/Modules/AddCFlagIfSupported.cmake:11 (CHECK_C_COMPILER_FLAG)
+| CMakeLists.txt:493 (ADD_C_FLAG_IF_SUPPORTED)
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- Performing Test IS_WNO-MISSING-FIELD-INITIALIZERS_SUPPORTED
+| -- Performing Test IS_WNO-MISSING-FIELD-INITIALIZERS_SUPPORTED - Success
+| -- Performing Test IS_WSTRICT-ALIASING=2_SUPPORTED
+| -- Performing Test IS_WSTRICT-ALIASING=2_SUPPORTED - Success
+| -- Performing Test IS_WSTRICT-PROTOTYPES_SUPPORTED
+| -- Performing Test IS_WSTRICT-PROTOTYPES_SUPPORTED - Success
+| -- Performing Test IS_WDECLARATION-AFTER-STATEMENT_SUPPORTED
+| -- Performing Test IS_WDECLARATION-AFTER-STATEMENT_SUPPORTED - Success
+| -- Performing Test IS_WNO-UNUSED-CONST-VARIABLE_SUPPORTED
+| -- Performing Test IS_WNO-UNUSED-CONST-VARIABLE_SUPPORTED - Success
+| -- Performing Test IS_WNO-UNUSED-FUNCTION_SUPPORTED
+| -- Performing Test IS_WNO-UNUSED-FUNCTION_SUPPORTED - Success
+| -- Looking for regcomp_l
+| -- Looking for regcomp_l - not found
+| -- Looking for futimens
+| -- Looking for futimens - found
+| -- Looking for qsort_r
+| -- Looking for qsort_r - found
+| -- Looking for qsort_s
+| -- Looking for qsort_s - not found
+| -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+| -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+| -- Found Threads: TRUE
+| -- Looking for clock_gettime in rt
+| -- Looking for clock_gettime in rt - found
+| -- Configuring done (2.2s)
+| CMake Warning (policy) at CMakeLists.txt:605 (ADD_LIBRARY):
+| Policy CMP0156 is not set: De-duplicate libraries on link lines based on
+| linker capabilities.  Run "cmake --help-policy CMP0156" for policy details.
+| Use the cmake_policy command to set the policy and suppress this warning.
+
+| Since the policy is not set, legacy libraries de-duplication strategy will
+| be applied.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- Generating done (0.0s)
+| CMake Warning (policy) in CMakeLists.txt:
+| Policy CMP0200 is not set: Location and configuration selection for
+| imported targets is more consistent.  Run "cmake --help-policy CMP0200" for
+| policy details.  Use the cmake_policy command to set the policy and
+| suppress this warning.
+
+| Configuration selection for imported target "Threads::Threads" selected
+| configuration "(none)", but would select configuration "RELEASE" under the
+| NEW policy.
+| This warning is for project developers.  Use -Wno-author or -Wno-policy to
+| suppress it.
+
+| -- Build files have been written to: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/libgit2/__CMake_build
+
+libgit2-cmake| CMake configuration: SUCCEEDED
+libgit2-cmake| CMake project libgit2  has 1 build targets.
+libgit2-cmake| Generated Meson AST: /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/subprojects/libgit2/meson.build
+libgit2-cmake| Project name: libgit2
+libgit2-cmake| Project version: undefined
+libgit2-cmake| C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+libgit2-cmake| C linker for the host machine: gcc ld.bfd 2.46.1
+libgit2-cmake| Build targets in project: 4
+libgit2-cmake| Subproject libgit2-cmake finished.
+
+Run-time dependency boxfort found: NO  (tried pkg-config and cmake)
+Looking for a fallback subproject for the dependency boxfort
+
+Executing subproject boxfort for machine: host 
+
+boxfort| Project name: boxfort
+boxfort| Project version: 0.0.1
+boxfort| C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+boxfort| C linker for the host machine: gcc ld.bfd 2.46.1
+boxfort| Program python3 found: YES (/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python3)
+boxfort| Program git found: NO
+boxfort| Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+boxfort| Compiler for C supports arguments -Wno-unused-value: YES (cached)
+boxfort| Compiler for C supports arguments -fvisibility=hidden: YES (cached)
+boxfort| Compiler for C supports arguments /SAFESEH:NO: NO (cached)
+boxfort| Compiler for C supports arguments /source-charset:utf-8: NO (cached)
+boxfort| Dependency threads for host machine found: YES unknown (cached)
+boxfort| Library rt found: YES
+boxfort| Library m found: YES
+
+subprojects/boxfort/meson.build:94:1: ERROR: Problem encountered: Architecture "ppc64" is not supported.
+
+A full log can be found at /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/meson-logs/meson-log.txt

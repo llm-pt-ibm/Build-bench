@@ -1,0 +1,285 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/libco/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/libco/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 84 jobs
+=== running ./build.sh
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/multiarq/yalle/build-bench/temp_workspace/libco/libco/build
+[ 13%] Building CXX object CMakeFiles/colib_static.dir/co_hook_sys_call.cpp.o
+[ 13%] Building CXX object CMakeFiles/colib_static.dir/co_epoll.cpp.o
+[ 13%] Building CXX object CMakeFiles/colib_static.dir/co_routine.cpp.o
+[ 13%] Building CXX object CMakeFiles/colib_shared.dir/co_epoll.cpp.o
+[ 20%] Building CXX object CMakeFiles/colib_static.dir/coctx.cpp.o
+[ 20%] Building CXX object CMakeFiles/colib_shared.dir/co_hook_sys_call.cpp.o
+[ 23%] Building ASM object CMakeFiles/colib_static.dir/coctx_swap.S.o
+[ 26%] Building CXX object CMakeFiles/colib_shared.dir/co_routine.cpp.o
+[ 30%] Building CXX object CMakeFiles/colib_shared.dir/coctx.cpp.o
+[ 33%] Building ASM object CMakeFiles/colib_shared.dir/coctx_swap.S.o
+[ 36%] Linking CXX static library libcolib.a
+[ 40%] Linking CXX shared library libcolib.so
+[ 40%] Built target colib_static
+[ 53%] Building CXX object CMakeFiles/example_copystack.dir/example_copystack.cpp.o
+[ 53%] Building CXX object CMakeFiles/example_echosvr.dir/example_echosvr.cpp.o
+[ 53%] Building CXX object CMakeFiles/example_cond.dir/example_cond.cpp.o
+[ 60%] Building CXX object CMakeFiles/example_poll.dir/example_poll.cpp.o
+[ 53%] Building CXX object CMakeFiles/example_echocli.dir/example_echocli.cpp.o
+[ 60%] Building CXX object CMakeFiles/example_closure.dir/example_closure.cpp.o
+[ 63%] Building CXX object CMakeFiles/example_setenv.dir/example_setenv.cpp.o
+[ 66%] Building CXX object CMakeFiles/example_thread.dir/example_thread.cpp.o
+[ 70%] Building CXX object CMakeFiles/example_specific.dir/example_specific.cpp.o
+[ 70%] Built target colib_shared
+[ 73%] Linking CXX executable example_thread
+[ 76%] Linking CXX executable example_copystack
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_thread.dir/build.make:102: example_thread] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:437: CMakeFiles/example_thread.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_copystack.dir/build.make:102: example_copystack] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:245: CMakeFiles/example_copystack.dir/all] Error 2
+[ 80%] Linking CXX executable example_setenv
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_setenv.dir/build.make:102: example_setenv] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:373: CMakeFiles/example_setenv.dir/all] Error 2
+[ 83%] Linking CXX executable example_echocli
+[ 86%] Linking CXX executable example_cond
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_echocli.dir/build.make:102: example_echocli] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:277: CMakeFiles/example_echocli.dir/all] Error 2
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_cond.dir/build.make:102: example_cond] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:213: CMakeFiles/example_cond.dir/all] Error 2
+[ 90%] Linking CXX executable example_closure
+[ 93%] Linking CXX executable example_echosvr
+[ 93%] Built target example_closure
+[ 96%] Linking CXX executable example_specific
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_echosvr.dir/build.make:102: example_echosvr] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:309: CMakeFiles/example_echosvr.dir/all] Error 2
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_specific.dir/build.make:102: example_specific] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:405: CMakeFiles/example_specific.dir/all] Error 2
+[100%] Linking CXX executable example_poll
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname_r(char const*, hostent*, char*, unsigned long, hostent**, int*)':
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3268): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `gethostbyname_r':
+co_hook_sys_call.cpp:(.text+0x337c): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x33b4): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3420): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3460): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_hook_sys_call.cpp.o): in function `co_gethostbyname(char const*)':
+co_hook_sys_call.cpp:(.text+0x3a30): undefined reference to `clsCoMutex::CoLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3a68): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3c90): undefined reference to `clsCoMutex::clsCoMutex()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x420c): undefined reference to `clsCoMutex::CoUnLock()'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnSignalProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnPollProcessEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_resume(stCoRoutine_t*)':
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `OnCoroutineEvent(stTimeoutItem_t*)':
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: libcolib.a(co_routine.cpp.o): in function `co_init_curr_thread_env()':
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)'
+collect2: error: ld returned 1 exit status
+gmake[2]: *** [CMakeFiles/example_poll.dir/build.make:102: example_poll] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:341: CMakeFiles/example_poll.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

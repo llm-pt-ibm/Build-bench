@@ -1,0 +1,276 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/wasm-micro-runtime/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/wasm-micro-runtime/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 84 jobs
+=== running ./build.sh
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- WAMR version: 2.4.5
+-- Build Configurations:
+     Build as target X86_64
+     Build for platform linux
+     CMAKE_BUILD_TYPE Release
+     BUILD_SHARED_LIBS OFF
+     WAMR Interpreter enabled
+     Fast interpreter enabled
+     WAMR AOT enabled
+     WAMR Fast JIT disabled
+     WAMR LLVM ORC JIT disabled
+     Libc builtin enabled
+     Libc WASI enabled
+     Multiple modules disabled
+     Wakeup of blocking operations enabled
+     SIMD enabled
+     GC performance profiling disabled
+     Module instance context enabled
+     Write linear memory base addr to x86 GS register disabled
+     Quick AOT/JIT entries enabled
+     AOT intrinsics enabled
+     Shrunk memory enabled
+     Extended constant expression disabled
+-- About Wasm Proposals:
+     Always-on:
+       "Multi-value"
+       "Non-trapping float-to-int conversions"
+       "Sign-extension operators"
+       "WebAssembly C and C++ API"
+     Configurable. 0 is OFF. 1 is ON:
+       "Bulk Memory Operation" via WAMR_BUILD_BULK_MEMORY: 1
+       "Extended Constant Expressions" via WAMR_BUILD_EXTENDED_CONST_EXPR: 0
+       "Fixed-width SIMD" via WAMR_BUILD_SIMD: 1
+       "Garbage collection" via WAMR_BUILD_GC: 0
+       "Legacy Exception handling" via WAMR_BUILD_EXCE_HANDLING: 0
+       "Memory64" via WAMR_BUILD_MEMORY64: 0
+       "Multiple memories" via WAMR_BUILD_MULTI_MEMORY: 0
+       "Reference Types" via WAMR_BUILD_REF_TYPES: 1
+       "Reference-Typed Strings" via WAMR_BUILD_STRINGREF: 0
+       "Tail call" via WAMR_BUILD_TAIL_CALL: 0
+       "Threads" via WAMR_BUILD_SHARED_MEMORY: 0
+       "Typed Function References" via WAMR_BUILD_GC: 0
+     Unsupported (>= Phase4):
+       "Branch Hinting"
+       "Custom Annotation Syntax in the Text Format"
+       "Exception handling"
+       "Import/Export of Mutable Globals"
+       "JS String Builtins"
+       "Relaxed SIMD"
+
+-- Fetching simde ..
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc
+-- Looking for mremap
+-- Looking for mremap - found
+-- Configuring done (1.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/product-mini/platforms/linux/build
+[  5%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_memmap.c.o
+[ 12%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_blocking_op.c.o
+[ 12%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_clock.c.o
+[ 12%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_sleep.c.o
+[ 12%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/linux/platform_init.c.o
+[  5%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_file.c.o
+[ 12%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_malloc.c.o
+[ 14%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_socket.c.o
+[ 16%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_thread.c.o
+[ 20%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_time.c.o
+[ 20%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/libc-util/libc_errno.c.o
+[ 22%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_alloc.c.o
+[ 24%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_gc.c.o
+[ 25%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_hmu.c.o
+[ 27%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/mem_alloc.c.o
+[ 29%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_kfc.c.o
+[ 31%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_assert.c.o
+[ 33%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_bitmap.c.o
+[ 37%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_hashmap.c.o
+[ 37%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_common.c.o
+[ 38%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_leb128.c.o
+[ 42%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_log.c.o
+[ 42%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_list.c.o
+[ 44%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_queue.c.o
+[ 46%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_vector.c.o
+[ 48%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/runtime_timer.c.o
+[ 50%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c.o
+[ 51%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/posix.c.o
+[ 55%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/random.c.o
+[ 55%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-builtin/libc_builtin_wrapper.c.o
+[ 57%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/blocking_op.c.o
+[ 59%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/str.c.o
+[ 62%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_application.c.o
+[ 62%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_blocking_op.c.o
+[ 64%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_c_api.c.o
+[ 72%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_shared_memory.c.o
+[ 72%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_native.c.o
+[ 72%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_runtime_common.c.o
+[ 74%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_exec_env.c.o
+[ 74%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_loader_common.c.o
+[ 75%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/interpreter/wasm_runtime.c.o
+[ 77%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_memory.c.o
+[ 79%] Building ASM object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s.o
+[ 83%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/interpreter/wasm_interp_fast.c.o
+[ 83%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/interpreter/wasm_loader.c.o
+[ 85%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/aot_intrinsic.c.o
+[ 87%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/aot_runtime.c.o
+[ 88%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/arch/aot_reloc_x86_64.c.o
+[ 90%] Building C object CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/aot_loader.c.o
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s: Assembler messages:
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:19: Error: unrecognized opcode: `push'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:20: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:22: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:23: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:24: Error: missing operand
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:25: Error: unrecognized opcode: `je'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:26: Error: unrecognized opcode: `int3'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:28: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:29: Error: missing operand
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:30: Error: unrecognized opcode: `shl'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:31: Error: bad expression
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:31: Error: syntax error; found `r', expected `,'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:31: Error: junk at end of line: `rsp'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:33: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:34: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:35: Error: unrecognized opcode: `lea'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:36: Error: bad expression
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:36: Error: syntax error; found `r', expected `,'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:36: Error: junk at end of line: `rsp,%r10'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:37: Error: unrecognized opcode: `cmpq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:38: Error: unrecognized opcode: `je'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:40: Error: unrecognized opcode: `push'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:41: Error: unrecognized opcode: `loop'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:44: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:45: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:46: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:47: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:48: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:49: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:50: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:51: Error: unrecognized opcode: `movdqu'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:54: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:55: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:56: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:57: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:58: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:59: Error: unrecognized opcode: `movq'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:61: Error: unrecognized opcode: `call'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:62: Error: unrecognized opcode: `leave'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:63: Error: unrecognized opcode: `ret'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:24: Error: unsupported relocation against $8
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:29: Error: unsupported relocation against $1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:652: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:93: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_blocking_op.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:135: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_malloc.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:191: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_thread.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:107: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_clock.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:121: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_file.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:219: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/libc-util/libc_errno.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:233: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_alloc.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:275: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_kfc.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:429: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/runtime_timer.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:443: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-builtin/libc_builtin_wrapper.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:177: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_socket.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:331: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_common.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:247: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_gc.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:205: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_time.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:79: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/linux/platform_init.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:261: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/ems/ems_hmu.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:373: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_list.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:499: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/random.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:149: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_memmap.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:303: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_assert.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:163: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/platform/common/posix/posix_sleep.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:527: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_application.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:345: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_hashmap.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:359: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_leb128.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:387: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_log.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:401: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_queue.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:289: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/mem-alloc/mem_alloc.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:317: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_bitmap.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:569: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_exec_env.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:736: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/aot_runtime.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:583: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_loader_common.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:415: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/shared/utils/bh_vector.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:625: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_runtime_common.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:722: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/aot_loader.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:555: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_c_api.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:485: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/posix.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:708: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/aot_intrinsic.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:694: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/interpreter/wasm_runtime.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:750: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/aot/arch/aot_reloc_x86_64.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:611: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_native.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:597: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_memory.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:457: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/libc_wasi_wrapper.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:513: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/str.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:666: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/interpreter/wasm_interp_fast.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:639: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_shared_memory.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:471: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/libraries/libc-wasi/sandboxed-system-primitives/src/blocking_op.c.o] Error 1
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:680: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/interpreter/wasm_loader.c.o] Error 1
+gcc: error: unrecognized command-line option '-mindirect-branch-register'
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:541: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_blocking_op.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:122: CMakeFiles/vmlib.dir/all] Error 2
+gmake: *** [Makefile:136: all] Error 2

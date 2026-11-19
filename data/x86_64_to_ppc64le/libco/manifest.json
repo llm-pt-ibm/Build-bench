@@ -1,0 +1,12 @@
+{
+  "task": {
+    "package": "libco",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "libco": "https://github.com/Tencent/libco/archive/dc6aafcc5e643d3b454a58acdc78e223634bbd1e.tar.gz"
+    }
+  },
+  "environment": "c-power9",
+  "version": 1
+}

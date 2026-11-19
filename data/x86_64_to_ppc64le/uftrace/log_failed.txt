@@ -1,0 +1,49 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/uftrace/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/uftrace/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running ./build.sh
+uftrace detected system features:
+...         prefix: /usr/local
+...         libelf: [ on  ] - more flexible ELF data handling
+...          libdw: [ on  ] - DWARF debug info support
+...      libpython: [ on  ] - python tracing & scripting support
+...      libluajit: [ OFF ] - luajit scripting support
+...    libncursesw: [ on  ] - TUI support
+...   cxa_demangle: [ on  ] - full demangler support with libstdc++
+...     perf_event: [ on  ] - perf (PMU) event support
+...       schedule: [ on  ] - scheduler event support
+...       capstone: [ OFF ] - full dynamic tracing support
+...  libtraceevent: [ OFF ] - kernel tracing support
+...        liblzma: [ OFF ] - mini-debuginfo support
+...      libunwind: [ on  ] - stacktrace support (optional for debugging)
+  GEN      version.h
+  GEN      utils/mermaid.js.cstr
+  GEN      utils/mermaid.html.cstr
+  CC       cmds/graph.o
+  CC       cmds/info.o
+  CC       cmds/live.o
+  CC       cmds/record.o
+  CC       cmds/recv.o
+  CC       cmds/replay.o
+In file included from /home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/uftrace.h:14,
+                 from /home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/cmds/graph.c:7:
+/home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/cmds/graph.c: In function 'find_func':
+/home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/utils/symbol.h:135:22: error: implicit declaration of function 'read_memory_barrier' [-Wimplicit-function-declaration]
+  135 |                      read_memory_barrier();                                                        \
+      |                      ^~~~~~~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/cmds/graph.c:824:9: note: in expansion of macro 'for_each_map'
+  824 |         for_each_map(sinfo, map) {
+      |         ^~~~~~~~~~~~
+  CC       cmds/report.o
+make: *** [Makefile:339: /home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/cmds/graph.o] Error 1
+make: *** Waiting for unfinished jobs....

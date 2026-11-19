@@ -1,0 +1,59 @@
+=== the build succeeded; output of the acceptance test:
+=== build environment: env
+environment rust-power9 180cc3b6d71f in /home/multiarq/.local/share/build-bench/envs/rust-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/rust-power9/test/bin/python
+CLANG=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/bin/clang (clang version 23.1.5 (https://github.com/conda-forge/clangdev-feedstock 30fd4e93e83162141ae372db80ef9db7baa31094))
+CC=gcc
+CXX=g++
+CARGO_TARGET_POWERPC64LE_UNKNOWN_LINUX_GNU_LINKER=gcc
+LIBCLANG_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+CPATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/rust-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/typst/cache (build state of this run); BENCH_SHARED_CACHE_DIR= (shared caches)
+=== build host: ppc64le, 160 cpus, 98 jobs
+=== running /home/multiarq/yalle/build-bench/acceptance/x86_64_to_ppc64le/typst.sh
+    Finished `release` profile [optimized] target(s) in 0.29s
+     Running src/tests.rs (target/release/deps/tests-43a3664a93217d22)
+❌ color-conversion (tests/suite/visualize/color.typ:41)
+  not annotated
+    Error: 77:2-77:53 Assertion failed: "#e2ddda" != "#e2dcda"
+❌ color-spaces (tests/suite/visualize/color.typ:136)
+  mismatched output
+    live      | tests/store/svg/color-spaces.svg
+    old       | a2bc7d8dcb908647fa9494a451d7d592
+    new       | 575969816062df61becf97966c5a44d1
+    missing old live output tests/store/by-hash/a2bc7d8dcb908647fa9494a451d7d592_color-spaces.svg
+❌ color-cmyk-ops (tests/suite/visualize/color.typ:235)
+  mismatched output
+    live      | tests/store/render/color-cmyk-ops.png
+    ref       | tests/ref/render/color-cmyk-ops.png
+  mismatched output
+    live      | tests/store/svg/color-cmyk-ops.svg
+    old       | 20bf6746e08f3fc6b69c8b4cb5a48a3d
+    new       | cedba0ee21c7e546e8bbc46a420a635f
+    missing old live output tests/store/by-hash/20bf6746e08f3fc6b69c8b4cb5a48a3d_color-cmyk-ops.svg
+❌ gradient-linear-cmyk (tests/suite/visualize/gradient.typ:41)
+  mismatched output
+    live      | tests/store/render/gradient-linear-cmyk.png
+    ref       | tests/ref/render/gradient-linear-cmyk.png
+  mismatched output
+    live      | tests/store/svg/gradient-linear-cmyk.svg
+    old       | 93ccd5377f1e025efa4c58d5d3cd73b9
+    new       | 1c17a33fe137213ea86687982eedc2ea
+    missing old live output tests/store/by-hash/93ccd5377f1e025efa4c58d5d3cd73b9_gradient-linear-cmyk.svg
+  mismatched output
+    live      | tests/store/pdf/gradient-linear-cmyk.pdf
+    old       | d7a74ad2598d721e8b72089fd676bc8a
+    new       | baad2ccc49995cc0fcf948161a50b2e8
+    missing old live output tests/store/by-hash/d7a74ad2598d721e8b72089fd676bc8a_gradient-linear-cmyk.pdf
+3680 passed, 4 failed, 0 skipped
+  pass '--update' to update error annotations or reference outputs
+  for a rich diff, view tests/store/report.html
+
+thread 'main' (32) panicked at tests/src/report/mod.rs:75:79:
+called `Result::unwrap()` on an `Err` value: "No such file or directory (os error 2)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p typst-tests --test tests`

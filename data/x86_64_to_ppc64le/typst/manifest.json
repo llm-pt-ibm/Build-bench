@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "typst",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "typst": "https://github.com/typst/typst/archive/refs/tags/v0.15.1.tar.gz"
+    },
+    "version": "0.15.1"
+  },
+  "environment": "rust-power9",
+  "version": 1
+}

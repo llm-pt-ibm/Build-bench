@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "gxhash",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "gxhash": "https://github.com/ogxd/gxhash/archive/refs/tags/3.5.0.tar.gz"
+    },
+    "version": "3.5.0"
+  },
+  "environment": "rust-power9",
+  "version": 1
+}

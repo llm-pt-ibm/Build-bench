@@ -1,0 +1,14 @@
+{
+  "task": {
+    "package": "wasm-micro-runtime",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "wasm-micro-runtime": "https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz",
+      "simde": "https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.2.tar.gz"
+    },
+    "version": "2.4.5"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

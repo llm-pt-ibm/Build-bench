@@ -51,6 +51,39 @@ upstream sources reproduces (`dropped` in the json says why for each);
 failing test may come from the container (no user name for its uid): check it
 on x86_64 before counting it.
 
+## Difficulty levels and the expansion to 60 cases (2026-11-18)
+
+Each case of the sample has a `level` in the json, by the size and nature of
+its least valid fix (`levels` in the json gives the criteria): N1, one spot the
+error names (a flag, a list of architectures); N2, a localized change that needs
+one fact of ppc64le or a workaround; N3, several files, vendored code, or
+ppc64le added to a build system; N4, a port of architecture-specific code
+(assembly, VSX, system call tables), generated code, or a cause outside the
+package. The sample's 33 were classified after the run
+`sample_streamlake_3x20_1` (N1 7, N2 10, N3 10, N4 6), so not blindly.
+
+`expansion` in the json lists 27 candidates for 15 cases per level, each
+classified from the cause in its log or source before any run: 10 existing
+cases of `data/` (the `tools-power9` ones), 5 from OBS logs and 12 from
+upstream code. Recipe cases may come from upstream sources (GitHub), not only
+from OBS. A candidate whose baseline does not fail for its cause gives its
+place to a reserve of its level (`expansion.reserves`).
+
+| Level | Candidates |
+|---|---|
+| N1 | cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager (cases); hatch, dolphin |
+| N2 | ksw2, minimap2, asl (cases); sqlite, giada |
+| N3 | miniprot (case); wasm-micro-runtime, typst, bazel8, bwa-mem2 |
+| N4 | gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, pwru, uftrace |
+
+The new candidates are well-known projects (thousands of GitHub stars, or
+widely used crates). proot, breakpad and minidump-writer need ptrace in
+the build container. Some have an environment of their own: bazel8
+(`bazel-power9`, a JDK), dolphin (`dolphin-power9`, its git submodules), giada
+(`giada-power9`), pwru (`pwru-power9`, flex and bison) and sqlite
+(`sqlite-power9`, Tcl). PrusaSlicer gave its place to sqlite: with its own
+dependency superbuild it builds and passes its tests on ppc64le.
+
 Most of the failures left out at the start are of the packaging only: 99 Go
 packages fail in `%install`, where their binary crashes in the Go 1.27 runtime
 on the OBS ppc64le workers (`fatal error: fault`, SIGSEGV), not in their own

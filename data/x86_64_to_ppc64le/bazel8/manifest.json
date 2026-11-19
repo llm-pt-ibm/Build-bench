@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "bazel8",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "bazel": "https://github.com/bazelbuild/bazel/releases/download/8.4.1/bazel-8.4.1-dist.zip"
+    },
+    "version": "8.4.1"
+  },
+  "environment": "bazel-power9",
+  "version": 1
+}

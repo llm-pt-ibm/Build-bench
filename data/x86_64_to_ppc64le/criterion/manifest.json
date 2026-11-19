@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "criterion",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "criterion": "https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz"
+    },
+    "version": "2.5.0"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

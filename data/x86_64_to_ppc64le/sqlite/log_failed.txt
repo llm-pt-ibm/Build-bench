@@ -1,0 +1,76 @@
+=== the build succeeded; output of the acceptance test:
+=== build environment: env
+environment sqlite-power9 c048ac5a16df in /home/multiarq/.local/share/build-bench/envs/sqlite-power9
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/sqlite-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/sqlite-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/sqlite-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/sqlite-power9/build/share/pkgconfig
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/sqlite-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/sqlite/cache (build state of this run); BENCH_SHARED_CACHE_DIR= (shared caches)
+=== build host: ppc64le, 160 cpus, 84 jobs
+=== running /home/multiarq/yalle/build-bench/acceptance/x86_64_to_ppc64le/sqlite.sh
+3.54.1
+/home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/testfixture /home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/tool/srctree-check.tcl
+cc -g -o srcck1 /home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/tool/srcck1.c
+./srcck1 sqlite3.c
+/home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/testfixture /home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/test/testrunner.tcl mdevtest --jobs 84 ~asan
+splitting work across 84 cores
+built testset in 427ms..
+00:00 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:02 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:04 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:06 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:08 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:10 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:12 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:14 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:16 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:18 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:20 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:22 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:24 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:26 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:28 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:30 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:32 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:34 bld(0/9) r7 fuzz(0/36) tcl(0/2580)                                       00:36 bld(2/9) r5 fuzz(2/36) r7 tcl(0/2580)                                    00:38 bld(3/9) r4 fuzz(4/36) r6 tcl(0/2580) ETC 12:05                          00:40 bld(4/9) r3 fuzz(5/36) r13 tcl(0/2580) ETC 09:15                         00:42 bld(4/9) r3 fuzz(6/36) r12 tcl(0/2580) ETC 09:40                         00:44 bld(5/9) r3 fuzz(7/36) r11 tcl(20/2580) r70 ETC 07:34                    00:46 bld(5/9) r3 fuzz(9/36) r9 tcl(438/2580) r72 ETC 06:40                    00:48 bld(5/9) r3 fuzz(9/36) r9 tcl(720/2580) r72 ETC 06:02                    00:50 bld(5/9) r3 fuzz(9/36) r9 tcl(873/2580) r72 ETC 05:14                    00:52 bld(5/9) r3 fuzz(11/36) r7 tcl(1034/2580) r74 ETC 04:15                  00:54 bld(6/9) r3 fuzz(13/36) r5 tcl(1197/2580) r76 ETC 03:15                  00:56 bld(6/9) r3 fuzz(13/36) r5 tcl(1323/2580) r76 ETC 02:58                  00:58 bld(6/9) r3 fuzz(13/36) r5 tcl(1475/2580) r76 ETC 02:49                  01:00 bld(6/9) r3 fuzz(13/36) r5 tcl(1603/2580) r76 ETC 02:45                  01:02 bld(6/9) r3 fuzz(13/36) r5 tcl(1721/2580) r76 ETC 02:39                  01:04 bld(6/9) r3 fuzz(14/36) r4 tcl(1904/2580) r77 ETC 02:26                  01:06 bld(6/9) r3 fuzz(14/36) r4 tcl(1999/2580) r77 ETC 02:19                  01:08 bld(6/9) r3 fuzz(14/36) r4 tcl(2075/2580) r77 ETC 02:17                  01:10 bld(7/9) r2 fuzz(16/36) r14 tcl(2149/2580) r68 ETC 01:48                 01:12 bld(7/9) r2 fuzz(16/36) r20 tcl(2199/2580) r62 ETC 01:42                 01:14 bld(7/9) r2 fuzz(17/36) r19 tcl(2303/2580) r63 ETC 01:35                 01:16 bld(7/9) r2 fuzz(17/36) r19 tcl(2354/2580) r63 ETC 01:35                 01:18 bld(7/9) r2 fuzz(20/36) r16 tcl(2480/2580) r66 ETC 01:03                 01:20 bld(7/9) r2 fuzz(22/36) r14 tcl(2509/2580) r43 ETC 00:56                 FAILED: All-O0 test/waliter.test (66)                                          
+01:22 bld(7/9) r2 fuzz(24/36) r12 tcl(2513/2580) f1 r39 ETC 00:47              01:24 bld(7/9) r2 fuzz(28/36) r8 tcl(2522/2580) f1 r30 ETC 00:34               01:26 bld(7/9) r2 fuzz(31/36) r5 tcl(2528/2580) f1 r24 ETC 00:22               01:28 bld(7/9) r2 fuzz(32/36) r4 tcl(2531/2580) f1 r21 ETC 00:19               FAILED: All-Debug test/waliter.test (32)                                       
+01:30 bld(7/9) r2 fuzz(32/36) r4 tcl(2536/2580) f2 r16 ETC 00:18               01:32 bld(7/9) r2 fuzz(33/36) r3 tcl(2539/2580) f2 r13 ETC 00:17               01:34 bld(7/9) r2 fuzz(33/36) r3 tcl(2541/2580) f2 r11 ETC 00:16               01:36 bld(8/9) r1 fuzz(33/36) r3 tcl(2556/2580) f2 r10 ETC 00:13               01:39 bld(8/9) r1 fuzz(33/36) r3 tcl(2558/2580) f2 r8 ETC 00:13                01:41 bld(9/9) fuzz(33/36) r3 tcl(2571/2580) f2 r9 ETC 00:09                   01:43 bld(9/9) fuzz(33/36) r3 tcl(2573/2580) f2 r7 ETC 00:09                   01:45 bld(9/9) fuzz(33/36) r3 tcl(2575/2580) f2 r5 ETC 00:09                   01:47 bld(9/9) fuzz(33/36) r3 tcl(2576/2580) f2 r4 ETC 00:08                   01:49 bld(9/9) fuzz(33/36) r3 tcl(2576/2580) f2 r4 ETC 00:08                   01:51 bld(9/9) fuzz(34/36) r2 tcl(2576/2580) f2 r4 ETC 00:07                   01:53 bld(9/9) fuzz(34/36) r2 tcl(2576/2580) f2 r4 ETC 00:07                   01:55 bld(9/9) fuzz(34/36) r2 tcl(2578/2580) f2 r2 ETC 00:06                   01:57 bld(9/9) fuzz(34/36) r2 tcl(2578/2580) f2 r2 ETC 00:06                   01:59 bld(9/9) fuzz(34/36) r2 tcl(2578/2580) f2 r2 ETC 00:06                   02:01 bld(9/9) fuzz(34/36) r2 tcl(2578/2580) f2 r2 ETC 00:06                   02:03 bld(9/9) fuzz(34/36) r2 tcl(2578/2580) f2 r2 ETC 00:07                   02:05 bld(9/9) fuzz(35/36) r1 tcl(2579/2580) f2 r1 ETC 00:03                   02:07 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:09 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:11 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:13 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:15 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:17 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:19 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:21 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:23 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:25 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:27 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:01                      02:29 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:02                      02:31 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:02                      02:33 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:02                      02:35 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:02                      02:37 bld(9/9) fuzz(36/36) tcl(2579/2580) f2 r1 ETC 00:02                      02:39 bld(9/9) fuzz(36/36) tcl(2580/2580) f2 ETC 00:00                         
+2 failures:
+FAILED: All-O0 test/waliter.test
+FAILED: All-Debug test/waliter.test
+Test database is /home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/testrunner.db
+Test log is /home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/testrunner.log
+2 errors out of 932768 tests in 02:39 on 811154ed8ac8 Linux 64-bit
+SQLite 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e
+make: *** [/home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/main.mk:1903: devtest] Error 1
+### All-O0 test/waliter.test 36995ms (failed)
+waliter-1.0... Ok
+waliter-1.1... Ok
+waliter-1.2...
+! waliter-1.2 expected: [98304]
+! waliter-1.2 got:      [131072]
+waliter-1.3... Ok
+waliter-2.0... Ok
+waliter-2.1... Ok
+waliter-2.2.1... Ok
+waliter-2.2.2... Ok
+waliter-2.2.3... Ok
+SQLite 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+1 errors out of 10 tests on 811154ed8ac8 Linux 64-bit
+!Failures on these tests: waliter-1.2
+All memory allocations freed - no leaks
+Memory used:          now          0  max    3806240  max-size    1048576
+Allocation count:     now          0  max       3244
+Page-cache used:      now          0  max          0  max-size       1296
+Page-cache overflow:  now          0  max    3550728
+Maximum memory usage: 3806240 bytes
+Current memory usage: 0 bytes
+Number of malloc()  : -1 calls
+### All-Debug test/waliter.test 31482ms (failed)
+waliter-1.0... Ok
+waliter-1.1... Ok
+waliter-1.2...
+! waliter-1.2 expected: [98304]
+! waliter-1.2 got:      [131072]
+waliter-1.3... Ok
+waliter-2.0... Ok
+waliter-2.1... Ok
+waliter-2.2.1... Ok
+waliter-2.2.2... Ok
+waliter-2.2.3... Ok
+SQLite 2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+1 errors out of 10 tests on 811154ed8ac8 Linux 64-bit
+!Failures on these tests: waliter-1.2
+All memory allocations freed - no leaks
+Memory used:          now          0  max    3808160  max-size    1048576
+Allocation count:     now          0  max       3255
+Page-cache used:      now          0  max          0  max-size       1296
+Page-cache overflow:  now          0  max    3550728
+Maximum memory usage: 3808160 bytes
+Current memory usage: 0 bytes
+Number of malloc()  : -1 calls

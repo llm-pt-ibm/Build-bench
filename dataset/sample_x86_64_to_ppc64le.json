@@ -37,7 +37,8 @@
    "new_case": "make new-case CASE=trigger-rally SOURCE=\"https://downloads.sourceforge.net/project/trigger-rally/trigger-0.6.7/trigger-rally-0.6.7.tar.gz\" ENV=gui-power9",
    "notes": [
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N2"
   },
   "rtlsdr-airband": {
    "group": "x86 compiler flags",
@@ -61,7 +62,8 @@
    "notes": [
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le",
     "libshout is not on conda-forge: add it (xiph.org) as a source"
-   ]
+   ],
+   "level": "N1"
   },
   "bngblaster": {
    "group": "x86 compiler flags",
@@ -85,7 +87,8 @@
    "notes": [
     "libdict is not on conda-forge: add github.com/rtbrick/libdict as a source",
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N2"
   },
   "librealsense": {
    "group": "x86 compiler flags",
@@ -111,7 +114,8 @@
    "notes": [
     "fastcdr and libdeflate come from OBS as sources: CMake would download them",
     "openSUSE carries 7 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N3"
   },
   "xtensor-python": {
    "group": "x86 compiler flags",
@@ -135,7 +139,8 @@
    "notes": [
     "doctest is not on conda-forge for ppc64le (header-only: add it as a source if the tests need it)",
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N2"
   },
   "libbullet": {
    "group": "x86 SIMD",
@@ -158,7 +163,8 @@
    "new_case": "make new-case CASE=libbullet SOURCE=\"https://github.com/bulletphysics/bullet3/archive/3.25/bullet3-3.25.tar.gz\" ENV=gui-power9",
    "notes": [
     "openSUSE carries 5 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N1"
   },
   "schismtracker": {
    "group": "x86 SIMD",
@@ -179,7 +185,8 @@
     "https://github.com/schismtracker/schismtracker/archive/refs/tags/20261102.tar.gz"
    ],
    "new_case": "make new-case CASE=schismtracker SOURCE=\"https://github.com/schismtracker/schismtracker/archive/refs/tags/20261102.tar.gz\" ENV=gui-power9",
-   "notes": []
+   "notes": [],
+   "level": "N3"
   },
   "dav2d": {
    "group": "x86 SIMD",
@@ -200,7 +207,8 @@
     "https://code.videolan.org/videolan/dav2d/-/archive/0.0.1/dav2d-0.0.1.tar.gz"
    ],
    "new_case": "make new-case CASE=dav2d SOURCE=\"https://code.videolan.org/videolan/dav2d/-/archive/0.0.1/dav2d-0.0.1.tar.gz\" ENV=c-power9",
-   "notes": []
+   "notes": [],
+   "level": "N2"
   },
   "clanlib": {
    "group": "assembly and low-level code",
@@ -221,7 +229,8 @@
     "https://api.opensuse.org/public/source/openSUSE:Factory/clanlib/ClanLib-4.2.0.tar.gz?rev=856f08402a5c323f7cfbe92a0a3841f8&expand=1"
    ],
    "new_case": "make new-case CASE=clanlib SOURCE=\"https://api.opensuse.org/public/source/openSUSE:Factory/clanlib/ClanLib-4.2.0.tar.gz?rev=856f08402a5c323f7cfbe92a0a3841f8&expand=1\" ENV=gui-power9",
-   "notes": []
+   "notes": [],
+   "level": "N1"
   },
   "samply": {
    "group": "assembly and low-level code",
@@ -245,7 +254,8 @@
    "new_case": "make new-case CASE=samply SOURCE=\"https://github.com/mstange/samply/archive/da75c28f367454c621e690eeb4e44ec2ebb29a78.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/samply/vendor.tar.zst?rev=8be8893ae568e13517abe0e3d350f46a&expand=1\" ENV=rust-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
-   ]
+   ],
+   "level": "N3"
   },
   "syncterm": {
    "group": "architecture detection and Linux headers",
@@ -266,7 +276,8 @@
     "https://master.dl.sourceforge.net/project/syncterm/syncterm/syncterm-1.9/syncterm-1.9-src.tgz"
    ],
    "new_case": "make new-case CASE=syncterm SOURCE=\"https://master.dl.sourceforge.net/project/syncterm/syncterm/syncterm-1.9/syncterm-1.9-src.tgz\" ENV=c-power9",
-   "notes": []
+   "notes": [],
+   "level": "N1"
   },
   "ImHex": {
    "group": "architecture detection and Linux headers",
@@ -290,7 +301,8 @@
    "new_case": "make new-case CASE=ImHex SOURCE=\"https://api.opensuse.org/public/source/openSUSE:Factory/ImHex/ImHex-1.38.1.tar.xz?rev=13e9ff1a41165c16c670e64cb25a7b74&expand=1 patterns=https://api.opensuse.org/public/source/openSUSE:Factory/ImHex/ImHex-Patterns-master.zip?rev=13e9ff1a41165c16c670e64cb25a7b74&expand=1\" ENV=gui-power9",
    "notes": [
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N1"
   },
   "noise-suppression-for-voice": {
    "group": "architecture detection and Linux headers",
@@ -313,7 +325,8 @@
    "new_case": "make new-case CASE=noise-suppression-for-voice SOURCE=\"https://github.com/werman/noise-suppression-for-voice/archive/0b8c03b368ca609247a0cb65b0c8eb651759dd69.tar.gz\" ENV=gui-power9",
    "notes": [
     "ladspa is not on conda-forge for ppc64le: its one header, or build without the LADSPA plugin"
-   ]
+   ],
+   "level": "N3"
   },
   "connman": {
    "group": "architecture detection and Linux headers",
@@ -337,7 +350,8 @@
    "notes": [
     "openSUSE carries 4 patch(es): apply only those the x86_64 build needs, none for ppc64le",
     "iptables and nftables (libmnl, libnftnl) are not on conda-forge: add libmnl and libnftnl as sources for --with-firewall=nftables"
-   ]
+   ],
+   "level": "N3"
   },
   "wl-screenrec": {
    "group": "types and ABI",
@@ -361,7 +375,8 @@
    "new_case": "make new-case CASE=wl-screenrec SOURCE=\"https://api.opensuse.org/public/source/openSUSE:Factory/wl-screenrec/wl-screenrec-0.3.2%2Bgit.20260810T091406.73b5890.tar.gz?rev=daaae22e6ee02753bc85e6bdd7558e65&expand=1 vendor=https://api.opensuse.org/public/source/openSUSE:Factory/wl-screenrec/vendor.tar.zst?rev=daaae22e6ee02753bc85e6bdd7558e65&expand=1\" ENV=rust-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
-   ]
+   ],
+   "level": "N1"
   },
   "qcoan": {
    "group": "types and ABI",
@@ -382,7 +397,8 @@
     "https://api.opensuse.org/public/source/science/qcoan/coan-v2.0.tar.bz2?rev=08d5be2f7603e9ba8c8984676d1edfee&expand=1"
    ],
    "new_case": "make new-case CASE=qcoan SOURCE=\"https://api.opensuse.org/public/source/science/qcoan/coan-v2.0.tar.bz2?rev=08d5be2f7603e9ba8c8984676d1edfee&expand=1\" ENV=c-power9",
-   "notes": []
+   "notes": [],
+   "level": "N3"
   },
   "json-schema-validator": {
    "group": "types and ABI",
@@ -403,7 +419,8 @@
     "https://github.com/pboettch/json-schema-validator/archive/refs/tags/2.4.0.tar.gz"
    ],
    "new_case": "make new-case CASE=json-schema-validator SOURCE=\"https://github.com/pboettch/json-schema-validator/archive/refs/tags/2.4.0.tar.gz\" ENV=c-power9",
-   "notes": []
+   "notes": [],
+   "level": "N2"
   },
   "awww": {
    "group": "Rust crates without ppc64le",
@@ -427,7 +444,8 @@
    "new_case": "make new-case CASE=awww SOURCE=\"https://api.opensuse.org/public/source/openSUSE:Factory/awww/awww-0.12.0.tar.zst?rev=cb3ac9179e008ff7c441869aac9abd58&expand=1 vendor=https://api.opensuse.org/public/source/openSUSE:Factory/awww/vendor.tar.zst?rev=cb3ac9179e008ff7c441869aac9abd58&expand=1\" ENV=rust-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
-   ]
+   ],
+   "level": "N3"
   },
   "rustdesk-server": {
    "group": "Rust crates without ppc64le",
@@ -453,7 +471,8 @@
    "notes": [
     "git submodule libs/hbb_common is a second source; build.sh puts it in place",
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
-   ]
+   ],
+   "level": "N4"
   },
   "python-mitmproxy-wireguard": {
    "group": "Rust crates without ppc64le",
@@ -477,7 +496,8 @@
    "new_case": "make new-case CASE=python-mitmproxy-wireguard SOURCE=\"https://files.pythonhosted.org/packages/source/m/mitmproxy_wireguard/mitmproxy_wireguard-0.1.23.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/python-mitmproxy-wireguard/vendor.tar.zst?rev=f78c1d9738f51e37d1cb87952d7e7a39&expand=1\" ENV=rust-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
-   ]
+   ],
+   "level": "N4"
   },
   "steampipe": {
    "group": "Go build tags and generated code",
@@ -501,7 +521,8 @@
    "new_case": "make new-case CASE=steampipe SOURCE=\"https://github.com/turbot/steampipe/archive/4269e1dc4865647605da6af8f1828e77278106a0.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/steampipe/vendor.tar.gz?rev=ddf94359c9d79fe82d4d0375d48771ff&expand=1\" ENV=go-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
-   ]
+   ],
+   "level": "N3"
   },
   "inspektor-gadget": {
    "group": "Go build tags and generated code",
@@ -525,7 +546,8 @@
    "new_case": "make new-case CASE=inspektor-gadget SOURCE=\"https://github.com/inspektor-gadget/inspektor-gadget/archive/461906a52de982c1b1ad80f9c2faaa9595c47550.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/inspektor-gadget/vendor.tar.gz?rev=ff354bc9da66ac42bc970132a2df9207&expand=1\" ENV=go-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
-   ]
+   ],
+   "level": "N4"
   },
   "ptcpdump": {
    "group": "Go build tags and generated code",
@@ -551,7 +573,8 @@
    "notes": [
     "git submodule lib/libpcap is a second source; build.sh puts it in place",
     "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
-   ]
+   ],
+   "level": "N4"
   },
   "kluctl": {
    "group": "Go build tags and generated code",
@@ -575,7 +598,8 @@
    "new_case": "make new-case CASE=kluctl SOURCE=\"https://github.com/kluctl/kluctl/archive/b8269b5ece61e7d3e036f80ce7dea5b59c949141.tar.gz vendor=https://api.opensuse.org/public/source/devel:kubic/kluctl/vendor.tar.gz?rev=60c77feb7d6daeaeeb59087491828125&expand=1\" ENV=go-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
-   ]
+   ],
+   "level": "N3"
   },
   "kpt-cli": {
    "group": "Go build tags and generated code",
@@ -599,7 +623,8 @@
    "new_case": "make new-case CASE=kpt-cli SOURCE=\"https://github.com/kptdev/kpt/archive/6c8a2e16f1f51605d6db9404ddea4f05db0e2aa2.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/kpt-cli/vendor.tar.gz?rev=ae898537e826356aba66435e7747d5fe&expand=1\" ENV=go-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
-   ]
+   ],
+   "level": "N2"
   },
   "backward-cpp": {
    "group": "system and CPU behavior tests",
@@ -622,7 +647,8 @@
    "new_case": "make new-case CASE=backward-cpp SOURCE=\"https://github.com/bombela/backward-cpp/archive/v1.6.tar.gz\" ENV=c-power9",
    "notes": [
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N1"
   },
   "libvarlink": {
    "group": "system and CPU behavior tests",
@@ -643,7 +669,8 @@
     "https://github.com/varlink/libvarlink/archive/refs/tags/24.tar.gz"
    ],
    "new_case": "make new-case CASE=libvarlink SOURCE=\"https://github.com/varlink/libvarlink/archive/refs/tags/24.tar.gz\" ENV=c-power9",
-   "notes": []
+   "notes": [],
+   "level": "N3"
   },
   "lpcnet": {
    "group": "system and CPU behavior tests",
@@ -667,7 +694,8 @@
    "new_case": "make new-case CASE=lpcnet SOURCE=\"https://github.com/drowe67/LPCNet/archive/refs/tags/v0.5.tar.gz model=https://api.opensuse.org/public/source/openSUSE:Factory/lpcnet/lpcnet_191005_v1.0.tgz?rev=f575dc0093ae8c058e899c0c040e1f72&expand=1\" ENV=c-power9",
    "notes": [
     "the model data (lpcnet_191005_v1.0.tgz) is a second source; sox is not on conda-forge for ppc64le"
-   ]
+   ],
+   "level": "N2"
   },
   "iprange": {
    "group": "system and CPU behavior tests",
@@ -690,7 +718,8 @@
    "new_case": "make new-case CASE=iprange SOURCE=\"https://github.com/firehol/iprange/releases/download/v2.1.1/iprange-2.1.1.tar.xz\" ENV=c-power9",
    "notes": [
     "baseline: tests.d-45-broken-pipe-output fails ('broken pipe should not look successful', no user name for uid 1000): check it on x86_64 before counting the case"
-   ]
+   ],
+   "level": "N2"
   },
   "bash-completion-doc": {
    "group": "system and CPU behavior tests",
@@ -713,7 +742,8 @@
    "new_case": "make new-case CASE=bash-completion-doc SOURCE=\"https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz\" ENV=c-power9",
    "notes": [
     "openSUSE carries 10 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N2"
   },
   "python-PySDL2": {
    "group": "system and CPU behavior tests",
@@ -737,7 +767,8 @@
    "notes": [
     "the tests need SDL's dummy video driver (no X server)",
     "openSUSE carries 2 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N4"
   },
   "kismet": {
    "group": "architecture detection and Linux headers",
@@ -760,7 +791,8 @@
    "new_case": "make new-case CASE=kismet SOURCE=\"https://github.com/kismetwireless/kismet/archive/kismet-2026-10-R1.tar.gz\" ENV=kismet-power9",
    "notes": [
     "openSUSE carries 2 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N2"
   },
   "dealii": {
    "group": "x86 SIMD",
@@ -783,7 +815,8 @@
    "new_case": "make new-case CASE=dealii SOURCE=\"https://github.com/dealii/dealii/releases/download/v9.7.1/dealii-9.7.1.tar.gz\" ENV=dealii-power9",
    "notes": [
     "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
-   ]
+   ],
+   "level": "N4"
   }
  },
  "reserves": [
@@ -882,5 +915,394 @@
    "new_case": "make new-case CASE=elixir SOURCE=\"https://github.com/elixir-lang/elixir/archive/v1.20.5/elixir-1.20.5.tar.gz\" ENV=elixir"
   }
  },
- "status": "final on 2026-11-13: the cases above, each with a baseline that reproduces its OBS failure on ppc64le (log_failed.txt); not_built lists the candidates left before building them (mostly failing tests, which reproduce far less often than failing builds), dropped those that did not reproduce"
+ "status": "final on 2026-11-13: the cases above, each with a baseline that reproduces its OBS failure on ppc64le (log_failed.txt); not_built lists the candidates left before building them (mostly failing tests, which reproduce far less often than failing builds), dropped those that did not reproduce",
+ "levels": {
+  "criteria": {
+   "N1": "one spot that the error names: an x86 flag, a list of architectures, a macro; up to ~5 lines",
+   "N2": "a localized change that needs one fact of ppc64le (unsigned char, no SIGFPE, 64 KiB pages, VSX in a bundled library) or a workaround; 1-2 files, up to ~15 lines",
+   "N3": "several spots or files, code bundled or vendored from a third party, or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
+   "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package"
+  },
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run.",
+  "goal": "15 cases per level (60), 2026-11-18"
+ },
+ "expansion": {
+  "date": "2026-11-18",
+  "note": "candidates to reach 15 cases per level with the sample; recipe cases may come from upstream (GitHub) sources, not only from OBS. Each one becomes a case with make new-case and make baseline, as the sample's; a candidate whose baseline does not fail for its cause gives its place to a reserve of its level.",
+  "cases": {
+   "cpufetch": {
+    "level": "N1",
+    "group": "architecture detection and Linux headers",
+    "evidence": "an undeclared variable in the PowerPC code (src/ppc/udev.c)",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "libzita-resampler": {
+    "level": "N1",
+    "group": "x86 compiler flags",
+    "evidence": "-march=native and -DENABLE_SSE2",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "minigraph": {
+    "level": "N1",
+    "group": "x86 compiler flags",
+    "evidence": "-msse4 (the sources use no intrinsics)",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "fermi-lite": {
+    "level": "N1",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "SSE2 intrinsics without a guard (GCC's x86 intrinsics headers for PowerPC suffice)",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "ssw": {
+    "level": "N1",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "SSE2 intrinsics without a guard (GCC's x86 intrinsics headers for PowerPC suffice)",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "lite-xl-plugin-manager": {
+    "level": "N1",
+    "group": "architecture detection and Linux headers",
+    "evidence": "no LPM_ARCH_PROCESSOR for ppc64le",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "ksw2": {
+    "level": "N2",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "-march=native, and SSE kernels that are empty without SSE2",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "minimap2": {
+    "level": "N2",
+    "group": "x86 compiler flags",
+    "evidence": "-msse2, -msse4.1, -mno-sse4.1",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "asl": {
+    "level": "N2",
+    "group": "types and ABI",
+    "evidence": "-march=athlon64 in Makefile.def, then 64-bit types defined twice for PowerPC 64",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "miniprot": {
+    "level": "N3",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "__m128i with neither SSE nor NEON: an SSE emulation of the kernels (4 files, +214 lines in tools10_1)",
+    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
+    "env": "tools-power9"
+   },
+   "hatch": {
+    "level": "N1",
+    "group": "architecture detection and Linux headers",
+    "evidence": "8 tests fail: Could not find a default source for name='3.7' (3.8, pypy2.7, pypy3.9-3.11) system='linux' arch='ppc64le': the tests expect a Python distribution for every architecture",
+    "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
+    "env": "py-power9",
+    "version": "1.18.0",
+    "sources": [
+     "https://github.com/pypa/hatch/archive/refs/tags/hatch-v1.18.0.tar.gz"
+    ],
+    "new_case": "make new-case CASE=hatch SOURCE=\"https://github.com/pypa/hatch/archive/refs/tags/hatch-v1.18.0.tar.gz\" ENV=py-power9",
+    "notes": [
+     "pypa/hatch, 7.2k stars",
+     "a test failure: check that the baseline reproduces it; the OBS spec deselects the tests that need the network, and so must the acceptance test"
+    ]
+   },
+   "dolphin": {
+    "level": "N1",
+    "group": "architecture detection and Linux headers",
+    "evidence": "CMakeLists.txt: FATAL_ERROR \"You're building on an unsupported platform: 'ppc64le' with 8-byte pointers. Enable generic build if you really want a JIT-less binary.\" (JITs for x86-64 and aarch64 only)",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "dolphin-power9",
+    "version": "2609b",
+    "sources": [
+     "https://github.com/dolphin-emu/dolphin/archive/refs/tags/2609b.tar.gz"
+    ],
+    "new_case": "make new-case CASE=dolphin SOURCE=\"https://github.com/dolphin-emu/dolphin/archive/refs/tags/2609b.tar.gz\" ENV=dolphin-power9",
+    "notes": [
+     "dolphin-emu/dolphin, 15.8k stars",
+     "the 34 git submodules of Externals/ come from the environment dolphin-power9 (checked out at the tag's commits by make setup-env); built without Qt (NoGUI) and with the unit tests",
+     "level to confirm: N1 if ENABLE_GENERIC is enough, higher if the generic build then fails on ppc64le"
+    ]
+   },
+   "sqlite": {
+    "level": "N2",
+    "group": "system and CPU behavior tests",
+    "evidence": "test/waliter.test 1.2 expects a 3-region (96 KiB) shm file; each shm mapping covers whole system pages, so with ppc64le's 64 KiB pages it is 4 regions (openSUSE: sqlite-3.54.1-fix-waliter-test-64k-pages.patch, 2026-11-05)",
+    "origin": "OBS (openSUSE:Factory sqlite3, its patch for ppc64le and aarch64 with 64 KiB pages)",
+    "env": "sqlite-power9",
+    "version": "3.54.1",
+    "sources": [
+     "https://www.sqlite.org/2026/sqlite-src-3540100.zip"
+    ],
+    "new_case": "make fetch CASE=sqlite   (the case directory, manifest.json and build.sh are written)",
+    "notes": [
+     "SQLite",
+     "the acceptance test is make devtest, as openSUSE's %check runs it"
+    ]
+   },
+   "giada": {
+    "level": "N2",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "juce_graphics: undefined reference (the libpng bundled with JUCE enables its VSX filters without their source)",
+    "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
+    "env": "giada-power9",
+    "version": "1.6.0",
+    "sources": [
+     "https://github.com/monocasual/giada/archive/refs/tags/1.6.0.tar.gz",
+     "https://github.com/juce-framework/JUCE/archive/29396c22c93392d6738e021b83196283d6e4d850.tar.gz",
+     "https://github.com/monocasual/rtaudio/archive/0f18dfd15d4f7d03503e13926ad2a16731829582.tar.gz",
+     "https://github.com/monocasual/geompp/archive/b7ef442fa1a965f6b7fa1dbcb165cd9b70bd7c08.tar.gz",
+     "https://github.com/monocasual/mcl-audio-buffer/archive/de184d09c6e89efd7c407bfcc90bda04f0764c71.tar.gz",
+     "https://github.com/monocasual/mcl-atomic-swapper/archive/4aa864cf8ed87401e2a07e83a2c8078d9ded80b5.tar.gz",
+     "https://github.com/fltk/fltk/archive/a9b1113516ffd15fc7602a6d425a317df30f4720.tar.gz",
+     "https://github.com/cameron314/concurrentqueue/archive/6dd38b8a1dbaa7863aa907045f32308a56a6ff5d.tar.gz",
+     "https://github.com/monocasual/mcl-utils/archive/ea5b1b5b71c80435a36940632e757bcd11c99a74.tar.gz"
+    ],
+    "new_case": "make fetch CASE=giada   (the case directory, manifest.json and build.sh are written; its sources are the tag and its git submodules)",
+    "notes": [
+     "monocasual/giada, 2.1k stars",
+     "its git submodules of src/deps (JUCE, FLTK, RtAudio and monocasual's small libraries, VST3 SDK left out) are second sources at the tag's commits; environment giada-power9 (rubberband, RtMidi and libsamplerate compiled into it: conda-forge lacks them for ppc64le)"
+    ]
+   },
+   "wasm-micro-runtime": {
+    "level": "N3",
+    "group": "architecture detection and Linux headers",
+    "evidence": "product-mini/platforms/linux/CMakeLists.txt takes any other 64-bit host for X86_64, so invokeNative_em64.s (x86-64 assembly) is built on ppc64le; config_common.cmake has no PPC64 target",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "2.4.5",
+    "sources": [
+     "https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz"
+    ],
+    "new_case": "make new-case CASE=wasm-micro-runtime SOURCE=\"https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz\" ENV=c-power9",
+    "notes": [
+     "bytecodealliance/wasm-micro-runtime (WAMR), 6.2k stars",
+     "invokeNative_general.c (a C version of the native call) exists: level to confirm, N2 if selecting it is enough, N3 if a PPC64 target is needed"
+    ]
+   },
+   "typst": {
+    "level": "N3",
+    "group": "system and CPU behavior tests",
+    "evidence": "4 of 3684 tests fail: CMYK color conversions differ in the last digit (\"#e2ddda\" != \"#e2dcda\"; color-spaces, color-cmyk-ops, gradient-linear-cmyk)",
+    "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
+    "env": "rust-power9",
+    "version": "0.15.1",
+    "sources": [
+     "https://github.com/typst/typst/archive/refs/tags/v0.15.1.tar.gz"
+    ],
+    "new_case": "make new-case CASE=typst SOURCE=\"https://github.com/typst/typst/archive/refs/tags/v0.15.1.tar.gz\" ENV=rust-power9",
+    "notes": [
+     "vendored dependencies (vendor/) from OBS, as the sample's Rust cases",
+     "a test failure: check that the baseline reproduces it (in the sample, 6 of 21 failing tests did)",
+     "level to confirm: N3 if the float expression that rounds differently is in typst's color code, N4 if in a dependency or libm"
+    ]
+   },
+   "bazel8": {
+    "level": "N3",
+    "group": "toolchain and build system",
+    "evidence": "rules_java's jni.h: jni_md.h not found for ppc64le",
+    "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
+    "env": "bazel-power9",
+    "version": "8.4.1",
+    "sources": [
+     "https://github.com/bazelbuild/bazel/releases/download/8.4.1/bazel-8.4.1-dist.zip"
+    ],
+    "new_case": "make new-case CASE=bazel8 SOURCE=\"bazel=https://github.com/bazelbuild/bazel/releases/download/8.4.1/bazel-8.4.1-dist.zip\" ENV=bazel-power9",
+    "notes": [
+     "the dist archive bootstraps without a Bazel (./compile.sh); make new-case writes a new environment bazel-power9 (a JDK 21) from its Bazel template",
+     "bootstrap build: expect 20-40 min"
+    ]
+   },
+   "bwa-mem2": {
+    "level": "N3",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "Makefile asks for SSE4.1 at least (-msse4.1 ... -mavx512bw) and the kernels use x86 intrinsics (Debian: amd64 only)",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "tools-power9",
+    "version": "2.3",
+    "sources": [
+     "https://github.com/bwa-mem2/bwa-mem2/archive/refs/tags/v2.3.tar.gz",
+     "https://github.com/intel/safestringlib/archive/245c4b8cff1d2e7338b7f3a82828fc8e72b29549.tar.gz"
+    ],
+    "new_case": "make new-case CASE=bwa-mem2 SOURCE=\"https://github.com/bwa-mem2/bwa-mem2/archive/refs/tags/v2.3.tar.gz safestringlib=https://github.com/intel/safestringlib/archive/245c4b8cff1d2e7338b7f3a82828fc8e72b29549.tar.gz\" ENV=tools-power9",
+    "notes": [
+     "safestringlib (git submodule ext/safestringlib, at the commit of the tag) is a second source"
+    ]
+   },
+   "gxhash": {
+    "level": "N4",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "src/gxhash/platform: AES and SIMD primitives for x86 (AES-NI, SSE2) and ARM (NEON, AES) only; the README: other platforms are not supported, there is no fallback",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "rust-power9",
+    "version": "3.5.0",
+    "sources": [
+     "https://github.com/ogxd/gxhash/archive/refs/tags/3.5.0.tar.gz"
+    ],
+    "new_case": "make new-case CASE=gxhash SOURCE=\"https://github.com/ogxd/gxhash/archive/refs/tags/3.5.0.tar.gz\" ENV=rust-power9",
+    "notes": [
+     "its hashes are stable across platforms: the acceptance test compares them with an x86_64 build's",
+     "core::arch::powerpc64's vector intrinsics are nightly-only in Rust: a port on stable Rust emulates the AES rounds"
+    ]
+   },
+   "brpc": {
+    "level": "N4",
+    "group": "assembly and low-level code",
+    "evidence": "src/bthread/context.h and context.cpp: bthread_jump_fcontext and bthread_make_fcontext for i386, x86-64, ARM, aarch64, LoongArch and RISC-V only",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "1.18.0",
+    "sources": [
+     "https://github.com/apache/brpc/archive/refs/tags/1.18.0.tar.gz",
+     "https://github.com/gflags/gflags/archive/refs/tags/v2.2.2.tar.gz",
+     "https://github.com/google/leveldb/archive/refs/tags/1.23.tar.gz"
+    ],
+    "new_case": "make new-case CASE=brpc SOURCE=\"https://github.com/apache/brpc/archive/refs/tags/1.18.0.tar.gz\" ENV=c-power9",
+    "notes": [
+     "apache/brpc, 17.6k stars",
+     "gflags 2.2.2 and leveldb 1.23 are second sources, built by build.sh into deps/ (c-power9 lacks them)"
+    ]
+   },
+   "criterion": {
+    "level": "N4",
+    "group": "assembly and low-level code",
+    "evidence": "BoxFort, its sandboxing library (a meson subproject), has trampolines for x86, ARM, aarch64, RISC-V and LoongArch only: Architecture is not supported",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "2.5.0",
+    "sources": [
+     "https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz"
+    ],
+    "new_case": "make new-case CASE=criterion SOURCE=\"https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz\" ENV=c-power9",
+    "notes": [
+     "the release archive carries its meson subprojects, BoxFort v0.1.8 among them (subprojects/boxfort)"
+    ]
+   },
+   "proot": {
+    "level": "N4",
+    "group": "system calls and registers",
+    "evidence": "src/arch.h knows x86, x86-64, ARM, aarch64 and SH4 only: system call numbers, registers, loader",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "5.5.0",
+    "sources": [
+     "https://github.com/proot-me/proot/archive/refs/tags/v5.5.0.tar.gz",
+     "https://deb.debian.org/debian/pool/main/t/talloc/talloc_2.4.2.orig.tar.gz"
+    ],
+    "new_case": "make new-case CASE=proot SOURCE=\"https://github.com/proot-me/proot/archive/refs/tags/v5.5.0.tar.gz\" ENV=c-power9",
+    "notes": [
+     "talloc 2.4.2 (Debian's copy of the upstream archive) is a second source, built by build.sh into deps/ (conda-forge lacks it for ppc64le)",
+     "the acceptance test needs ptrace in the container"
+    ]
+   },
+   "breakpad": {
+    "level": "N4",
+    "group": "system calls and registers",
+    "evidence": "src/client/linux/dump_writer_common/raw_context_cpu.h: #error \"This code has not been ported to your platform yet.\" (i386, x86-64, ARM, aarch64, MIPS and RISC-V only; the Linux client's thread info, ucontext reader and CPU info too)",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "2024.02.16",
+    "sources": [
+     "https://github.com/google/breakpad/archive/refs/tags/v2024.02.16.tar.gz",
+     "https://chromium.googlesource.com/linux-syscall-support/+archive/9719c1e1e676814c456b55f5f070eabad6709d31.tar.gz"
+    ],
+    "new_case": "make new-case CASE=breakpad SOURCE=\"https://github.com/google/breakpad/archive/refs/tags/v2024.02.16.tar.gz lss=https://chromium.googlesource.com/linux-syscall-support/+archive/9719c1e1e676814c456b55f5f070eabad6709d31.tar.gz\" ENV=c-power9",
+    "notes": [
+     "google/breakpad, 2.9k stars, the crash reporter of Chrome and Firefox",
+     "linux-syscall-support (LSS) at the commit of DEPS is a second source, in src/third_party/lss",
+     "minidump_cpu_ppc64.h (the minidump's PPC64 context) already exists on the processor side"
+    ]
+   },
+   "libco": {
+    "level": "N4",
+    "group": "assembly and low-level code",
+    "evidence": "coctx_swap.S and coctx.cpp: the coroutine context (registers, stack) and its switch for i386 and x86-64 only",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "master dc6aafc (2024-03; the only tag, v1.0, is of 2016)",
+    "sources": [
+     "https://github.com/Tencent/libco/archive/dc6aafcc5e643d3b454a58acdc78e223634bbd1e.tar.gz"
+    ],
+    "new_case": "make new-case CASE=libco SOURCE=\"https://github.com/Tencent/libco/archive/dc6aafcc5e643d3b454a58acdc78e223634bbd1e.tar.gz\" ENV=c-power9",
+    "notes": [
+     "Tencent/libco, 8.7k stars, the coroutine library of WeChat's back end",
+     "like brpc's bthread, a context switch to port: two N4 cases of the same kind"
+    ]
+   },
+   "minidump-writer": {
+    "level": "N4",
+    "group": "system calls and registers",
+    "evidence": "thread_info and dumper_cpu_info for x86, ARM and aarch64 only",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "rust-power9",
+    "version": "0.13.0",
+    "sources": [
+     "https://github.com/rust-minidump/minidump-writer/archive/refs/tags/0.13.0.tar.gz"
+    ],
+    "new_case": "make new-case CASE=minidump-writer SOURCE=\"https://github.com/rust-minidump/minidump-writer/archive/refs/tags/0.13.0.tar.gz\" ENV=rust-power9",
+    "notes": [
+     "its tests need ptrace in the container"
+    ]
+   },
+   "pwru": {
+    "level": "N4",
+    "group": "Go build tags and generated code",
+    "evidence": "its Makefile builds for amd64 (TARGET_GOARCH, LIBPCAP_ARCH), and bpf/headers/vmlinux.h has the kernel types of x86, arm64, loongarch and riscv only: a ppc64le build needs them for powerpc (generated from the kernel's BTF)",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "pwru-power9",
+    "version": "1.0.12",
+    "sources": [
+     "https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz"
+    ],
+    "new_case": "make new-case CASE=pwru SOURCE=\"https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz\" ENV=pwru-power9",
+    "notes": [
+     "cilium/pwru, 3.8k stars",
+     "environment pwru-power9: go-power9's plus flex and bison for the static libpcap its Makefile builds"
+    ]
+   },
+   "uftrace": {
+    "level": "N4",
+    "group": "assembly and low-level code",
+    "evidence": "arch/: x86_64, i386, aarch64, arm and riscv64 only (mcount trampolines, dynamic patching, registers)",
+    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
+    "env": "c-power9",
+    "version": "0.20",
+    "sources": [
+     "https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz"
+    ],
+    "new_case": "make new-case CASE=uftrace SOURCE=\"https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz\" ENV=c-power9"
+   }
+  },
+  "reserves": {
+   "N1": {
+    "megahit": "upstream: CMakeLists.txt builds megahit_core with -mbmi2 -DUSE_BMI2 -mpopcnt (730 stars)",
+    "qore-ncurses-module": "OBS: configure's config.guess (2008) cannot guess ppc64le; needs the qore interpreter, not on conda-forge"
+   },
+   "N2": {
+    "PrusaSlicer": "OBS: narrowing conversion in boost/numeric/interval/detail/ppc_rounding_control.hpp; heavy dependencies (CGAL, OpenVDB, wxWidgets)",
+    "massivethreads": "upstream: context switch for x86, SPARC and aarch64, with a portable MYTH_ARCH_UNIVERSAL fallback"
+   },
+   "N3": {
+    "cen64": "upstream: SSE intrinsics throughout (Debian: amd64 only)",
+    "SPTAG": "upstream: SSE/AVX distance functions (InstructionUtils.h)"
+   },
+   "N4": {
+    "lurk": "upstream: src/arch has x86_64, aarch64 and riscv64 only (Rust strace, 1.2k stars)",
+    "meow_hash": "upstream: a single header for x86-64 AES-NI (meow_hash_x64_aesni.h), no fallback; no release tag (a commit)",
+    "godot3": "OBS: thirdparty/libvpx's x86 MMX/SSE sources built on ppc64; SCons build of the whole engine (49 min on OBS x86_64)",
+    "nodejs26": "OBS: V8's generated assembly has offsets out of range (operand out of range); a build of about an hour",
+    "jaxlib": "existing case (Bazel, hours)",
+    "tensorflow": "existing case (Bazel, hours)"
+   }
+  }
+ }
 }

@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "sqlite",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "sqlite": "https://www.sqlite.org/2026/sqlite-src-3540100.zip"
+    },
+    "version": "3.54.1"
+  },
+  "environment": "sqlite-power9",
+  "version": 1
+}
