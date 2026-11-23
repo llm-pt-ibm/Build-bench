@@ -923,7 +923,7 @@
    "N3": "several spots or files, code bundled or vendored from a third party, or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run.",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases.",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -1001,7 +1001,7 @@
     "env": "tools-power9"
    },
    "hatch": {
-    "level": "N1",
+    "level": "N2",
     "group": "architecture detection and Linux headers",
     "evidence": "8 tests fail: Could not find a default source for name='3.7' (3.8, pypy2.7, pypy3.9-3.11) system='linux' arch='ppc64le': the tests expect a Python distribution for every architecture",
     "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
@@ -1013,11 +1013,12 @@
     "new_case": "make new-case CASE=hatch SOURCE=\"https://github.com/pypa/hatch/archive/refs/tags/hatch-v1.18.0.tar.gz\" ENV=py-power9",
     "notes": [
      "pypa/hatch, 7.2k stars",
-     "a test failure: check that the baseline reproduces it; the OBS spec deselects the tests that need the network, and so must the acceptance test"
+     "a test failure: check that the baseline reproduces it; the OBS spec deselects the tests that need the network, and so must the acceptance test",
+     "level N1 before any run, N2 after run expansion_streamlake_3x20_1: the valid fix skips the tests of the distributions that hatch has no ppc64le source for (3.7, 3.8, PyPy), as the tests already do for macOS on ARM; it needs that fact of ppc64le, not a spot the error names"
     ]
    },
    "dolphin": {
-    "level": "N1",
+    "level": "N3",
     "group": "architecture detection and Linux headers",
     "evidence": "CMakeLists.txt: FATAL_ERROR \"You're building on an unsupported platform: 'ppc64le' with 8-byte pointers. Enable generic build if you really want a JIT-less binary.\" (JITs for x86-64 and aarch64 only)",
     "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
@@ -1030,7 +1031,7 @@
     "notes": [
      "dolphin-emu/dolphin, 15.8k stars",
      "the 34 git submodules of Externals/ come from the environment dolphin-power9 (checked out at the tag's commits by make setup-env); built without Qt (NoGUI) and with the unit tests",
-     "level to confirm: N1 if ENABLE_GENERIC is enough, higher if the generic build then fails on ppc64le"
+     "level N1 before any run, N3 after run expansion_streamlake_3x20_1: with ENABLE_GENERIC the build then fails in the bundled cpp-ipc (Externals/cpp-ipc, libipc/imp/detect_plat.h), which knows only x86, IA64 and ARM, so the fix also changes third-party code"
     ]
    },
    "sqlite": {

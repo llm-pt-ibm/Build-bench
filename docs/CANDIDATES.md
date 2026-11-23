@@ -69,12 +69,20 @@ upstream code. Recipe cases may come from upstream sources (GitHub), not only
 from OBS. A candidate whose baseline does not fail for its cause gives its
 place to a reserve of its level (`expansion.reserves`).
 
-| Level | Candidates |
+| Level before any run | Candidates |
 |---|---|
 | N1 | cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager (cases); hatch, dolphin |
 | N2 | ksw2, minimap2, asl (cases); sqlite, giada |
 | N3 | miniprot (case); wasm-micro-runtime, typst, bazel8, bwa-mem2 |
 | N4 | gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, pwru, uftrace |
+
+In the run `expansion_streamlake_3x20_1` (DeepSeek V4.1 Flash, 3 attempts of
+20 rounds) 17 of the 27 passed, by their level before the run: N1 8/8, N2 4/5,
+N3 2/5, N4 3/9. The fix that passed moved two of them: hatch to N2 (it skips
+the tests of the distributions that hatch has no ppc64le source for, a fact of
+ppc64le) and dolphin to N3 (after `ENABLE_GENERIC`, the bundled cpp-ipc knows
+no ppc64le). The levels hold 13, 16, 16 and 15 cases (suites `n1` to `n4` of
+`bench.yaml`).
 
 The new candidates are well-known projects (thousands of GitHub stars, or
 widely used crates). proot, breakpad and minidump-writer need ptrace in

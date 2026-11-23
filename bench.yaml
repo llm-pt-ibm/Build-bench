@@ -65,20 +65,20 @@ suites:
               minidump-writer, pwru, uftrace]
   # the 60 cases by difficulty level (each case's level in the json): n1 to n4, and all of them
   n1: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, wl-screenrec, backward-cpp,
-       cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager, hatch,
-       dolphin]
+       cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager]
   n2: [trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli, lpcnet,
-       iprange, bash-completion-doc, kismet, ksw2, minimap2, asl, sqlite, giada]
+       iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada]
   n3: [librealsense, schismtracker, samply, noise-suppression-for-voice, connman, qcoan, awww,
-       steampipe, kluctl, libvarlink, miniprot, wasm-micro-runtime, typst, bazel8, bwa-mem2]
+       steampipe, kluctl, libvarlink, dolphin, miniprot, wasm-micro-runtime, typst, bazel8,
+       bwa-mem2]
   n4: [rustdesk-server, python-mitmproxy-wireguard, inspektor-gadget, ptcpdump, python-PySDL2,
        dealii, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, pwru, uftrace]
   levels: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, wl-screenrec, backward-cpp,
            cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager,
-           hatch, dolphin, trigger-rally, bngblaster, xtensor-python, dav2d,
-           json-schema-validator, kpt-cli, lpcnet, iprange, bash-completion-doc, kismet, ksw2,
-           minimap2, asl, sqlite, giada, librealsense, schismtracker, samply,
-           noise-suppression-for-voice, connman, qcoan, awww, steampipe, kluctl, libvarlink,
-           miniprot, wasm-micro-runtime, typst, bazel8, bwa-mem2, rustdesk-server,
-           python-mitmproxy-wireguard, inspektor-gadget, ptcpdump, python-PySDL2, dealii,
-           gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, pwru, uftrace]
+           trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli,
+           lpcnet, iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite,
+           giada, librealsense, schismtracker, samply, noise-suppression-for-voice, connman,
+           qcoan, awww, steampipe, kluctl, libvarlink, dolphin, miniprot, wasm-micro-runtime,
+           typst, bazel8, bwa-mem2, rustdesk-server, python-mitmproxy-wireguard,
+           inspektor-gadget, ptcpdump, python-PySDL2, dealii, gxhash, brpc, criterion, proot,
+           breakpad, libco, minidump-writer, pwru, uftrace]
