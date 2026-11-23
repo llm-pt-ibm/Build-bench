@@ -14,5 +14,6 @@ export HOME=$BENCH_CACHE_DIR/dolphin-home; mkdir -p "$HOME"
 "$build/Binaries/dolphin-emu-nogui" --version
 help=$("$build/Binaries/dolphin-tool" 2>&1 || true)
 grep -qi "usage" <<< "$help" || { echo "error: dolphin-tool printed no usage"; printf '%s\n' "$help" | head; exit 1; }
-ctest --test-dir "$build" --output-on-failure --no-tests=error
+# Dolphin calls enable_testing() in Source/UnitTests only: its tests are there
+ctest --test-dir "$build/Source/UnitTests" --output-on-failure --no-tests=error
 echo "PASS dolphin"
