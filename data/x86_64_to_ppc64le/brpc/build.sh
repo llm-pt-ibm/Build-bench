@@ -17,6 +17,10 @@ if [ ! -f "$deps/lib/libleveldb.a" ] || [ ! -f "$deps/lib/libgflags.so" ]; then
   cmake --build "$BENCH_CACHE_DIR/leveldb-build" --parallel "$BENCH_JOBS" --target install
 fi
 cd brpc
+# brpc defines __STRICT_ANSI__ itself; with CMake's default -std=gnu++17 the
+# libstdc++ of GCC 16 then defines its __int128 traits twice (on any
+# architecture), so the standard mode is strict too
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DWITH_DEBUG_SYMBOLS=OFF \
+  -DCMAKE_CXX_EXTENSIONS=OFF \
   -DCMAKE_PREFIX_PATH="$deps${CMAKE_PREFIX_PATH:+;$CMAKE_PREFIX_PATH}"
 cmake --build build --parallel "$BENCH_JOBS"

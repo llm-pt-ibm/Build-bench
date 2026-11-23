@@ -6,5 +6,8 @@
 set -euo pipefail
 cd minidump-writer
 export CARGO_HOME=$BENCH_CACHE_DIR/cargo   # also for the test, which has no network
+# a GNU build-id in every binary, which a distribution's gcc links by default and
+# the environment's does not (the crate's tests compare it: .cargo/config.toml)
+export RUSTFLAGS="-C link-arg=-Wl,--build-id=sha1"
 cargo fetch                                # the crates of the tests too
 cargo build --release --jobs "$BENCH_JOBS"

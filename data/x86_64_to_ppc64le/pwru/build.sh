@@ -6,5 +6,8 @@
 # (caches kept across runs) and $BENCH_JOBS.
 set -euo pipefail
 cd pwru
-export GOPATH=$BENCH_CACHE_DIR/go GOCACHE=$BENCH_CACHE_DIR/go-build GOFLAGS=-modcacherw
+# netgo: Go's own DNS resolver, as pwru links statically (libpcap) and the
+# glibc of the environment (2.28) has res_search in libresolv, not in libc
+# (pwru's release builds use a newer glibc)
+export GOPATH=$BENCH_CACHE_DIR/go GOCACHE=$BENCH_CACHE_DIR/go-build "GOFLAGS=-modcacherw -tags=netgo"
 make pwru
