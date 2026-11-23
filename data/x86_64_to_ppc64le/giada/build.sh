@@ -11,5 +11,8 @@ for d in deps-*; do
   [ -n "$(ls -A "$dest" 2>/dev/null)" ] || { mkdir -p "$dest"; cp -a "$d/." "$dest/"; }
 done
 cd giada
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_TESTS=ON
+# giada asks for C++23 and uses no modules; CMake 4 would still build the std
+# module, which the libstdc++ of the environment's compiler lacks on ppc64le
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DWITH_TESTS=ON \
+  -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 cmake --build build --parallel "$BENCH_JOBS"
