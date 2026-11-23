@@ -7,7 +7,9 @@
 set -euo pipefail
 src=$BENCH_SRC_DIR/gxhash
 export CARGO_HOME=$BENCH_CACHE_DIR/cargo
-cargo test --release --offline --jobs "$BENCH_JOBS" --manifest-path "$src/Cargo.toml"
+# from the crate's directory, where cargo reads its .cargo/config.toml
+# (target-cpu=native, which its x86 and ARM code require)
+(cd "$src" && cargo test --release --offline --jobs "$BENCH_JOBS")
 
 work=$BENCH_CACHE_DIR/gxhash-stable
 rm -rf "$work"; mkdir -p "$work/src"

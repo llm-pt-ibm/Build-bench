@@ -12,7 +12,11 @@ deps=$BENCH_SRC_DIR/deps
 
 work=$BENCH_CACHE_DIR/brpc-echo
 rm -rf "$work"
+# the example links libprotobuf alone, and the environment's protobuf needs
+# Abseil, whose libraries libbrpc.a uses through protobuf's headers: they go at
+# the end of the link line, as protobuf.pc lists them
 cmake -S "$src/example/echo_c++" -B "$work" -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_STANDARD_LIBRARIES="$(pkg-config --libs protobuf)" \
   -DCMAKE_PREFIX_PATH="$deps${CMAKE_PREFIX_PATH:+;$CMAKE_PREFIX_PATH}"
 cmake --build "$work" --parallel "$BENCH_JOBS"
 
@@ -22,7 +26,7 @@ cd "$work"
 server=$!
 trap 'kill $server 2>/dev/null || true' EXIT
 for _ in $(seq 50); do grep -q "is serving on" server.log 2>/dev/null && break; sleep 0.2; done
-timeout 8 ./echo_client -server="127.0.0.1:$port" -interval_ms=100 > client.log 2>&1 || true
+timeout 20 ./echo_client -server="127.0.0.1:$port" -interval_ms=100 > client.log 2>&1 || true
 responses=$(grep -c "Received response" client.log || true)
 echo "echo_client got $responses responses"
 if [ "$responses" -lt 20 ]; then

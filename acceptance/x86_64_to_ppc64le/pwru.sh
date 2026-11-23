@@ -11,7 +11,11 @@ src=$BENCH_SRC_DIR/pwru
 "$src/pwru" --version
 help=$("$src/pwru" --help 2>&1 || true)
 grep -q -- "--filter-func" <<< "$help" || { echo "error: pwru --help shows no options"; printf '%s\n' "$help" | head; exit 1; }
-export GOPATH=$BENCH_CACHE_DIR/go GOCACHE=$BENCH_CACHE_DIR/go-build GOFLAGS=-modcacherw GOPROXY=off
+export GOPATH=$BENCH_CACHE_DIR/go GOCACHE=$BENCH_CACHE_DIR/go-build GOPROXY=off \
+  "GOFLAGS=-modcacherw -tags=netgo"   # as build.sh
+# internal/libpcap needs cgo, which the environment's Go leaves off by default
+# (its Makefile sets CGO_ENABLED=1 for the build)
+export CGO_ENABLED=1
 cd "$src"
 go test $(go list ./... | grep -v /test-app)
 echo "PASS pwru"
