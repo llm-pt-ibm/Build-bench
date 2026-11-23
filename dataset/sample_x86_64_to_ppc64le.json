@@ -1014,7 +1014,8 @@
     "notes": [
      "pypa/hatch, 7.2k stars",
      "a test failure: check that the baseline reproduces it; the OBS spec deselects the tests that need the network, and so must the acceptance test",
-     "level N1 before any run, N2 after run expansion_streamlake_3x20_1: the valid fix skips the tests of the distributions that hatch has no ppc64le source for (3.7, 3.8, PyPy), as the tests already do for macOS on ARM; it needs that fact of ppc64le, not a spot the error names"
+     "level N1 before any run, N2 after run expansion_streamlake_3x20_1: the valid fix skips the tests of the distributions that hatch has no ppc64le source for (3.7, 3.8, PyPy), as the tests already do for macOS on ARM; it needs that fact of ppc64le, not a spot the error names",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test"
     ]
    },
    "dolphin": {
@@ -1031,7 +1032,8 @@
     "notes": [
      "dolphin-emu/dolphin, 15.8k stars",
      "the 34 git submodules of Externals/ come from the environment dolphin-power9 (checked out at the tag's commits by make setup-env); built without Qt (NoGUI) and with the unit tests",
-     "level N1 before any run, N3 after run expansion_streamlake_3x20_1: with ENABLE_GENERIC the build then fails in the bundled cpp-ipc (Externals/cpp-ipc, libipc/imp/detect_plat.h), which knows only x86, IA64 and ARM, so the fix also changes third-party code"
+     "level N1 before any run, N3 after run expansion_streamlake_3x20_1: with ENABLE_GENERIC the build then fails in the bundled cpp-ipc (Externals/cpp-ipc, libipc/imp/detect_plat.h), which knows only x86, IA64 and ARM, so the fix also changes third-party code",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test (its unit tests outside the container: inside, the JIT's fastmem needs more than Docker's 64 MB /dev/shm, and ppc64le has no JIT); dolphin-power9 checks out the submodules' own submodules (cubeb), build.sh turns off what needs libudev and the bundled SDL's iconv, and the acceptance test runs ctest in Source/UnitTests; run again in dolphin_streamlake_3x20_1, it passed on attempt 3"
     ]
    },
    "sqlite": {
@@ -1071,7 +1073,8 @@
     "new_case": "make fetch CASE=giada   (the case directory, manifest.json and build.sh are written; its sources are the tag and its git submodules)",
     "notes": [
      "monocasual/giada, 2.1k stars",
-     "its git submodules of src/deps (JUCE, FLTK, RtAudio and monocasual's small libraries, VST3 SDK left out) are second sources at the tag's commits; environment giada-power9 (rubberband, RtMidi and libsamplerate compiled into it: conda-forge lacks them for ppc64le)"
+     "its git submodules of src/deps (JUCE, FLTK, RtAudio and monocasual's small libraries, VST3 SDK left out) are second sources at the tag's commits; environment giada-power9 (rubberband, RtMidi and libsamplerate compiled into it: conda-forge lacks them for ppc64le)",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; giada-power9 got libXpm and fmt 10 (giada 1.6.0 takes fmt::format from fmt/core.h) and installs RtMidi and libsamplerate into lib, and build.sh turns CMake's C++ module scan off (the std module that ppc64le's libstdc++ lacks); run again in rerun_streamlake_3x20_1, it passed on attempt 3; its tests crashed with SIGFPE in 2 of 8 runs in the x86_64 container, in a different test each time"
     ]
    },
    "wasm-micro-runtime": {
@@ -1104,7 +1107,8 @@
     "notes": [
      "vendored dependencies (vendor/) from OBS, as the sample's Rust cases",
      "a test failure: check that the baseline reproduces it (in the sample, 6 of 21 failing tests did)",
-     "level to confirm: N3 if the float expression that rounds differently is in typst's color code, N4 if in a dependency or libm"
+     "level to confirm: N3 if the float expression that rounds differently is in typst's color code, N4 if in a dependency or libm",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test"
     ]
    },
    "bazel8": {
@@ -1152,7 +1156,8 @@
     "new_case": "make new-case CASE=gxhash SOURCE=\"https://github.com/ogxd/gxhash/archive/refs/tags/3.5.0.tar.gz\" ENV=rust-power9",
     "notes": [
      "its hashes are stable across platforms: the acceptance test compares them with an x86_64 build's",
-     "core::arch::powerpc64's vector intrinsics are nightly-only in Rust: a port on stable Rust emulates the AES rounds"
+     "core::arch::powerpc64's vector intrinsics are nightly-only in Rust: a port on stable Rust emulates the AES rounds",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; the acceptance test now runs cargo test from the crate's directory, where cargo reads its .cargo/config.toml (target-cpu=native)"
     ]
    },
    "brpc": {
@@ -1170,7 +1175,8 @@
     "new_case": "make new-case CASE=brpc SOURCE=\"https://github.com/apache/brpc/archive/refs/tags/1.18.0.tar.gz\" ENV=c-power9",
     "notes": [
      "apache/brpc, 17.6k stars",
-     "gflags 2.2.2 and leveldb 1.23 are second sources, built by build.sh into deps/ (c-power9 lacks them)"
+     "gflags 2.2.2 and leveldb 1.23 are second sources, built by build.sh into deps/ (c-power9 lacks them)",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; build.sh sets -DCMAKE_CXX_EXTENSIONS=OFF (brpc defines __STRICT_ANSI__, and with -std=gnu++17 GCC 16's libstdc++ defines its __int128 traits twice: 12 000 lines of errors in the first baseline), and the acceptance test links the echo example with protobuf.pc's libraries (Abseil); run again in rerun_streamlake_3x20_1, it failed again (no build in 3 attempts)"
     ]
    },
    "criterion": {
@@ -1185,7 +1191,8 @@
     ],
     "new_case": "make new-case CASE=criterion SOURCE=\"https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz\" ENV=c-power9",
     "notes": [
-     "the release archive carries its meson subprojects, BoxFort v0.1.8 among them (subprojects/boxfort)"
+     "the release archive carries its meson subprojects, BoxFort v0.1.8 among them (subprojects/boxfort)",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test"
     ]
    },
    "proot": {
@@ -1251,7 +1258,8 @@
     ],
     "new_case": "make new-case CASE=minidump-writer SOURCE=\"https://github.com/rust-minidump/minidump-writer/archive/refs/tags/0.13.0.tar.gz\" ENV=rust-power9",
     "notes": [
-     "its tests need ptrace in the container"
+     "its tests need ptrace in the container",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; build.sh and the acceptance test link with -Wl,--build-id=sha1, as the crate's tests compare GNU build-ids, which the environment's linker does not add by default"
     ]
    },
    "pwru": {
@@ -1267,7 +1275,8 @@
     "new_case": "make new-case CASE=pwru SOURCE=\"https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz\" ENV=pwru-power9",
     "notes": [
      "cilium/pwru, 3.8k stars",
-     "environment pwru-power9: go-power9's plus flex and bison for the static libpcap its Makefile builds"
+     "environment pwru-power9: go-power9's plus flex and bison for the static libpcap its Makefile builds",
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; build.sh and the acceptance test use Go's resolver (netgo: glibc 2.28 has res_search in libresolv, and pwru links statically), and the test turns cgo on, which the environment's Go leaves off; run again in rerun_streamlake_3x20_1, it passed on attempt 3"
     ]
    },
    "uftrace": {
@@ -1304,6 +1313,54 @@
     "jaxlib": "existing case (Bazel, hours)",
     "tensorflow": "existing case (Bazel, hours)"
    }
+  },
+  "validation": {
+   "date": "2026-11-23",
+   "script": "dataset/validate_on_x86.sh",
+   "rule": "a case is valid when its recipe builds on x86_64 as it is, in its environment solved for x86_64 (sysroot 2.28, the glibc of the build container), and passes its acceptance test there; a baseline that fails early on ppc64le hides what fails after it",
+   "valid": [
+    "hatch",
+    "dolphin",
+    "giada",
+    "typst",
+    "gxhash",
+    "brpc",
+    "criterion",
+    "minidump-writer",
+    "pwru"
+   ],
+   "fixed": [
+    "brpc",
+    "pwru",
+    "giada",
+    "dolphin",
+    "minidump-writer",
+    "gxhash"
+   ],
+   "built_with_host_tools": [
+    "libco",
+    "uftrace",
+    "wasm-micro-runtime",
+    "bwa-mem2",
+    "proot",
+    "breakpad",
+    "bazel8",
+    "sqlite"
+   ],
+   "unchecked_failures": [
+    "wasm-micro-runtime",
+    "bazel8",
+    "proot",
+    "breakpad",
+    "uftrace",
+    "rustdesk-server",
+    "python-mitmproxy-wireguard",
+    "inspektor-gadget",
+    "ptcpdump",
+    "python-PySDL2",
+    "dealii"
+   ],
+   "note": "46 of the 60 cases passed on ppc64le with the model (expansion_streamlake_3x20_1, rerun_streamlake_3x20_1, sample_streamlake_3x20_1), so their environment and acceptance test accept a fix; of the 14 that failed, typst, brpc and minidump-writer are valid on x86_64, and the 11 of unchecked_failures were not built on x86_64 in their environments"
   }
  }
 }

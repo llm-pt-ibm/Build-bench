@@ -84,6 +84,13 @@ ppc64le) and dolphin to N3 (after `ENABLE_GENERIC`, the bundled cpp-ipc knows
 no ppc64le). The levels hold 13, 16, 16 and 15 cases (suites `n1` to `n4` of
 `bench.yaml`).
 
+brpc, pwru and giada failed that run partly for defects of their cases, found
+by building them on x86_64 (below). Fixed, they ran again in
+`rerun_streamlake_3x20_1`: pwru and giada passed on attempt 3, brpc failed
+again without a build. By the level before any run the expansion stands at N1
+8/8, N2 5/5, N3 2/5, N4 4/9. dolphin ran again after the fixes of its
+environment and test (`dolphin_streamlake_3x20_1`) and passed.
+
 The new candidates are well-known projects (thousands of GitHub stars, or
 widely used crates). proot, breakpad and minidump-writer need ptrace in
 the build container. Some have an environment of their own: bazel8
@@ -96,6 +103,41 @@ Most of the failures left out at the start are of the packaging only: 99 Go
 packages fail in `%install`, where their binary crashes in the Go 1.27 runtime
 on the OBS ppc64le workers (`fatal error: fault`, SIGSEGV), not in their own
 code; rustc dies the same way for five Rust packages.
+
+## Validation on x86_64 (2026-11-23)
+
+A case is valid when its recipe builds on x86_64 as it is and passes its
+acceptance test there. A baseline that fails early on ppc64le hides whatever
+fails after the architecture's error, so this is checked on an x86_64 host:
+`dataset/validate_on_x86.sh WORKDIR CASE...` builds each case in its
+environment solved for x86_64 (with `sysroot_linux-64=2.28`, the glibc of the
+build container) and runs its acceptance test; `expansion.validation` in the
+json has the result.
+
+The nine new cases not built on x86_64 before are valid now. Six needed fixes
+that a correct fix on ppc64le would have met as well:
+
+| Case | What was wrong |
+|---|---|
+| brpc | its own `__STRICT_ANSI__` with `-std=gnu++17`: GCC 16's libstdc++ defines its `__int128` traits twice (12 000 lines of the first baseline); the test's echo example linked protobuf without Abseil |
+| pwru | a static link with glibc 2.28, which has `res_search` in libresolv (`netgo` now); `go test` without cgo |
+| giada | no libXpm in `giada-power9`, and fmt 12 (giada 1.6.0 needs fmt 10); then, in the rerun on ppc64le, RtMidi and libsamplerate in lib64 and the `std` module CMake 4 builds, which ppc64le's libstdc++ lacks |
+| dolphin | cubeb's own submodules, libudev (hardware database, evdev) and the iconv of the bundled SDL; `ctest` outside `Source/UnitTests` |
+| minidump-writer | its tests compare GNU build-ids, which the environment's linker does not add |
+| gxhash | the test ran `cargo test` outside the crate, without its `.cargo/config.toml` |
+
+dolphin's unit tests pass on x86_64 outside the container; in it, the JIT's
+fastmem needs more than Docker's 64 MB of `/dev/shm` (ppc64le has no JIT).
+giada's tests crashed with SIGFPE in 2 of 8 runs in the container, each time in
+another test; ppc64le raises no SIGFPE on an integer division by zero.
+
+Of the 60 cases, 46 passed on ppc64le with the model, so their environment and
+test accept a fix, and typst, brpc and minidump-writer failed but are valid on
+x86_64. The other 11 failures are not checked on x86_64 in their environments:
+wasm-micro-runtime, bazel8, proot, breakpad and uftrace (built on x86_64 with
+the host's own tools when they were made), and the six N4 of the sample
+(rustdesk-server, python-mitmproxy-wireguard, inspektor-gadget, ptcpdump,
+python-PySDL2, dealii).
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
@@ -202,8 +244,10 @@ Test failures (the acceptance test runs the project's tests):
 make new-case CASE=<name> SOURCE=<url of a release archive> ENV=tools-power9
 make baseline CASE=<name>      # must fail, for the reason above
 make check-case CASE=<name>
+dataset/validate_on_x86.sh <workdir> <name>   # on an x86_64 host
 ```
 
 Then write `build.sh` as the project builds on x86_64 and an acceptance test
 that checks what it built against an x86_64 build (see the ten cases above),
-and move the package's line here to "case".
+check on an x86_64 host that the case builds and passes its test there, and
+move the package's line here to "case".
