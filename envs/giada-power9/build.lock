@@ -1,9 +1,9 @@
 # the packages of the build environment, written by make setup-env from env.yaml;
 # later setups install exactly these (delete this file to solve env.yaml again)
-# solved from env.yaml: {"channels": ["conda-forge"], "packages": ["gcc=16.2.0", "gxx=16.2.0", "binutils", "cmake", "ninja", "make", "meson", "pkg-config", "libsndfile", "jack", "pulseaudio-client", "alsa-lib", "fmt", "nlohmann_json", "catch2", "xorg-libx11", "xorg-libxext", "xorg-libxinerama", "xorg-libxcursor", "xorg-libxfixes", "xorg-libxrender", "xorg-libxft", "xorg-libxrandr", "xorg-xorgproto", "fontconfig", "freetype", "libgl-devel", "libglu", "libpng", "libjpeg-turbo", "zlib", "libcurl", "python=3.12"]}
+# solved from env.yaml: {"channels": ["conda-forge"], "packages": ["gcc=16.2.0", "gxx=16.2.0", "binutils", "cmake", "ninja", "make", "meson", "pkg-config", "libsndfile", "jack", "pulseaudio-client", "alsa-lib", "fmt=10", "nlohmann_json", "catch2", "xorg-libx11", "xorg-libxext", "xorg-libxinerama", "xorg-libxcursor", "xorg-libxfixes", "xorg-libxrender", "xorg-libxft", "xorg-libxrandr", "xorg-libxpm", "xorg-xorgproto", "fontconfig", "freetype", "libgl-devel", "libglu", "libpng", "libjpeg-turbo", "zlib", "libcurl", "python=3.12"]}
 @EXPLICIT
 https://conda.anaconda.org/conda-forge/linux-ppc64le/nlohmann_json-3.12.0-hc0fcfcc_2.conda#a5fb613c8b7a0c92b8e0100691e6adc1
-https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda#3fd02989038a1e1cee627c14c2d73f29
+https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#05f63e1cbcb57e737619f989a2b8c8b3
 https://conda.anaconda.org/conda-forge/noarch/font-ttf-dejavu-sans-mono-2.37-hab24e00_0.tar.bz2#0c96522c6bdaed4b1566d11387caaf45
 https://conda.anaconda.org/conda-forge/noarch/font-ttf-inconsolata-3.000-h77eed37_0.tar.bz2#34893075a5c9e55cdafac56607368fc6
 https://conda.anaconda.org/conda-forge/noarch/font-ttf-source-code-pro-2.038-h77eed37_0.tar.bz2#4d59c254e01d9cde7957100457e2d5fb
@@ -28,6 +28,7 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/alsa-lib-1.2.16.1-h35fc81f_
 https://conda.anaconda.org/conda-forge/linux-ppc64le/binutils_impl_linux-ppc64le-2.46.1-default_h0ee162c_103.conda#2092328c0b0b4db545c47223e346a0a3
 https://conda.anaconda.org/conda-forge/linux-ppc64le/bzip2-1.0.8-heb0841c_10.conda#755c8db224dbc00d23d5fc3ae2af3582
 https://conda.anaconda.org/conda-forge/linux-ppc64le/c-ares-1.34.9-h3324e94_0.conda#a131d1f572da7c07406816749fc3cc1d
+https://conda.anaconda.org/conda-forge/linux-ppc64le/json-c-0.19-h3324e94_1.conda#3fcb2ad7abd62eaf0722c55a942b87a6
 https://conda.anaconda.org/conda-forge/linux-ppc64le/keyutils-1.6.3-h35fc81f_1.conda#017b181fdb22d9cd86385f38b6ec8284
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libcap-2.78-hdcdfaee_1.conda#a8787d111ec5ecded306e982fdf744af
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libev-4.33-h0558730_3.conda#80f99617a0767c84bf8f18c116354fed
@@ -51,16 +52,18 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/ncurses-6.6-h04d3579_1.cond
 https://conda.anaconda.org/conda-forge/linux-ppc64le/openssl-3.6.5-h07617cc_0.conda#279e8528dacc5121b1bd05247a449157
 https://conda.anaconda.org/conda-forge/linux-ppc64le/pthread-stubs-0.4-h35fc81f_1004.conda#22d65e373455d006f3d5ee35c746a41b
 https://conda.anaconda.org/conda-forge/linux-ppc64le/rhash-1.4.6-hfc7e52b_2.conda#265d3db4cc2f2e495b9b7010ec1379ba
+https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libice-1.1.2-h0558730_0.conda#3f2d3cb9f0d6144230524f2e081b3fd2
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxau-1.0.12-h35fc81f_2.conda#d23d16062ac07f63d6f8838cf0bdc57a
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxdmcp-1.1.5-h35fc81f_2.conda#844232df0d0db765a6e076a239732f5f
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-xorgproto-2025.1-he76f63b_3.conda#e057b71d983728cbca9b82d99454e6e2
 https://conda.anaconda.org/conda-forge/linux-ppc64le/binutils-2.46.1-default_hf27a640_103.conda#fb9c42290343a90d679a37831357b12f
 https://conda.anaconda.org/conda-forge/linux-ppc64le/catch2-3.16.1-hf4a8189_0.conda#887d327d072a39bd21ff4f782d0152cf
-https://conda.anaconda.org/conda-forge/linux-ppc64le/fmt-12.2.1-h87baa10_0.conda#44a434f21aad789fa7159a31bd273bda
 https://conda.anaconda.org/conda-forge/linux-ppc64le/jack-1.9.22-h9714076_4.conda#22d822dfae801427f9a2cd4ef68005f5
+https://conda.anaconda.org/conda-forge/linux-ppc64le/libasprintf-1.0-hce3c345_1.conda#45aeb17e7b701cc91ebe6ce3f2184bce
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libedit-3.1.20260512-pl5321h89cf83c_0.conda#323194490a1287ecd6283ec4786ba448
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libflac-1.5.0-h2ca4117_1.conda#22b8d52952482f12302811e4d1453401
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libfreetype6-2.14.3-he981d33_2.conda#710ccaadb4ccb907979385cca9ce65ff
+https://conda.anaconda.org/conda-forge/linux-ppc64le/libgettextpo-1.0-hce3c345_1.conda#a6897542cf18b752ef32a9cf40c11a19
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libglu-9.0.3-h2621725_1.conda#f38e7efb4ae6df9855210fc698de36ac
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libnghttp2-1.71.0-h44c69a5_0.conda#c782d056fd91172c154069c533f6c57b
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libsanitizer-16.2.0-h87c9b39_7.conda#61e22bd850b46d75cc5a313a3c95a949
@@ -73,16 +76,20 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/mpg123-1.33.7-h858301e_1.co
 https://conda.anaconda.org/conda-forge/linux-ppc64le/ninja-1.13.2-h7cb76f5_1.conda#61334a6463631650a28a23b33abd5846
 https://conda.anaconda.org/conda-forge/linux-ppc64le/pcre2-10.49-h186fb42_0.conda#d64c1191cefebb62d18e42026bfb0f2f
 https://conda.anaconda.org/conda-forge/linux-ppc64le/readline-8.3-h8a67246_1.conda#26f5dc8deb3432daa19084681bb0cdc2
+https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libsm-1.2.6-h8d37d68_1.conda#db4d56e570cf06060280b38befb231d3
+https://conda.anaconda.org/conda-forge/linux-ppc64le/fmt-10.2.1-h9bb5675_0.conda#fdc2fbed9c96d1623be4cf7101f04535
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gcc_impl_linux-ppc64le-16.2.0-h3410905_7.conda#4e109cadc0717548b3aa2435e82ab203
 https://conda.anaconda.org/conda-forge/linux-ppc64le/icu-79.1-py313h9979539_0.conda#c15811ee0e42271cbbcc9ce102cd7364
 https://conda.anaconda.org/conda-forge/linux-ppc64le/krb5-1.22.2-hbc26ed4_2.conda#da309d13f35e673b6a40fcf2d0956007
 https://conda.anaconda.org/conda-forge/linux-ppc64le/lame-4.0-h6854a52_1.conda#dad9c28000e349e00d99a4b0b1d499ea
+https://conda.anaconda.org/conda-forge/linux-ppc64le/libasprintf-devel-1.0-hce3c345_1.conda#5f6e4c9f66c5ec4fd6baaab81fab8095
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libfreetype-2.14.3-ha3edaa6_2.conda#7b26f101d257146c428dba6a8ea9931a
-https://conda.anaconda.org/conda-forge/linux-ppc64le/libglib-2.90.1-h2112a49_3.conda#e36f07b0c0e958d7b6e2dd45e423106d
+https://conda.anaconda.org/conda-forge/linux-ppc64le/libgettextpo-devel-1.0-hce3c345_1.conda#957b38ccf678c88640864d499b6edb1d
+https://conda.anaconda.org/conda-forge/linux-ppc64le/libglib-2.90.1-h2112a49_4.conda#d11df660b3d14b043ae8e5c3155807c0
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libx11-1.8.14-h2552c72_0.conda#dfa78dd57870b8f07073d7fbdccf3317
 https://conda.anaconda.org/conda-forge/linux-ppc64le/conda-gcc-specs-16.2.0-h1e98e51_7.conda#29b517b3dc903be72111dabc4b8d7b83
 https://conda.anaconda.org/conda-forge/linux-ppc64le/dbus-1.16.2-h8a4294c_2.conda#e31c38af42cb7bef8fa7b6eb20309b41
-https://conda.anaconda.org/conda-forge/linux-ppc64le/fontconfig-2.18.3-h9b6b0eb_3.conda#520ad6dfa7d32f83d924c53bcb5bed53
+https://conda.anaconda.org/conda-forge/linux-ppc64le/fontconfig-2.18.4-h9b6b0eb_0.conda#fed17b07847e1fb191d81a1bfa849813
 https://conda.anaconda.org/conda-forge/linux-ppc64le/freetype-2.14.3-ha3edaa6_2.conda#d0f81e369896a069d0cb0cb41b287732
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gxx_impl_linux-ppc64le-16.2.0-hf2cd76b_7.conda#d81d832f12afc1a654ed4d03060895a0
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libglx-1.7.0-h5d83ef4_5.conda#244499992989f089eb5c3c7d96ed02e9
@@ -93,6 +100,7 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/pkg-config-0.29.2-hb5658c1_
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxext-1.3.7-h35fc81f_1.conda#1bab12d5cfde5ae585040fcb6cc65a5b
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxfixes-6.0.2-h35fc81f_1.conda#210772c49357ec62eb737c9885f07009
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxrender-0.9.13-h35fc81f_0.conda#af5e8db740769ca1ae4e09451487735f
+https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxt-1.3.1-h35fc81f_1.conda#3a4c3b6f7e264283c3b43648312e7aab
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gcc-16.2.0-heb18a16_7.conda#d060afbb5a1f234cc8e200d369b19275
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libcurl-8.23.0-hbebbcb5_0.conda#8f04c66e0d3c37d771796d3f42a520d7
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libgl-1.7.0-h5d83ef4_5.conda#69b0693fd4b74a1bfca3e50507f5b4c3
@@ -103,11 +111,14 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxcursor-1.2.3-h35fc
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxft-2.3.9-hc235cff_1.conda#3d6b5811959c609aad67812db59ea5fc
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxinerama-1.1.6-h4240cd9_1.conda#6bec4617753ee82184905ef32fe39d9c
 https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxrandr-1.5.5-h35fc81f_1.conda#545d0b9f9bd5c95ea216c8002055c316
-https://conda.anaconda.org/conda-forge/linux-ppc64le/cmake-4.5.0-hbdc8825_0.conda#141e12d3a9fc44c9b26c091f64083a2a
+https://conda.anaconda.org/conda-forge/linux-ppc64le/cmake-4.5.1-hbdc8825_0.conda#a0093f74ba4fa249ddc8925505835d36
+https://conda.anaconda.org/conda-forge/linux-ppc64le/gettext-tools-1.0-hd69a6dd_1.conda#41bbbb09980a98f21cefbd0bc4c32f8b
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gxx-16.2.0-heb18a16_7.conda#671b2dc223f88aa88ed27a82ecb0ab9f
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libgl-devel-1.7.0-h5d83ef4_5.conda#cd504eef36de17f3db0d68a287210532
 https://conda.anaconda.org/conda-forge/noarch/meson-1.12.1-pyh5ded981_0.conda#669b846a7346f2f364947410a39c558c
 https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda#936687ed80f295a1f5dbcf8bd34c252c
 https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda#d41f95b8f1553165b2cc2f37162dac9c
+https://conda.anaconda.org/conda-forge/linux-ppc64le/gettext-1.0-hce3c345_1.conda#0f66fe6230f62de6fb1b4fcc8ea9f60a
 https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda#9a2124517bfd5d792e0f7b86eefdfeb8
 https://conda.anaconda.org/conda-forge/noarch/pip-26.2.2-pyh8b19718_2.conda#475fb40617684d16415f574187bc974b
+https://conda.anaconda.org/conda-forge/linux-ppc64le/xorg-libxpm-3.5.20-hf7062f1_1.conda#2bb50dbb58c4f8848aee64252c705754
