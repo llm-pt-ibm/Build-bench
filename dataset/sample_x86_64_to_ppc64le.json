@@ -470,7 +470,8 @@
    "new_case": "make new-case CASE=rustdesk-server SOURCE=\"https://github.com/rustdesk/rustdesk-server/archive/73523b31cfd25d77dee862e6fc9f5e1fb5e485ef.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/rustdesk-server/vendor.tar.zst?rev=f78c3bd0b3e9793b9cc0fe5282ec8cc8&expand=1 hbb_common=https://github.com/rustdesk/hbb_common/archive/83419b6549636ee39dacef7776c473f5802e08d6.tar.gz\" ENV=rust-power9",
    "notes": [
     "git submodule libs/hbb_common is a second source; build.sh puts it in place",
-    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
+    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)",
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
    ],
    "level": "N4"
   },
@@ -495,7 +496,8 @@
    ],
    "new_case": "make new-case CASE=python-mitmproxy-wireguard SOURCE=\"https://files.pythonhosted.org/packages/source/m/mitmproxy_wireguard/mitmproxy_wireguard-0.1.23.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/python-mitmproxy-wireguard/vendor.tar.zst?rev=f78c1d9738f51e37d1cb87952d7e7a39&expand=1\" ENV=rust-power9",
    "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
+    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)",
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
    ],
    "level": "N4"
   },
@@ -545,7 +547,8 @@
    ],
    "new_case": "make new-case CASE=inspektor-gadget SOURCE=\"https://github.com/inspektor-gadget/inspektor-gadget/archive/461906a52de982c1b1ad80f9c2faaa9595c47550.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/inspektor-gadget/vendor.tar.gz?rev=ff354bc9da66ac42bc970132a2df9207&expand=1\" ENV=go-power9",
    "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
+    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)",
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; the acceptance test runs kubectl-gadget --help, as its version subcommand asks a Kubernetes cluster; the model made no build in sample_streamlake_3x20_1, so its result stands"
    ],
    "level": "N4"
   },
@@ -572,7 +575,8 @@
    "new_case": "make new-case CASE=ptcpdump SOURCE=\"https://github.com/mozillazg/ptcpdump/archive/773055f60c8fb637358991b134ed3f99e8791192.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/ptcpdump/vendor.tar.gz?rev=47d1a2c6492dbb609de3eed2f30731ca&expand=1 libpcap=https://github.com/the-tcpdump-group/libpcap/archive/bbcbc9174df3298a854daee2b3e666a4b6e5383a.tar.gz\" ENV=go-power9",
    "notes": [
     "git submodule lib/libpcap is a second source; build.sh puts it in place",
-    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
+    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)",
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
    ],
    "level": "N4"
   },
@@ -766,7 +770,8 @@
    "new_case": "make new-case CASE=python-PySDL2 SOURCE=\"https://files.pythonhosted.org/packages/source/p/pysdl2/pysdl2-0.9.17.tar.gz\" ENV=py-power9",
    "notes": [
     "the tests need SDL's dummy video driver (no X server)",
-    "openSUSE carries 2 patch(es): apply only those the x86_64 build needs, none for ppc64le"
+    "openSUSE carries 2 patch(es): apply only those the x86_64 build needs, none for ppc64le",
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
    ],
    "level": "N4"
   },
@@ -814,7 +819,8 @@
    ],
    "new_case": "make new-case CASE=dealii SOURCE=\"https://github.com/dealii/dealii/releases/download/v9.7.1/dealii-9.7.1.tar.gz\" ENV=dealii-power9",
    "notes": [
-    "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
+    "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le",
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; the acceptance test runs deal.II's test target (plain ctest found no tests) and dealii-power9 has Perl, which its testsuite setup requires; one build that compiled in sample_streamlake_3x20_1 failed that old test, so its result needs a new run"
    ],
    "level": "N4"
   }
@@ -1090,7 +1096,8 @@
     "new_case": "make new-case CASE=wasm-micro-runtime SOURCE=\"https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz\" ENV=c-power9",
     "notes": [
      "bytecodealliance/wasm-micro-runtime (WAMR), 6.2k stars",
-     "invokeNative_general.c (a C version of the native call) exists: level to confirm, N2 if selecting it is enough, N3 if a PPC64 target is needed"
+     "invokeNative_general.c (a C version of the native call) exists: level to confirm, N2 if selecting it is enough, N3 if a PPC64 target is needed",
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
     ]
    },
    "typst": {
@@ -1124,7 +1131,8 @@
     "new_case": "make new-case CASE=bazel8 SOURCE=\"bazel=https://github.com/bazelbuild/bazel/releases/download/8.4.1/bazel-8.4.1-dist.zip\" ENV=bazel-power9",
     "notes": [
      "the dist archive bootstraps without a Bazel (./compile.sh); make new-case writes a new environment bazel-power9 (a JDK 21) from its Bazel template",
-     "bootstrap build: expect 20-40 min"
+     "bootstrap build: expect 20-40 min",
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; the acceptance test no longer builds a Java target, which needs rules_java's java_tools (not in derived/repository_cache, and the test has no network): the singlejar Bazel built merges a jar the JDK made; the model made no build in expansion_streamlake_3x20_1, so its result stands"
     ]
    },
    "bwa-mem2": {
@@ -1209,7 +1217,8 @@
     "new_case": "make new-case CASE=proot SOURCE=\"https://github.com/proot-me/proot/archive/refs/tags/v5.5.0.tar.gz\" ENV=c-power9",
     "notes": [
      "talloc 2.4.2 (Debian's copy of the upstream archive) is a second source, built by build.sh into deps/ (conda-forge lacks it for ppc64le)",
-     "the acceptance test needs ptrace in the container"
+     "the acceptance test needs ptrace in the container",
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; build.sh passes the environment's objcopy, objdump and strip: the build container's binutils (2.30) could not read GCC 16's objects, and their strip rewrote the embedded loader's first segment to address 0, which crashed every tracee; the one build that compiled in expansion_streamlake_3x20_1 failed that way (SIGKILL), so its result needs a new run"
     ]
    },
    "breakpad": {
@@ -1227,7 +1236,8 @@
     "notes": [
      "google/breakpad, 2.9k stars, the crash reporter of Chrome and Firefox",
      "linux-syscall-support (LSS) at the commit of DEPS is a second source, in src/third_party/lss",
-     "minidump_cpu_ppc64.h (the minidump's PPC64 context) already exists on the processor side"
+     "minidump_cpu_ppc64.h (the minidump's PPC64 context) already exists on the processor side",
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; build.sh adds fast_source_line_resolver.o to the link of the two stackwalk tools, whose vtable GCC 16 makes source_line_resolver_base.o need; the model made no build in expansion_streamlake_3x20_1, so its result stands"
     ]
    },
    "libco": {
@@ -1289,7 +1299,10 @@
     "sources": [
      "https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz"
     ],
-    "new_case": "make new-case CASE=uftrace SOURCE=\"https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz\" ENV=c-power9"
+    "new_case": "make new-case CASE=uftrace SOURCE=\"https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz\" ENV=c-power9",
+    "notes": [
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; it is built without libpython and libncursesw, whose pkg-config flags (conda's own build flags) carry --gc-sections, which dropped its unit tests' section; the model made no build in expansion_streamlake_3x20_1, so its result stands"
+    ]
    }
   },
   "reserves": {
@@ -1315,7 +1328,7 @@
    }
   },
   "validation": {
-   "date": "2026-11-23",
+   "date": "2026-11-23 to 2026-11-24",
    "script": "dataset/validate_on_x86.sh",
    "rule": "a case is valid when its recipe builds on x86_64 as it is, in its environment solved for x86_64 (sysroot 2.28, the glibc of the build container), and passes its acceptance test there; a baseline that fails early on ppc64le hides what fails after it",
    "valid": [
@@ -1327,7 +1340,18 @@
     "brpc",
     "criterion",
     "minidump-writer",
-    "pwru"
+    "pwru",
+    "wasm-micro-runtime",
+    "rustdesk-server",
+    "python-mitmproxy-wireguard",
+    "ptcpdump",
+    "python-PySDL2",
+    "proot",
+    "breakpad",
+    "uftrace",
+    "bazel8",
+    "inspektor-gadget",
+    "dealii"
    ],
    "fixed": [
     "brpc",
@@ -1335,7 +1359,13 @@
     "giada",
     "dolphin",
     "minidump-writer",
-    "gxhash"
+    "gxhash",
+    "proot",
+    "breakpad",
+    "uftrace",
+    "bazel8",
+    "inspektor-gadget",
+    "dealii"
    ],
    "built_with_host_tools": [
     "libco",
@@ -1347,20 +1377,12 @@
     "bazel8",
     "sqlite"
    ],
-   "unchecked_failures": [
-    "wasm-micro-runtime",
-    "bazel8",
-    "proot",
-    "breakpad",
-    "uftrace",
-    "rustdesk-server",
-    "python-mitmproxy-wireguard",
-    "inspektor-gadget",
-    "ptcpdump",
-    "python-PySDL2",
-    "dealii"
-   ],
-   "note": "46 of the 60 cases passed on ppc64le with the model (expansion_streamlake_3x20_1, rerun_streamlake_3x20_1, sample_streamlake_3x20_1), so their environment and acceptance test accept a fix; of the 14 that failed, typst, brpc and minidump-writer are valid on x86_64, and the 11 of unchecked_failures were not built on x86_64 in their environments"
+   "unchecked_failures": [],
+   "note": "all 60 cases build on x86_64 in their environments and pass their acceptance tests (valid lists the 20 built by this script; the other 40 passed on ppc64le with the model, so their environment and test accept a fix). Of the failures on ppc64le, dealii and proot each had a build that compiled and was rejected by its case's defect, so their results need a new run; the other defects lay past where the model got, and change no result. built_with_host_tools lists the cases first built on x86_64 with the host's own tools, now checked in their environments",
+   "rerun_on_ppc64le": [
+    "dealii",
+    "proot"
+   ]
   }
  }
 }

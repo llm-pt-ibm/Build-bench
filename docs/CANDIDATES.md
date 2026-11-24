@@ -114,7 +114,8 @@ environment solved for x86_64 (with `sysroot_linux-64=2.28`, the glibc of the
 build container) and runs its acceptance test; `expansion.validation` in the
 json has the result.
 
-The nine new cases not built on x86_64 before are valid now. Six needed fixes
+All 60 cases are valid now. The 20 not yet built on x86_64 in their
+environments were built in two rounds (2026-11-23 and 24); twelve needed fixes
 that a correct fix on ppc64le would have met as well:
 
 | Case | What was wrong |
@@ -125,19 +126,24 @@ that a correct fix on ppc64le would have met as well:
 | dolphin | cubeb's own submodules, libudev (hardware database, evdev) and the iconv of the bundled SDL; `ctest` outside `Source/UnitTests` |
 | minidump-writer | its tests compare GNU build-ids, which the environment's linker does not add |
 | gxhash | the test ran `cargo test` outside the crate, without its `.cargo/config.toml` |
+| proot | its makefile used the container's binutils 2.30: their objdump cannot read GCC 16's objects, and their strip rewrote the embedded loader's first segment to address 0, which crashes every tracee |
+| breakpad | with GCC 16 the stackwalk tools need `fast_source_line_resolver.o`, which their link list lacks |
+| uftrace | the pkg-config flags of conda's Python and ncurses carry `--gc-sections`, which dropped the section of its unit tests (now built without both) |
+| dealii | plain `ctest` found no tests (deal.II's `test` target sets them up), and its testsuite needs Perl |
+| bazel8 | the test built a Java target, which needs rules_java's java_tools, not in `derived/repository_cache` (the test has no network) |
+| inspektor-gadget | the test ran `kubectl-gadget version`, which asks a Kubernetes cluster |
 
 dolphin's unit tests pass on x86_64 outside the container; in it, the JIT's
 fastmem needs more than Docker's 64 MB of `/dev/shm` (ppc64le has no JIT).
 giada's tests crashed with SIGFPE in 2 of 8 runs in the container, each time in
 another test; ppc64le raises no SIGFPE on an integer division by zero.
 
-Of the 60 cases, 46 passed on ppc64le with the model, so their environment and
-test accept a fix, and typst, brpc and minidump-writer failed but are valid on
-x86_64. The other 11 failures are not checked on x86_64 in their environments:
-wasm-micro-runtime, bazel8, proot, breakpad and uftrace (built on x86_64 with
-the host's own tools when they were made), and the six N4 of the sample
-(rustdesk-server, python-mitmproxy-wireguard, inspektor-gadget, ptcpdump,
-python-PySDL2, dealii).
+The other 40 cases passed on ppc64le with the model, so their environment and
+test accept a fix. Of the failures, a defect changes the result only where the
+model reached it: dealii and proot each had a build that compiled and was
+rejected by its case's defect (the old test, the corrupted loader), so they
+need a new run on ppc64le; for inspektor-gadget, breakpad, uftrace and bazel8
+the model made no build, and their results stand.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
