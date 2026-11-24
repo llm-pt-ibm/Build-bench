@@ -335,7 +335,7 @@ def leak_findings(config: str, paths: dict, packages: list) -> dict:
 def check_build_host(config: str, paths: dict, packages: list) -> None:
     """Local and build-recipe builds run on this host: it must be the build host
     (and not, say, a laptop that sees the repository through a mount)."""
-    from tools.auto_repair import container
+    from tools.auto_repair import container, test_assets
     from tools.auto_repair.case_type import case_environment, case_type
     from tools.auto_repair.paths import build_dirs, env_dir
     with open(os.path.join(ROOT, config)) as f:
@@ -353,6 +353,9 @@ def check_build_host(config: str, paths: dict, packages: list) -> None:
             problem = container.check({"container": container.settings(build)}, env)
             if problem:
                 fail(f"{pkg}: {problem}")
+            level, message = test_assets.status(os.path.basename(paths["base_dir"]), pkg)
+            if level == "FAIL":    # what its acceptance test fetches once, before any run
+                fail(f"{pkg}: {message}")
     missing = sorted({p for p in needs if not os.path.isdir(p)})
     if missing:
         fail(f"this host ({socket.gethostname()}) is not the build host of {config}: "
@@ -593,6 +596,25 @@ def cmd_baseline(profile: dict, name: str) -> None:
                              env=env))
 
 
+def cmd_prepare_test(profile: dict, name: str, update: bool, no_lock: bool) -> None:
+    """Fetch what the acceptance test of case `name` needs (its prepare script,
+    tools/auto_repair/test_assets.py), or of each case of the suite that has one."""
+    from tools.auto_repair import test_assets
+    paths, cfg = bench_paths(profile["config"]), obs_config(profile["config"])
+    names = [name] if name else [p for p in case_names(paths, profile["packages"])
+                                 if test_assets.prepare_script(cfg["direction"], p)]
+    if not names:
+        print("no case of the suite has a prepare script (acceptance/<direction>/<case>.prepare.sh)")
+        return
+    failed = 0
+    for case in names:
+        ok, message = test_assets.prepare(os.path.join(paths["base_dir"], case), cfg,
+                                          update_lock=update, check_lock=not no_lock)
+        print(f"{case}: {message}")
+        failed += not ok
+    sys.exit(1 if failed else 0)
+
+
 def cmd_new_env(name: str) -> None:
     from tools.auto_repair import build_env
     path = build_env.new(name)
@@ -714,6 +736,10 @@ def main() -> None:
     fetch.add_argument("name")
     baseline = sub.add_parser("baseline")
     baseline.add_argument("name")
+    prepare = sub.add_parser("prepare-test")
+    prepare.add_argument("name", nargs="?", default="")
+    prepare.add_argument("--update", action="store_true", help="write the assets lock again")
+    prepare.add_argument("--no-lock", action="store_true", help="neither compare with nor write the lock")
     new_env = sub.add_parser("new-env")
     new_env.add_argument("name")
     setup_env = sub.add_parser("setup-env")
@@ -748,6 +774,8 @@ def main() -> None:
         cmd_fetch(profile, args.name)
     elif args.command == "baseline":
         cmd_baseline(profile, args.name)
+    elif args.command == "prepare-test":
+        cmd_prepare_test(profile, args.name, args.update, args.no_lock)
     elif args.command == "new-env":
         cmd_new_env(args.name)
     elif args.command == "setup-env":

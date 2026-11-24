@@ -11,7 +11,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 
-from tools.auto_repair import build_env, container  # noqa: E402
+from tools.auto_repair import build_env, container, test_assets  # noqa: E402
 from tools.auto_repair.case_type import case_type  # noqa: E402
 from tools.auto_repair.leak_check import leak_report  # noqa: E402
 from tools.auto_repair.paths import env_dir  # noqa: E402
@@ -111,6 +111,9 @@ def check_case(case_dir: str, cfg: dict) -> list:
             f"acceptance test {os.path.relpath(test, ROOT)}" + (" still has TODOs" if todo else ""))
     else:
         add("WARN", f"no acceptance test ({os.path.relpath(test, ROOT)}): a build that finishes counts as a success")
+    level, message = test_assets.status(direction, name)
+    if level:    # the case's prepare script fetches what its test needs
+        add(level, message)
 
     for line in leak_report(cfg, name, case_dir):
         add("FAIL", f"leak: {line}")

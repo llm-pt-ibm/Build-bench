@@ -12,7 +12,7 @@ import signal
 import subprocess
 import time
 
-from tools.auto_repair import acceptance, build_env, container
+from tools.auto_repair import acceptance, build_env, container, test_assets
 from tools.auto_repair.acceptance import acceptance_test, failure_message, run_acceptance
 from tools.auto_repair.case_type import case_environment
 from tools.auto_repair.infra import infra_failure, retry_or_give_up
@@ -233,13 +233,16 @@ def script_check(temp_dir: str, package_name: str, cfg: dict, _retry: int = 0) -
         if not test:
             return "Build succeeded! The build has been successfully completed."
         env_name = case_environment(temp_dir)
+        # what the case's prepare script fetched for the test, read-only (test_assets.py)
+        asset_mounts, asset_env = test_assets.test_mounts(cfg["direction"], package_name)
         in_container = {"cfg": cfg, "name": f"bench-{package_name}-test", "env_name": env_name,
                         "mounts": [(dirs["src"], True), (dirs["cache"], True), (acceptance.ACCEPTANCE_DIR, False)]
-                                  + container.framework_mounts(env_name)}
+                                  + asset_mounts + container.framework_mounts(env_name)}
         passed, output = run_acceptance(
             test, build_env.env_script(env_name) if env_name else "", dirs["src"],
             {"BENCH_PACKAGE": package_name, "BENCH_SRC_DIR": dirs["src"], "BENCH_CACHE_DIR": dirs["cache"],
-             "BENCH_JOBS": str(cfg["script"]["jobs"]), "BENCH_ENV_DIR": env_dir(env_name) if env_name else ""},
+             "BENCH_JOBS": str(cfg["script"]["jobs"]), "BENCH_ENV_DIR": env_dir(env_name) if env_name else "",
+             **asset_env},
             cfg["acceptance_timeout"], in_container)
         with open(os.path.join(dirs["run"], "acceptance.log"), "w", encoding="utf-8") as f:
             f.write(output)

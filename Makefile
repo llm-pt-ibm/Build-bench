@@ -19,7 +19,7 @@ BENCH = $(PY) scripts/bench.py --config $(CONFIG) $(OPTS)
 LEAKS = $(if $(ALLOW_LEAKS),--allow-leaks)
 
 .DEFAULT_GOAL := help
-.PHONY: help run run-fg resume stop status watch summary leaks check-case new-case fetch baseline transcript new-env setup-env check-env archive test
+.PHONY: help run run-fg resume stop status watch summary leaks check-case new-case fetch baseline prepare-test gen-acceptance transcript new-env setup-env check-env archive test
 
 help: ## list the commands
 	@echo "usage: make <command> [LABEL=... SUITE=... MODEL=... PROVIDER=... ATTEMPTS=... REPEATS=... CONFIG=...]"
@@ -67,6 +67,13 @@ baseline: ## build case CASE=<name> as it is, without the model, and save the fa
 	@test -n "$(CASE)" || { echo "usage: make baseline CASE=<name>"; exit 2; }
 	@$(BENCH) baseline $(CASE)
 
+prepare-test: ## fetch what the acceptance test of CASE=<name> needs, or of each case of the suite (its prepare script; UPDATE=1 writes the lock again)
+	@$(BENCH) prepare-test $(CASE) $(if $(UPDATE),--update) $(if $(NOLOCK),--no-lock)
+
+gen-acceptance: ## write the acceptance test of case CASE=<name> with a strong model (MODEL=..., FORCE=1 replaces it, OUT=<file> writes elsewhere)
+	@test -n "$(CASE)" || { echo "usage: make gen-acceptance CASE=<name> [MODEL=<model>] [FORCE=1 | OUT=<file>]"; exit 2; }
+	@$(PY) dataset/gen_acceptance.py $(CASE) $(if $(MODEL),--model $(MODEL)) $(if $(FORCE),--force) $(if $(OUT),--output $(OUT))
+
 transcript: ## what the model did in RUN=<run|current>: overview, or ATTEMPT=n (REASONING=1 FULL=1 TOOL=... GREP=...)
 	@test -n "$(RUN)" || { echo "usage: make transcript RUN=<archived run|current> [PACKAGE=...] [ATTEMPT=n] [REASONING=1] [FULL=1] [TOOL=name] [GREP=regex]"; exit 2; }
 	@$(BENCH) transcript $(RUN) $(if $(PACKAGE),--package $(PACKAGE)) $(if $(ATTEMPT),--attempt $(ATTEMPT)) \
@@ -91,3 +98,4 @@ archive: ## move the files an interrupted run left into NAME=<run>_stopped
 test: ## run the tests
 	$(PY) tests/test_helpers.py
 	$(PY) tests/test_offline.py
+	$(PY) tests/test_gen_acceptance.py

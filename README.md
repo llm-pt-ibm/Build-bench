@@ -83,13 +83,15 @@ these files:
 | `bench.yaml` | the run: architectures, cases, model, repair loop, builds | in git: edit it, or override it with make variables |
 | `envs/<environment>/env.yaml` | a build environment: conda, system and pip packages, Bazel, wheels | `make new-env` or `make new-case` start it; you complete it |
 | `data/<direction>/<case>/build.sh` | the build as upstream runs it on the source architecture, with no fix for the target | `make new-case` starts it; you complete it |
-| `acceptance/<direction>/<case>.sh` | the check that what the build made works | `make new-case` starts it; you complete it |
+| `acceptance/<direction>/<case>.sh` | the check that what the build made works | `make new-case` starts it; you complete it, or `make gen-acceptance` has a model write it |
+| `acceptance/<direction>/<case>.prepare.sh` (optional) | what the test needs from the network (a test framework, test data), fetched once into its assets | you, or `make gen-acceptance` |
 | `acceptance/<direction>/<case>/<case>-acceptance.spec` | the same for an RPM case on OBS: a test package | you |
 
 The rest is generated: `manifest.json` and the case's `.gitignore` by
 `make new-case`, the sources by `make new-case` and `make fetch`,
 `log_failed.txt` (the original failure) by `make baseline`, and
-`envs/<environment>/build.lock` and `tools.lock` by `make setup-env` (commit
+`envs/<environment>/build.lock` and `tools.lock` by `make setup-env`, and
+`acceptance/<direction>/<case>.assets.lock` by `make prepare-test` (commit
 them). jaxlib and TensorFlow have all their files in the repository but the
 sources.
 
@@ -205,7 +207,9 @@ reaches any host through a proxy of the framework on a socket mounted into it
 `http_proxy`/`https_proxy`. Nothing is blocked, so a case needs no list of
 hosts; the proxy logs every connection to `<stage>/<package>/run/network.log`
 (for HTTPS the host, not the path), and each result records the hosts its
-builds reached. Acceptance tests and `run_command_tool` have no network.
+builds reached. Acceptance tests and `run_command_tool` have no network: what
+a test needs from the network comes from its prepare script (Cases, Test
+assets).
 
 **Build backends of RPM packages** (`build.backend` in `bench.yaml`):
 - **OBS** (`obs`): the OBS account above; `dataset/setup_obs.py` creates the packages in your OBS project.
@@ -248,6 +252,8 @@ make leaks                # look for the answer within the model's reach
 make new-case CASE=<name> SOURCE=<url of an archive> [ENV=<environment>]
 make fetch CASE=<name>    # the sources of a case again, e.g. after a clone
 make baseline CASE=<name> # the original failure of a case: log_failed.txt
+make gen-acceptance CASE=<name> [MODEL=<model>] [OUT=<file>]   # a strong model writes its acceptance test
+make prepare-test [CASE=<name>] [UPDATE=1]   # fetch what acceptance tests need from the network, once
 make check-case CASE=<name>
 make new-env ENV=<name>   # a build environment from envs/env.example.yaml
 make test
@@ -433,6 +439,41 @@ runs numerical checks and 1528 tests of JAX's own suite; TensorFlow's checks
 float32, float64, float16, bfloat16 and int8 (also XLA-compiled), gradients
 and a Keras training against NumPy.
 
+**Acceptance tests written by a model.** After `make baseline`, `make
+gen-acceptance CASE=<name>` has a strong model (`anthropic/claude-opus-5.5`;
+`MODEL=` another) write the test of a build-recipe case. It reads the case
+(sources, `build.sh`, `log_failed.txt`, what the dataset records of the
+failure, tests of other cases in the same environment) through tools that
+reach only those and write only its draft, in `$BENCH_HOME/acceptance-drafts/`.
+No working build on the target exists yet (the models under evaluation make
+it), so the test is checked as far as it can be: `bash -n`, the conventions,
+rules taken from tests that broke (no network or services, a project's tools
+run from its directory, a runner that finds no tests fails, nothing that
+holds on the source architecture only) and a run against the unbuilt case,
+where it must fail. The test is written only when the model finishes with
+one that passes these checks; `logs/gen_acceptance/` keeps the conversation
+and its cost. Then check on an x86_64 host that it passes with a correct
+build: `dataset/validate_on_x86.sh <workdir> <case>`. `OUT=<file>` writes the
+test elsewhere (to compare it with an existing one), `FORCE=1` replaces one.
+When the test needs something from the network, the model writes the prepare
+script too.
+
+**Test assets.** An acceptance test has no network, so that its verdict is
+the same on any host and at any time. What it needs that the build does not
+leave (the sources of a test framework, test data, a root file system) comes
+from the case's `acceptance/<direction>/<case>.prepare.sh`: `make prepare-test
+CASE=<name>` runs it once, in the case's environment with the builds' network
+(every connection logged), into `$BENCH_HOME/test-assets/<direction>/<case>`,
+outside the model's reach; the test gets it read-only as `$BENCH_TEST_ASSETS`.
+The sha256 of every file fetched goes to
+`acceptance/<direction>/<case>.assets.lock` (commit it): on another host,
+`make prepare-test` must fetch the same files, or it fails, so the script must
+fetch fixed versions (a tag, a commit), never the latest; `UPDATE=1` writes the
+lock again after a change of the script. Without `CASE`, it fetches for every
+case of the suite that has a prepare script. `make check-case` checks the
+assets against the lock, `make run` refuses to start without them, and the
+leak check also looks there for a built copy of the package.
+
 **Acceptance tests of RPM cases on OBS** are test packages:
 `acceptance/<direction>/<package>/` holds `<package>-acceptance.spec` and its
 sources. After every successful build of the package, the test package builds
@@ -453,8 +494,8 @@ repository caches) and `BENCH_JOBS` (parallel jobs). The acceptance test runs
 with no network after every build that passes, and passes when it exits with
 0 within `acceptance.timeout_seconds` (3600 by default); it gets
 `BENCH_SRC_DIR` (the build copy, as the build left it), `BENCH_CACHE_DIR`
-(scratch space), `TEST_PYTHON` (the test environment's Python) and
-`BENCH_PACKAGE`. Without a test, any build that finishes counts as a success
+(scratch space), `TEST_PYTHON` (the test environment's Python),
+`BENCH_PACKAGE` and, when the case has a prepare script, `BENCH_TEST_ASSETS`. Without a test, any build that finishes counts as a success
 (`make check-case` warns). `jaxlib.sh` and `tensorflow.sh` are complete
 examples.
 
@@ -517,6 +558,7 @@ says what is missing:
 | `llm.extra_tools is true or false now` | replace the list with `true` (the three extra tools) or `false` |
 | `packages`, `PACKAGES`, `base_url`, `BASE_URL`: `no longer read` | settings of an older version: put the cases in a suite, and the model's address and key in `.env` |
 | `no model server answers at <url>`, `<url> does not serve <model>` | start the server, or pull the model on it |
+| `<case>: the test's assets are not fetched on this host`, `no ... assets.lock`, `... changed since the assets were fetched` | `make prepare-test CASE=<case>` |
 | `the model could read the answer` | move the built copy out of the model's reach or hide it (`build.script.experiment_hide`); `ALLOW_LEAKS=1` starts anyway |
 | `this host (...) is not the build host`, `run <label> runs on <host>` | run the command on the build host |
 
@@ -536,8 +578,10 @@ tool calls written as text; builds, acceptance tests and `run_command_tool`
 in Docker containers when Docker has the base image, e.g. after
 `docker pull registry.access.redhat.com/ubi8/ubi:8.9`, or `BENCH_TEST_IMAGE`
 names another image with bash) and
-`tests/test_offline.py` (the tools through MCP with a scripted model). They
-write only to temporary directories.
+`tests/test_offline.py` (the tools through MCP with a scripted model), and
+`tests/test_gen_acceptance.py` (the checks and tools of `make gen-acceptance`,
+and the test assets' lock).
+They write only to temporary directories.
 
 ---
 

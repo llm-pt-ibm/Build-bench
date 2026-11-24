@@ -1,13 +1,16 @@
 """Leak check: before a package runs, look for a built copy of it (an installed
 Python package, a wheel, a conda package, an RPM) in what the model can read:
 the case, the acceptance tests, the build environments, the runner and the
-paths run_command_tool shows. The build cache is not checked: it is cleared
-when a run starts."""
+paths run_command_tool shows; and in the assets its acceptance test uses
+(test_assets.py), where a built copy would let the test pass without the
+model's build. The build cache is not checked: it is cleared when a run
+starts."""
 import os
 import re
 
 from tools.auto_repair.case_type import case_environment, case_type
 from tools.auto_repair.paths import env_dir
+from tools.auto_repair.test_assets import assets_dir
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PACKAGE_FILES = (".whl", ".conda", ".rpm")
@@ -45,6 +48,8 @@ def readable_roots(cfg: dict, package: str, case_dir: str) -> tuple:
         env_name = case_environment(case_dir)
         if env_name:
             roots.append(env_dir(env_name))   # the build environment (make setup-env)
+        # what the case's prepare script fetched for its acceptance test
+        roots.append(assets_dir(os.path.basename(os.path.dirname(os.path.normpath(case_dir))), package))
         roots += [p for p in script.get("experiment_paths") or [] if os.path.exists(p)]
         hidden = [os.path.realpath(p) for p in script.get("experiment_hide") or [] if os.path.exists(p)]
     return [os.path.realpath(r) for r in roots if os.path.isdir(r)], hidden

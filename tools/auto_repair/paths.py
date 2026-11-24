@@ -1,7 +1,9 @@
 """Where the benchmark keeps its state on the build host: BENCH_HOME (default
 ~/.local/share/build-bench) holds the build environments (envs/), the build
-directories of recipe cases (stage/) and the local osc worker (obs-worker/).
-Paths in a config may use ~ and ${VARIABLES}."""
+directories of recipe cases (stage/), what acceptance tests fetch once
+(test-assets/, test_assets.py), the drafts of make gen-acceptance
+(acceptance-drafts/) and the local osc worker (obs-worker/). Paths in a
+config may use ~ and ${VARIABLES}."""
 import os
 
 

@@ -249,11 +249,14 @@ Test failures (the acceptance test runs the project's tests):
 ```bash
 make new-case CASE=<name> SOURCE=<url of a release archive> ENV=tools-power9
 make baseline CASE=<name>      # must fail, for the reason above
+make gen-acceptance CASE=<name>  # a strong model writes the acceptance test
+make prepare-test CASE=<name>    # if its test has a prepare script (gen-acceptance runs it)
 make check-case CASE=<name>
 dataset/validate_on_x86.sh <workdir> <name>   # on an x86_64 host
 ```
 
 Then write `build.sh` as the project builds on x86_64 and an acceptance test
-that checks what it built against an x86_64 build (see the ten cases above),
+that checks what it built against an x86_64 build (see the ten cases above;
+`make gen-acceptance` writes one and checks what can be checked on the target),
 check on an x86_64 host that the case builds and passes its test there, and
 move the package's line here to "case".

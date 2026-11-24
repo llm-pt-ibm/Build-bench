@@ -58,6 +58,13 @@ for c in "$@"; do
   [ -d "$here/data/x86_64_to_ppc64le/$c" ] || { echo "error: no case $c"; exit 2; }
   rsync -a --delete "$here/data/x86_64_to_ppc64le/$c/" "data/x86_64_to_ppc64le/$c/"
   cp "$here/acceptance/x86_64_to_ppc64le/$c.sh" acceptance/x86_64_to_ppc64le/
+  for f in prepare.sh assets.lock; do   # what its test fetches once (tools/auto_repair/test_assets.py)
+    if [ -f "$here/acceptance/x86_64_to_ppc64le/$c.$f" ]; then
+      cp "$here/acceptance/x86_64_to_ppc64le/$c.$f" acceptance/x86_64_to_ppc64le/
+    else
+      rm -f "acceptance/x86_64_to_ppc64le/$c.$f"
+    fi
+  done
   envs+=("$("$py" -c 'import json, sys; print(json.load(open(sys.argv[1]))["environment"])' \
     "data/x86_64_to_ppc64le/$c/manifest.json")")
 done
@@ -90,6 +97,13 @@ for c in "$@"; do
   if [ ! -f "$BENCH_HOME/envs/$e/.complete" ]; then
     printf '%-18s %-10s %s\n' "$c" ENV "environment $e not set up" | tee -a "$work/results.txt"
     continue
+  fi
+  if [ -f "acceptance/x86_64_to_ppc64le/$c.prepare.sh" ]; then
+    # its test's assets, not compared with the lock: the target's may be other builds of the same
+    if ! "$py" scripts/bench.py --config bench.yaml prepare-test "$c" --no-lock > "$work/logs/$c.prepare.log" 2>&1; then
+      printf '%-18s %-10s %s\n' "$c" PREPARE "its prepare script failed (logs/$c.prepare.log)" | tee -a "$work/results.txt"
+      continue
+    fi
   fi
   echo "building $c (logs/$c.log)"
   start=$(date +%s)
