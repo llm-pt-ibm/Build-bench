@@ -1,8 +1,8 @@
 # the packages of the build environment, written by make setup-env from env.yaml;
 # later setups install exactly these (delete this file to solve env.yaml again)
-# solved from env.yaml: {"channels": ["conda-forge"], "packages": ["gcc=16.2.0", "gxx=16.2.0", "make", "cmake", "ninja", "pkg-config", "zlib", "openblas", "liblapack", "python=3.12"]}
+# solved from env.yaml: {"channels": ["conda-forge"], "packages": ["gcc=16.2.0", "gxx=16.2.0", "make", "cmake", "ninja", "pkg-config", "zlib", "openblas", "liblapack", "python=3.12", "perl"]}
 @EXPLICIT
-https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda#3fd02989038a1e1cee627c14c2d73f29
+https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda#05f63e1cbcb57e737619f989a2b8c8b3
 https://conda.anaconda.org/conda-forge/noarch/kernel-headers_linux-ppc64le-4.18.0-h3602f99_9.conda#4ef0c47f6c1a42d46aa15d1fbe9fdf21
 https://conda.anaconda.org/conda-forge/noarch/libgcc-devel_linux-ppc64le-16.2.0-h289465e_107.conda#7b66af6fab12ff35d1b65f5c4de6df53
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libgomp-16.2.0-h80f490b_7.conda#1071dcce38facb524194e4a58ba4eea3
@@ -43,12 +43,13 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/libsanitizer-16.2.0-h87c9b3
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libssh2-1.11.1-he93bc11_1.conda#63248a12ecca7e79b2945363afd8bd3a
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libstdcxx-ng-16.2.0-h6e3988f_7.conda#b8b7817d6c7d07e98861197843ff4fce
 https://conda.anaconda.org/conda-forge/linux-ppc64le/ninja-1.13.2-h7cb76f5_1.conda#61334a6463631650a28a23b33abd5846
-https://conda.anaconda.org/conda-forge/linux-ppc64le/pcre2-10.47-h186fb42_1.conda#6e39e8a1e8dd461385cc5d91e372bf4d
+https://conda.anaconda.org/conda-forge/linux-ppc64le/pcre2-10.49-h186fb42_0.conda#d64c1191cefebb62d18e42026bfb0f2f
+https://conda.anaconda.org/conda-forge/linux-ppc64le/perl-5.44.0-1_h7ab244a_perl5.conda#6bf3af2c923a8b1bdc7b37d227076d31
 https://conda.anaconda.org/conda-forge/linux-ppc64le/readline-8.3-h8a67246_1.conda#26f5dc8deb3432daa19084681bb0cdc2
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gcc_impl_linux-ppc64le-16.2.0-h3410905_7.conda#4e109cadc0717548b3aa2435e82ab203
 https://conda.anaconda.org/conda-forge/linux-ppc64le/icu-79.1-py313h9979539_0.conda#c15811ee0e42271cbbcc9ce102cd7364
 https://conda.anaconda.org/conda-forge/linux-ppc64le/krb5-1.22.2-hbc26ed4_2.conda#da309d13f35e673b6a40fcf2d0956007
-https://conda.anaconda.org/conda-forge/linux-ppc64le/libglib-2.90.1-h43029ea_2.conda#2394502eab68cdfaf1fbdd7254cab75d
+https://conda.anaconda.org/conda-forge/linux-ppc64le/libglib-2.90.1-h2112a49_4.conda#d11df660b3d14b043ae8e5c3155807c0
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libopenblas-0.3.34-pthreads_he015263_2.conda#58dcf8572ec1b5cc5e10b34d8ad6134a
 https://conda.anaconda.org/conda-forge/linux-ppc64le/conda-gcc-specs-16.2.0-h1e98e51_7.conda#29b517b3dc903be72111dabc4b8d7b83
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gxx_impl_linux-ppc64le-16.2.0-hf2cd76b_7.conda#d81d832f12afc1a654ed4d03060895a0
@@ -61,7 +62,7 @@ https://conda.anaconda.org/conda-forge/linux-ppc64le/gcc-16.2.0-heb18a16_7.conda
 https://conda.anaconda.org/conda-forge/linux-ppc64le/libcurl-8.23.0-hbebbcb5_0.conda#8f04c66e0d3c37d771796d3f42a520d7
 https://conda.anaconda.org/conda-forge/linux-ppc64le/liblapack-3.11.0-12_h5422efa_openblas.conda#b832d54439ec7bf9a869818438e53c16
 https://conda.anaconda.org/conda-forge/linux-ppc64le/python-3.12.16-h9242c39_0_cpython.conda#015bbcaf8940a6a413937a55b5467755
-https://conda.anaconda.org/conda-forge/linux-ppc64le/cmake-4.5.0-hbdc8825_0.conda#141e12d3a9fc44c9b26c091f64083a2a
+https://conda.anaconda.org/conda-forge/linux-ppc64le/cmake-4.5.1-hbdc8825_0.conda#a0093f74ba4fa249ddc8925505835d36
 https://conda.anaconda.org/conda-forge/linux-ppc64le/gxx-16.2.0-heb18a16_7.conda#671b2dc223f88aa88ed27a82ecb0ab9f
 https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda#936687ed80f295a1f5dbcf8bd34c252c
 https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda#d41f95b8f1553165b2cc2f37162dac9c
