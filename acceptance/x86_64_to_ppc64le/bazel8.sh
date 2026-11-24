@@ -1,7 +1,7 @@
 #!/bin/bash
 # Acceptance test of Bazel 8.4.1: the bootstrapped output/bazel reports its
-# version and builds C++ and Java targets of its own sources offline (as the
-# bootstrap does), and the singlejar it built packs the Java target's jar. It
+# version and builds C++ targets of its own sources offline, and the singlejar
+# it built turns a jar the JDK made into one that runs. It
 # runs without network on what build.sh left in $BENCH_SRC_DIR
 # ($BENCH_CACHE_DIR: scratch space) and passes with exit status 0.
 set -euo pipefail
@@ -29,8 +29,14 @@ flags=(--repository_cache=derived/repository_cache --repo_contents_cache=
        --tool_java_runtime_version=local_jdk --tool_java_language_version=21
        --cxxopt=-std=c++17 --host_cxxopt=-std=c++17 --jobs="$BENCH_JOBS")
 "$bazel" --output_user_root="$root" build "${flags[@]}" //src/main/cpp/util:util //src/tools/singlejar:singlejar
-"$bazel" --output_user_root="$root" build "${flags[@]}" //src/java_tools/buildjar/java/com/google/devtools/build/buildjar/jarhelper
 [ -x bazel-bin/src/tools/singlejar/singlejar ] || { echo "FAIL: no singlejar built"; exit 1; }
-bazel-bin/src/tools/singlejar/singlejar --output "$work/out.jar" --sources bazel-bin/src/java_tools/buildjar/java/com/google/devtools/build/buildjar/jarhelper/libjarhelper.jar
-unzip -l "$work/out.jar" | grep -q "JarHelper.class" || { echo "FAIL: singlejar's jar lacks JarHelper.class"; exit 1; }
+# a Java target would need rules_java's java_tools, which derived/repository_cache
+# lacks (and this test has no network): the jar singlejar merges comes from the JDK
+singlejar=$PWD/bazel-bin/src/tools/singlejar/singlejar
+mkdir -p "$work/hello" && cd "$work/hello"
+printf 'public class Hello { public static void main(String[] a) { System.out.println("hello from singlejar"); } }\n' > Hello.java
+javac Hello.java && jar cf hello.jar Hello.class
+"$singlejar" --output "$work/out.jar" --sources hello.jar --main_class Hello
+unzip -l "$work/out.jar" | grep -q "Hello.class" || { echo "FAIL: singlejar's jar lacks Hello.class"; exit 1; }
+[ "$(java -jar "$work/out.jar")" = "hello from singlejar" ] || { echo "FAIL: singlejar's jar does not run"; exit 1; }
 echo "PASS bazel8"

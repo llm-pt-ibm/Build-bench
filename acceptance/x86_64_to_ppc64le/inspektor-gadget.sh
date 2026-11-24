@@ -6,7 +6,7 @@ set -euo pipefail
 src=$BENCH_SRC_DIR/inspektor-gadget
 bin=$src/bin/kubectl-gadget
 [ -x "$bin" ] || { echo "error: the build left no kubectl-gadget"; exit 1; }
-"$bin" version
+"$bin" --help   # its version subcommand asks a Kubernetes cluster, which a build container has none of
 bin=$src/bin/gadgetctl
 [ -x "$bin" ] || { echo "error: the build left no gadgetctl"; exit 1; }
 "$bin" --help

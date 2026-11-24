@@ -5,4 +5,7 @@
 # status 0.
 set -euo pipefail
 src=$BENCH_SRC_DIR/dealii
-ctest --test-dir "$src/build" --output-on-failure --no-tests=error -j 8
+# deal.II's own entry point: its test target sets the quick tests up
+# (setup_tests_quick_tests), builds them and runs them; plain ctest in the build
+# directory finds none before that
+cmake --build "$src/build" --target test
