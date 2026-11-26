@@ -1,0 +1,16 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/yalle/stage/meow_hash/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/meow_hash/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 81 jobs
+=== running ./build.sh
+g++: error: unrecognized command-line option '-mavx'
+g++: error: unrecognized command-line option '-maes'; did you mean '-mads'?

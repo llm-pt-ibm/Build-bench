@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "meow_hash",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "meow_hash": "https://github.com/cmuratori/meow_hash/archive/b080caa7e51576fe3151c8976110df7966fa6a38.tar.gz"
+    },
+    "version": "git.b080caa"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

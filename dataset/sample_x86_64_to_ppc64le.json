@@ -749,32 +749,6 @@
    ],
    "level": "N2"
   },
-  "python-PySDL2": {
-   "group": "system and CPU behavior tests",
-   "evidence": "SDL_ConvertPixels: 256 == 16777216 (byte order)",
-   "cause_seen_in_log": true,
-   "env": "py-power9",
-   "version": "0.9.17",
-   "obs": {
-    "project": "openSUSE:Factory",
-    "rev": "84403935e89ee8bc9c2ce0f9b4c6d070",
-    "ppc64le_log": "https://api.opensuse.org/public/build/openSUSE:Factory:PowerPC/standard/ppc64le/python-PySDL2/_log"
-   },
-   "minutes": {
-    "x86_64": 1.3,
-    "ppc64le": 1.7
-   },
-   "sources": [
-    "https://files.pythonhosted.org/packages/source/p/pysdl2/pysdl2-0.9.17.tar.gz"
-   ],
-   "new_case": "make new-case CASE=python-PySDL2 SOURCE=\"https://files.pythonhosted.org/packages/source/p/pysdl2/pysdl2-0.9.17.tar.gz\" ENV=py-power9",
-   "notes": [
-    "the tests need SDL's dummy video driver (no X server)",
-    "openSUSE carries 2 patch(es): apply only those the x86_64 build needs, none for ppc64le",
-    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
-   ],
-   "level": "N4"
-  },
   "kismet": {
    "group": "architecture detection and Linux headers",
    "evidence": "uwifi's own kernel headers (kcompat/upstream/uapi) leave __vector128 undefined: asm/elf.h fails",
@@ -851,7 +825,9 @@
   "python-nanobind": "builds and passes its tests on ppc64le, Eigen's AltiVec test among them (the same Eigen 5.0.1 as OBS): the OBS failure, a warning made an error with the distribution's flags, does not reproduce",
   "python-emcee": "its long double tests pass on ppc64le with conda-forge's NumPy (IBM double-double long double; the OBS failure may come from IEEE quad): it does not reproduce",
   "python-tesserocr": "builds and passes its tests (test_recognize among them) on ppc64le: the OBS failure does not reproduce",
-  "python-networkx": "passes its tests on ppc64le: the OBS failure (2 tests) does not reproduce"
+  "python-networkx": "passes its tests on ppc64le: the OBS failure (2 tests) does not reproduce",
+  "python-PySDL2": "a case until 2026-11-26 (N4, system and CPU behavior tests): its two failing tests fail in the pixel conversion of py-power9's SDL3 3.4.20 (under sdl2-compat 2.32.56) and pass with SDL_CPU_FEATURE_MASK=-altivec, so the cause is SDL3's AltiVec code, outside this pure Python package, and the case has no fix in it (docs/CANDIDATES.md); lurk, the first N4 reserve, took its place",
+  "lurk": "the first N4 reserve, in python-PySDL2's place on 2026-11-26, left the same day: lurk tells a system call's entry from its exit by PTRACE_GETEVENTMSG, which the build host's kernel (4.18, AlmaLinux 8) leaves at 0 at syscall stops (Linux 5.3 and later set it), so no lurk, on any architecture, traces a system call there: a cause outside the architecture; meow_hash, the next N4 reserve, took its place"
  },
  "not_built": {
   "ensmallen": {
@@ -929,7 +905,7 @@
    "N3": "several spots or files, code bundled or vendored from a third party, or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases.",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel).",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -1303,6 +1279,23 @@
     "notes": [
      "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; it is built without libpython and libncursesw, whose pkg-config flags (conda's own build flags) carry --gc-sections, which dropped its unit tests' section; the model made no build in expansion_streamlake_3x20_1, so its result stands"
     ]
+   },
+   "meow_hash": {
+    "level": "N4",
+    "group": "x86 SIMD (and PowerPC vector code)",
+    "evidence": "meow_hash_x64_aesni.h, a single header for x64 and x86 only (#error Cannot determine architecture to use!), on AES-NI's aesdec, which the compiler's x86 intrinsics for PowerPC do not emulate; upstream's build.sh passes -mavx -maes",
+    "origin": "upstream code (GitHub, no release tag: commit b080caa of 2021-07-02), the second N4 reserve of the expansion, in the place of python-PySDL2 after lurk (2026-11-26); its baseline confirms the cause",
+    "env": "c-power9",
+    "version": "git.b080caa",
+    "sources": [
+     "https://github.com/cmuratori/meow_hash/archive/b080caa7e51576fe3151c8976110df7966fa6a38.tar.gz"
+    ],
+    "new_case": "make new-case CASE=meow_hash SOURCE=\"https://github.com/cmuratori/meow_hash/archive/b080caa7e51576fe3151c8976110df7966fa6a38.tar.gz\" ENV=c-power9",
+    "notes": [
+     "its hashes are the same on every platform: the acceptance test compares those meow_example gives its test buffer and 37 files (0 bytes to 1 MiB) with upstream's build on x86_64, and needs the utilities upstream builds (meow_test, meow_search, meow_bench); it does not run meow_test, a 4-minute check of self-consistency that a wrong but consistent AES round passes",
+     "baseline, 2026-11-26: g++ rejects -mavx and -maes; past them (a probe without the flags) the header's #error and the x86 intrinsics, which GCC emulates on VSX (NO_WARN_X86_INTRINSICS) but for aesdec",
+     "x86_64, 2026-11-26 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test"
+    ]
    }
   },
   "reserves": {
@@ -1319,8 +1312,6 @@
     "SPTAG": "upstream: SSE/AVX distance functions (InstructionUtils.h)"
    },
    "N4": {
-    "lurk": "upstream: src/arch has x86_64, aarch64 and riscv64 only (Rust strace, 1.2k stars)",
-    "meow_hash": "upstream: a single header for x86-64 AES-NI (meow_hash_x64_aesni.h), no fallback; no release tag (a commit)",
     "godot3": "OBS: thirdparty/libvpx's x86 MMX/SSE sources built on ppc64; SCons build of the whole engine (49 min on OBS x86_64)",
     "nodejs26": "OBS: V8's generated assembly has offsets out of range (operand out of range); a build of about an hour",
     "jaxlib": "existing case (Bazel, hours)",
@@ -1351,7 +1342,8 @@
     "uftrace",
     "bazel8",
     "inspektor-gadget",
-    "dealii"
+    "dealii",
+    "meow_hash"
    ],
    "fixed": [
     "brpc",
@@ -1378,7 +1370,7 @@
     "sqlite"
    ],
    "unchecked_failures": [],
-   "note": "all 60 cases build on x86_64 in their environments and pass their acceptance tests (valid lists the 20 built by this script; the other 40 passed on ppc64le with the model, so their environment and test accept a fix). Of the failures on ppc64le, dealii and proot each had a build that compiled and was rejected by its case's defect, so their results need a new run; the other defects lay past where the model got, and change no result. built_with_host_tools lists the cases first built on x86_64 with the host's own tools, now checked in their environments",
+   "note": "all 60 cases build on x86_64 in their environments and pass their acceptance tests (valid lists the 20 built by this script; the other 40 passed on ppc64le with the model, so their environment and test accept a fix). Of the failures on ppc64le, dealii and proot each had a build that compiled and was rejected by its case's defect, so their results need a new run; the other defects lay past where the model got, and change no result. built_with_host_tools lists the cases first built on x86_64 with the host's own tools, now checked in their environments; python-PySDL2 left the cases on 2026-11-26 (no fix in its package) for meow_hash, after lurk (dropped says why)",
    "rerun_on_ppc64le": [
     "dealii",
     "proot"

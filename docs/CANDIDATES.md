@@ -22,7 +22,8 @@ Sources, as of 2026-11-03:
 
 ## The evaluation sample (2026-11-13)
 
-`dataset/sample_x86_64_to_ppc64le.json` holds the 33 cases of the evaluation
+`dataset/sample_x86_64_to_ppc64le.json` holds the 32 cases of the evaluation
+(33 until python-PySDL2 left on 2026-11-26, below)
 (suite `sample` of `bench.yaml`), all from OBS (Factory and its devel
 projects, 293 candidates on 2026-11-12), chosen for the variety of the cause
 among the failures of `%build` or `%check` whose last build takes at most 20
@@ -34,7 +35,7 @@ the sample is not random. The 10 cases of the tables below are apart from it.
 
 | Group | Cases |
 |---|---|
-| system and CPU behavior tests | 6 |
+| system and CPU behavior tests | 5 |
 | x86 compiler flags | 5 |
 | architecture detection and Linux headers | 5 |
 | Go build tags and generated code | 5 |
@@ -144,6 +145,63 @@ model reached it: dealii and proot each had a build that compiled and was
 rejected by its case's defect (the old test, the corrupted loader), so they
 need a new run on ppc64le; for inspektor-gadget, breakpad, uftrace and bazel8
 the model made no build, and their results stand.
+
+## Acceptance tests that a wrong fix passes (2026-11-26)
+
+Porting the cases by hand (release v2026.11.26 of
+llm-pt-ibm/Build-bench-ppc64le-ports, 59 of the 60) found five acceptance
+tests that do not reach the code a fix changes, and one case with no fix in
+its package. A passing model shows that a case's environment and test accept a
+fix, not that its own fix was right. A weak test changes a result only where
+the model passed: it passed four of the five, and two of those passes are
+wrong.
+
+| Case | What the test checks | What a fix must change | The model's pass |
+|---|---|---|---|
+| kluctl | `kluctl version` | the linux-ppc64le data that go-embed-python and go-jinja2 embed (a ppc64le CPython) | wrong (`sample_streamlake_3x20_1`): it embedded the linux-amd64 data, an x86_64 CPython, which ppc64le cannot run to render a template |
+| samply | `samply --version` | stack unwinding on powerpc64, which framehop lacks | wrong (`sample_streamlake_3x20_1`): framehop's x86_64 unwinder and register layout on powerpc64 |
+| hatch | its test suite, run from the tree the model changed | skip the tests of the distributions it has no ppc64le build of (pypy, 3.7, 3.8) | right (`expansion_streamlake_3x20_1`), but it also deleted the six tests of `TestGetInstalled`, which passed on ppc64le; a suite run from that tree cannot see a deleted test |
+| steampipe | `steampipe --version` | `platform.Paths` for linux/ppc64le | right (`sample_streamlake_3x20_1`, attempt 2): the port's paths and home directory fallback |
+| python-mitmproxy-wireguard | the module imports | ring 0.17 for boringtun (ring 0.16 has no ppc64le) | none: the model failed |
+
+A stronger test would check, for kluctl, a rendered template (offline, with no
+cluster); for hatch, that the suite collects every test the original sources
+have, so that a skip passes and a deletion fails; for
+python-mitmproxy-wireguard, a packet through a WireGuard tunnel on localhost
+(boringtun seals it with ring's ChaCha20-Poly1305). samply and steampipe have
+none here: recording needs perf events, which the build host
+(`perf_event_paranoid` 2) and the containers do not give, and steampipe's
+query and service need Turbot's PostgreSQL (with its FDW), which has no
+ppc64le build. ptcpdump and inspektor-gadget, too, only run their programs,
+since capturing and loading BPF programs need root; the model passed neither.
+
+python-PySDL2 has no fix in its package. It is pure Python (ctypes), and its
+two tests that fail on ppc64le, `test_SDL_ConvertPixels` and
+`TestExtRenderer::test_copy`, fail in the pixel conversion of `py-power9`'s
+SDL (conda-forge's SDL2 2.32.56 runs on SDL3 3.4.20): with
+`SDL_CPU_FEATURE_MASK=-altivec`, which turns off SDL3's AltiVec code, both
+pass (checked on the build host). Its acceptance test runs the tests from the
+tree the model changes, so only skipping them, or setting that hint from the
+package, passes. The model failed it, so no result changes, but with an SDL3
+that converts right its baseline passes, so the case left the sample.
+
+Its place in `expansion`, `n4` and `levels` went to meow_hash, the second N4
+reserve, so N4 still holds 15. The first, lurk (a strace in Rust), left the
+same day: it tells a system call's entry from its exit by
+`PTRACE_GETEVENTMSG`, which the build host's kernel (4.18, AlmaLinux 8) leaves
+at 0 at syscall stops (Linux 5.3 and later set it), so no lurk traces a system
+call there, whatever its port: a cause outside the architecture, which a
+validation on an x86_64 host with a newer kernel does not show.
+
+meow_hash (commit b080caa, `c-power9`) is a single header for x64 and x86 on
+AES-NI's `aesdec`. Its baseline fails on `-mavx -maes`; past them come the
+header's `#error` for any other architecture and the x86 intrinsics, which GCC
+emulates on VSX but for `aesdec`. Its hashes are the same on every platform,
+so its acceptance test compares those `meow_example` gives its test buffer and
+37 files (0 bytes to 1 MiB) with upstream's x86_64 build; it passes the checks
+of `make gen-acceptance` (written by hand, not by the model) and fails against
+the unbuilt case. On x86_64 (`dataset/validate_on_x86.sh`) it builds and passes
+its test.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
