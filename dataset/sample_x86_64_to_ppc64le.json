@@ -471,9 +471,10 @@
    "notes": [
     "git submodule libs/hbb_common is a second source; build.sh puts it in place",
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)",
-    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test",
+    "level N4 to N3 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): only its dependencies change (no jsonwebtoken, sqlx with native-tls, sct 0.7.1), so that no crate needs ring 0.16: 14 lines and no code"
    ],
-   "level": "N4"
+   "level": "N3"
   },
   "python-mitmproxy-wireguard": {
    "group": "Rust crates without ppc64le",
@@ -497,9 +498,10 @@
    "new_case": "make new-case CASE=python-mitmproxy-wireguard SOURCE=\"https://files.pythonhosted.org/packages/source/m/mitmproxy_wireguard/mitmproxy_wireguard-0.1.23.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/python-mitmproxy-wireguard/vendor.tar.zst?rev=f78c1d9738f51e37d1cb87952d7e7a39&expand=1\" ENV=rust-power9",
    "notes": [
     "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)",
-    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
+    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test",
+    "level N4 to N3 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): boringtun takes ring 0.17, a dependency's version: 18 lines and no code"
    ],
-   "level": "N4"
+   "level": "N3"
   },
   "steampipe": {
    "group": "Go build tags and generated code",
@@ -601,9 +603,10 @@
    ],
    "new_case": "make new-case CASE=kluctl SOURCE=\"https://github.com/kluctl/kluctl/archive/b8269b5ece61e7d3e036f80ce7dea5b59c949141.tar.gz vendor=https://api.opensuse.org/public/source/devel:kubic/kluctl/vendor.tar.gz?rev=60c77feb7d6daeaeeb59087491828125&expand=1\" ENV=go-power9",
    "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
+    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)",
+    "level N3 to N4 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): the fix generates the linux-ppc64le data that go-embed-python and go-jinja2 embed (a ppc64le CPython, packed by a 132-line program): generated code; N3 came from the model's fix in sample_streamlake_3x20_1, which embedded the amd64 data"
    ],
-   "level": "N3"
+   "level": "N4"
   },
   "kpt-cli": {
    "group": "Go build tags and generated code",
@@ -902,10 +905,10 @@
   "criteria": {
    "N1": "one spot that the error names: an x86 flag, a list of architectures, a macro; up to ~5 lines",
    "N2": "a localized change that needs one fact of ppc64le (unsigned char, no SIGFPE, 64 KiB pages, VSX in a bundled library) or a workaround; 1-2 files, up to ~15 lines",
-   "N3": "several spots or files, code bundled or vendored from a third party, or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
-   "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package"
+   "N3": "several spots or files, code bundled or vendored from a third party (or the version of a dependency that lacks ppc64le), or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
+   "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package that the fix must work around (changing a dependency's version is N3)"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel).",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases.",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -1060,7 +1063,7 @@
     ]
    },
    "wasm-micro-runtime": {
-    "level": "N3",
+    "level": "N4",
     "group": "architecture detection and Linux headers",
     "evidence": "product-mini/platforms/linux/CMakeLists.txt takes any other 64-bit host for X86_64, so invokeNative_em64.s (x86-64 assembly) is built on ppc64le; config_common.cmake has no PPC64 target",
     "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
@@ -1073,11 +1076,12 @@
     "notes": [
      "bytecodealliance/wasm-micro-runtime (WAMR), 6.2k stars",
      "invokeNative_general.c (a C version of the native call) exists: level to confirm, N2 if selecting it is enough, N3 if a PPC64 target is needed",
-     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test",
+     "level N3 to N4 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): an invokeNative in assembly for the ELFv2 ABI and the argument layout it reads; WAMR's generic C invoker passes 32-bit argument words, the layout of its 32-bit targets only, so it is no fix for a 64-bit one"
     ]
    },
    "typst": {
-    "level": "N3",
+    "level": "N4",
     "group": "system and CPU behavior tests",
     "evidence": "4 of 3684 tests fail: CMYK color conversions differ in the last digit (\"#e2ddda\" != \"#e2dcda\"; color-spaces, color-cmyk-ops, gradient-linear-cmyk)",
     "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
@@ -1091,11 +1095,12 @@
      "vendored dependencies (vendor/) from OBS, as the sample's Rust cases",
      "a test failure: check that the baseline reproduces it (in the sample, 6 of 21 failing tests did)",
      "level to confirm: N3 if the float expression that rounds differently is in typst's color code, N4 if in a dependency or libm",
-     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test"
+     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test",
+     "level N3 to N4 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): moxcms's fixed-point CMYK transform, which exists only in SSE, AVX and NEON, rewritten in portable Rust (about 700 lines), the kind of fix gxhash's is"
     ]
    },
    "bazel8": {
-    "level": "N3",
+    "level": "N2",
     "group": "toolchain and build system",
     "evidence": "rules_java's jni.h: jni_md.h not found for ppc64le",
     "origin": "OBS ppc64le log (openSUSE:Factory:PowerPC, 2026-11)",
@@ -1108,7 +1113,8 @@
     "notes": [
      "the dist archive bootstraps without a Bazel (./compile.sh); make new-case writes a new environment bazel-power9 (a JDK 21) from its Bazel template",
      "bootstrap build: expect 20-40 min",
-     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; the acceptance test no longer builds a Java target, which needs rules_java's java_tools (not in derived/repository_cache, and the test has no network): the singlejar Bazel built merges a jar the JDK made; the model made no build in expansion_streamlake_3x20_1, so its result stands"
+     "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; the acceptance test no longer builds a Java target, which needs rules_java's java_tools (not in derived/repository_cache, and the test has no network): the singlejar Bazel built merges a jar the JDK made; the model made no build in expansion_streamlake_3x20_1, so its result stands",
+     "level N3 to N2 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): two one-line changes (the CPU constraint @platforms//cpu:ppc64le instead of :ppc): one fact of the platforms rules, hard to find but small"
     ]
    },
    "bwa-mem2": {

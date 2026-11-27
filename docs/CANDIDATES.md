@@ -23,8 +23,8 @@ Sources, as of 2026-11-03:
 ## The evaluation sample (2026-11-13)
 
 `dataset/sample_x86_64_to_ppc64le.json` holds the 32 cases of the evaluation
-(33 until python-PySDL2 left on 2026-11-26, below)
-(suite `sample` of `bench.yaml`), all from OBS (Factory and its devel
+(33 until python-PySDL2 left on 2026-11-26, below; `bench.yaml` runs them,
+with the expansion's, by level: suites `n1` to `n4`), all from OBS (Factory and its devel
 projects, 293 candidates on 2026-11-12), chosen for the variety of the cause
 among the failures of `%build` or `%check` whose last build takes at most 20
 min (deal.II, 40). Each one's baseline (`log_failed.txt`) reproduces on
@@ -57,10 +57,12 @@ on x86_64 before counting it.
 Each case of the sample has a `level` in the json, by the size and nature of
 its least valid fix (`levels` in the json gives the criteria): N1, one spot the
 error names (a flag, a list of architectures); N2, a localized change that needs
-one fact of ppc64le or a workaround; N3, several files, vendored code, or
-ppc64le added to a build system; N4, a port of architecture-specific code
-(assembly, VSX, system call tables), generated code, or a cause outside the
-package. The sample's 33 were classified after the run
+one fact of ppc64le or a workaround; N3, several files, vendored code (or the
+version of a dependency that lacks ppc64le), or ppc64le added to a build
+system; N4, a port of architecture-specific code (assembly, VSX, system call
+tables), generated code, or a cause outside the package that the fix must work
+around. The levels were checked against the reference ports on 2026-11-26
+(below). The sample's 33 were classified after the run
 `sample_streamlake_3x20_1` (N1 7, N2 10, N3 10, N4 6), so not blindly.
 
 `expansion` in the json lists 27 candidates for 15 cases per level, each
@@ -82,8 +84,8 @@ In the run `expansion_streamlake_3x20_1` (DeepSeek V4.1 Flash, 3 attempts of
 N3 2/5, N4 3/9. The fix that passed moved two of them: hatch to N2 (it skips
 the tests of the distributions that hatch has no ppc64le source for, a fact of
 ppc64le) and dolphin to N3 (after `ENABLE_GENERIC`, the bundled cpp-ipc knows
-no ppc64le). The levels hold 13, 16, 16 and 15 cases (suites `n1` to `n4` of
-`bench.yaml`).
+no ppc64le). The levels held 13, 16, 16 and 15 cases (suites `n1` to `n4` of
+`bench.yaml`) until their check against the reference ports (below).
 
 brpc, pwru and giada failed that run partly for defects of their cases, found
 by building them on x86_64 (below). Fixed, they ran again in
@@ -202,6 +204,38 @@ so its acceptance test compares those `meow_example` gives its test buffer and
 of `make gen-acceptance` (written by hand, not by the model) and fails against
 the unbuilt case. On x86_64 (`dataset/validate_on_x86.sh`) it builds and passes
 its test.
+
+## Levels against the reference ports (2026-11-26)
+
+The ports of llm-pt-ibm/Build-bench-ppc64le-ports are a fix of every case, each
+passing its acceptance test, so the levels were checked against them. A port
+may do more than the least valid fix, so a case moved only where the nature of
+its fix, and not only its size, disagrees with its level. The lines a port
+changes grow with the level, generated or third-party files left out:
+
+| Level | Median lines | Range |
+|---|---|---|
+| N1 | 4 | 1-16 |
+| N2 | 10 | 2-37 |
+| N3 | 30 | 4-700 |
+| N4 | 77 | 11-908, and generated tables |
+
+Those past their level's range in N1 and N2 are comments or one change made in
+several places (libbullet's `__vector`, asl's removed block). Six cases moved:
+
+| Case | From | To | Its fix |
+|---|---|---|---|
+| kluctl | N3 | N4 | generates the linux-ppc64le data its Python embeds (a ppc64le CPython); N3 came from the model's wrong fix |
+| typst | N3 | N4 | moxcms's fixed-point CMYK transform, SSE, AVX and NEON only, in portable Rust, as gxhash's AES rounds |
+| wasm-micro-runtime | N3 | N4 | invokeNative in assembly for the ELFv2 ABI and its argument layout; WAMR's generic C invoker passes 32-bit words, its 32-bit targets' layout only |
+| rustdesk-server | N4 | N3 | its dependencies only (no crate that needs ring 0.16), 14 lines |
+| python-mitmproxy-wireguard | N4 | N3 | boringtun on ring 0.17, a dependency's version, 18 lines |
+| bazel8 | N3 | N2 | two one-line changes, `@platforms//cpu:ppc64le` for `:ppc` |
+
+The two that moved down were N4 for a cause outside the package; the criteria
+now count a dependency's version to change as N3, and keep in N4 the causes
+outside the package that a fix must work around. The levels hold 13, 17, 14
+and 16 cases.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 

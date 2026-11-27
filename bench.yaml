@@ -1,6 +1,6 @@
 source_arch: x86_64
 target_arch: ppc64le
-suite: easy
+suite: n1
 label: run30
 repeats: 1
 
@@ -43,41 +43,22 @@ acceptance:
   timeout_seconds: 3600
 
 suites:
-  easy: [cpufetch, fermi-lite, libzita-resampler, lite-xl-plugin-manager, minigraph, ssw]
-  medium: [asl, ksw2, minimap2, miniprot]
-  hard: [jaxlib, tensorflow]
-  # the evaluation sample of 2026-11-13 (dataset/sample_x86_64_to_ppc64le.json)
-  sample: [trigger-rally, rtlsdr-airband, bngblaster, librealsense, xtensor-python,
-           libbullet, schismtracker, dav2d, clanlib, samply, syncterm, ImHex,
-           noise-suppression-for-voice, connman, wl-screenrec, qcoan,
-           json-schema-validator, awww, rustdesk-server, python-mitmproxy-wireguard,
-           steampipe, inspektor-gadget, ptcpdump, kluctl, kpt-cli, backward-cpp,
-           libvarlink, lpcnet, iprange, bash-completion-doc, kismet, dealii]
-  # one case of each group of the sample, the quickest with the plainest evidence
-  groups: [rtlsdr-airband, dav2d, clanlib, syncterm, json-schema-validator, awww, steampipe,
-           backward-cpp]
-  # the 27 cases that complete 15 per difficulty level (dataset/sample_x86_64_to_ppc64le.json,
-  # expansion), N1 to N4
-  expansion: [cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager,
-              hatch, dolphin, ksw2, minimap2, asl, sqlite, giada, miniprot, wasm-micro-runtime,
-              typst, bazel8, bwa-mem2, gxhash, brpc, criterion, proot, breakpad, libco,
-              minidump-writer, pwru, uftrace, meow_hash]
-  # the 60 cases by difficulty level (each case's level in the json): n1 to n4, and all of them
+
   n1: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, wl-screenrec, backward-cpp,
        cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager]
   n2: [trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli, lpcnet,
-       iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada]
+       iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada, bazel8]
   n3: [librealsense, schismtracker, samply, noise-suppression-for-voice, connman, qcoan, awww,
-       steampipe, kluctl, libvarlink, dolphin, miniprot, wasm-micro-runtime, typst, bazel8,
+       steampipe, libvarlink, rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot,
        bwa-mem2]
-  n4: [rustdesk-server, python-mitmproxy-wireguard, inspektor-gadget, ptcpdump, dealii, gxhash,
-       brpc, criterion, proot, breakpad, libco, minidump-writer, pwru, uftrace, meow_hash]
+  n4: [inspektor-gadget, ptcpdump, dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco,
+       minidump-writer, pwru, uftrace, meow_hash, wasm-micro-runtime, typst]
+
   levels: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, wl-screenrec, backward-cpp,
            cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager,
-           trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli,
-           lpcnet, iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite,
-           giada, librealsense, schismtracker, samply, noise-suppression-for-voice, connman,
-           qcoan, awww, steampipe, kluctl, libvarlink, dolphin, miniprot, wasm-micro-runtime,
-           typst, bazel8, bwa-mem2, rustdesk-server, python-mitmproxy-wireguard,
-           inspektor-gadget, ptcpdump, dealii, gxhash, brpc, criterion, proot, breakpad, libco,
-           minidump-writer, pwru, uftrace, meow_hash]
+           trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli, lpcnet,
+           iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada, bazel8,
+           librealsense, schismtracker, samply, noise-suppression-for-voice, connman, qcoan, awww,
+           steampipe, libvarlink, rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot,
+           bwa-mem2, inspektor-gadget, ptcpdump, dealii, kluctl, gxhash, brpc, criterion, proot,
+           breakpad, libco, minidump-writer, pwru, uftrace, meow_hash, wasm-micro-runtime, typst]

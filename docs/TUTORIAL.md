@@ -124,7 +124,7 @@ fields that change most from one run to the next:
 # bench.yaml (excerpt)
 source_arch: x86_64                   # the cases build on this architecture
 target_arch: ppc64le                  # and fail on this one: the model repairs them for it
-suite: easy                           # the cases to run: one of the suites below
+suite: n1                             # the cases to run: one of the suites below
 label: run31                          # name of the run; archived as run31_1
 repeats: 1                            # how many times to repeat the run
 model: deepseek/deepseek-v4.1-flash   # model on OpenRouter
@@ -132,14 +132,16 @@ provider: streamlake/fp8              # pinned provider (empty = OpenRouter's ro
 temperature:                          # empty = the provider's default
 llm:
   max_build_attempts: 12              # build attempts per package
-suites:                               # sets of cases, by difficulty
-  easy: [cpufetch, fermi-lite, libzita-resampler, lite-xl-plugin-manager, minigraph, ssw]
-  medium: [asl, ksw2, minimap2, miniprot]
-  hard: [jaxlib, tensorflow]
+suites:                               # sets of cases, by difficulty level
+  n1: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, ...]
+  n2: [trigger-rally, bngblaster, xtensor-python, dav2d, ...]
+  n3: [librealsense, schismtracker, samply, ...]
+  n4: [inspektor-gadget, ptcpdump, dealii, kluctl, ...]
+  levels: [...]                       # all 60, n1 to n4
 ```
 
-A suite is a list of cases with a name, and a run runs one: `suite: easy`
-(or `SUITE=easy` on the command line) runs the cases of `suites.easy`. Edit
+A suite is a list of cases with a name, and a run runs one: `suite: n1`
+(or `SUITE=n1` on the command line) runs the cases of `suites.n1`. Edit
 the lists, or add a suite, in `bench.yaml`; a single case is a suite of its
 own, e.g. `ksw2: [ksw2]`. The run's copy of the config records the suite.
 
@@ -149,8 +151,8 @@ editing the file:
 ```bash
 make run                                      # uses bench.yaml as it is
 make run LABEL=run31 ATTEMPTS=6               # another name and number of attempts
-make run SUITE=easy MODEL=anthropic/claude-haiku-5.5
-make run SUITE=medium LABEL=medium1          # the cases of the medium suite
+make run SUITE=n1 MODEL=anthropic/claude-haiku-5.5
+make run SUITE=n2 LABEL=n2run                # the cases of the n2 suite
 make run-fg                                   # in the foreground (Ctrl-C stops it)
 ```
 

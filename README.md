@@ -46,7 +46,7 @@ The build host needs:
 - the key of an OpenAI-compatible API (e.g. OpenRouter), or a model server of your own (see Local models);
 - for RPM cases only, an OBS account or a local osc worker.
 
-A first run, of the easy suite on the Power9:
+A first run, of the n1 suite (the 13 cases of the first difficulty level) on the Power9:
 
 ```bash
 git clone -b improvements https://github.com/llm-pt-ibm/Build-bench.git build-bench
@@ -56,12 +56,13 @@ cat > .env <<'EOF'
 API_KEY=<your OpenRouter key>
 API_BASE_URL=https://openrouter.ai/api/v1
 EOF
-make setup-env ENV=tools-power9   # the build environments of the easy suite, once per machine
-make setup-env ENV=lpm-power9
-for c in cpufetch fermi-lite libzita-resampler lite-xl-plugin-manager minigraph ssw; do
+for e in c-power9 gui-power9 rust-power9 tools-power9 lpm-power9; do
+  make setup-env ENV=$e           # the build environments of the n1 suite, once per machine
+done
+for c in $(python -c "import yaml; print(*yaml.safe_load(open('bench.yaml'))['suites']['n1'])"); do
   make fetch CASE=$c && make check-case CASE=$c   # the sources (not in git); ends with "ready to run"
 done
-make run SUITE=easy LABEL=first   # in the background, with the model of bench.yaml
+make run SUITE=n1 LABEL=first     # in the background, with the model of bench.yaml
 make watch                        # the live dashboard (Ctrl-C stops watching, not the run)
 make summary                      # the results and their cost, once the run ends
 ```
@@ -230,7 +231,7 @@ commands run on the build host.
 | `bench.yaml` | make variable | |
 |---|---|---|
 | `label`, `repeats` | `LABEL`, `REPEATS` | runs are archived as `<label>_1` … `<label>_<repeats>` |
-| `suite`, `suites` | `SUITE` | the cases to run: `suite` names one of the lists of `suites` (`easy`, `medium`, `hard`), which you can edit or add to |
+| `suite`, `suites` | `SUITE` | the cases to run: `suite` names one of the lists of `suites` (`n1` to `n4`, the cases by difficulty level, and `levels`, all 60), which you can edit or add to |
 | `model`, `provider` | `MODEL`, `PROVIDER` | model and pinned OpenRouter provider |
 | `llm.max_build_attempts` | `ATTEMPTS` | build attempts per package |
 | `temperature` | `TEMPERATURE` | sampling temperature |
@@ -241,7 +242,7 @@ commands run on the build host.
 make                      # list the commands
 make run                  # start the config's run in the background
 make run LABEL=run31 ATTEMPTS=6 MODEL=deepseek/deepseek-v4.1-flash
-make run SUITE=easy LABEL=easy1   # the cases of suites.easy
+make run SUITE=n2 LABEL=n2run    # the cases of suites.n2
 make status               # the dashboard, once
 make watch                # the live dashboard (Ctrl-C stops watching only)
 make stop                 # stop the run, its builds and experiments; archive it as <run>_stopped (or _stopped2…)
