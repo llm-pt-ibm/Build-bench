@@ -188,9 +188,20 @@ class Tools:
 
     def _path(self, path: str):
         real = os.path.realpath(path if os.path.isabs(path) else os.path.join(self.case.dir, path))
+        if self._own_test(real):
+            return None
         if any(real == r or real.startswith(r + os.sep) for r in self.roots):
             return real
         return None
+
+    def _own_test(self, real: str) -> bool:
+        """A file of the case's existing test (<case>.sh, its prepare script and
+        lock, <case>_* helpers): the model writes the test from the case, not
+        from a test it would replace or be compared with."""
+        tests_dir = os.path.realpath(os.path.dirname(self.case.test))
+        name = os.path.basename(real)
+        return (os.path.dirname(real) == tests_dir
+                and (name.startswith(self.case.name + ".") or name.startswith(self.case.name + "_")))
 
     def list_files(self, path: str = ".", max_depth: int = 2) -> str:
         real = self._path(path)
@@ -201,7 +212,8 @@ class Tools:
         for top, dirs, files in os.walk(real):
             depth = top.count(os.sep) - base
             dirs[:] = sorted(d for d in dirs if d != ".git") if depth < max_depth else []
-            out += [os.path.join(top, d) + "/" for d in dirs] + [os.path.join(top, f) for f in sorted(files)]
+            out += [os.path.join(top, d) + "/" for d in dirs] + [os.path.join(top, f) for f in sorted(files)
+                                                                  if not self._own_test(os.path.join(top, f))]
             if len(out) > 600:
                 out.append("... (more: list a subdirectory)")
                 break
@@ -212,13 +224,14 @@ class Tools:
         if not real:
             return f"Error: '{path}' is outside the package and the acceptance tests."
         cmd = ["grep", "-rnE", "-I", "--exclude-dir=.git", pattern, real]
+        lines_ok = lambda line: not self._own_test(line.split(":", 1)[0])
         if file_glob:
             cmd[3:3] = [f"--include={file_glob}"]
         try:
             out = subprocess.run(cmd, capture_output=True, text=True, timeout=60, errors="replace").stdout
         except subprocess.TimeoutExpired:
             return "Error: the search took more than 60 s; search a subdirectory."
-        lines = out.splitlines()
+        lines = [line for line in out.splitlines() if lines_ok(line)]
         return "\n".join(lines[:80] + ([f"... ({len(lines) - 80} more)"] if len(lines) > 80 else [])) or "no match"
 
     def read_file(self, path: str, start_line: int = 1, max_lines: int = 0) -> str:
