@@ -41,8 +41,17 @@ obs:
 
 acceptance:
   timeout_seconds: 3600
-  # the model make gen-acceptance writes a case's acceptance test with (MODEL= overrides it)
-  generator_model: anthropic/claude-opus-5.5
+  # make gen-acceptance: the model that writes a case's acceptance test, as llm: has the
+  # benchmark's (MODEL=, PROVIDER=, TEMPERATURE=, ROUNDS=, UNBUILT_TIMEOUT=, FORCE=1 and OUT=
+  # override these)
+  generation:
+    model: anthropic/claude-opus-5.5
+    provider:                       # an OpenRouter provider to pin (no fallback); empty: OpenRouter chooses
+    temperature:                    # empty: the provider's default
+    rounds: 40                      # the most model calls; it ends when a test passes check_test
+    unbuilt_timeout_seconds: 600    # the run against the unbuilt package, where the test must fail
+    replace: false                  # true: replace the case's existing test
+    output_dir:                     # a directory for the tests (relative to the repository); empty: acceptance/
 
 suites:
 

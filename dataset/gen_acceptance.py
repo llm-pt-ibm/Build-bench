@@ -15,8 +15,14 @@ the runs.
 
 The test is written only when the model finishes with a test that passes
 those checks; the draft and the conversation are kept either way.
-Usage: python dataset/gen_acceptance.py CASE [--model M] [--rounds N] [--force | --output FILE]
-       (or: make gen-acceptance CASE=<name> [MODEL=...] [FORCE=1 | OUT=<file>])"""
+The model, its provider and temperature, the most rounds, the time of the run
+against the unbuilt package, and where the test goes come from
+acceptance.generation in bench.yaml; the options override them.
+
+Usage: python dataset/gen_acceptance.py CASE [--model M] [--rounds N] [--provider P] [--temperature T]
+                                         [--unbuilt-timeout S] [--force | --output FILE]
+       (or: make gen-acceptance CASE=<name> [MODEL=...] [ROUNDS=...] [PROVIDER=...] [TEMPERATURE=...]
+                                [UNBUILT_TIMEOUT=...] [FORCE=1 | OUT=<file>])"""
 import argparse
 import json
 import os
@@ -32,10 +38,11 @@ sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
 DEFAULT_MODEL = "anthropic/claude-opus-5.5"
+DEFAULT_ROUNDS = 40
 PROMPT = os.path.join(ROOT, "prompts", "acceptance_generation.txt")
 DATASET = os.path.join(ROOT, "dataset")
 MAX_RESULT = 30000           # characters of a tool result the model gets
-UNBUILT_TIMEOUT = 600        # seconds for the run against the unbuilt package
+DEFAULT_UNBUILT_TIMEOUT = 600   # seconds for the run against the unbuilt package
 
 # commands that need the network, or install or change the system: the test
 # runs without network, as a user, on what the build left
@@ -185,6 +192,7 @@ class Tools:
         self.prepare_draft = os.path.join(base, f"{case.name}.prepare.sh")
         self.assets = os.path.join(base, "assets")            # what the draft prepare script fetched
         self.checked = None      # (test, prepare script) as they last passed check_test
+        self.unbuilt_timeout = DEFAULT_UNBUILT_TIMEOUT   # seconds for the run against the unbuilt package
 
     def _path(self, path: str):
         real = os.path.realpath(path if os.path.isabs(path) else os.path.join(self.case.dir, path))
@@ -292,7 +300,7 @@ class Tools:
                            f"{', '.join(hosts) or 'no host'}. End of its output:\n{message}")
             else:
                 errors.append(message)
-        passed, output = run_unbuilt(self.case, self.draft, self.cfg, assets)
+        passed, output = run_unbuilt(self.case, self.draft, self.cfg, assets, self.unbuilt_timeout)
         if passed is None:
             errors.append(f"the run against the unbuilt package could not start: {output}")
         elif passed:
@@ -312,7 +320,7 @@ class Tools:
         return "OK"
 
 
-def run_unbuilt(case: Case, draft: str, cfg: dict, assets=None) -> tuple:
+def run_unbuilt(case: Case, draft: str, cfg: dict, assets=None, timeout: int = DEFAULT_UNBUILT_TIMEOUT) -> tuple:
     """Run the draft in the case's build container against the unbuilt,
     read-only package directory, with the assets the draft prepare script
     fetched: (passed, output), passed None when it could not run."""
@@ -331,7 +339,7 @@ def run_unbuilt(case: Case, draft: str, cfg: dict, assets=None) -> tuple:
                "BENCH_JOBS": str(cfg["script"]["jobs"]), "BENCH_ENV_DIR": env_dir(case.env) if case.env else "",
                **({"BENCH_TEST_ASSETS": assets} if assets else {})}
         return run_acceptance(draft, build_env.env_script(case.env) if case.env else "", case.dir, env,
-                              min(UNBUILT_TIMEOUT, cfg["acceptance_timeout"]), in_container)
+                              min(timeout, cfg["acceptance_timeout"]), in_container)
     finally:
         shutil.rmtree(cache, ignore_errors=True)
 
@@ -385,10 +393,21 @@ def cut(text: str) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("case")
-    parser.add_argument("--model", help="the model that writes the test (default: acceptance.generator_model of bench.yaml, or %s)" % DEFAULT_MODEL)
-    parser.add_argument("--rounds", type=int, default=40)
-    parser.add_argument("--force", action="store_true", help="replace an existing acceptance test")
-    parser.add_argument("--output", help="write the test there instead (e.g. to compare it with an existing one)")
+    parser.add_argument("--model", help="the model that writes the test (default: acceptance.generation.model "
+                                        "of bench.yaml, or %s)" % DEFAULT_MODEL)
+    parser.add_argument("--rounds", type=int, help="the most model calls (default: acceptance.generation.rounds, "
+                                                    "or %d)" % DEFAULT_ROUNDS)
+    parser.add_argument("--provider", help="the OpenRouter provider to pin, none for OpenRouter's choice "
+                                           "(default: acceptance.generation.provider)")
+    parser.add_argument("--temperature", type=float, help="(default: acceptance.generation.temperature, "
+                                                          "or the provider's)")
+    parser.add_argument("--unbuilt-timeout", type=int, help="seconds for the run against the unbuilt package "
+                                                             "(default: acceptance.generation.unbuilt_timeout_seconds, "
+                                                             "or %d)" % DEFAULT_UNBUILT_TIMEOUT)
+    parser.add_argument("--force", action="store_true", default=None,
+                        help="replace an existing acceptance test (default: acceptance.generation.replace)")
+    parser.add_argument("--output", help="write the test there instead, e.g. to compare it with an existing one "
+                                         "(default: in acceptance.generation.output_dir, or the case's test)")
     args = parser.parse_args()
 
     from dotenv import load_dotenv
@@ -398,16 +417,35 @@ def main():
     from tools.auto_repair.paths import bench_home
     load_dotenv(".env")
     case = Case(args.case)
-    output = os.path.abspath(args.output) if args.output else case.test
-    if os.path.exists(output) and not args.force:
-        sys.exit(f"error: {os.path.relpath(output, ROOT)} exists; --force (FORCE=1) replaces it, "
-                 "--output (OUT=) writes elsewhere")
     cfg = load_obs_config()
-    args.model = args.model or cfg.get("acceptance_generator_model") or DEFAULT_MODEL
+    gen = cfg.get("acceptance_generation") or {}
+    if args.output:
+        output = os.path.abspath(args.output)
+    elif gen.get("output_dir"):
+        out_dir = os.path.join(ROOT, os.path.expanduser(str(gen["output_dir"])))
+        os.makedirs(out_dir, exist_ok=True)
+        output = os.path.join(out_dir, os.path.basename(case.test))
+    else:
+        output = case.test
+    replace = args.force if args.force is not None else bool(gen.get("replace"))
+    if os.path.exists(output) and not replace:
+        sys.exit(f"error: {os.path.relpath(output, ROOT)} exists; --force (FORCE=1, or "
+                 "acceptance.generation.replace) replaces it, --output (OUT=, or acceptance.generation.output_dir) "
+                 "writes elsewhere")
+    args.model = args.model or gen.get("model") or DEFAULT_MODEL
+    if args.rounds is None:
+        args.rounds = int(gen["rounds"]) if gen.get("rounds") not in (None, "") else DEFAULT_ROUNDS
+    provider = args.provider if args.provider is not None else gen.get("provider")
+    args.provider = None if str(provider or "").lower() in ("", "none") else str(provider)
+    temperature = args.temperature if args.temperature is not None else gen.get("temperature")
+    args.temperature = None if temperature in (None, "") else float(temperature)
+    if args.unbuilt_timeout is None:
+        args.unbuilt_timeout = int(gen.get("unbuilt_timeout_seconds") or DEFAULT_UNBUILT_TIMEOUT)
     work = os.path.join(bench_home(), "acceptance-drafts", case.name)
     os.makedirs(work, exist_ok=True)
     draft = os.path.join(work, f"{case.name}.sh")
     tools = Tools(case, draft, cfg)
+    tools.unbuilt_timeout = args.unbuilt_timeout
 
     with open(PROMPT) as f:
         system = f.read().format(
@@ -426,15 +464,23 @@ def main():
     client = OpenAI(api_key=os.getenv("API_KEY"), base_url=os.getenv("API_BASE_URL") or "https://openrouter.ai/api/v1",
                     timeout=600, max_retries=2)
     cache = args.model.startswith("anthropic/")
+    extra_body = {"usage": {"include": True}}
+    if args.provider:   # pinned, as llm.provider pins the benchmark's model: no fallback to another
+        extra_body["provider"] = {"order": [args.provider], "allow_fallbacks": False}
+    sampling = {"temperature": args.temperature} if args.temperature is not None else {}
     usage = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
     summary, started = None, time.time()
-    print(f"generating the acceptance test of {case.name} with {args.model} (draft: {draft})", flush=True)
+    print(f"generating the acceptance test of {case.name} with {args.model}"
+          f"{' on ' + args.provider if args.provider else ''}"
+          f"{f', temperature {args.temperature}' if args.temperature is not None else ''}"
+          f", at most {args.rounds} rounds (draft: {draft})", flush=True)
+    round_ = 0
     for round_ in range(1, args.rounds + 1):
         if round_ == args.rounds - 3:
             messages.append({"role": "user", "content": "Three rounds are left: check the test and finish."})
         resp = client.chat.completions.create(
             model=args.model, messages=with_cache_breakpoints(messages) if cache else messages,
-            tools=tool_specs(), extra_body={"usage": {"include": True}})
+            tools=tool_specs(), extra_body=extra_body, **sampling)
         usage["llm_calls"] += 1
         if resp.usage:
             usage["prompt_tokens"] += resp.usage.prompt_tokens or 0
@@ -465,7 +511,8 @@ def main():
     log_dir = os.path.join(ROOT, "logs", "gen_acceptance")
     os.makedirs(log_dir, exist_ok=True)
     log = os.path.join(log_dir, f"{case.name}-{time.strftime('%Y%m%d-%H%M%S')}.json")
-    result = {"case": case.name, "model": args.model, "rounds": round_, "minutes": round((time.time() - started) / 60, 1),
+    result = {"case": case.name, "model": args.model, "provider": args.provider, "temperature": args.temperature,
+              "max_rounds": args.rounds, "rounds": round_, "minutes": round((time.time() - started) / 60, 1),
               "written": summary is not None, "summary": summary, "usage": usage, "draft": draft, "messages": messages}
     with open(log, "w") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)

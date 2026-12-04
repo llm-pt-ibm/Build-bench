@@ -70,9 +70,11 @@ baseline: ## build case CASE=<name> as it is, without the model, and save the fa
 prepare-test: ## fetch what the acceptance test of CASE=<name> needs, or of each case of the suite (its prepare script; UPDATE=1 writes the lock again)
 	@$(BENCH) prepare-test $(CASE) $(if $(UPDATE),--update) $(if $(NOLOCK),--no-lock)
 
-gen-acceptance: ## write the acceptance test of case CASE=<name> with a strong model (MODEL=..., FORCE=1 replaces it, OUT=<file> writes elsewhere)
-	@test -n "$(CASE)" || { echo "usage: make gen-acceptance CASE=<name> [MODEL=<model>] [FORCE=1 | OUT=<file>]"; exit 2; }
-	@$(PY) dataset/gen_acceptance.py $(CASE) $(if $(MODEL),--model $(MODEL)) $(if $(FORCE),--force) $(if $(OUT),--output $(OUT))
+gen-acceptance: ## write the acceptance test of case CASE=<name> with a strong model (acceptance.generation; MODEL=, PROVIDER=, TEMPERATURE=, ROUNDS=, UNBUILT_TIMEOUT=, FORCE=1 replaces it, OUT=<file> writes elsewhere)
+	@test -n "$(CASE)" || { echo "usage: make gen-acceptance CASE=<name> [MODEL=...] [PROVIDER=...] [TEMPERATURE=...] [ROUNDS=...] [UNBUILT_TIMEOUT=...] [FORCE=1 | OUT=<file>]"; exit 2; }
+	@$(PY) dataset/gen_acceptance.py $(CASE) $(if $(MODEL),--model $(MODEL)) $(if $(PROVIDER),--provider $(PROVIDER)) \
+	    $(if $(TEMPERATURE),--temperature $(TEMPERATURE)) $(if $(ROUNDS),--rounds $(ROUNDS)) \
+	    $(if $(UNBUILT_TIMEOUT),--unbuilt-timeout $(UNBUILT_TIMEOUT)) $(if $(FORCE),--force) $(if $(OUT),--output $(OUT))
 
 transcript: ## what the model did in RUN=<run|current>: overview, or ATTEMPT=n (REASONING=1 FULL=1 TOOL=... GREP=...)
 	@test -n "$(RUN)" || { echo "usage: make transcript RUN=<archived run|current> [PACKAGE=...] [ATTEMPT=n] [REASONING=1] [FULL=1] [TOOL=name] [GREP=regex]"; exit 2; }

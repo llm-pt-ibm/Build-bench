@@ -43,8 +43,9 @@ def load_obs_config() -> dict:
         "check_interval": int(obs.get("check_interval", 30)),
         "direction": bench_config.direction(info),
         "acceptance_timeout": int((info.get("acceptance") or {}).get("timeout_seconds", 3600)),
-        # the model make gen-acceptance writes tests with (MODEL= overrides it)
-        "acceptance_generator_model": (info.get("acceptance") or {}).get("generator_model") or None,
+        # how make gen-acceptance writes tests (acceptance.generation; MODEL=, ROUNDS=, PROVIDER= and
+        # TEMPERATURE= override it)
+        "acceptance_generation": dict((info.get("acceptance") or {}).get("generation") or {}),
         "backend": (os.getenv("BENCH_BUILD_BACKEND") or build.get("backend", "obs")).lower(),
         "local": {
             "worker_root": dirs["worker_root"],

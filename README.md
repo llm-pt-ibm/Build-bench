@@ -441,9 +441,12 @@ float32, float64, float16, bfloat16 and int8 (also XLA-compiled), gradients
 and a Keras training against NumPy.
 
 **Acceptance tests written by a model.** After `make baseline`, `make
-gen-acceptance CASE=<name>` has a strong model (`acceptance.generator_model`
-in `bench.yaml`, `anthropic/claude-opus-5.5`; `MODEL=` another) write the
-test of a build-recipe case. It reads the case (sources, `build.sh`,
+gen-acceptance CASE=<name>` has a strong model write the test of a
+build-recipe case; `acceptance.generation` in `bench.yaml` sets the model
+(`anthropic/claude-opus-5.5`), its provider and temperature, the most rounds
+(40), the time of the run against the unbuilt package (600 s), and where the
+test goes (`replace`, `output_dir`); `MODEL=`, `PROVIDER=`, `TEMPERATURE=`,
+`ROUNDS=`, `UNBUILT_TIMEOUT=`, `FORCE=1` and `OUT=` override them. It reads the case (sources, `build.sh`,
 `log_failed.txt`, what the dataset records of the
 failure, tests of other cases in the same environment) through tools that
 reach only those and write only its draft, in `$BENCH_HOME/acceptance-drafts/`.
