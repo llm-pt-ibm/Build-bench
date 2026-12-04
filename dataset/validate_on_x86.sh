@@ -32,6 +32,8 @@ mkdir -p "$work/logs"
 export BENCH_HOME=$work/home BENCH_STAGE_ROOT=$work/stage
 
 if [ -d "$repo/.git" ]; then
+  # what the last validation copied there (cases, tests, bench.yaml) goes; this run copies its own
+  git -C "$repo" reset -q --hard
   git -C "$repo" pull -q --ff-only
 else
   git clone -q "$(git -C "$here" remote get-url origin)" "$repo"
@@ -58,6 +60,9 @@ for c in "$@"; do
   [ -d "$here/data/x86_64_to_ppc64le/$c" ] || { echo "error: no case $c"; exit 2; }
   rsync -a --delete "$here/data/x86_64_to_ppc64le/$c/" "data/x86_64_to_ppc64le/$c/"
   cp "$here/acceptance/x86_64_to_ppc64le/$c.sh" acceptance/x86_64_to_ppc64le/
+  for f in "$here/acceptance/x86_64_to_ppc64le/${c}_"*; do   # files its test runs (e.g. <case>_tunnel.py)
+    [ -e "$f" ] && cp "$f" acceptance/x86_64_to_ppc64le/
+  done
   for f in prepare.sh assets.lock; do   # what its test fetches once (tools/auto_repair/test_assets.py)
     if [ -f "$here/acceptance/x86_64_to_ppc64le/$c.$f" ]; then
       cp "$here/acceptance/x86_64_to_ppc64le/$c.$f" acceptance/x86_64_to_ppc64le/

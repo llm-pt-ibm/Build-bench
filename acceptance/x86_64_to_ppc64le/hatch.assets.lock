@@ -1,0 +1,3 @@
+# sha256 of the files acceptance/x86_64_to_ppc64le/hatch.prepare.sh fetches, written by
+# make prepare-test; a setup on another host must fetch the same (commit this file)
+6345f438899955251bc7d9669960b6c5d9a0d4cbf61c0612111d67423d56daa9  hatch-v1.18.0.tar.gz

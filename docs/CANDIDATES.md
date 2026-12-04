@@ -166,16 +166,23 @@ wrong.
 | steampipe | `steampipe --version` | `platform.Paths` for linux/ppc64le | right (`sample_streamlake_3x20_1`, attempt 2): the port's paths and home directory fallback |
 | python-mitmproxy-wireguard | the module imports | ring 0.17 for boringtun (ring 0.16 has no ppc64le) | none: the model failed |
 
-A stronger test would check, for kluctl, a rendered template (offline, with no
-cluster); for hatch, that the suite collects every test the original sources
-have, so that a skip passes and a deletion fails; for
-python-mitmproxy-wireguard, a packet through a WireGuard tunnel on localhost
-(boringtun seals it with ring's ChaCha20-Poly1305). samply and steampipe have
-none here: recording needs perf events, which the build host
-(`perf_event_paranoid` 2) and the containers do not give, and steampipe's
-query and service need Turbot's PostgreSQL (with its FDW), which has no
-ppc64le build. ptcpdump and inspektor-gadget, too, only run their programs,
-since capturing and loading BPF programs need root; the model passed neither.
+Three of the tests are stronger since 2026-12-04, each checked on the build
+host to pass with the port and to fail with the model's fix, and on x86_64
+(`dataset/validate_on_x86.sh`) to pass with the case as it is:
+
+| Case | What the test checks now | The port | The model's fix |
+|---|---|---|---|
+| kluctl | it renders a small project offline (`kluctl render --offline-kubernetes`): Jinja2 variables, arguments, filters and a loop, through the Python it embeds | passes | fails: `exec format error`, its embedded Python is x86_64 |
+| hatch | the suite still has every test of the original sources (`hatch.prepare.sh` fetches the tag's archive; pytest ids compared), then runs as before | passes (2601 of 2601) | fails: the six tests of `TestGetInstalled` are gone |
+| python-mitmproxy-wireguard | a WireGuard peer in pure Python (`python-mitmproxy-wireguard_tunnel.py`: X25519, ChaCha20-Poly1305 and the Noise IK handshake, checked against the RFCs' test vectors) sends a UDP datagram and a TCP connection through the package's server on the loopback | passes | none: the model failed |
+
+samply and steampipe have no stronger test here: recording needs perf events,
+which the build host (`perf_event_paranoid` 2) and the containers do not give,
+and steampipe's query and service need Turbot's PostgreSQL (with its FDW),
+which has no ppc64le build. ptcpdump and inspektor-gadget, too, only run their
+programs, since capturing and loading BPF programs need root; the model passed
+neither. The runs before 2026-12-04 counted the model's passes of kluctl and
+hatch, which the new tests fail.
 
 python-PySDL2 has no fix in its package. It is pure Python (ctypes), and its
 two tests that fail on ppc64le, `test_SDL_ConvertPixels` and
