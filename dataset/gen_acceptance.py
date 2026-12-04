@@ -372,7 +372,7 @@ def cut(text: str) -> str:
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("case")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", help="the model that writes the test (default: acceptance.generator_model of bench.yaml, or %s)" % DEFAULT_MODEL)
     parser.add_argument("--rounds", type=int, default=40)
     parser.add_argument("--force", action="store_true", help="replace an existing acceptance test")
     parser.add_argument("--output", help="write the test there instead (e.g. to compare it with an existing one)")
@@ -390,6 +390,7 @@ def main():
         sys.exit(f"error: {os.path.relpath(output, ROOT)} exists; --force (FORCE=1) replaces it, "
                  "--output (OUT=) writes elsewhere")
     cfg = load_obs_config()
+    args.model = args.model or cfg.get("acceptance_generator_model") or DEFAULT_MODEL
     work = os.path.join(bench_home(), "acceptance-drafts", case.name)
     os.makedirs(work, exist_ok=True)
     draft = os.path.join(work, f"{case.name}.sh")

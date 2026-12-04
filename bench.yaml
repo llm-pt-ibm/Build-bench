@@ -41,6 +41,8 @@ obs:
 
 acceptance:
   timeout_seconds: 3600
+  # the model make gen-acceptance writes a case's acceptance test with (MODEL= overrides it)
+  generator_model: anthropic/claude-opus-5.5
 
 suites:
 
