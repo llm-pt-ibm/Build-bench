@@ -25,12 +25,9 @@ def env_dir(name: str) -> str:
 
 
 def build_dirs(build_cfg: dict) -> dict:
-    """worker_root and stage_root from a config's `build` section."""
-    build_cfg = build_cfg or {}
-    local, script = build_cfg.get("local") or {}, build_cfg.get("script") or {}
+    """stage_root (the build directories of recipe cases) from a config's `build` section."""
+    script = (build_cfg or {}).get("script") or {}
     return {
-        "worker_root": expand(os.getenv("OBS_WORKER_ROOT") or local.get("worker_root")
-                              or os.path.join(bench_home(), "obs-worker")),
         "stage_root": expand(os.getenv("BENCH_STAGE_ROOT") or script.get("stage_root")
                              or os.path.join(bench_home(), "stage")),
     }

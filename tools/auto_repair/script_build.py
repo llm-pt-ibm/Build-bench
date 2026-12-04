@@ -16,13 +16,24 @@ from tools.auto_repair import acceptance, build_env, container, test_assets
 from tools.auto_repair.acceptance import acceptance_test, failure_message, run_acceptance
 from tools.auto_repair.case_type import case_environment
 from tools.auto_repair.infra import infra_failure, retry_or_give_up
-from tools.auto_repair.local_build import _stop
 from tools.auto_repair.log_excerpt import error_excerpt
 from tools.auto_repair.paths import env_dir
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RUNNER = os.path.join(ROOT, "scripts", "script_worker", "run.sh")
 NOT_SOURCES = {"log_failed.txt", "log_failed_original.txt", "manifest.json", "extracted"}
+
+
+def stop_build(state_path: str) -> None:
+    """Stop the build started by the previous upload, if it is still running."""
+    try:
+        with open(state_path) as f:
+            pgid = json.load(f)["pgid"]
+        os.killpg(pgid, signal.SIGTERM)
+        time.sleep(5)
+        os.killpg(pgid, signal.SIGKILL)
+    except (OSError, ValueError, KeyError):
+        pass
 
 
 def _dirs(cfg: dict, package_name: str) -> dict:
@@ -97,7 +108,7 @@ def reset_cache(package_name: str, cfg: dict) -> None:
     Bazel server) or the scratch directory of run_command_tool, with
     everything they started."""
     dirs = _dirs(cfg, package_name)
-    _stop(os.path.join(dirs["run"], "state.json"))
+    stop_build(os.path.join(dirs["run"], "state.json"))
     container.remove_matching(cfg, container.name_prefix(cfg, package_name))
     cache, scratch = dirs["cache"], os.path.join(dirs["base"], "scratch")
     kill_users(cache)
@@ -164,7 +175,7 @@ def script_upload(package_name: str, package_dir: str, cfg: dict) -> str:
         return f"Error: the build host cannot run the build: {problem}"
     dirs = _dirs(cfg, package_name)
     state_path = os.path.join(dirs["run"], "state.json")
-    _stop(state_path)
+    stop_build(state_path)
     name = container.name(cfg, package_name, "build")
     container.remove(cfg, name)
     srcmd5 = sync_tree(package_dir, dirs["src"])
@@ -191,7 +202,7 @@ def script_upload(package_name: str, package_dir: str, cfg: dict) -> str:
         json.dump({"pgid": proc.pid, "srcmd5": srcmd5, "time": time.time(), "container": name}, f)
     with open(os.path.join(package_dir, ".last_upload.json"), "w") as f:
         json.dump({"srcmd5": srcmd5, "time": time.time(), "backend": "script"}, f)
-    return (f"Success: sources snapshotted for a build on the {cfg['local']['arch']} build host"
+    return (f"Success: sources snapshotted for a build on the {cfg['arch']} build host"
             f"{f' (environment {env_name})' if env_name else ''} (srcmd5 {srcmd5[:8]}); build started.")
 
 
@@ -216,7 +227,7 @@ def script_check(temp_dir: str, package_name: str, cfg: dict, _retry: int = 0) -
     while not os.path.exists(status_path) and time.time() < deadline:
         time.sleep(min(cfg["check_interval"], 10))
     if not os.path.exists(status_path):
-        _stop(state_path)
+        stop_build(state_path)
         container.remove(cfg, container.name(cfg, package_name, "build"))
         return (f"Build timeout! The build has not been completed within {cfg['max_wait_seconds']} seconds. "
                 "Default build failed.")

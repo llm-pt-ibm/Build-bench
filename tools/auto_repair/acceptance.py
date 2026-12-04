@@ -1,8 +1,9 @@
 """Acceptance tests: acceptance/<source>_to_<target>/<package>.sh runs after
-every successful build, in the case's build environment, and the build counts
-only when it exits with 0; the model can read it, not change it. It gets
-BENCH_PACKAGE, BENCH_SRC_DIR (the build copy, recipe cases), BENCH_BUILD_ROOT
-(the osc build root, RPM cases) and BENCH_CACHE_DIR."""
+every successful build of a recipe case, in a container of the case's build
+environment, and the build counts only when it exits with 0; the model can
+read it, not change it. It gets BENCH_PACKAGE, BENCH_SRC_DIR (the build copy)
+and BENCH_CACHE_DIR. RPM cases on OBS have test packages instead
+(obs_acceptance.py)."""
 import os
 import subprocess
 
@@ -19,19 +20,16 @@ def acceptance_test(cfg: dict, package: str):
     return path if os.path.isfile(path) else None
 
 
-def run_acceptance(test: str, env_script: str, workdir: str, env: dict, timeout: int, in_container=None):
-    """Run the test: in a Docker container for build-recipe cases (in_container:
-    cfg, name, env_name and mounts for tools/auto_repair/container.py), on the
-    host for RPM cases, in osc's build root; returns (passed, output)."""
+def run_acceptance(test: str, env_script: str, workdir: str, env: dict, timeout: int, in_container: dict):
+    """Run the test in a Docker container of the case's build environment
+    (in_container: cfg, name, env_name and mounts for
+    tools/auto_repair/container.py); returns (passed, output)."""
     from tools.auto_repair import container
-    argv = ["bash", RUNNER, workdir, env_script or "", test]
-    if in_container:
-        c = in_container
-        argv = container.command(c["cfg"], c["name"], c["env_name"], c["mounts"], env, workdir, argv)
-        container.remove(c["cfg"], c["name"])
-        run_env = container.runtime_env()
-    else:
-        run_env = dict(os.environ, **env)
+    c = in_container
+    argv = container.command(c["cfg"], c["name"], c["env_name"], c["mounts"], env, workdir,
+                             ["bash", RUNNER, workdir, env_script or "", test])
+    container.remove(c["cfg"], c["name"])
+    run_env = container.runtime_env()
     try:
         proc = subprocess.run(argv, env=run_env, stdin=subprocess.DEVNULL,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
@@ -40,8 +38,7 @@ def run_acceptance(test: str, env_script: str, workdir: str, env: dict, timeout:
     except subprocess.TimeoutExpired as e:
         output = (e.stdout or b"").decode("utf-8", errors="replace") + f"\nacceptance test timed out after {timeout} s"
         passed = False
-        if in_container:
-            container.remove(in_container["cfg"], in_container["name"])
+        container.remove(c["cfg"], c["name"])
     if len(output) > OUTPUT_KEPT:
         output = output[:OUTPUT_KEPT // 4] + "\n...\n" + output[-3 * OUTPUT_KEPT // 4:]
     return passed, output

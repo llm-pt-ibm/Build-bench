@@ -63,9 +63,8 @@ BENCH_HOME = /data/bench   # optional; the default is ~/.local/share/build-bench
 ```
 
 `BENCH_HOME` holds what lives outside the repository: the build environments
-(`envs/`), the build directories of the cases (`stage/`) and the local osc
-worker. The `docker` group gives root power: whoever is in it can run any
-container as root.
+(`envs/`) and the build directories of the cases (`stage/`). The `docker`
+group gives root power: whoever is in it can run any container as root.
 
 ## Build environment
 
@@ -306,7 +305,6 @@ direction, swap `source_arch` and `target_arch`. Values in the repository's
 | Option | In `bench.yaml` | What it does |
 |---|---|---|
 | `source_arch`, `target_arch` | `x86_64`, `ppc64le` | the direction of the migration: the cases, the tests, the result directories and the OBS repository follow from it |
-| `build.backend` | `obs` | backend of the RPM packages: `obs` (the OBS service) or `local` (`osc build` on the machine); cases with a `build.sh` always use the recipe backend |
 | `build.script.stage_root` | not set | where the build directories of recipe cases go (default: `BENCH_HOME/stage`) |
 | `build.container.build_network` | `log` | the build's network: `log` (any host, every connection logged), `host` or `none` |
 | `build.container.cpus`, `memory`, `pids_limit` | not set | limits of the container; `pids_limit` is -1 (no limit) by default |
@@ -338,7 +336,7 @@ most common ones and what to do:
 
 | Message | What to do |
 |---|---|
-| `this host (...) is not the build host of <config>` | run the command on the Power9, not on the machine that only sees the repository; with `backend: local`, create the osc worker first (`scripts/local_worker/setup.sh`) or use `backend: obs` |
+| `this host (...) is not the build host of <config>` | run the command on the Power9, not on the machine that only sees the repository |
 | `run <label> is active (pid ...); stop it with make stop first` | one run at a time: wait, or stop the active one |
 | `an interrupted run left these files ...` | a run died without `make stop`: `make archive NAME=<label>_1_stopped` |
 | `run directories <label>_1 exist already` | the name was used already: change `LABEL` |

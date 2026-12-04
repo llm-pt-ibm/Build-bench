@@ -189,7 +189,7 @@ def valid_arguments(call: dict) -> dict:
 KEEP_RECENT_TOOL_RESULTS = int(LLM_CFG.get("keep_recent_tool_results", 8))
 
 
-def run_metadata(max_build_attempts: int, max_tool_rounds: int) -> Dict:
+def run_metadata(max_build_attempts: int, max_tool_rounds: int, build_backend: str) -> Dict:
     def git(*args):
         try:
             out = subprocess.run(["git", *args], capture_output=True, text=True, timeout=10)
@@ -215,7 +215,8 @@ def run_metadata(max_build_attempts: int, max_tool_rounds: int) -> Dict:
         "repeated_failure_note": REPEATED_FAILURE_NOTE,
         "empty_reply_retries": EMPTY_REPLY_RETRIES,
         "model_retry_waits": list(MODEL_RETRY_WAITS),
-        "build_backend": (os.getenv("BENCH_BUILD_BACKEND") or (info.get("build") or {}).get("backend", "obs")).lower(),
+        # where the case built: script (its build.sh, in its environment's container) or obs
+        "build_backend": build_backend,
         # where the model ran: an API such as OpenRouter, or a local server
         "api_base": api_base(os.getenv("API_BASE_URL")),
         "local_model": is_local_url(os.getenv("API_BASE_URL")),
@@ -474,7 +475,8 @@ class AutoRepairClient:
         verified_by = None
         t0 = time.time()
         # the code and config this package runs with (not those found when it ends)
-        run_info = run_metadata(self.max_build_attempts, self.max_tool_rounds)
+        run_info = run_metadata(self.max_build_attempts, self.max_tool_rounds,
+                                "script" if kind == "recipe" else "obs")
         # the answer within the model's reach (scripts/bench.py refuses to start then)
         leaks = leak_report(build_cfg, package_name, os.path.join(self.base_dir, package_name))
         # the build environment of a build-recipe case: name and id (make setup-env

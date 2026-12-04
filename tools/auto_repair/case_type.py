@@ -5,7 +5,7 @@ RECIPE = "build.sh"
 
 def case_type(package_dir: str) -> str:
     """"recipe" for a build-recipe case (a build.sh run on the build host, any
-    build system), "rpm" for a package with a .spec file (OBS or osc build)."""
+    build system), "rpm" for a package with a .spec file (built on OBS)."""
     try:
         names = os.listdir(package_dir)
     except OSError:

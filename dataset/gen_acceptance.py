@@ -74,7 +74,7 @@ def static_problems(text: str) -> tuple:
     # -u and pipefail always; -e unless the test counts its failures itself
     if not any(re.search(r"\bset\s+-e?uo\s+pipefail\b", line) for _, line in code):
         errors.append("the test must run with set -euo pipefail (set -uo pipefail if it counts its failures)")
-    if not any("BENCH_SRC_DIR" in line or "BENCH_BUILD_ROOT" in line for _, line in code):
+    if not any("BENCH_SRC_DIR" in line for _, line in code):
         errors.append("the test must check what the build left in $BENCH_SRC_DIR")
     for n, line in code:
         m = NETWORK.search(line)

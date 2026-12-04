@@ -96,63 +96,19 @@ corrupted = ("ERROR: /root/obs-worker/script/jaxlib/cache/bazel/4ebb03ef3cb1bd62
 assert same_failure(original, moved) and not same_failure(original, corrupted)
 print("log excerpt: OK (with root-cause comparison)")
 import json, shutil, tempfile  # noqa: E402
-import tools.auto_repair.local_build as local_build  # noqa: E402
-
-work = tempfile.mkdtemp()
-fake = os.path.join(work, "fake_build.sh")
-with open(fake, "w") as f:
-    f.write('#!/bin/bash\n'
-            'test -f "$OBS_WORKER_ROOT/rootfs/var/tmp/bench-src/$2/p.spec" || exit 9\n'
-            'echo "1/2 (P) foo.rpm"\n'
-            'echo "[    0s] ----- building p.spec"\n'
-            'if grep -q broken "$OBS_WORKER_ROOT/rootfs/var/tmp/bench-src/$2/p.spec"; then\n'
-            '  echo "[    1s] p.c:1:1: error: boom"; echo "[    1s] error: Bad exit status from x (%build)"\n'
-            '  echo "Build failed with exit code 1"; exit 1; fi\n'
-            'echo ok\n')
-os.chmod(fake, 0o755)
-local_build.BUILD_SCRIPT = fake
-cfg = {"max_wait_seconds": 60, "check_interval": 1,
-       "local": {"worker_root": os.path.join(work, "worker"), "project": "P", "repository": "standard",
-                 "arch": "ppc64le", "jobs": 1}}
-pkg_dir = os.path.join(work, "p")
-os.makedirs(pkg_dir)
-open(os.path.join(pkg_dir, "log_failed.txt"), "w").write("old")
-open(os.path.join(pkg_dir, "p.spec"), "w").write("broken\n")
-assert local_build.local_check(pkg_dir, "p", cfg).startswith("Build check error: no upload")
-assert local_build.local_upload("p", pkg_dir, cfg).startswith("Success: 1 files staged")
-staged = os.listdir(os.path.join(cfg["local"]["worker_root"], "rootfs/var/tmp/bench-src/p"))
-assert staged == ["p.spec"], staged
-res = local_build.local_check(pkg_dir, "p", cfg)
-assert res.startswith("Build failed!") and "error: boom" in res, res
-saved = open(os.path.join(pkg_dir, "log_failed.txt")).read()
-assert saved.startswith("[    0s] ----- building") and saved.rstrip().endswith("(%build)"), saved
-open(os.path.join(pkg_dir, "p.spec"), "w").write("fixed\n")
-local_build.local_upload("p", pkg_dir, cfg)
-assert local_build.local_check(pkg_dir, "p", cfg).startswith("Build succeeded!")
-marker = json.load(open(os.path.join(pkg_dir, ".last_upload.json")))
-marker["srcmd5"] = "x"
-json.dump(marker, open(os.path.join(pkg_dir, ".last_upload.json"), "w"))
-assert "no build was started for the last upload" in local_build.local_check(pkg_dir, "p", cfg)
-# network failures before the build: retried, then reported as infrastructure errors
+# network failures before a build: the build is retried, then reported as an
+# infrastructure error, which ends the package's run without using its attempts
 import tools.auto_repair.infra as infra  # noqa: E402
 infra.RETRY_WAITS = (0, 0)
-flaky = os.path.join(work, "flaky_build.sh")
-with open(flaky, "w") as f:
-    f.write('#!/bin/bash\nn=$(cat "$OBS_WORKER_ROOT/tries" 2>/dev/null || echo 0); echo $((n+1)) > "$OBS_WORKER_ROOT/tries"\n'
-            '[ "$n" -lt "$(cat "$OBS_WORKER_ROOT/fail_times")" ] && { echo "HTTPSConnection: Failed to resolve api.opensuse.org"; exit 1; }\n'
-            'echo "[    0s] ----- building p.spec"; echo ok\n')
-os.chmod(flaky, 0o755)
-local_build.BUILD_SCRIPT = flaky
-open(os.path.join(cfg["local"]["worker_root"], "fail_times"), "w").write("2")
-local_build.local_upload("p", pkg_dir, cfg)
-assert local_build.local_check(pkg_dir, "p", cfg).startswith("Build succeeded!"), "retried after network failures"
-os.remove(os.path.join(cfg["local"]["worker_root"], "tries"))
-open(os.path.join(cfg["local"]["worker_root"], "fail_times"), "w").write("9")
-local_build.local_upload("p", pkg_dir, cfg)
-res = local_build.local_check(pkg_dir, "p", cfg)
-assert res.startswith("Build infrastructure error!") and "Failed to resolve" in res, res
-shutil.rmtree(work)
-print("local build backend: OK (with infrastructure retries)")
+_line = "HTTPSConnection: Failed to resolve api.opensuse.org"
+assert infra.infra_failure(f"[  1s] fetching\n{_line}\n[  2s] done") == _line
+assert infra.infra_failure("p.c:1:1: error: boom\nerror: Bad exit status from x (%build)") is None
+_rebuilt = []
+assert infra.retry_or_give_up(0, _line, lambda: _rebuilt.append(1)) is None and _rebuilt == [1]
+assert infra.retry_or_give_up(1, _line, lambda: _rebuilt.append(1)) is None and _rebuilt == [1, 1]
+_given_up = infra.retry_or_give_up(2, _line, lambda: _rebuilt.append(1))
+assert _given_up.startswith("Build infrastructure error!") and _line in _given_up and _rebuilt == [1, 1], _given_up
+print("infrastructure failures: OK (retried, then reported)")
 
 # acceptance tests of RPM cases on OBS: a test package built after the package,
 # which must find installed the build that was just checked
@@ -448,15 +404,17 @@ print("leak check: OK (installed copies, built packages, hidden paths skipped)")
 # where the benchmark keeps its state: BENCH_HOME, not /root
 from tools.auto_repair import paths as bench_paths_mod  # noqa: E402
 # the machine's own settings (e.g. BENCH_STAGE_ROOT exported by local.mk) are set aside
-_path_vars = {k: os.environ.pop(k, None) for k in ("BENCH_HOME", "BENCH_STAGE_ROOT", "OBS_WORKER_ROOT")}
+_path_vars = {k: os.environ.pop(k, None) for k in ("BENCH_HOME", "BENCH_STAGE_ROOT")}
 try:
     assert bench_paths_mod.bench_home() == os.path.expanduser("~/.local/share/build-bench")
     os.environ["BENCH_HOME"] = "/srv/bench"
     assert bench_paths_mod.env_dir("x") == "/srv/bench/envs/x"
     dirs = bench_paths_mod.build_dirs({})
-    assert dirs == {"worker_root": "/srv/bench/obs-worker", "stage_root": "/srv/bench/stage"}, dirs
-    dirs = bench_paths_mod.build_dirs({"script": {"stage_root": "${BENCH_HOME}/s"}, "local": {"worker_root": "~/w"}})
-    assert dirs["stage_root"] == "/srv/bench/s" and dirs["worker_root"] == os.path.expanduser("~/w"), dirs
+    assert dirs == {"stage_root": "/srv/bench/stage"}, dirs
+    dirs = bench_paths_mod.build_dirs({"script": {"stage_root": "${BENCH_HOME}/s"}})
+    assert dirs["stage_root"] == "/srv/bench/s", dirs
+    dirs = bench_paths_mod.build_dirs({"script": {"stage_root": "~/s"}})
+    assert dirs["stage_root"] == os.path.expanduser("~/s"), dirs
     os.environ["BENCH_STAGE_ROOT"] = "/srv/mine/stage"   # e.g. a second clone's own build directories
     assert bench_paths_mod.build_dirs({"script": {"stage_root": "/x"}})["stage_root"] == "/srv/mine/stage"
 finally:
@@ -486,14 +444,15 @@ try:
         open(os.environ["BENCH_CONFIG"], "w").write("source_arch: ppc64le\ntarget_arch: x86_64\n")
         from tools.auto_repair.obs_config import load_obs_config
         c = load_obs_config()
-        assert (c["direction"], c["repository"], c["arch"], c["local"]["project"]) == \
-            ("ppc64le_to_x86_64", "x86_64", "x86_64", "openSUSE:Factory"), c["direction"]
+        assert (c["direction"], c["repository"], c["arch"]) == \
+            ("ppc64le_to_x86_64", "x86_64", "x86_64"), c["direction"]
         assert c["project"] == f"home:{c['user']}:build-bench" and c["api"] == "https://api.opensuse.org"
         open(os.environ["BENCH_CONFIG"], "w").write("source_arch: x86_64\ntarget_arch: aarch64\n"
                                                     "obs: {repository: arm, project: 'p:{user}'}\n")
         c = load_obs_config()
-        assert (c["repository"], c["local"]["project"], c["project"]) == \
-            ("arm", "openSUSE:Factory:ARM", f"p:{c['user']}"), "obs settings override the derived ones"
+        assert (c["repository"], c["project"]) == \
+            ("arm", f"p:{c['user']}"), "obs settings override the derived ones"
+        assert "local" not in c and "backend" not in c, "the local build backend is gone"
 finally:
     for k, v in _saved.items():
         os.environ.pop(k, None)
@@ -813,7 +772,7 @@ if _runtime:
         assert "exit status -9" in outcome["out"] or "exit status 137" in outcome["out"], outcome["out"][:200]
         # builds of build-recipe cases: build.sh on a copy of the sources, the
         # log with the workspace's paths, then the framework's acceptance test
-        rcfg = dict(cfg, max_wait_seconds=120, check_interval=1, local={"arch": "ppc64le"},
+        rcfg = dict(cfg, max_wait_seconds=120, check_interval=1, arch="ppc64le",
                     container={"runtime": _runtime, "build_network": "none"})
         pkg_dir = os.path.join(tmp, "work", "r")
         os.makedirs(os.path.join(pkg_dir, "src"))
@@ -823,7 +782,8 @@ if _runtime:
             'echo "jobs=$BENCH_JOBS cache=$BENCH_CACHE_DIR shared=$BENCH_SHARED_CACHE_DIR"; touch out.o\n'
             'grep -q broken src/main.c && { echo "$(pwd)/src/main.c:1:1: error: boom"; exit 1; }\nexit 0\n')
         res = script_build.script_upload("r", pkg_dir, rcfg)
-        assert res.startswith("Success: sources snapshotted"), res
+        # the text the model reads (the target architecture, not a setting of a build backend)
+        assert res.startswith("Success: sources snapshotted for a build on the ppc64le build host"), res
         res = script_build.script_check(pkg_dir, "r", rcfg)
         assert res.startswith("Build failed!") and f"{pkg_dir}/src/main.c:1:1: error: boom" in res, res
         assert "jobs=2" in open(os.path.join(pkg_dir, "log_failed.txt")).read()
@@ -883,7 +843,7 @@ if _runtime:
             open(os.path.join(workspace, "build.sh"), "w").write(
                 f"{_get % f'{_ip}:{_origin.server_port}'}\necho\n{{ {_get % 'answers.example'}; }} >/dev/null\n"
                 "(exec 4<>/dev/tcp/1.1.1.1/53) 2>/dev/null || echo no-direct-network\nexit 1\n")
-            bcfg = dict(cfg, max_wait_seconds=120, check_interval=1, local={"arch": "ppc64le"},
+            bcfg = dict(cfg, max_wait_seconds=120, check_interval=1, arch="ppc64le",
                         container={"runtime": _runtime, "build_network": "log"})
             try:
                 res = script_build.script_upload("demo", workspace, bcfg)

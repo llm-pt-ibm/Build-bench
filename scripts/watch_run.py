@@ -69,8 +69,7 @@ def build_status(cfg, package):
 def _build_status(cfg, package):
     """State of the package's current build: running (with progress) or finished."""
     dirs = build_dirs(cfg.get("build") or {})
-    candidates = [os.path.join(dirs["stage_root"], package, "run"),
-                  os.path.join(dirs["worker_root"], "runs", package)]
+    candidates = [os.path.join(dirs["stage_root"], package, "run")]
     for run in map(host_path, candidates):
         log = os.path.join(run, "build.log")
         if not os.path.exists(log):

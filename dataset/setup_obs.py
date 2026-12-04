@@ -12,8 +12,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 from tools.auto_repair.obs_config import load_obs_config  # noqa: E402
-from tools.auto_repair.local_build import source_files  # noqa: E402
-from tools.auto_repair.upload_files import main_upload  # noqa: E402
+from tools.auto_repair.upload_files import main_upload, source_files  # noqa: E402
 
 REPOS = {"x86_64": ("openSUSE:Factory", "standard"), "aarch64": ("openSUSE:Factory:ARM", "standard"),
          "ppc64le": ("openSUSE:Factory:PowerPC", "standard")}

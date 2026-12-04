@@ -7,8 +7,7 @@ An interactive visualization of all model results (success/failure cases, tool c
 👉 **[https://aiops-lab-nku.github.io/Build-bench/](https://aiops-lab-nku.github.io/Build-bench/)**
 
 **This fork** ports the framework to **x86_64 ↔ ppc64le** and runs it on an IBM
-Power9 build host. On top of the original it adds a local build backend,
-build-recipe cases for packages that are not RPM packages or are too large
+Power9 build host. On top of the original it adds build-recipe cases for packages that are not RPM packages or are too large
 for OBS (jaxlib and TensorFlow, built with Bazel), acceptance tests that check that the built
 software works, a sandboxed experiment tool for the model, a leak check, and
 `make` commands to run and inspect the benchmark. The
@@ -31,7 +30,7 @@ the repository.
 For every case, Build-bench:
 1. Copies the failed package (sources, spec or build recipe, failure log) into a workspace;
 2. Lets the LLM diagnose the failure and change the package with its tools;
-3. Builds the package on the target architecture: on OBS, locally with `osc build`, or with the case's `build.sh`;
+3. Builds the package on the target architecture: on OBS (RPM packages), or with the case's `build.sh` on the build host;
 4. Runs the case's acceptance test on a successful build (did the built software work?);
 5. Repeats with the new log until it succeeds or the attempts run out.
 
@@ -44,7 +43,7 @@ The build host needs:
 - Docker, with the user in the `docker` group (required): builds, acceptance tests and the model's commands of build-recipe cases always run in its containers;
 - conda (Miniforge), with which `make setup-env` makes the build environments;
 - the key of an OpenAI-compatible API (e.g. OpenRouter), or a model server of your own (see Local models);
-- for RPM cases only, an OBS account or a local osc worker.
+- for RPM cases only, an OBS account.
 
 A first run, of the n1 suite (the 13 cases of the first difficulty level) on the Power9:
 
@@ -114,15 +113,14 @@ everything else is set in `bench.yaml`, which `.env` never overrides:
 | Variable | Meaning |
 |---|---|
 | `API_BASE_URL`, `API_KEY` | the model's API, the same way for OpenRouter (`https://openrouter.ai/api/v1` and its key) and for a server of your own (its address; `API_KEY` empty when it needs no key) |
-| `OBS_USER`, `OBS_PASSWORD` | OBS account (OBS backend and local worker) |
+| `OBS_USER`, `OBS_PASSWORD` | OBS account (RPM cases, built on OBS) |
 
 The framework runs as a normal user and changes nothing on the host. What it
 keeps outside the repository goes to `BENCH_HOME` (default
 `~/.local/share/build-bench`): the build environments (`envs/`), Bazel
 compiled from its sources (`bazel/<version>/`), the build directories of
-build-recipe cases (`stage/`, with the caches that later builds reuse) and the
-local osc worker (`obs-worker/`); the config can place them elsewhere
-(`build.script.stage_root`, `build.local.worker_root`), with `~` and
+build-recipe cases (`stage/`, with the caches that later builds reuse); the
+config can place them elsewhere (`build.script.stage_root`), with `~` and
 `${VARIABLES}` in its paths. The container images are in Docker's
 storage.
 
@@ -212,12 +210,11 @@ builds reached. Acceptance tests and `run_command_tool` have no network: what
 a test needs from the network comes from its prepare script (Cases, Test
 assets).
 
-**Build backends of RPM packages** (`build.backend` in `bench.yaml`):
-- **OBS** (`obs`): the OBS account above; `dataset/setup_obs.py` creates the packages in your OBS project.
-- **local** (`local`): `osc build` in a local openSUSE chroot, created by `scripts/local_worker/setup.sh`, against the openSUSE:Factory port of the target architecture (`build.local.project` names another).
-
-Cases with a `build.sh` always build on the build host, in their
-environment's container, whatever `build.backend` says.
+**Where a case builds:** an RPM package (a `.spec` file) on OBS, with the OBS
+account above (`dataset/setup_obs.py` creates the packages in your OBS
+project); a case with a `build.sh` on the build host, in its environment's
+container. Each result records which (`run.build_backend`: `obs` or
+`script`).
 
 ---
 
@@ -331,7 +328,7 @@ scripts/run_repeats.sh <label> <n> [config]   # n runs, each archived in its own
 these settings of the environment: `BENCH_PACKAGES` (comma-separated),
 `BENCH_MAX_ATTEMPTS`, `LLM_MODEL`, `OPENROUTER_PROVIDER`, `LLM_TEMPERATURE`,
 `BENCH_RESUME_FROM` and `BENCH_RESUME_WORKSPACE` (continue a run),
-`BENCH_BUILD_BACKEND`, `BENCH_FINAL_NEWLINE`. The Patch Generation strategy
+`BENCH_FINAL_NEWLINE`. The Patch Generation strategy
 of the original (`client_patch.py`) takes its paths from `bench.yaml` but has
 none of the other changes.
 
@@ -352,7 +349,6 @@ architectures:
 | results and logs | `result_text_res/<source_arch>_to_<target_arch>/<run>/`, `result_log_res/…/<run>/` |
 | workspaces | `temp_workspace/<package>/` |
 | OBS repository and architecture | the target architecture (`obs.repository`, `obs.project` and `obs.api_url` override them) |
-| local builds | against the openSUSE:Factory port of the target architecture (`build.local.project`) |
 
 `aarch64.yaml` is the x86_64 → aarch64 experiment on OBS (`make run
 CONFIG=aarch64.yaml`): the paper's budget (3 attempts of 20 rounds) with the

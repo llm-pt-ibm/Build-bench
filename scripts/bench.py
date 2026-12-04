@@ -64,6 +64,10 @@ def check_settings(profile: dict) -> None:
     if removed:
         fail(f"{', '.join(removed)}: no longer read. A run's cases are a suite of the config (suite, or SUITE), "
              "and the model's address and key are API_BASE_URL and API_KEY in .env")
+    build = profile.get("build") or {}
+    if "local" in build or str(build.get("backend") or "obs").lower() != "obs":
+        fail(f"{profile['config']}: the local build backend (build.backend: local, build.local) is gone: RPM "
+             "cases build on OBS, and cases with a build.sh in their environment's container")
     llm = profile.get("llm") or {}
     if "round_notice_at" in llm or not isinstance(llm.get("round_notices", False), bool):
         fail(f"{profile['config']}: llm.round_notice_at is gone: llm.round_notices: true tells the model "
@@ -333,7 +337,7 @@ def leak_findings(config: str, paths: dict, packages: list) -> dict:
 
 
 def check_build_host(config: str, paths: dict, packages: list) -> None:
-    """Local and build-recipe builds run on this host: it must be the build host
+    """Build-recipe builds run on this host: it must be the build host
     (and not, say, a laptop that sees the repository through a mount)."""
     from tools.auto_repair import container, test_assets
     from tools.auto_repair.case_type import case_environment, case_type
@@ -341,8 +345,6 @@ def check_build_host(config: str, paths: dict, packages: list) -> None:
     with open(os.path.join(ROOT, config)) as f:
         build = yaml.safe_load(f).get("build") or {}
     dirs, needs = build_dirs(build), []
-    if (os.getenv("BENCH_BUILD_BACKEND") or build.get("backend") or "obs").lower() == "local":
-        needs.append(dirs["worker_root"])
     for pkg in case_names(paths, packages):
         case = os.path.join(paths["base_dir"], pkg)
         if case_type(case) == "recipe":
@@ -465,13 +467,11 @@ def stop_builds(config: str, packages: list) -> None:
     """Builds, their tests and run_command_tool's commands run in sessions of
     their own: stop them too."""
     from tools.auto_repair import container
-    from tools.auto_repair.local_build import _stop
-    from tools.auto_repair.script_build import stop_experiments
+    from tools.auto_repair.script_build import stop_build, stop_experiments
     cfg = obs_config(config)
     for pkg in packages:
-        _stop(os.path.join(cfg["script"]["stage_root"], pkg, "run", "state.json"))
+        stop_build(os.path.join(cfg["script"]["stage_root"], pkg, "run", "state.json"))
         container.remove_matching(cfg, container.name_prefix(cfg, pkg))
-        _stop(os.path.join(cfg["local"]["worker_root"], "runs", pkg, "state.json"))
         stop_experiments(pkg, cfg)
 
 

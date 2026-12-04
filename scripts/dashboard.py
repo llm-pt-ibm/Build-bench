@@ -69,8 +69,7 @@ def outcome(line):
 
 def build_dirs(cfg, package):
     dirs = paths.build_dirs(cfg.get("build") or {})
-    return [host_path(os.path.join(dirs["stage_root"], package, "run")),
-            host_path(os.path.join(dirs["worker_root"], "runs", package))]
+    return [host_path(os.path.join(dirs["stage_root"], package, "run"))]
 
 
 def build_lines(cfg, package, run_started):

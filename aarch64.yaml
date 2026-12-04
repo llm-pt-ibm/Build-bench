@@ -23,9 +23,6 @@ llm:
   build_drought_note: true
   repeated_failure_note: true
 
-build:
-  backend: obs
-
 obs:
   project: home:{user}:build-bench-aarch64
   max_wait_seconds: 21600

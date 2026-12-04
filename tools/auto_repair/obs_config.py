@@ -5,8 +5,8 @@ from tools.auto_repair import bench_config, container
 from tools.auto_repair.paths import build_dirs, expand
 
 load_dotenv(".env")
-# the openSUSE:Factory port local builds resolve dependencies against, per
-# target architecture (build.local.project overrides it)
+# the openSUSE:Factory port of each architecture (dataset/validate_acceptance.py
+# checks acceptance tests against the source architecture's builds there)
 FACTORY = {"x86_64": "openSUSE:Factory", "i586": "openSUSE:Factory", "ppc64le": "openSUSE:Factory:PowerPC",
            "aarch64": "openSUSE:Factory:ARM", "armv7l": "openSUSE:Factory:ARM",
            "s390x": "openSUSE:Factory:zSystems", "riscv64": "openSUSE:Factory:RISCV"}
@@ -27,7 +27,6 @@ def load_obs_config() -> dict:
     target = info["target_arch"]
     obs = info.get("obs") or {}
     build = info.get("build") or {}
-    local = build.get("local") or {}
     script = build.get("script") or {}
     dirs = build_dirs(build)   # BENCH_HOME based unless the config says otherwise
     name = os.getenv("OBS_USER")
@@ -46,14 +45,6 @@ def load_obs_config() -> dict:
         # how make gen-acceptance writes tests (acceptance.generation; MODEL=, ROUNDS=, PROVIDER= and
         # TEMPERATURE= override it)
         "acceptance_generation": dict((info.get("acceptance") or {}).get("generation") or {}),
-        "backend": (os.getenv("BENCH_BUILD_BACKEND") or build.get("backend", "obs")).lower(),
-        "local": {
-            "worker_root": dirs["worker_root"],
-            "project": local.get("project") or FACTORY.get(target, "openSUSE:Factory"),
-            "repository": local.get("repository", "standard"),
-            "arch": local.get("arch", target),
-            "jobs": int(local.get("jobs", 0)),
-        },
         "container": container.settings(build),
         "script": {
             "stage_root": dirs["stage_root"],

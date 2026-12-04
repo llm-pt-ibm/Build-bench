@@ -24,9 +24,6 @@ llm:
   repeated_failure_note: true
 
 build:
-  backend: obs
-  local:
-    jobs: 0
   script:
     jobs: 0
     build_original_on_init: true

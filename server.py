@@ -9,7 +9,6 @@ from datetime import datetime
 from tools.auto_repair.get_repo_structure import get_project_structure_from_local
 from tools.auto_repair.check_build_res import check_main
 from tools.auto_repair.upload_files import main_upload
-from tools.auto_repair.local_build import local_upload, local_check
 from tools.auto_repair.script_build import script_upload, script_check
 from tools.auto_repair.case_type import case_type
 from tools.auto_repair.experiment import run_experiment
@@ -784,8 +783,6 @@ def upload_file_to_obs_tool(package_path: str):
         cfg = load_obs_config()
         if recipe:
             obs_result = script_upload(package_name, package_path, cfg)
-        elif cfg["backend"] == "local":
-            obs_result = local_upload(package_name, package_path, cfg)
         else:
             obs_result = main_upload(package_name, package_path)
         if "error" in str(obs_result).lower():
@@ -804,8 +801,6 @@ def check_build_result(input_dir: str, package_name: str):
         cfg = load_obs_config()
         if case_type(input_dir) == "recipe":
             obs_result = script_check(input_dir, package_name, cfg)
-        elif cfg["backend"] == "local":
-            obs_result = local_check(input_dir, package_name, cfg)
         else:
             obs_result = check_main(input_dir, package_name)
         return f"Build result: {obs_result}"
