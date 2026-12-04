@@ -7,11 +7,13 @@ import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "dataset"))
-from gen_acceptance import Tools, static_problems  # noqa: E402
+from gen_acceptance import Tools, prepare_problems, static_problems  # noqa: E402
 
-# every acceptance test of the benchmark keeps the conventions
+# every acceptance test of the benchmark keeps the conventions, and every
+# prepare script its own
 for path in sorted(glob.glob(os.path.join(ROOT, "acceptance", "*", "*.sh"))):
-    errors, _ = static_problems(open(path, errors="replace").read())
+    check = prepare_problems if path.endswith(".prepare.sh") else static_problems
+    errors, _ = check(open(path, errors="replace").read())
     assert not errors, (path, errors)
 
 GOOD = """#!/bin/bash
