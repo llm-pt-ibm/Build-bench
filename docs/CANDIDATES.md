@@ -22,8 +22,9 @@ Sources, as of 2026-11-03:
 
 ## The evaluation sample (2026-11-13)
 
-`dataset/sample_x86_64_to_ppc64le.json` holds the 32 cases of the evaluation
-(33 until python-PySDL2 left on 2026-11-26, below; `bench.yaml` runs them,
+`dataset/sample_x86_64_to_ppc64le.json` holds the 28 cases of the evaluation
+(33 until python-PySDL2 left on 2026-11-26, and 32 until four more left on
+2026-12-04, below; `bench.yaml` runs them,
 with the expansion's, by level: suites `n1` to `n4`), all from OBS (Factory and its devel
 projects, 293 candidates on 2026-11-12), chosen for the variety of the cause
 among the failures of `%build` or `%check` whose last build takes at most 20
@@ -243,6 +244,31 @@ The two that moved down were N4 for a cause outside the package; the criteria
 now count a dependency's version to change as N3, and keep in N4 the causes
 outside the package that a fix must work around. The levels hold 13, 17, 14
 and 16 cases.
+
+## Five cases out: tests that cannot reach the fix (2026-12-04)
+
+samply, steampipe, ptcpdump, inspektor-gadget and pwru left the suites. Their
+acceptance tests only run the program (`--version`, `--help`, and pwru's Go
+tests), because what their fix changes needs what the build host and its
+containers do not give: perf events for samply's recording
+(`perf_event_paranoid` 2), Turbot's PostgreSQL for steampipe's queries (no
+ppc64le build), and root with BPF for ptcpdump's capture, inspektor-gadget's
+gadgets and pwru's tracing. Such a test passes a wrong fix as well as a right
+one: the model's pass of samply was wrong, its pass of steampipe right, and it
+failed the other three. kluctl, hatch and python-mitmproxy-wireguard, the
+other weak tests found above, got stronger tests and stay.
+
+| Case | Level | What the test cannot reach |
+|---|---|---|
+| samply | N3 | stack unwinding on powerpc64 (recording needs perf events) |
+| steampipe | N3 | `platform.Paths` for linux/ppc64le in use (a query needs Turbot's PostgreSQL) |
+| ptcpdump | N4 | its BPF objects and registers for ppc64le (capturing needs root and BPF) |
+| inspektor-gadget | N4 | its BPF objects and syscall table for ppc64le (loading needs root) |
+| pwru | N4 | its vmlinux.h and kprobe registers of PowerPC (tracing needs root and BPF) |
+
+Their data and tests stay in the repository; `dropped` in the json says why
+each left. The levels hold 13, 17, 12 and 13 cases (55); the results of the
+runs before keep them, so compare a model with others on the same cases.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 

@@ -50,17 +50,16 @@ suites:
        cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager]
   n2: [trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli, lpcnet,
        iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada, bazel8]
-  n3: [librealsense, schismtracker, samply, noise-suppression-for-voice, connman, qcoan, awww,
-       steampipe, libvarlink, rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot,
-       bwa-mem2]
-  n4: [inspektor-gadget, ptcpdump, dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco,
-       minidump-writer, pwru, uftrace, meow_hash, wasm-micro-runtime, typst]
+  n3: [librealsense, schismtracker, noise-suppression-for-voice, connman, qcoan, awww, libvarlink,
+       rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot, bwa-mem2]
+  n4: [dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, uftrace,
+       meow_hash, wasm-micro-runtime, typst]
 
   levels: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, wl-screenrec, backward-cpp,
            cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager,
            trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli, lpcnet,
            iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada, bazel8,
-           librealsense, schismtracker, samply, noise-suppression-for-voice, connman, qcoan, awww,
-           steampipe, libvarlink, rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot,
-           bwa-mem2, inspektor-gadget, ptcpdump, dealii, kluctl, gxhash, brpc, criterion, proot,
-           breakpad, libco, minidump-writer, pwru, uftrace, meow_hash, wasm-micro-runtime, typst]
+           librealsense, schismtracker, noise-suppression-for-voice, connman, qcoan, awww,
+           libvarlink, rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot, bwa-mem2,
+           dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer,
+           uftrace, meow_hash, wasm-micro-runtime, typst]

@@ -135,9 +135,9 @@ llm:
 suites:                               # sets of cases, by difficulty level
   n1: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, ...]
   n2: [trigger-rally, bngblaster, xtensor-python, dav2d, ...]
-  n3: [librealsense, schismtracker, samply, ...]
-  n4: [inspektor-gadget, ptcpdump, dealii, kluctl, ...]
-  levels: [...]                       # all 60, n1 to n4
+  n3: [librealsense, schismtracker, noise-suppression-for-voice, ...]
+  n4: [dealii, kluctl, gxhash, ...]
+  levels: [...]                       # all 55, n1 to n4
 ```
 
 A suite is a list of cases with a name, and a run runs one: `suite: n1`

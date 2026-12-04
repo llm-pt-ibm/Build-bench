@@ -232,31 +232,6 @@
    "notes": [],
    "level": "N1"
   },
-  "samply": {
-   "group": "assembly and low-level code",
-   "evidence": "Rust: framehop has no unwinder for ppc64",
-   "cause_seen_in_log": true,
-   "env": "rust-power9",
-   "version": "0.13.1",
-   "obs": {
-    "project": "openSUSE:Factory",
-    "rev": "8be8893ae568e13517abe0e3d350f46a",
-    "ppc64le_log": "https://api.opensuse.org/public/build/openSUSE:Factory:PowerPC/standard/ppc64le/samply/_log"
-   },
-   "minutes": {
-    "x86_64": 6.2,
-    "ppc64le": 3.5
-   },
-   "sources": [
-    "https://github.com/mstange/samply/archive/da75c28f367454c621e690eeb4e44ec2ebb29a78.tar.gz",
-    "vendor=https://api.opensuse.org/public/source/openSUSE:Factory/samply/vendor.tar.zst?rev=8be8893ae568e13517abe0e3d350f46a&expand=1"
-   ],
-   "new_case": "make new-case CASE=samply SOURCE=\"https://github.com/mstange/samply/archive/da75c28f367454c621e690eeb4e44ec2ebb29a78.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/samply/vendor.tar.zst?rev=8be8893ae568e13517abe0e3d350f46a&expand=1\" ENV=rust-power9",
-   "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
-   ],
-   "level": "N3"
-  },
   "syncterm": {
    "group": "architecture detection and Linux headers",
    "evidence": "#error \"Need to describe target architecture\"",
@@ -502,85 +477,6 @@
     "level N4 to N3 on 2026-11-26, by its reference port (llm-pt-ibm/Build-bench-ppc64le-ports): boringtun takes ring 0.17, a dependency's version: 18 lines and no code"
    ],
    "level": "N3"
-  },
-  "steampipe": {
-   "group": "Go build tags and generated code",
-   "evidence": "undefined: platform.Paths (amd64 and arm64 only)",
-   "cause_seen_in_log": true,
-   "env": "go-power9",
-   "version": "2.4.9",
-   "obs": {
-    "project": "openSUSE:Factory",
-    "rev": "ddf94359c9d79fe82d4d0375d48771ff",
-    "ppc64le_log": "https://api.opensuse.org/public/build/openSUSE:Factory:PowerPC/standard/ppc64le/steampipe/_log"
-   },
-   "minutes": {
-    "x86_64": 3.0,
-    "ppc64le": 2.5
-   },
-   "sources": [
-    "https://github.com/turbot/steampipe/archive/4269e1dc4865647605da6af8f1828e77278106a0.tar.gz",
-    "vendor=https://api.opensuse.org/public/source/openSUSE:Factory/steampipe/vendor.tar.gz?rev=ddf94359c9d79fe82d4d0375d48771ff&expand=1"
-   ],
-   "new_case": "make new-case CASE=steampipe SOURCE=\"https://github.com/turbot/steampipe/archive/4269e1dc4865647605da6af8f1828e77278106a0.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/steampipe/vendor.tar.gz?rev=ddf94359c9d79fe82d4d0375d48771ff&expand=1\" ENV=go-power9",
-   "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)"
-   ],
-   "level": "N3"
-  },
-  "inspektor-gadget": {
-   "group": "Go build tags and generated code",
-   "evidence": "undefined: pfelf.CurrentMachine (eBPF profiler)",
-   "cause_seen_in_log": true,
-   "env": "go-power9",
-   "version": "0.58.0",
-   "obs": {
-    "project": "openSUSE:Factory",
-    "rev": "ff354bc9da66ac42bc970132a2df9207",
-    "ppc64le_log": "https://api.opensuse.org/public/build/openSUSE:Factory:PowerPC/standard/ppc64le/inspektor-gadget/_log"
-   },
-   "minutes": {
-    "x86_64": 4.5,
-    "ppc64le": 3.5
-   },
-   "sources": [
-    "https://github.com/inspektor-gadget/inspektor-gadget/archive/461906a52de982c1b1ad80f9c2faaa9595c47550.tar.gz",
-    "vendor=https://api.opensuse.org/public/source/openSUSE:Factory/inspektor-gadget/vendor.tar.gz?rev=ff354bc9da66ac42bc970132a2df9207&expand=1"
-   ],
-   "new_case": "make new-case CASE=inspektor-gadget SOURCE=\"https://github.com/inspektor-gadget/inspektor-gadget/archive/461906a52de982c1b1ad80f9c2faaa9595c47550.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/inspektor-gadget/vendor.tar.gz?rev=ff354bc9da66ac42bc970132a2df9207&expand=1\" ENV=go-power9",
-   "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)",
-    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; the acceptance test runs kubectl-gadget --help, as its version subcommand asks a Kubernetes cluster; the model made no build in sample_streamlake_3x20_1, so its result stands"
-   ],
-   "level": "N4"
-  },
-  "ptcpdump": {
-   "group": "Go build tags and generated code",
-   "evidence": "undefined: BpfNewNetdeviceEventT (eBPF code generated for amd64 and arm64)",
-   "cause_seen_in_log": true,
-   "env": "go-power9",
-   "version": "0.37.0",
-   "obs": {
-    "project": "openSUSE:Factory",
-    "rev": "47d1a2c6492dbb609de3eed2f30731ca",
-    "ppc64le_log": "https://api.opensuse.org/public/build/openSUSE:Factory:PowerPC/standard/ppc64le/ptcpdump/_log"
-   },
-   "minutes": {
-    "x86_64": 2.4,
-    "ppc64le": 1.5
-   },
-   "sources": [
-    "https://github.com/mozillazg/ptcpdump/archive/773055f60c8fb637358991b134ed3f99e8791192.tar.gz",
-    "vendor=https://api.opensuse.org/public/source/openSUSE:Factory/ptcpdump/vendor.tar.gz?rev=47d1a2c6492dbb609de3eed2f30731ca&expand=1",
-    "libpcap=https://github.com/the-tcpdump-group/libpcap/archive/bbcbc9174df3298a854daee2b3e666a4b6e5383a.tar.gz"
-   ],
-   "new_case": "make new-case CASE=ptcpdump SOURCE=\"https://github.com/mozillazg/ptcpdump/archive/773055f60c8fb637358991b134ed3f99e8791192.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/ptcpdump/vendor.tar.gz?rev=47d1a2c6492dbb609de3eed2f30731ca&expand=1 libpcap=https://github.com/the-tcpdump-group/libpcap/archive/bbcbc9174df3298a854daee2b3e666a4b6e5383a.tar.gz\" ENV=go-power9",
-   "notes": [
-    "git submodule lib/libpcap is a second source; build.sh puts it in place",
-    "vendored dependencies (vendor/) from OBS: build.sh points go at them (-mod=vendor, inside the source tree)",
-    "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test"
-   ],
-   "level": "N4"
   },
   "kluctl": {
    "group": "Go build tags and generated code",
@@ -830,7 +726,12 @@
   "python-tesserocr": "builds and passes its tests (test_recognize among them) on ppc64le: the OBS failure does not reproduce",
   "python-networkx": "passes its tests on ppc64le: the OBS failure (2 tests) does not reproduce",
   "python-PySDL2": "a case until 2026-11-26 (N4, system and CPU behavior tests): its two failing tests fail in the pixel conversion of py-power9's SDL3 3.4.20 (under sdl2-compat 2.32.56) and pass with SDL_CPU_FEATURE_MASK=-altivec, so the cause is SDL3's AltiVec code, outside this pure Python package, and the case has no fix in it (docs/CANDIDATES.md); lurk, the first N4 reserve, took its place",
-  "lurk": "the first N4 reserve, in python-PySDL2's place on 2026-11-26, left the same day: lurk tells a system call's entry from its exit by PTRACE_GETEVENTMSG, which the build host's kernel (4.18, AlmaLinux 8) leaves at 0 at syscall stops (Linux 5.3 and later set it), so no lurk, on any architecture, traces a system call there: a cause outside the architecture; meow_hash, the next N4 reserve, took its place"
+  "lurk": "the first N4 reserve, in python-PySDL2's place on 2026-11-26, left the same day: lurk tells a system call's entry from its exit by PTRACE_GETEVENTMSG, which the build host's kernel (4.18, AlmaLinux 8) leaves at 0 at syscall stops (Linux 5.3 and later set it), so no lurk, on any architecture, traces a system call there: a cause outside the architecture; meow_hash, the next N4 reserve, took its place",
+  "samply": "a case until 2026-12-04 (N3, its acceptance test can check only --version: recording a profile needs perf events, which the build host (perf_event_paranoid 2) and the containers do not give; the model's pass in sample_streamlake_3x20_1 was a wrong fix (framehop's x86_64 unwinder on powerpc64) the test could not see): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
+  "steampipe": "a case until 2026-12-04 (N3, its acceptance test can check only --version: a query or its service needs Turbot's PostgreSQL (with its FDW), which has no ppc64le build; the model's pass in sample_streamlake_3x20_1 was right, but a wrong fix would pass too): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
+  "ptcpdump": "a case until 2026-12-04 (N4, its acceptance test can check only --version: its fix is BPF objects and registers for ppc64le, and capturing packets needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
+  "inspektor-gadget": "a case until 2026-12-04 (N4, its acceptance test can check only --help and version: its fix is BPF objects and a syscall table for ppc64le, and loading BPF programs needs root, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
+  "pwru": "a case until 2026-12-04 (N4, its acceptance test runs it and its Go tests but cannot trace: its fix is a vmlinux.h and the kprobe registers of PowerPC, and tracing needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)"
  },
  "not_built": {
   "ensmallen": {
@@ -908,7 +809,7 @@
    "N3": "several spots or files, code bundled or vendored from a third party (or the version of a dependency that lacks ppc64le), or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package that the fix must work around (changing a dependency's version is N3)"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases.",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind: a second, blind rating is pending); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55).",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -1252,23 +1153,6 @@
     "notes": [
      "its tests need ptrace in the container",
      "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; build.sh and the acceptance test link with -Wl,--build-id=sha1, as the crate's tests compare GNU build-ids, which the environment's linker does not add by default"
-    ]
-   },
-   "pwru": {
-    "level": "N4",
-    "group": "Go build tags and generated code",
-    "evidence": "its Makefile builds for amd64 (TARGET_GOARCH, LIBPCAP_ARCH), and bpf/headers/vmlinux.h has the kernel types of x86, arm64, loongarch and riscv only: a ppc64le build needs them for powerpc (generated from the kernel's BTF)",
-    "origin": "upstream code (GitHub): no ppc64 support in the source; to confirm with make baseline",
-    "env": "pwru-power9",
-    "version": "1.0.12",
-    "sources": [
-     "https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz"
-    ],
-    "new_case": "make new-case CASE=pwru SOURCE=\"https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz\" ENV=pwru-power9",
-    "notes": [
-     "cilium/pwru, 3.8k stars",
-     "environment pwru-power9: go-power9's plus flex and bison for the static libpcap its Makefile builds",
-     "x86_64, 2026-11-23 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test; build.sh and the acceptance test use Go's resolver (netgo: glibc 2.28 has res_search in libresolv, and pwru links statically), and the test turns cgo on, which the environment's Go leaves off; run again in rerun_streamlake_3x20_1, it passed on attempt 3"
     ]
    },
    "uftrace": {

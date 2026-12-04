@@ -231,7 +231,7 @@ commands run on the build host.
 | `bench.yaml` | make variable | |
 |---|---|---|
 | `label`, `repeats` | `LABEL`, `REPEATS` | runs are archived as `<label>_1` … `<label>_<repeats>` |
-| `suite`, `suites` | `SUITE` | the cases to run: `suite` names one of the lists of `suites` (`n1` to `n4`, the cases by difficulty level, and `levels`, all 60), which you can edit or add to |
+| `suite`, `suites` | `SUITE` | the cases to run: `suite` names one of the lists of `suites` (`n1` to `n4`, the cases by difficulty level, and `levels`, all 55), which you can edit or add to |
 | `model`, `provider` | `MODEL`, `PROVIDER` | model and pinned OpenRouter provider |
 | `llm.max_build_attempts` | `ATTEMPTS` | build attempts per package |
 | `temperature` | `TEMPERATURE` | sampling temperature |
