@@ -1,0 +1,36 @@
+{
+  "task": {
+    "package": "fstl",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "252a62da040f72bc605549c3a1d5b625"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "fstl.changes",
+      "size": "2653"
+    },
+    {
+      "name": "fstl.desktop",
+      "size": "197"
+    },
+    {
+      "name": "fstl.spec",
+      "size": "2388"
+    },
+    {
+      "name": "v0.11.1.tar.gz",
+      "size": "168947"
+    }
+  ],
+  "created_at": 1794492318,
+  "version": 1
+}

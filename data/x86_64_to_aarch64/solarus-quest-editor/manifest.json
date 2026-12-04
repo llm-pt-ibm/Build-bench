@@ -1,0 +1,32 @@
+{
+  "task": {
+    "package": "solarus-quest-editor",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "f863325fce38be7bf3833803da0912fb"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "solarus-quest-editor-v1.6.5.tar.bz2",
+      "size": "58165688"
+    },
+    {
+      "name": "solarus-quest-editor.changes",
+      "size": "8444"
+    },
+    {
+      "name": "solarus-quest-editor.spec",
+      "size": "2812"
+    }
+  ],
+  "created_at": 1794492307,
+  "version": 1
+}

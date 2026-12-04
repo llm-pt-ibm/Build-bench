@@ -1,0 +1,572 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_24/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_24/root
+[    0s] 
+[    1s] 
+[    1s] i03-armsrv2 started "build rumdl.spec" at Thu Oct 29 15:14:37 UTC 2026.
+[    1s] 
+[    1s] Building rumdl for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 'cadd59650ea5bfc295210f3f9418292d'
+[    1s] 
+[    1s] processing recipe /var/cache/obs/worker/root_24/.build-srcdir/rumdl.spec ...
+[    1s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_24/.build-srcdir/rumdl.spec
+[    1s] init_buildsystem --configdir /var/run/obs/worker/24/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_24/.build.rpmlist /var/cache/obs/worker/root_24/.build-srcdir/rumdl.spec build ...
+[    2s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-base [4f2e07973f38edd5c807987ac937b0ef]
+[    5s] 
+[    5s] copying packages...
+[    5s] reordering...done
+[    6s] Detected virtio-serial support
+[   12s] booting kvm...
+[   12s] ### VM INTERACTION START ###
+[   12s] Using virtio-serial support
+[   12s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_24/.mount/boot/kernel -initrd /var/cache/obs/worker/root_24/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 10240 -drive file=/var/cache/obs/worker/root_24/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_24/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_24/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[   18s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=b734d50ec180417496de568ec8412db0;user=root;hostname=localhost;machineid=1ed000bb4382410a8fb568f8d60a7ce9;bootid=d4a05018d30843b395818e07b90e9f4a;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   18s] 2nd stage started in virtual machine
+[   18s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   18s] Linux version: 7.3.0-1-default #1 SMP PREEMPT_DYNAMIC Mon Oct 19 15:21:44 UTC 2026 (7f1f6b1)
+[   18s] Time: Thu Oct 29 15:14:54 UTC 2026
+[   18s] Increasing log level from now on...
+[   18s] [    5.340156][  T415] sysrq: Changing Loglevel
+[   18s] [    5.340212][  T415] sysrq: Loglevel set to 4
+[   18s] Enable sysrq operations
+[   18s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   18s] no label, UUID=362193d1-37ee-4a07-bbfe-2bf0c8303e04
+[   18s] logging output to //.build.log...
+[   18s] processing recipe //.build-srcdir/rumdl.spec ...
+[   18s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/rumdl.spec build ...
+[   19s] initializing rpm db...
+[   19s] querying package ids...
+[   21s] [1/178] preinstalled aaa_base-84.87+git20260924.144354a1-1.1
+[   21s] [2/178] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-1.1
+[   21s] [3/178] preinstalled alts-2.0+0.4f22c01-1.1
+[   21s] [4/178] preinstalled bash-5.3.20-10.1
+[   21s] [5/178] preinstalled bash-sh-5.3.20-10.1
+[   21s] [6/178] preinstalled binutils-2.47-2.1
+[   21s] [7/178] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   21s] [8/178] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   21s] [9/178] preinstalled build-mkbaselibs-20260901-1.1
+[   21s] [10/178] preinstalled bzip2-1.0.8-6.1
+[   21s] [11/178] preinstalled compat-usrmerge-build-84.87-5.29
+[   21s] [12/178] preinstalled compat-usrmerge-tools-84.87-5.29
+[   21s] [13/178] preinstalled coreutils-9.12-1.1
+[   21s] [14/178] preinstalled cpio-2.15-9.1
+[   21s] [15/178] preinstalled cpp-16-1.1
+[   21s] [16/178] preinstalled cpp16-16.2.1+git9713-1.1
+[   21s] [17/178] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   21s] [18/178] preinstalled debugedit-5.1-1.9
+[   21s] [19/178] preinstalled diffutils-3.12-1.6
+[   21s] [20/178] preinstalled dwz-0.17-1.1
+[   21s] [21/178] preinstalled elfutils-0.196-2.1
+[   21s] [22/178] preinstalled envsubst-mini-1.0-5.1
+[   21s] [23/178] preinstalled file-5.48-2.2
+[   21s] [24/178] preinstalled file-magic-5.48-2.2
+[   21s] [25/178] preinstalled filesystem-84.87-21.2
+[   21s] [26/178] preinstalled fillup-1.42-281.9
+[   21s] [27/178] preinstalled findutils-4.11.0-1.2
+[   21s] [28/178] preinstalled gawk-5.4.1-1.2
+[   21s] [29/178] preinstalled gcc-16-1.1
+[   21s] [30/178] preinstalled gcc-PIE-16-1.1
+[   21s] [31/178] preinstalled gcc16-16.2.1+git9713-1.1
+[   21s] [32/178] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   21s] [33/178] preinstalled gettext-runtime-mini-1.0-5.1
+[   21s] [34/178] preinstalled gettext-tools-mini-1.0-5.1
+[   21s] [35/178] preinstalled glibc-2.44-3.1
+[   21s] [36/178] preinstalled glibc-devel-2.44-3.1
+[   21s] [37/178] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   21s] [38/178] preinstalled glibc-locale-base-2.44-3.1
+[   21s] [39/178] preinstalled grep-3.12-1.5
+[   21s] [40/178] preinstalled gzip-1.15-1.1
+[   21s] [41/178] preinstalled kernel-obs-build-7.3.0-1.1
+[   21s] [42/178] preinstalled libacl1-2.4.0-1.2
+[   21s] [43/178] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   21s] [44/178] preinstalled libarchive13-3.8.9-1.1
+[   21s] [45/178] preinstalled libasan8-16.2.1+git9713-1.1
+[   21s] [46/178] preinstalled libasm1-0.196-2.1
+[   21s] [47/178] preinstalled libatomic1-16.2.1+git9713-1.1
+[   21s] [48/178] preinstalled libattr1-2.6.0-1.2
+[   21s] [49/178] preinstalled libaudit1-4.0.2-3.4
+[   21s] [50/178] preinstalled libblkid1-2.42.4-2.1
+[   21s] [51/178] cumulate libbrotlicommon1-1.2.1-1.1
+[   21s] [52/178] preinstalled libbz2-1-1.0.8-6.1
+[   21s] [53/178] preinstalled libcap-ng0-0.8.5-1.10
+[   21s] [54/178] preinstalled libcap2-2.78-1.4
+[   21s] [55/178] cumulate libclang_rt23-23.1.4-1.1
+[   21s] [56/178] cumulate libcom_err2-1.47.4-1.1
+[   21s] [57/178] preinstalled libcrypt1-4.5.2-2.4
+[   21s] [58/178] preinstalled libctf-nobfd0-2.47-2.1
+[   21s] [59/178] preinstalled libctf0-2.47-2.1
+[   21s] [60/178] preinstalled libdw1-0.196-2.1
+[   21s] [61/178] preinstalled libeconf0-0.8.6-1.1
+[   21s] [62/178] cumulate libedit0-20250104.3.1-1.5
+[   21s] [63/178] preinstalled libelf1-0.196-2.1
+[   21s] [64/178] preinstalled libexpat1-2.9.0-1.1
+[   21s] [65/178] preinstalled libfdisk1-2.42.4-2.1
+[   21s] [66/178] preinstalled libffi8-3.5.2-2.4
+[   21s] [67/178] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   21s] [68/178] preinstalled libgcrypt20-1.12.4-1.1
+[   21s] [69/178] preinstalled libgdbm6-1.26-1.6
+[   21s] [70/178] preinstalled libgdbm_compat4-1.26-1.6
+[   21s] [71/178] preinstalled libgmp10-6.3.0-5.6
+[   21s] [72/178] preinstalled libgomp1-16.2.1+git9713-1.1
+[   21s] [73/178] preinstalled libgpg-error0-1.61-2.1
+[   21s] [74/178] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   21s] [75/178] preinstalled libisl23-0.27-1.8
+[   21s] [76/178] preinstalled libitm1-16.2.1+git9713-1.1
+[   21s] [77/178] preinstalled libjitterentropy3-3.6.3-2.1
+[   21s] [78/178] preinstalled liblsan0-16.2.1+git9713-1.1
+[   21s] [79/178] preinstalled liblua5_4-5-5.4.8-4.7
+[   21s] [80/178] preinstalled liblz1-1.16-2.1
+[   21s] [81/178] preinstalled liblz4-1-1.10.0-2.10
+[   21s] [82/178] preinstalled liblzma5-5.8.4-1.1
+[   21s] [83/178] preinstalled libmagic1-5.48-2.2
+[   21s] [84/178] preinstalled libmount1-2.42.4-2.1
+[   21s] [85/178] preinstalled libmpc3-1.4.1-1.3
+[   21s] [86/178] preinstalled libmpdec4-4.0.1-2.6
+[   21s] [87/178] preinstalled libmpfr6-4.2.2-1.5
+[   21s] [88/178] preinstalled libncurses6-6.6.20261017-116.1
+[   21s] [89/178] cumulate libnghttp2-14-1.70.0-1.1
+[   21s] [90/178] cumulate libnghttp3-9-1.18.0-2.1
+[   21s] [91/178] cumulate libngtcp2-16-1.25.0-2.1
+[   21s] [92/178] preinstalled libopenssl3-3.5.3-9.1
+[   21s] [93/178] preinstalled libpcre2-8-0-10.49-2.1
+[   21s] [94/178] preinstalled libpkgconf7-2.5.1-1.5
+[   21s] [95/178] preinstalled libpopt0-1.19-2.3
+[   21s] [96/178] preinstalled libpython3_13-1_0-3.13.16-2.1
+[   21s] [97/178] preinstalled libreadline8-8.3.6-3.1
+[   21s] [98/178] preinstalled librpmbuild10-4.20.1-11.1
+[   21s] [99/178] cumulate libsasl2-3-2.1.28-13.1
+[   21s] [100/178] preinstalled libseccomp2-2.6.1-3.1
+[   21s] [101/178] preinstalled libselinux1-3.11-2.1
+[   21s] [102/178] preinstalled libsframe3-2.47-2.1
+[   21s] [103/178] preinstalled libsmartcols1-2.42.4-2.1
+[   21s] [104/178] cumulate libssh-config-0.11.5-3.1
+[   21s] [105/178] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   21s] [106/178] preinstalled libtsan2-16.2.1+git9713-1.1
+[   21s] [107/178] preinstalled libubsan1-16.2.1+git9713-1.1
+[   21s] [108/178] cumulate libunistring5-1.5-1.1
+[   21s] [109/178] preinstalled libuuid1-2.42.4-2.1
+[   21s] [110/178] cumulate libverto1-0.3.2-3.11
+[   21s] [111/178] preinstalled libxcrypt-devel-4.5.2-2.4
+[   21s] [112/178] preinstalled libxml2-16-2.15.4-1.1
+[   21s] [113/178] cumulate libyaml-0-2-0.2.5-2.14
+[   21s] [114/178] preinstalled libz1-1.3.1-3.3
+[   21s] [115/178] preinstalled libzstd1-1.5.7-6.1
+[   21s] [116/178] preinstalled linux-glibc-devel-7.3-1.1
+[   21s] [117/178] preinstalled lua-interpreter-5-3.4
+[   21s] [118/178] preinstalled lua54-5.4.8-4.7
+[   21s] [119/178] preinstalled make-4.4.1-3.10
+[   21s] [120/178] preinstalled ncurses-utils-6.6.20261017-116.1
+[   21s] [121/178] preinstalled pam-1.7.3-1.1
+[   21s] [122/178] preinstalled patch-2.8.1-1.1
+[   21s] [123/178] preinstalled perl-5.44.0-1.2
+[   21s] [124/178] preinstalled perl-base-5.44.0-1.2
+[   21s] [125/178] preinstalled perl-rpm-packaging-1.3-1.3
+[   21s] [126/178] preinstalled permctl-1699_20260917-1.1
+[   21s] [127/178] preinstalled permissions-1699_20260917-1.1
+[   21s] [128/178] preinstalled permissions-config-1699_20260917-1.1
+[   21s] [129/178] preinstalled pkgconf-2.5.1-1.5
+[   21s] [130/178] preinstalled pkgconf-m4-2.5.1-1.5
+[   21s] [131/178] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   21s] [132/178] preinstalled polkit-default-privs-1550+20261016.b8e1631-1.1
+[   21s] [133/178] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   21s] [134/178] preinstalled python-rpm-macros-20260912.881b918-1.1
+[   21s] [135/178] preinstalled python-rpm-packaging-20210526+a18ca48-2.1
+[   21s] [136/178] preinstalled python313-base-3.13.16-2.1
+[   21s] [137/178] preinstalled python313-packaging-26.3-1.1
+[   21s] [138/178] cumulate python313-python-dateutil-2.9.0.post0-2.9
+[   21s] [139/178] preinstalled rpm-4.20.1-11.1
+[   21s] [140/178] preinstalled rpm-build-4.20.1-11.1
+[   21s] [141/178] preinstalled rpm-config-SUSE-20250904-1.4
+[   21s] [142/178] preinstalled rpmlint-mini-2.10.0+git20261020.513f17e8-21.55
+[   21s] [143/178] preinstalled rpmlint-strict-2.10.0+git20261020.513f17e8-1.1
+[   21s] [144/178] preinstalled sed-4.10-1.4
+[   21s] [145/178] preinstalled suse-reproducible-builds-1.0-1.2
+[   21s] [146/178] preinstalled system-user-root-20190513-2.23
+[   21s] [147/178] preinstalled systemd-rpm-macros-26-1.4
+[   21s] [148/178] preinstalled tar-1.35-10.1
+[   21s] [149/178] preinstalled terminfo-base-6.6.20261017-116.1
+[   21s] [150/178] preinstalled util-linux-2.42.4-2.1
+[   21s] [151/178] preinstalled which-2.25-1.3
+[   21s] [152/178] preinstalled xz-5.8.4-1.1
+[   21s] [153/178] cumulate zstd-1.5.7-6.1
+[   21s] [154/178] cumulate libLLVM23-23.1.4-1.1
+[   21s] [155/178] cumulate libbrotlidec1-1.2.1-1.1
+[   21s] [156/178] cumulate libidn2-0-2.3.8-1.5
+[   21s] [157/178] cumulate libldap2-2.6.13-1.6
+[   21s] [158/178] cumulate libngtcp2_crypto_ossl0-1.25.0-2.1
+[   21s] [159/178] cumulate obs-service-recompress-0.5.2-3.3
+[   21s] [160/178] cumulate python313-PyYAML-6.0.3-1.7
+[   21s] [161/178] cumulate krb5-mini-1.22.2-5.1
+[   21s] [162/178] cumulate libclang-cpp23-23.1.4-1.1
+[   21s] [163/178] cumulate lld23-23.1.4-1.1
+[   21s] [164/178] cumulate libpsl5-0.23.3-1.1
+[   21s] [165/178] cumulate libssh4-0.11.5-3.1
+[   21s] [166/178] cumulate obs-service-obs_scm-common-0.12.4-1.1
+[   21s] [167/178] cumulate lld-23-1.1
+[   21s] [168/178] cumulate obs-service-tar-0.12.4-1.1
+[   21s] [169/178] cumulate libclang13-23.1.4-1.1
+[   21s] [170/178] cumulate libcurl4-8.23.0-2.1
+[   21s] [171/178] cumulate clang23-23.1.4-1.1
+[   21s] [172/178] cumulate clang-23-1.1
+[   21s] [173/178] cumulate rust1.99-1.99.0-1.1
+[   21s] [174/178] cumulate rust-1.99.0-1.1
+[   21s] [175/178] cumulate cargo1.99-1.99.0-1.1
+[   21s] [176/178] cumulate cargo-1.99.0-1.1
+[   21s] [177/178] cumulate cargo-auditable-0.7.7~0-1.1
+[   21s] [178/178] cumulate cargo-packaging-1.5.0+0-1.4
+[   21s] now installing cumulated packages
+[   21s] Preparing...                          ########################################
+[   21s] Updating / installing...
+[   21s] zstd-1.5.7-6.1                        ########################################
+[   21s] libunistring5-1.5-1.1                 ########################################
+[   21s] libidn2-0-2.3.8-1.5                   ########################################
+[   21s] libngtcp2-16-1.25.0-2.1               ########################################
+[   21s] libngtcp2_crypto_ossl0-1.25.0-2.1     ########################################
+[   21s] libpsl5-0.23.3-1.1                    ########################################
+[   21s] python313-python-dateutil-2.9.0.post0-########################################
+[   21s] libyaml-0-2-0.2.5-2.14                ########################################
+[   21s] python313-PyYAML-6.0.3-1.7            ########################################
+[   21s] obs-service-obs_scm-common-0.12.4-1.1 ########################################
+[   21s] libverto1-0.3.2-3.11                  ########################################
+[   21s] libssh-config-0.11.5-3.1              ########################################
+[   21s] libsasl2-3-2.1.28-13.1                ########################################
+[   21s] libldap2-2.6.13-1.6                   ########################################
+[   21s] libnghttp3-9-1.18.0-2.1               ########################################
+[   21s] libnghttp2-14-1.70.0-1.1              ########################################
+[   21s] libedit0-20250104.3.1-1.5             ########################################
+[   22s] libLLVM23-23.1.4-1.1                  ########################################
+[   23s] libclang-cpp23-23.1.4-1.1             ########################################
+[   23s] libclang13-23.1.4-1.1                 ########################################
+[   23s] lld23-23.1.4-1.1                      ########################################
+[   23s] lld-23-1.1                            ########################################
+[   23s] libcom_err2-1.47.4-1.1                ########################################
+[   23s] krb5-mini-1.22.2-5.1                  ########################################
+[   23s] Updating /etc/sysconfig/kadmind ...
+[   23s] Updating /etc/sysconfig/krb5kdc ...
+[   23s] libssh4-0.11.5-3.1                    ########################################
+[   23s] libclang_rt23-23.1.4-1.1              ########################################
+[   23s] clang23-23.1.4-1.1                    ########################################
+[   23s] clang-23-1.1                          ########################################
+[   30s] rust1.99-1.99.0-1.1                   ########################################
+[   30s] rust-1.99.0-1.1                       ########################################
+[   30s] libbrotlicommon1-1.2.1-1.1            ########################################
+[   30s] libbrotlidec1-1.2.1-1.1               ########################################
+[   30s] libcurl4-8.23.0-2.1                   ########################################
+[   31s] cargo1.99-1.99.0-1.1                  ########################################
+[   31s] cargo-1.99.0-1.1                      ########################################
+[   31s] cargo-auditable-0.7.7~0-1.1           ########################################
+[   31s] cargo-packaging-1.5.0+0-1.4           ########################################
+[   31s] obs-service-tar-0.12.4-1.1            ########################################
+[   31s] obs-service-recompress-0.5.2-3.3      ########################################
+[   32s] now finalizing build dir...
+[   32s] ... running 01-add_abuild_user_to_trusted_group
+[   32s] ... running 02-set_timezone_to_utc
+[   32s] ... running 03-set-permissions-secure
+[   32s] ... running 11-hack_uname_version_to_kernel_version
+[   32s] setting SOURCE_DATE_EPOCH_MTIME to 1793254553
+[   33s] Unpacking rumdl-0.3.2.obscpio ...
+[   33s] setting SOURCE_DATE_EPOCH_MTIME to 1793254553
+[   33s] 51240 blocks
+[   34s] Running build time source services...
+[   36s] Compressed rumdl-0.3.2.tar to rumdl-0.3.2.tar.gz
+[   37s] -----------------------------------------------------------------
+[   37s] I have the following modifications for rumdl.spec:
+[   37s] 21c21
+[   37s] < Release:        0
+[   37s] ---
+[   37s] > Release:        1.1
+[   37s] -----------------------------------------------------------------
+[   37s] ----- building rumdl.spec (user abuild)
+[   37s] -----------------------------------------------------------------
+[   37s] -----------------------------------------------------------------
+[   38s] setting SOURCE_DATE_EPOCH_MTIME to 1793254553
+[   38s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/cadd59650ea5bfc295210f3f9418292d-rumdl' /home/abuild/rpmbuild/SOURCES/rumdl.spec
+[   38s] using SOURCE_DATE_EPOCH with value 1793254552 as build time
+[   38s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.fpFC53
+[   38s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.01UTyg
+[   38s] + umask 022
+[   38s] + cd /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build
+[   38s] + cd /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build
+[   38s] + rm -rf rumdl-0.3.2
+[   38s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/rumdl-0.3.2.tar.gz
+[   39s] + STATUS=0
+[   39s] + '[' 0 -ne 0 ']'
+[   39s] + cd rumdl-0.3.2
+[   39s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/vendor.tar.zst
+[   43s] + STATUS=0
+[   43s] + '[' 0 -ne 0 ']'
+[   43s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   44s] + rm -f rust-toolchain.toml
+[   44s] + RPM_EC=0
+[   44s] ++ jobs -p
+[   44s] + exit 0
+[   44s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.BemhiK
+[   44s] + umask 022
+[   44s] + cd /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build
+[   44s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/BUILDROOT
+[   44s] ++ dirname /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/BUILDROOT
+[   44s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build
+[   44s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/BUILDROOT
+[   44s] + cd rumdl-0.3.2
+[   44s] + ref=/usr/lib/rpm
+[   44s] + mints=0
+[   44s] + case $(uname -m) in
+[   44s] ++ uname -m
+[   44s] + mints=20120610
+[   44s] + for s in guess sub
+[   44s] ++ find -maxdepth 8 -name config.guess
+[   44s] + for c in $(find -maxdepth 8 -name "config.$s")
+[   44s] + grep -q config-patches@ ./vendor/tikv-jemalloc-sys-0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7/jemalloc/build-aux/config.guess
+[   44s] ++ sed -n '/^timestamp=/{s///;s/[-'\''"]//g;p;q;}' ./vendor/tikv-jemalloc-sys-0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7/jemalloc/build-aux/config.guess
+[   44s] + timestamp=20210101
+[   44s] + test -n 20210101
+[   44s] + test 20210101 -ge 20120610
+[   44s] + for s in guess sub
+[   44s] ++ find -maxdepth 8 -name config.sub
+[   44s] + for c in $(find -maxdepth 8 -name "config.$s")
+[   44s] + grep -q config-patches@ ./vendor/tikv-jemalloc-sys-0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7/jemalloc/build-aux/config.sub
+[   44s] ++ sed -n '/^timestamp=/{s///;s/[-'\''"]//g;p;q;}' ./vendor/tikv-jemalloc-sys-0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7/jemalloc/build-aux/config.sub
+[   44s] + timestamp=20210107
+[   44s] + test -n 20210107
+[   44s] + test 20210107 -ge 20120610
+[   44s] + export CARGO_PROFILE_RELEASE_STRIP=none
+[   44s] + CARGO_PROFILE_RELEASE_STRIP=none
+[   44s] + unset LIBSSH2_SYS_USE_PKG_CONFIG
+[   44s] + '[' -z '' ']'
+[   44s] + CARGO_AUDITABLE=auditable
+[   44s] + CARGO_INCREMENTAL=0
+[   44s] + CARGO_FEATURE_VENDORED=1
+[   44s] + RUSTFLAGS=' -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=2 -C strip=none'
+[   44s] + CARGO_TARGET_DIR=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/
+[   44s] + /usr/bin/cargo auditable build -j4 --offline --release
+[   45s]    Compiling proc-macro2 v1.0.106
+[   45s]    Compiling unicode-ident v1.0.24
+[   45s]    Compiling quote v1.0.45
+[   45s]    Compiling memchr v2.8.0
+[   45s]    Compiling serde_core v1.0.228
+[   46s]    Compiling cfg-if v1.0.4
+[   46s]    Compiling allocator-api2 v0.2.21
+[   48s]    Compiling hashbrown v0.17.0
+[   48s]    Compiling libc v0.2.189
+[   48s]    Compiling syn v2.0.117
+[   48s]    Compiling syn v3.0.5
+[   49s]    Compiling stable_deref_trait v1.2.1
+[   49s]    Compiling serde v1.0.228
+[   53s]    Compiling itoa v1.0.18
+[   54s]    Compiling thiserror v2.0.21
+[   54s]    Compiling siphasher v1.0.3
+[   54s]    Compiling phf_shared v0.13.1
+[   54s]    Compiling smallvec v1.15.1
+[   54s]    Compiling rustversion v1.0.22
+[   55s]    Compiling unicode-width v0.2.2
+[   55s]    Compiling writeable v0.6.3
+[   56s]    Compiling log v0.4.34
+[   56s]    Compiling synstructure v0.13.2
+[   57s]    Compiling smawk v0.3.3
+[   58s]    Compiling litemap v0.8.2
+[   58s]    Compiling bitflags v2.11.1
+[   58s]    Compiling percent-encoding v2.3.2
+[   59s]    Compiling unicode-linebreak v0.1.5
+[   59s]    Compiling ryu v1.0.23
+[   59s]    Compiling textwrap v0.16.2
+[   59s]    Compiling castaway v0.2.4
+[   59s]    Compiling rustc-hash v2.1.3
+[   60s]    Compiling autocfg v1.5.0
+[   61s]    Compiling icu_normalizer_data v2.2.0
+[   61s]    Compiling static_assertions v1.1.0
+[   61s]    Compiling fastrand v2.4.1
+[   61s]    Compiling thiserror-impl v2.0.21
+[   61s]    Compiling utf8_iter v1.0.4
+[   61s]    Compiling find-msvc-tools v0.1.9
+[   61s]    Compiling zerofrom-derive v0.1.7
+[   62s]    Compiling yoke-derive v0.8.2
+[   63s]    Compiling serde_derive v1.0.228
+[   65s]    Compiling zerofrom v0.1.7
+[   65s]    Compiling zerovec-derive v0.11.3
+[   67s]    Compiling yoke v0.8.2
+[   67s]    Compiling displaydoc v0.2.5
+[   67s]    Compiling oxc-miette-derive v3.0.1
+[   67s]    Compiling zerovec v0.11.6
+[   68s]    Compiling potential_utf v0.1.5
+[   69s]    Compiling oxc_data_structures v0.137.0
+[   69s]    Compiling icu_properties_data v2.2.0
+[   69s]    Compiling shlex v1.3.0
+[   69s]    Compiling unicode-segmentation v1.13.3
+[   70s]    Compiling tinystr v0.8.3
+[   70s]    Compiling icu_locale_core v2.2.0
+[   71s]    Compiling zerotrie v0.2.4
+[   72s]    Compiling owo-colors v4.4.0
+[   72s]    Compiling icu_collections v2.2.0
+[   74s]    Compiling oxc-miette v3.0.1
+[   75s]    Compiling icu_provider v2.2.0
+[   75s]    Compiling cc v1.2.60
+[   76s]    Compiling oxc_allocator v0.137.0
+[   77s]    Compiling phf_generator v0.13.1
+[   78s]    Compiling compact_str v0.9.1
+[   78s]    Compiling num-traits v0.2.19
+[   78s]    Compiling phf v0.13.1
+[   78s]    Compiling aho-corasick v1.1.4
+[   79s]    Compiling equivalent v1.0.2
+[   79s]    Compiling parking_lot_core v0.9.12
+[   80s]    Compiling crossbeam-utils v0.8.21
+[   80s]    Compiling pin-project-lite v0.2.17
+[   80s]    Compiling regex-syntax v0.8.11
+[   80s]    Compiling oxc_estree v0.137.0
+[   80s]    Compiling oxc_str v0.137.0
+[   81s]    Compiling indexmap v2.14.0
+[   84s]    Compiling oxc_ast_macros v0.137.0
+[   85s]    Compiling phf_macros v0.13.1
+[   86s]    Compiling regex-automata v0.4.18
+[   87s]    Compiling zmij v1.0.21
+[   87s]    Compiling futures-sink v0.3.32
+[   88s]    Compiling cow-utils v0.1.3
+[   88s]    Compiling scopeguard v1.2.0
+[   88s]    Compiling dragonbox_ecma v0.1.12
+[   88s]    Compiling utf8parse v0.2.2
+[   89s]    Compiling crossbeam-epoch v0.9.20
+[   89s]    Compiling futures-core v0.3.32
+[   89s]    Compiling anstyle-parse v1.0.0
+[   89s]    Compiling lock_api v0.4.14
+[   89s]    Compiling icu_properties v2.2.0
+[   90s]    Compiling oxc_span v0.137.0
+[   90s]    Compiling icu_normalizer v2.2.0
+[   94s]    Compiling unicode-id-start v1.4.0
+[   95s]    Compiling is_terminal_polyfill v1.70.2
+[   95s]    Compiling colorchoice v1.0.5
+[   95s]    Compiling serde_json v1.0.149
+[   95s]    Compiling nonmax v0.5.5
+[   96s]    Compiling anstyle v1.0.14
+[   96s]    Compiling once_cell v1.21.4
+[   96s]    Compiling anstyle-query v1.1.5
+[   96s]    Compiling anstream v1.0.0
+[   97s]    Compiling oxc_index v5.0.0
+[   98s]    Compiling idna_adapter v1.2.1
+[   99s]    Compiling futures-channel v0.3.32
+[   99s]    Compiling oxc_diagnostics v0.137.0
+[   99s]    Compiling futures-macro v0.3.32
+[  101s]    Compiling mio v1.2.0
+[  102s]    Compiling futures-io v0.3.32
+[  102s]    Compiling slab v0.4.12
+[  102s]    Compiling futures-task v0.3.32
+[  102s]    Compiling oxc_regular_expression v0.137.0
+[  102s]    Compiling futures-util v0.3.32
+[  109s]    Compiling oxc_syntax v0.137.0
+[  111s]    Compiling idna v1.1.0
+[  112s]    Compiling crossbeam-deque v0.8.6
+[  113s]    Compiling num-integer v0.1.46
+[  113s]    Compiling parking_lot v0.12.5
+[  116s]    Compiling tikv-jemalloc-sys v0.6.1+5.3.0-1-ge13ca993e8ccb9ba9847cc330696e02839f328f7
+[  116s]    Compiling pin-project-internal v1.1.11
+[  117s]    Compiling tokio-macros v2.7.0
+[  118s]    Compiling form_urlencoded v1.2.2
+[  119s]    Compiling socket2 v0.6.3
+[  119s]    Compiling same-file v1.0.6
+[  119s]    Compiling heck v0.5.0
+[  120s]    Compiling strsim v0.11.1
+[  120s]    Compiling ref-cast v1.0.25
+[  120s]    Compiling httparse v1.10.1
+[  121s]    Compiling rayon-core v1.13.0
+[  121s]    Compiling bytes v1.11.1
+[  121s]    Compiling winnow v1.0.1
+[  123s]    Compiling clap_lex v1.1.0
+[  123s]    Compiling tokio v1.53.3
+[  124s]    Compiling clap_builder v4.6.6
+[  128s]    Compiling toml_parser v1.1.3+spec-1.1.0
+[  134s]    Compiling clap_derive v4.6.4
+[  141s]    Compiling pin-project v1.1.11
+[  141s]    Compiling walkdir v2.5.0
+[  141s]    Compiling url v2.5.8
+[  149s]    Compiling num-bigint v0.4.6
+[  160s]    Compiling oxc_ast v0.137.0
+[  163s]    Compiling tracing-core v0.1.36
+[  165s]    Compiling regex v1.13.1
+[  169s]    Compiling blake3 v1.8.4
+[  170s]    Compiling serde_repr v0.1.20
+[  172s]    Compiling tracing-attributes v0.1.31
+[  172s]    Compiling ref-cast-impl v1.0.25
+[  173s]    Compiling serde_derive_internals v0.30.0
+[  175s]    Compiling inotify-sys v0.1.5
+[  175s]    Compiling toml_datetime v1.1.1+spec-1.1.0
+[  176s]    Compiling bstr v1.12.1
+[  176s]    Compiling tinyvec_macros v0.1.1
+[  176s]    Compiling tower-service v0.3.3
+[  176s]    Compiling hashbrown v0.14.5
+[  177s]    Compiling bit-vec v0.8.0
+[  177s]    Compiling toml_writer v1.1.2+spec-1.1.0
+[  178s]    Compiling tower-layer v0.3.3
+[  178s]    Compiling bitflags v1.3.2
+[  178s]    Compiling pulldown-cmark v0.13.5
+[  178s]    Compiling tower v0.4.13
+[  178s]    Compiling lsp-types v0.94.1
+[  179s]    Compiling bit-set v0.8.0
+[  179s]    Compiling dashmap v5.5.3
+[  180s]    Compiling globset v0.4.20
+[  189s]    Compiling tinyvec v1.11.0
+[  190s]    Compiling tracing v0.1.44
+[  190s]    Compiling inotify v0.11.1
+[  192s]    Compiling schemars_derive v1.2.2
+[  196s]    Compiling oxc_ecmascript v0.137.0
+[  202s]    Compiling env_filter v1.0.1
+[  202s]    Compiling clap v4.6.6
+[  202s]    Compiling tokio-util v0.7.18
+[  206s]    Compiling futures v0.3.32
+[  206s]    Compiling cobs v0.3.0
+[  206s]    Compiling async-trait v0.1.89
+[  206s]    Compiling tower-lsp-macros v0.9.0
+[  207s]    Compiling auto_impl v1.3.0
+[  209s]    Compiling notify-types v2.1.0
+[  209s]    Compiling serde_spanned v1.1.1
+[  210s]    Compiling unicase v2.10.0
+[  210s]    Compiling seq-macro v0.3.6
+[  210s]    Compiling unsafe-libyaml v0.2.11
+[  210s]    Compiling arrayref v0.3.9
+[  210s]    Compiling pulldown-cmark-escape v0.11.0
+[  211s]    Compiling unscanny v0.1.0
+[  211s]    Compiling dyn-clone v1.0.20
+[  211s]    Compiling iana-time-zone v0.1.65
+[  211s]    Compiling either v1.15.0
+[  211s]    Compiling arrayvec v0.7.6
+[  212s]    Compiling constant_time_eq v0.4.2
+[  212s]    Compiling serde_yaml v0.9.34+deprecated
+[  215s]    Compiling rayon v1.12.0
+[  215s]    Compiling chrono v0.4.44
+[  220s]    Compiling oxc_parser v0.137.0
+[  221s]    Compiling schemars v1.2.2
+[  228s]    Compiling pep440_rs v0.7.3
+[  234s]    Compiling notify v8.2.0
+[  241s]    Compiling toml v1.1.6+spec-1.1.0
+[  245s]    Compiling tower-lsp v0.20.0
+[  252s]    Compiling postcard v1.1.3
+[  253s]    Compiling env_logger v0.11.10
+[  255s]    Compiling clap_complete v4.6.11
+[  257s]    Compiling unicode-normalization v0.1.25
+[  258s]    Compiling ignore v0.4.33
+[  264s]    Compiling fancy-regex v0.17.0
+[  272s]    Compiling toml_edit v0.25.11+spec-1.1.0
+[  275s]    Compiling etcetera v0.11.0
+[  277s]    Compiling colored v3.1.1
+[  278s]    Compiling similar v3.2.0
+[  284s]    Compiling ec4rs v1.2.0
+[  285s]    Compiling unicode-id v0.3.6
+[  314s]    Compiling tikv-jemallocator v0.6.1
+[  318s]    Compiling rumdl v0.3.2 (/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2)
+[ 1752s] [ 1739.006948][ T8588] Out of memory: Killed process 8586 (rustc) total-vm:12436012kB, anon-rss:9835584kB, file-rss:12kB, shmem-rss:0kB, UID:399 pgtables:23692kB oom_score_adj:0
+[ 1752s] 
+[ 1752s] thread 'main' (8575) panicked at cargo-auditable/src/rustc_wrapper.rs:34:10:
+[ 1752s] rustc was terminated by a deadly signal
+[ 1752s] note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[ 1752s] error: could not compile `rumdl` (bin "rumdl")
+[ 1752s] 
+[ 1752s] Caused by:
+[ 1752s]   process didn't exit successfully: `/usr/bin/cargo-auditable rustc --crate-name rumdl --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C lto=fat -C codegen-units=1 --cfg 'feature="blake3"' --cfg 'feature="chrono"' --cfg 'feature="colored"' --cfg 'feature="default"' --cfg 'feature="ec4rs"' --cfg 'feature="env_logger"' --cfg 'feature="etcetera"' --cfg 'feature="native"' --cfg 'feature="notify"' --cfg 'feature="parallel"' --cfg 'feature="postcard"' --cfg 'feature="rayon"' --cfg 'feature="tokio"' --cfg 'feature="tower-lsp"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("blake3", "chrono", "colored", "console_error_panic_hook", "default", "ec4rs", "env_logger", "etcetera", "native", "notify", "parallel", "postcard", "profiling", "rayon", "serde-wasm-bindgen", "tokio", "tower-lsp", "wasi", "wasm", "wasm-bindgen"))' -C metadata=8eb3b56cf647c497 -C extra-filename=-e09a2bf3c73a5d18 --out-dir /home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps -L dependency=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps --extern aho_corasick=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libaho_corasick-7d60478d86646817.rlib --extern blake3=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libblake3-3aadd316db0cb536.rlib --extern chrono=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libchrono-4a5726b41dff285e.rlib --extern clap=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libclap-f33814674ab75d5c.rlib --extern clap_complete=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libclap_complete-2eec10d78d92ef15.rlib --extern colored=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libcolored-8d8197cbba7fcf9d.rlib --extern dyn_clone=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libdyn_clone-5fd8a27276fee25e.rlib --extern ec4rs=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libec4rs-0ee671216f71af2e.rlib --extern env_logger=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libenv_logger-4da669a66c52fd39.rlib --extern etcetera=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libetcetera-bf1369bff23e37fa.rlib --extern fancy_regex=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libfancy_regex-ef079524c0cf6c04.rlib --extern globset=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libglobset-84018847d2e58b45.rlib --extern ignore=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libignore-4443007538801e0e.rlib --extern indexmap=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libindexmap-962764b6265e1ed1.rlib --extern libc=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/liblibc-8e49a56d0a98f9e5.rlib --extern log=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/liblog-7c3ba98cb0e0b9e3.rlib --extern memchr=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libmemchr-f28c1fb4506633e8.rlib --extern notify=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libnotify-0a63b7643a3a8e0e.rlib --extern oxc_allocator=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/liboxc_allocator-030608b78f66653d.rlib --extern oxc_parser=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/liboxc_parser-36dfab03254ee084.rlib --extern oxc_span=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/liboxc_span-d9139871b9ca94ce.rlib --extern pep440_rs=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libpep440_rs-1245318773da998c.rlib --extern percent_encoding=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libpercent_encoding-e93562abb40aebe1.rlib --extern postcard=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libpostcard-84bebbe9286d5708.rlib --extern pulldown_cmark=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libpulldown_cmark-c8c6f531d25bfa4b.rlib --extern rayon=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/librayon-d529070ab35fb094.rlib --extern regex=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libregex-4d5791b183ed3f94.rlib --extern rumdl_lib=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/librumdl_lib.rlib --extern schemars=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libschemars-bf77da04d7ebdcc2.rlib --extern serde=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libserde-6ec87c8cd24de999.rlib --extern serde_json=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libserde_json-982e75c796ead4cb.rlib --extern serde_yaml=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libserde_yaml-84c85da208fac68d.rlib --extern similar=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libsimilar-209dd5aeb7f0aad8.rlib --extern thiserror=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libthiserror-ee2e9729a9e5b8bf.rlib --extern tikv_jemallocator=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libtikv_jemallocator-d81bd794b4c900ed.rlib --extern tokio=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libtokio-b566a78136c027e0.rlib --extern toml=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libtoml-75622d9eef6bd6b5.rlib --extern toml_edit=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libtoml_edit-4ba79e32be832ffd.rlib --extern tower_lsp=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libtower_lsp-e861cb63a1d1c2a3.rlib --extern unicase=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libunicase-3781809a25e5207e.rlib --extern unicode_id=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libunicode_id-d2029380ddda74ad.rlib --extern unicode_normalization=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libunicode_normalization-ee5e8424deec1df9.rlib --extern unicode_width=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/deps/libunicode_width-2bd046e229e5fb43.rlib -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=2 -C strip=none -L native=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/build/blake3-87705a7e5d4e7847/out -L native=/home/abuild/rpmbuild/BUILD/rumdl-0.3.2-build/rumdl-0.3.2/target/release/build/tikv-jemalloc-sys-9bb561502cc63ac1/out/build/lib` (exit status: 101)
+[ 1753s] error: Bad exit status from /var/tmp/rpm-tmp.BemhiK (%build)
+[ 1753s] 
+[ 1753s] RPM build errors:
+[ 1753s]     Bad exit status from /var/tmp/rpm-tmp.BemhiK (%build)
+[ 1753s] ### VM INTERACTION START ###
+[ 1753s] [ 1740.534820][    T1] sysrq: Power Off
+[ 1753s] [ 1740.536373][ T9195] I/O error, dev vdb, sector 109496712 op 0x0:(READ) flags 0x880700 phys_seg 4 prio class 2
+[ 1753s] [ 1740.537884][  T416] I/O error, dev vdb, sector 109496712 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
+[ 1755s] [ 1740.538379][  T416] I/O error, dev vdb, sector 109496712 op 0x0:(READ) flags ### VM INTERACTION END ###
+[ 1755s] 
+[ 1755s] i03-armsrv2 failed "build rumdl.spec" at Thu Oct 29 15:43:51 UTC 2026.
+[ 1755s] 

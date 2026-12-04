@@ -1,0 +1,56 @@
+{
+  "task": {
+    "package": "python-MapProxy",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "381d03263081f298b7be85d3992221b8"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "cache.gpkg",
+      "size": "45056"
+    },
+    {
+      "name": "mapproxy-7.0.0.tar.gz",
+      "size": "3134158"
+    },
+    {
+      "name": "ogcapi-maps-1.bundled.json",
+      "size": "142569"
+    },
+    {
+      "name": "ogcapi-tiles-1.bundled.json",
+      "size": "146800"
+    },
+    {
+      "name": "openapi-3.0.x.json",
+      "size": "35756"
+    },
+    {
+      "name": "polygons.geojson",
+      "size": "3968"
+    },
+    {
+      "name": "python-MapProxy-rpmlintrc",
+      "size": "59"
+    },
+    {
+      "name": "python-MapProxy.changes",
+      "size": "21445"
+    },
+    {
+      "name": "python-MapProxy.spec",
+      "size": "5843"
+    }
+  ],
+  "created_at": 1794232097,
+  "version": 1
+}

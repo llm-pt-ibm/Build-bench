@@ -1,0 +1,821 @@
+setting up environment pwru-power9 in /home/multiarq/.local/share/build-bench/envs/pwru-power9
+
+=== build environment: /home/multiarq/.local/share/build-bench/envs/pwru-power9/build (09:17:00)
+Channels:
+ - conda-forge
+Platform: linux-ppc64le
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /home/multiarq/.local/share/build-bench/envs/pwru-power9/build
+
+  added / updated specs:
+    - bison
+    - clang
+    - flex
+    - gcc=16.2.0
+    - git
+    - go=1.27
+    - gxx=16.2.0
+    - libpcap
+    - llvm-tools
+    - make
+    - pkg-config
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    clang-23.1.6               |default_cfg_h518ba47_0          35 KB  conda-forge
+    clang-23-23.1.6            |default_h3ee86bc_0         967 KB  conda-forge
+    clang_impl_linux-ppc64le-23.1.6|default_hf594a0c_0          35 KB  conda-forge
+    compiler-rt-23.1.6         |       ha3edaa6_0          16 KB  conda-forge
+    compiler-rt23-23.1.6       |       hc01983c_0          98 KB  conda-forge
+    compiler-rt23_linux-ppc64le-23.1.6|       hc01983c_0        21.2 MB  conda-forge
+    compiler-rt_linux-ppc64le-23.1.6|       ha3edaa6_0          16 KB  conda-forge
+    go-1.27.4                  | nocgo_haf4f702_1        77.0 MB  conda-forge
+    libclang-cpp23.1-23.1.6    |default_h035866a_0        26.6 MB  conda-forge
+    libcompiler-rt-23.1.6      |       hc01983c_0         6.7 MB  conda-forge
+    libllvm23-23.1.6           |       h8d4d23d_0        46.3 MB  conda-forge
+    llvm-openmp-23.1.6         |       hc01983c_0         6.4 MB  conda-forge
+    llvm-tools-23.1.6          |       hc01983c_0          50 KB  conda-forge
+    llvm-tools-23-23.1.6       |       hbc63094_0        27.6 MB  conda-forge
+    ------------------------------------------------------------
+                                           Total:       213.1 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-ppc64le::_openmp_mutex-4.5-20_gnu 
+  binutils           conda-forge/linux-ppc64le::binutils-2.46.1-default_hf27a640_103 
+  binutils_impl_lin~ conda-forge/linux-ppc64le::binutils_impl_linux-ppc64le-2.46.1-default_h0ee162c_103 
+  bison              conda-forge/linux-ppc64le::bison-3.8.2-h46f38da_0 
+  bzip2              conda-forge/linux-ppc64le::bzip2-1.0.8-heb0841c_10 
+  c-ares             conda-forge/linux-ppc64le::c-ares-1.34.9-h3324e94_0 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.10.23-hbd8a1cb_0 
+  clang              conda-forge/linux-ppc64le::clang-23.1.6-default_cfg_h518ba47_0 
+  clang-23           conda-forge/linux-ppc64le::clang-23-23.1.6-default_h3ee86bc_0 
+  clang_impl_linux-~ conda-forge/linux-ppc64le::clang_impl_linux-ppc64le-23.1.6-default_hf594a0c_0 
+  compiler-rt        conda-forge/linux-ppc64le::compiler-rt-23.1.6-ha3edaa6_0 
+  compiler-rt23      conda-forge/linux-ppc64le::compiler-rt23-23.1.6-hc01983c_0 
+  compiler-rt23_lin~ conda-forge/noarch::compiler-rt23_linux-ppc64le-23.1.6-hc01983c_0 
+  compiler-rt_linux~ conda-forge/noarch::compiler-rt_linux-ppc64le-23.1.6-ha3edaa6_0 
+  conda-gcc-specs    conda-forge/linux-ppc64le::conda-gcc-specs-16.2.0-h1e98e51_7 
+  flex               conda-forge/linux-ppc64le::flex-2.6.4-hea85c5d_1004 
+  gcc                conda-forge/linux-ppc64le::gcc-16.2.0-heb18a16_7 
+  gcc_impl_linux-pp~ conda-forge/linux-ppc64le::gcc_impl_linux-ppc64le-16.2.0-h3410905_7 
+  git                conda-forge/linux-ppc64le::git-2.56.1-pl5440h7274cb0_1 
+  go                 conda-forge/linux-ppc64le::go-1.27.4-nocgo_haf4f702_1 
+  gxx                conda-forge/linux-ppc64le::gxx-16.2.0-heb18a16_7 
+  gxx_impl_linux-pp~ conda-forge/linux-ppc64le::gxx_impl_linux-ppc64le-16.2.0-hf2cd76b_7 
+  icu                conda-forge/linux-ppc64le::icu-78.3-py311hc979cda_2 
+  kernel-headers_li~ conda-forge/noarch::kernel-headers_linux-ppc64le-4.18.0-h3602f99_9 
+  keyutils           conda-forge/linux-ppc64le::keyutils-1.6.3-h35fc81f_1 
+  krb5               conda-forge/linux-ppc64le::krb5-1.22.2-hbc26ed4_2 
+  ld_impl_linux-ppc~ conda-forge/linux-ppc64le::ld_impl_linux-ppc64le-2.46.1-default_h9d33456_103 
+  libclang-cpp23.1   conda-forge/linux-ppc64le::libclang-cpp23.1-23.1.6-default_h035866a_0 
+  libcompiler-rt     conda-forge/linux-ppc64le::libcompiler-rt-23.1.6-hc01983c_0 
+  libcurl            conda-forge/linux-ppc64le::libcurl-8.23.0-hbebbcb5_0 
+  libedit            conda-forge/linux-ppc64le::libedit-3.1.20260512-pl5321h89cf83c_0 
+  libev              conda-forge/linux-ppc64le::libev-4.33-h0558730_3 
+  libexpat           conda-forge/linux-ppc64le::libexpat-2.9.0-h4240cd9_0 
+  libffi             conda-forge/linux-ppc64le::libffi-3.7.0-h60bc699_1 
+  libgcc             conda-forge/linux-ppc64le::libgcc-16.2.0-hf62d488_7 
+  libgcc-devel_linu~ conda-forge/noarch::libgcc-devel_linux-ppc64le-16.2.0-h289465e_107 
+  libgcc-ng          conda-forge/linux-ppc64le::libgcc-ng-16.2.0-hfdc3801_7 
+  libglib            conda-forge/linux-ppc64le::libglib-2.90.1-h2112a49_3 
+  libgomp            conda-forge/linux-ppc64le::libgomp-16.2.0-h80f490b_7 
+  libiconv           conda-forge/linux-ppc64le::libiconv-1.18-he797bc7_3 
+  libllvm23          conda-forge/linux-ppc64le::libllvm23-23.1.6-h8d4d23d_0 
+  liblzma            conda-forge/linux-ppc64le::liblzma-5.8.3-hfc7e52b_1 
+  libnghttp2         conda-forge/linux-ppc64le::libnghttp2-1.71.0-h44c69a5_0 
+  libpcap            conda-forge/linux-ppc64le::libpcap-1.10.6-h37392b6_0 
+  libpsl             conda-forge/linux-ppc64le::libpsl-0.23.1-ha1139ca_1 
+  libsanitizer       conda-forge/linux-ppc64le::libsanitizer-16.2.0-h87c9b39_7 
+  libssh2            conda-forge/linux-ppc64le::libssh2-1.11.1-he93bc11_1 
+  libstdcxx          conda-forge/linux-ppc64le::libstdcxx-16.2.0-h31c573d_7 
+  libstdcxx-devel_l~ conda-forge/noarch::libstdcxx-devel_linux-ppc64le-16.2.0-h67536a0_107 
+  libstdcxx-ng       conda-forge/linux-ppc64le::libstdcxx-ng-16.2.0-h6e3988f_7 
+  libxcrypt          conda-forge/linux-ppc64le::libxcrypt-4.4.38-h0558730_0 
+  libxml2            conda-forge/linux-ppc64le::libxml2-2.15.4-h3907666_1 
+  libxml2-16         conda-forge/linux-ppc64le::libxml2-16-2.15.4-h5e3a72b_1 
+  libzlib            conda-forge/linux-ppc64le::libzlib-1.3.2-h9ca6108_3 
+  llvm-openmp        conda-forge/linux-ppc64le::llvm-openmp-23.1.6-hc01983c_0 
+  llvm-tools         conda-forge/linux-ppc64le::llvm-tools-23.1.6-hc01983c_0 
+  llvm-tools-23      conda-forge/linux-ppc64le::llvm-tools-23-23.1.6-hbc63094_0 
+  m4                 conda-forge/linux-ppc64le::m4-1.4.21-h3324e94_0 
+  make               conda-forge/linux-ppc64le::make-4.4.1-h2d1acbf_4 
+  ncurses            conda-forge/linux-ppc64le::ncurses-6.6-h04d3579_1 
+  openssl            conda-forge/linux-ppc64le::openssl-3.6.5-h07617cc_0 
+  pcre2              conda-forge/linux-ppc64le::pcre2-10.49-h186fb42_0 
+  perl               conda-forge/linux-ppc64le::perl-5.44.0-1_h7ab244a_perl5 
+  pkg-config         conda-forge/linux-ppc64le::pkg-config-0.29.2-hb5658c1_1013 
+  sysroot_linux-ppc~ conda-forge/noarch::sysroot_linux-ppc64le-2.28-heb8a786_9 
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0 
+  zstd               conda-forge/linux-ppc64le::zstd-1.5.7-h3f5ebd5_7 
+
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+wrote envs/pwru-power9/build.lock: commit it with env.yaml
+
+=== test environment: /home/multiarq/.local/share/build-bench/envs/pwru-power9/test (09:18:03)
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+
+=== env.json (09:18:18)
+environment pwru-power9 94ac2950f3d7: 67 build packages, 67 test packages, 0 wheels
+ready: /home/multiarq/.local/share/build-bench/envs/pwru-power9
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.18kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf install -y --setopt=install_weak_deps=False --nodocs         glibc-devel kernel-headers binutils tar gzip xz bzip2 findutils which diffutils         procps-ng hostname file     && dnf clean all     && ln -s /etc/pki/tls/cert.pem /etc/ssl/cert.pem
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:708f357a2288e1ac4c72d6809c393ba96430eb64fe4bd18e446bce33ed636c2e done
+#6 naming to docker.io/library/build-bench-pwru-power9
+#6 naming to docker.io/library/build-bench-pwru-power9 done
+#6 DONE 0.0s
+
+=== image build-bench-pwru-power9 (docker)
+image build-bench-pwru-power9 708f357a2288: registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073, 200 packages
+setting up environment giada-power9 in /home/multiarq/.local/share/build-bench/envs/giada-power9
+build.lock was solved from other lists of env.yaml: solving them again
+
+=== build environment: /home/multiarq/.local/share/build-bench/envs/giada-power9/build (09:18:25)
+Channels:
+ - conda-forge
+Platform: linux-ppc64le
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /home/multiarq/.local/share/build-bench/envs/giada-power9/build
+
+  added / updated specs:
+    - alsa-lib
+    - binutils
+    - catch2
+    - cmake
+    - fmt
+    - fontconfig
+    - freetype
+    - gcc=16.2.0
+    - gxx=16.2.0
+    - jack
+    - libcurl
+    - libgl-devel
+    - libglu
+    - libjpeg-turbo
+    - libpng
+    - libsndfile
+    - make
+    - meson
+    - ninja
+    - nlohmann_json
+    - pkg-config
+    - pulseaudio-client
+    - python=3.12
+    - xorg-libx11
+    - xorg-libxcursor
+    - xorg-libxext
+    - xorg-libxfixes
+    - xorg-libxft
+    - xorg-libxinerama
+    - xorg-libxrandr
+    - xorg-libxrender
+    - xorg-xorgproto
+    - zlib
+
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-ppc64le::_openmp_mutex-4.5-20_gnu 
+  alsa-lib           conda-forge/linux-ppc64le::alsa-lib-1.2.16.1-h35fc81f_1 
+  binutils           conda-forge/linux-ppc64le::binutils-2.46.1-default_hf27a640_103 
+  binutils_impl_lin~ conda-forge/linux-ppc64le::binutils_impl_linux-ppc64le-2.46.1-default_h0ee162c_103 
+  bzip2              conda-forge/linux-ppc64le::bzip2-1.0.8-heb0841c_10 
+  c-ares             conda-forge/linux-ppc64le::c-ares-1.34.9-h3324e94_0 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.10.23-hbd8a1cb_0 
+  catch2             conda-forge/linux-ppc64le::catch2-3.16.1-hf4a8189_0 
+  cmake              conda-forge/linux-ppc64le::cmake-4.5.0-hbdc8825_0 
+  conda-gcc-specs    conda-forge/linux-ppc64le::conda-gcc-specs-16.2.0-h1e98e51_7 
+  dbus               conda-forge/linux-ppc64le::dbus-1.16.2-h8a4294c_2 
+  fmt                conda-forge/linux-ppc64le::fmt-12.2.1-h87baa10_0 
+  font-ttf-dejavu-s~ conda-forge/noarch::font-ttf-dejavu-sans-mono-2.37-hab24e00_0 
+  font-ttf-inconsol~ conda-forge/noarch::font-ttf-inconsolata-3.000-h77eed37_0 
+  font-ttf-source-c~ conda-forge/noarch::font-ttf-source-code-pro-2.038-h77eed37_0 
+  font-ttf-ubuntu    conda-forge/noarch::font-ttf-ubuntu-0.83-h77eed37_4 
+  fontconfig         conda-forge/linux-ppc64le::fontconfig-2.18.3-h9b6b0eb_3 
+  fonts-conda-ecosy~ conda-forge/noarch::fonts-conda-ecosystem-1-0 
+  fonts-conda-forge  conda-forge/noarch::fonts-conda-forge-1-hc364b38_1 
+  freetype           conda-forge/linux-ppc64le::freetype-2.14.3-ha3edaa6_2 
+  gcc                conda-forge/linux-ppc64le::gcc-16.2.0-heb18a16_7 
+  gcc_impl_linux-pp~ conda-forge/linux-ppc64le::gcc_impl_linux-ppc64le-16.2.0-h3410905_7 
+  gxx                conda-forge/linux-ppc64le::gxx-16.2.0-heb18a16_7 
+  gxx_impl_linux-pp~ conda-forge/linux-ppc64le::gxx_impl_linux-ppc64le-16.2.0-hf2cd76b_7 
+  icu                conda-forge/linux-ppc64le::icu-79.1-py313h9979539_0 
+  jack               conda-forge/linux-ppc64le::jack-1.9.22-h9714076_4 
+  kernel-headers_li~ conda-forge/noarch::kernel-headers_linux-ppc64le-4.18.0-h3602f99_9 
+  keyutils           conda-forge/linux-ppc64le::keyutils-1.6.3-h35fc81f_1 
+  krb5               conda-forge/linux-ppc64le::krb5-1.22.2-hbc26ed4_2 
+  lame               conda-forge/linux-ppc64le::lame-4.0-h6854a52_1 
+  ld_impl_linux-ppc~ conda-forge/linux-ppc64le::ld_impl_linux-ppc64le-2.46.1-default_h9d33456_103 
+  libcap             conda-forge/linux-ppc64le::libcap-2.78-hdcdfaee_1 
+  libcurl            conda-forge/linux-ppc64le::libcurl-8.23.0-hbebbcb5_0 
+  libedit            conda-forge/linux-ppc64le::libedit-3.1.20260512-pl5321h89cf83c_0 
+  libev              conda-forge/linux-ppc64le::libev-4.33-h0558730_3 
+  libexpat           conda-forge/linux-ppc64le::libexpat-2.9.0-h4240cd9_0 
+  libffi             conda-forge/linux-ppc64le::libffi-3.7.0-h60bc699_1 
+  libflac            conda-forge/linux-ppc64le::libflac-1.5.0-h2ca4117_1 
+  libfreetype        conda-forge/linux-ppc64le::libfreetype-2.14.3-ha3edaa6_2 
+  libfreetype6       conda-forge/linux-ppc64le::libfreetype6-2.14.3-he981d33_2 
+  libgcc             conda-forge/linux-ppc64le::libgcc-16.2.0-hf62d488_7 
+  libgcc-devel_linu~ conda-forge/noarch::libgcc-devel_linux-ppc64le-16.2.0-h289465e_107 
+  libgcc-ng          conda-forge/linux-ppc64le::libgcc-ng-16.2.0-hfdc3801_7 
+  libgl              conda-forge/linux-ppc64le::libgl-1.7.0-h5d83ef4_5 
+  libgl-devel        conda-forge/linux-ppc64le::libgl-devel-1.7.0-h5d83ef4_5 
+  libglib            conda-forge/linux-ppc64le::libglib-2.90.1-h2112a49_3 
+  libglu             conda-forge/linux-ppc64le::libglu-9.0.3-h2621725_1 
+  libglvnd           conda-forge/linux-ppc64le::libglvnd-1.7.0-h5d83ef4_5 
+  libglx             conda-forge/linux-ppc64le::libglx-1.7.0-h5d83ef4_5 
+  libglx-devel       conda-forge/linux-ppc64le::libglx-devel-1.7.0-h5d83ef4_5 
+  libgomp            conda-forge/linux-ppc64le::libgomp-16.2.0-h80f490b_7 
+  libiconv           conda-forge/linux-ppc64le::libiconv-1.18-he797bc7_3 
+  libjpeg-turbo      conda-forge/linux-ppc64le::libjpeg-turbo-3.2.1-h35fc81f_0 
+  liblzma            conda-forge/linux-ppc64le::liblzma-5.8.3-hfc7e52b_1 
+  libnghttp2         conda-forge/linux-ppc64le::libnghttp2-1.71.0-h44c69a5_0 
+  libnsl             conda-forge/linux-ppc64le::libnsl-2.0.1-h190368a_1 
+  libogg             conda-forge/linux-ppc64le::libogg-1.3.5-h190368a_1 
+  libopengl          conda-forge/linux-ppc64le::libopengl-1.7.0-h5d83ef4_5 
+  libopus            conda-forge/linux-ppc64le::libopus-1.6.1-he76f63b_1 
+  libpng             conda-forge/linux-ppc64le::libpng-1.6.59-hf667b15_0 
+  libpsl             conda-forge/linux-ppc64le::libpsl-0.23.1-h3a4079f_2 
+  libpython          conda-forge/linux-ppc64le::libpython-3.12.16-hdb6309c_0_cpython 
+  libsanitizer       conda-forge/linux-ppc64le::libsanitizer-16.2.0-h87c9b39_7 
+  libsndfile         conda-forge/linux-ppc64le::libsndfile-1.2.2-hee70049_3 
+  libsqlite          conda-forge/linux-ppc64le::libsqlite-3.54.1-hd0adee6_1 
+  libssh2            conda-forge/linux-ppc64le::libssh2-1.11.1-he93bc11_1 
+  libstdcxx          conda-forge/linux-ppc64le::libstdcxx-16.2.0-h31c573d_7 
+  libstdcxx-devel_l~ conda-forge/noarch::libstdcxx-devel_linux-ppc64le-16.2.0-h67536a0_107 
+  libstdcxx-ng       conda-forge/linux-ppc64le::libstdcxx-ng-16.2.0-h6e3988f_7 
+  libsystemd0        conda-forge/linux-ppc64le::libsystemd0-262.2-h2388334_1 
+  libuuid            conda-forge/linux-ppc64le::libuuid-2.42.4-h6953f62_1 
+  libuv              conda-forge/linux-ppc64le::libuv-1.52.1-h0558730_1 
+  libvorbis          conda-forge/linux-ppc64le::libvorbis-1.3.7-hc0fcfcc_2 
+  libxcb             conda-forge/linux-ppc64le::libxcb-1.17.0-h09f6f71_3 
+  libxcrypt          conda-forge/linux-ppc64le::libxcrypt-4.4.38-h0558730_0 
+  libzlib            conda-forge/linux-ppc64le::libzlib-1.3.2-h9ca6108_3 
+  make               conda-forge/linux-ppc64le::make-4.4.1-h2d1acbf_4 
+  meson              conda-forge/noarch::meson-1.12.1-pyh5ded981_0 
+  mpg123             conda-forge/linux-ppc64le::mpg123-1.33.7-h858301e_1 
+  ncurses            conda-forge/linux-ppc64le::ncurses-6.6-h04d3579_1 
+  ninja              conda-forge/linux-ppc64le::ninja-1.13.2-h7cb76f5_1 
+  nlohmann_json      conda-forge/linux-ppc64le::nlohmann_json-3.12.0-hc0fcfcc_2 
+  openssl            conda-forge/linux-ppc64le::openssl-3.6.5-h07617cc_0 
+  packaging          conda-forge/noarch::packaging-26.3-pyhc364b38_0 
+  pcre2              conda-forge/linux-ppc64le::pcre2-10.49-h186fb42_0 
+  pip                conda-forge/noarch::pip-26.2.2-pyh8b19718_2 
+  pkg-config         conda-forge/linux-ppc64le::pkg-config-0.29.2-hb5658c1_1013 
+  pthread-stubs      conda-forge/linux-ppc64le::pthread-stubs-0.4-h35fc81f_1004 
+  pulseaudio-client  conda-forge/linux-ppc64le::pulseaudio-client-17.0-had86d91_4 
+  python             conda-forge/linux-ppc64le::python-3.12.16-h9242c39_0_cpython 
+  readline           conda-forge/linux-ppc64le::readline-8.3-h8a67246_1 
+  rhash              conda-forge/linux-ppc64le::rhash-1.4.6-hfc7e52b_2 
+  setuptools         conda-forge/noarch::setuptools-84.2.1-pyhe730653_0 
+  sysroot_linux-ppc~ conda-forge/noarch::sysroot_linux-ppc64le-2.28-heb8a786_9 
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0 
+  wheel              conda-forge/noarch::wheel-0.48.0-pyhd8ed1ab_0 
+  xorg-libx11        conda-forge/linux-ppc64le::xorg-libx11-1.8.14-h2552c72_0 
+  xorg-libxau        conda-forge/linux-ppc64le::xorg-libxau-1.0.12-h35fc81f_2 
+  xorg-libxcursor    conda-forge/linux-ppc64le::xorg-libxcursor-1.2.3-h35fc81f_1 
+  xorg-libxdmcp      conda-forge/linux-ppc64le::xorg-libxdmcp-1.1.5-h35fc81f_2 
+  xorg-libxext       conda-forge/linux-ppc64le::xorg-libxext-1.3.7-h35fc81f_1 
+  xorg-libxfixes     conda-forge/linux-ppc64le::xorg-libxfixes-6.0.2-h35fc81f_1 
+  xorg-libxft        conda-forge/linux-ppc64le::xorg-libxft-2.3.9-hc235cff_1 
+  xorg-libxinerama   conda-forge/linux-ppc64le::xorg-libxinerama-1.1.6-h4240cd9_1 
+  xorg-libxrandr     conda-forge/linux-ppc64le::xorg-libxrandr-1.5.5-h35fc81f_1 
+  xorg-libxrender    conda-forge/linux-ppc64le::xorg-libxrender-0.9.13-h35fc81f_0 
+  xorg-xorgproto     conda-forge/linux-ppc64le::xorg-xorgproto-2025.1-he76f63b_3 
+  zlib               conda-forge/linux-ppc64le::zlib-1.3.2-h9ca6108_3 
+  zstd               conda-forge/linux-ppc64le::zstd-1.5.7-h3f5ebd5_7 
+
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+wrote envs/giada-power9/build.lock: commit it with env.yaml
+
+=== test environment: /home/multiarq/.local/share/build-bench/envs/giada-power9/test (09:18:57)
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+
+=== setup: curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz | tar xJ (09:19:19)
+
+=== setup: cmake -S libsamplerate-0.2.2 -B libsamplerate-build -DCMAKE_INSTALL_PREFIX=$BENCH_ENV_DIR/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DLIBSAMPLERATE_EXAMPLES=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5 && cmake --build libsamplerate-build -j8 --target install (09:19:20)
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at CMakeLists.txt:16 (cmake_policy):
+  The OLD behavior for policy CMP0091 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Checking processor clipping capabilities...
+-- Checking processor clipping capabilities... none
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/multiarq/.local/share/build-bench/envs/giada-power9/libsamplerate-build
+[100%] Built target samplerate
+gmake[1]: Entering directory '/home/multiarq/.local/share/build-bench/envs/giada-power9/libsamplerate-build'
+Install the project...
+gmake[1]: Leaving directory '/home/multiarq/.local/share/build-bench/envs/giada-power9/libsamplerate-build'
+-- Install configuration: "Release"
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/libsamplerate.so.0.2.2
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/libsamplerate.so.0
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/libsamplerate.so
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/include/samplerate.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/pkgconfig/samplerate.pc
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/cmake/SampleRate/SampleRateConfig.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/cmake/SampleRate/SampleRateConfigVersion.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/cmake/SampleRate/SampleRateTargets.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/cmake/SampleRate/SampleRateTargets-release.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/api.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/api_callback.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/api_full.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/api_misc.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/api_simple.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/bugs.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/download.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/faq.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/history.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/index.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/license.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/lists.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/quality.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/win32.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/doc/libsamplerate/SRC.png
+
+=== setup: curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 https://github.com/thestk/rtmidi/archive/refs/tags/6.1.0.tar.gz | tar xz (09:19:20)
+
+=== setup: cmake -S rtmidi-6.1.0 -B rtmidi-build -DCMAKE_INSTALL_PREFIX=$BENCH_ENV_DIR/build -DCMAKE_BUILD_TYPE=Release -DRTMIDI_API_ALSA=ON -DRTMIDI_API_JACK=ON -DRTMIDI_BUILD_TESTING=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5 && cmake --build rtmidi-build -j8 --target install (09:19:21)
+-- Compiling with support for: jack alsa
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/multiarq/.local/share/build-bench/envs/giada-power9/rtmidi-build
+[ 16%] Linking CXX executable rtmidi_alsahotplug
+[ 50%] Built target rtmidi_alsahotplug
+-- RtMidi hotplug test skipped: PASS: unsupported backend capability
+PASS: unsupported backend ignores enable
+PASS: unsupported backend ignores disable
+SKIP: ALSA sequencer is unavailable
+
+[ 50%] Built target rtmidi_hotplug_check
+[ 66%] Linking CXX shared library librtmidi.so
+[100%] Built target rtmidi
+gmake[1]: Entering directory '/home/multiarq/.local/share/build-bench/envs/giada-power9/rtmidi-build'
+Install the project...
+gmake[1]: Leaving directory '/home/multiarq/.local/share/build-bench/envs/giada-power9/rtmidi-build'
+-- Install configuration: "Release"
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/librtmidi.so.8.0.0
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/librtmidi.so.8
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/librtmidi.so
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/include/rtmidi/RtMidi.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/include/rtmidi/rtmidi_c.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/rtmidi/RtMidiTargets.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/rtmidi/RtMidiTargets-release.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib64/pkgconfig/rtmidi.pc
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/rtmidi/rtmidi-config.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/share/rtmidi/rtmidi-config-version.cmake
+
+=== setup: curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 https://github.com/breakfastquay/rubberband/archive/refs/tags/v4.0.0.tar.gz | tar xz (09:19:22)
+
+=== setup: cd rubberband-4.0.0 && rm -rf build && meson setup build --prefix=$BENCH_ENV_DIR/build --libdir=lib -Dfft=builtin -Dresampler=builtin -Djni=disabled -Dladspa=disabled -Dvamp=disabled -Dcmdline=disabled -Dtests=disabled && ninja -C build install (09:19:23)
+The Meson build system
+Version: 1.12.1
+Source dir: /home/multiarq/.local/share/build-bench/envs/giada-power9/rubberband-4.0.0
+Build dir: /home/multiarq/.local/share/build-bench/envs/giada-power9/rubberband-4.0.0/build
+Build type: native build
+Project name: Rubber Band Library
+Project version: 4.0.0
+C compiler for the host machine: gcc (gcc 16.2.0 "gcc (conda-forge gcc 16.2.0-7) 16.2.0")
+C linker for the host machine: gcc ld.bfd 2.46.1
+C++ compiler for the host machine: g++ (gcc 16.2.0 "g++ (conda-forge gcc 16.2.0-7) 16.2.0")
+C++ linker for the host machine: g++ ld.bfd 2.46.1
+Host machine cpu family: ppc64
+Host machine cpu: ppc64le
+Found pkg-config: YES (/home/multiarq/.local/share/build-bench/envs/giada-power9/build/bin/pkg-config) 0.29.2
+Found CMake: /home/multiarq/.local/share/build-bench/envs/giada-power9/build/bin/cmake (4.5.0)
+Run-time dependency fftw3 found: NO  (tried pkg-config and cmake)
+Run-time dependency sleef found: NO  (tried pkg-config and cmake)
+Run-time dependency sleefdft found: NO  (tried pkg-config and cmake)
+Run-time dependency samplerate found: NO  (tried pkg-config)
+Run-time dependency speexdsp found: NO  (tried pkg-config and cmake)
+Dependency sndfile for host machine skipped: feature cmdline disabled
+Dependency vamp-sdk for host machine skipped: feature vamp disabled
+Dependency boost(modules: unit_test_framework) for host machine skipped: feature tests disabled
+Run-time dependency threads found: YES
+Has header "ladspa.h" skipped: feature ladspa disabled
+Has header "lv2.h" : NO 
+Checking for function "sincos" : YES 
+Checking if "test program using std::atomic" compiles: YES 
+Checking if "test program using std::atomic requires -latomic" links: YES 
+Compiler for language java skipped: feature jni disabled
+Message: For FFT: using built-in implementation
+Message: For resampler: using built-in implementation
+Library VampPluginSDK skipped: feature vamp disabled
+Library vamp-sdk skipped: feature vamp disabled
+Library sndfile skipped: feature cmdline disabled
+Library sndfile-1 skipped: feature cmdline disabled
+Message: Will build Rubber Band Library static library
+Message: Will build Rubber Band Library dynamic library
+Message: Not building Java Native Interface: Java compiler or archiver missing
+Message: Not building LADSPA plugin: ladspa.h header not found
+Message: Not building LV2 plugin: lv2.h header not found
+Message: Not building Vamp plugin: Vamp dependency not found
+Message: Not building command-line utilities: libsndfile dependency not found
+Message: Not building unit tests: boost_unit_test_framework dependency not found
+Found pkg-config: YES (/home/multiarq/.local/share/build-bench/envs/giada-power9/build/bin/pkg-config) 0.29.2
+Build targets in project: 3
+
+Rubber Band Library 4.0.0
+
+  Directories
+    prefix                   : /home/multiarq/.local/share/build-bench/envs/giada-power9/build
+    bindir                   : bin
+    libdir                   : lib
+    datadir                  : share
+
+  Configuration
+    FFT                      : Built-in
+    Resampler                : Built-in
+    Debug                    : Disabled
+    Architecture             : ppc64
+
+  Build targets
+    Static library           : YES
+                               Name: rubberband
+    Dynamic library          : YES
+                               Name: rubberband
+    JNI library              : NO
+    LADSPA plugin            : NO
+    LV2 plugin               : NO
+    Vamp plugin              : NO
+    Command-line utility (R2): NO
+    Command-line utility (R3): NO
+    Unit tests               : NO
+
+  User defined options
+    cmdline                  : disabled
+    fft                      : builtin
+    jni                      : disabled
+    ladspa                   : disabled
+    libdir                   : lib
+    prefix                   : /home/multiarq/.local/share/build-bench/envs/giada-power9/build
+    resampler                : builtin
+    tests                    : disabled
+    vamp                     : disabled
+
+Found ninja-1.13.2 at /home/multiarq/.local/share/build-bench/envs/giada-power9/build/bin/ninja
+ninja: Entering directory `build'
+[1/27] Compiling C++ object librubberband_objlib.a.p/src_common_mathmisc.cpp.o
+[2/27] Compiling C++ object librubberband_objlib.a.p/src_faster_SilentAudioCurve.cpp.o
+[3/27] Compiling C++ object librubberband_objlib.a.p/src_faster_HighFrequencyAudioCurve.cpp.o
+[4/27] Compiling C++ object librubberband_objlib.a.p/src_common_Profiler.cpp.o
+[5/27] Compiling C++ object librubberband_objlib.a.p/src_common_Log.cpp.o
+[6/27] Compiling C++ object librubberband_objlib.a.p/src_common_Allocators.cpp.o
+[7/27] Compiling C++ object librubberband_objlib.a.p/src_common_sysutils.cpp.o
+[8/27] Compiling C++ object librubberband_objlib.a.p/src_faster_AudioCurveCalculator.cpp.o
+[9/27] Compiling C++ object librubberband_objlib.a.p/src_common_Thread.cpp.o
+[10/27] Compiling C++ object librubberband_objlib.a.p/src_rubberband-c.cpp.o
+[11/27] Compiling C++ object librubberband_objlib.a.p/src_common_Resampler.cpp.o
+[12/27] Compiling C++ object librubberband_objlib.a.p/src_faster_PercussiveAudioCurve.cpp.o
+[13/27] Compiling C++ object librubberband_objlib.a.p/src_faster_CompoundAudioCurve.cpp.o
+[14/27] Compiling C++ object librubberband_objlib.a.p/src_faster_StretcherChannelData.cpp.o
+[15/27] Compiling C++ object librubberband_objlib.a.p/src_RubberBandLiveShifter.cpp.o
+[16/27] Compiling C++ object librubberband_objlib.a.p/src_common_BQResampler.cpp.o
+[17/27] Compiling C++ object librubberband_objlib.a.p/src_RubberBandStretcher.cpp.o
+[18/27] Compiling C++ object librubberband_objlib.a.p/src_common_StretchCalculator.cpp.o
+[19/27] Compiling C++ object librubberband_objlib.a.p/src_faster_StretcherProcess.cpp.o
+[20/27] Compiling C++ object librubberband_objlib.a.p/src_faster_R2Stretcher.cpp.o
+[21/27] Compiling C++ object librubberband_objlib.a.p/src_finer_R3LiveShifter.cpp.o
+[22/27] Compiling C++ object librubberband_objlib.a.p/src_finer_R3Stretcher.cpp.o
+[23/27] Compiling C++ object librubberband_objlib.a.p/src_common_FFT.cpp.o
+[24/27] Linking static target librubberband_objlib.a
+[25/27] Linking static target librubberband.a
+[26/27] Linking target librubberband.so.3.0.0
+[26/27] Installing files
+Installing librubberband.so.3.0.0 to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib
+Skipping RPATH fixing
+Installing librubberband.a to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib
+Skipping RPATH fixing
+Installing /home/multiarq/.local/share/build-bench/envs/giada-power9/rubberband-4.0.0/rubberband/rubberband-c.h to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/include/rubberband
+Installing /home/multiarq/.local/share/build-bench/envs/giada-power9/rubberband-4.0.0/rubberband/RubberBandStretcher.h to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/include/rubberband
+Installing /home/multiarq/.local/share/build-bench/envs/giada-power9/rubberband-4.0.0/rubberband/RubberBandLiveShifter.h to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/include/rubberband
+Installing /home/multiarq/.local/share/build-bench/envs/giada-power9/rubberband-4.0.0/build/meson-private/rubberband.pc to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib/pkgconfig
+Installing symlink pointing to librubberband.so.3.0.0 to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib/librubberband.so.3
+Installing symlink pointing to librubberband.so.3 to /home/multiarq/.local/share/build-bench/envs/giada-power9/build/lib/librubberband.so
+
+=== env.json (09:19:36)
+environment giada-power9 7092e8e210ac: 109 build packages, 109 test packages, 0 wheels
+ready: /home/multiarq/.local/share/build-bench/envs/giada-power9
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.18kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf install -y --setopt=install_weak_deps=False --nodocs         glibc-devel kernel-headers binutils tar gzip xz bzip2 findutils which diffutils         procps-ng hostname file     && dnf clean all     && ln -s /etc/pki/tls/cert.pem /etc/ssl/cert.pem
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:708f357a2288e1ac4c72d6809c393ba96430eb64fe4bd18e446bce33ed636c2e done
+#6 naming to docker.io/library/build-bench-giada-power9 done
+#6 DONE 0.0s
+
+=== image build-bench-giada-power9 (docker)
+image build-bench-giada-power9 708f357a2288: registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073, 200 packages
+setting up environment dolphin-power9 in /home/multiarq/.local/share/build-bench/envs/dolphin-power9
+
+=== setup: [ -d dolphin-src/.git ] || git clone -q --filter=blob:none --no-checkout https://github.com/dolphin-emu/dolphin.git dolphin-src (09:19:42)
+
+=== setup: cd dolphin-src && git checkout -q 2609b && git submodule update --init --depth 1 --jobs 8 -- $(git config -f .gitmodules --get-regexp '\.path$' | awk '{print $2}' | grep -v -E '^Externals/(Qt|FFmpeg-bin|libadrenotools|wil)$') (09:19:42)
+warning: refname '2609b' is ambiguous.
+
+=== env.json (09:19:42)
+environment dolphin-power9 104860e623d8: 61 build packages, 61 test packages, 0 wheels
+ready: /home/multiarq/.local/share/build-bench/envs/dolphin-power9
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.18kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf install -y --setopt=install_weak_deps=False --nodocs         glibc-devel kernel-headers binutils tar gzip xz bzip2 findutils which diffutils         procps-ng hostname file     && dnf clean all     && ln -s /etc/pki/tls/cert.pem /etc/ssl/cert.pem
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:708f357a2288e1ac4c72d6809c393ba96430eb64fe4bd18e446bce33ed636c2e done
+#6 naming to docker.io/library/build-bench-dolphin-power9 done
+#6 DONE 0.0s
+
+=== image build-bench-dolphin-power9 (docker)
+image build-bench-dolphin-power9 708f357a2288: registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073, 200 packages
+setting up environment prusaslicer-power9 in /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9
+build.lock was solved from other lists of env.yaml: solving them again
+
+=== build environment: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build (09:19:48)
+Channels:
+ - conda-forge
+Platform: linux-ppc64le
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build
+
+  added / updated specs:
+    - autoconf
+    - automake
+    - binutils
+    - bzip2
+    - cmake=3.27.9
+    - dbus
+    - gcc=15.2.0
+    - git
+    - gxx=15.2.0
+    - libegl-devel
+    - libgl-devel
+    - libglu
+    - libopengl-devel
+    - libpng
+    - libtool
+    - m4
+    - make
+    - ninja
+    - perl
+    - pkg-config
+    - python=3.12
+    - xorg-libx11
+    - xorg-libxext
+    - xorg-xorgproto
+    - xz
+    - zlib
+    - zstd
+
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-ppc64le::_openmp_mutex-4.5-20_gnu 
+  autoconf           conda-forge/linux-ppc64le::autoconf-2.72-pl5321h907a9b5_1 
+  automake           conda-forge/linux-ppc64le::automake-1.20-hbbbb514_0 
+  binutils           conda-forge/linux-ppc64le::binutils-2.46.1-default_hf27a640_103 
+  binutils_impl_lin~ conda-forge/linux-ppc64le::binutils_impl_linux-ppc64le-2.46.1-default_h0ee162c_103 
+  bzip2              conda-forge/linux-ppc64le::bzip2-1.0.8-heb0841c_10 
+  c-ares             conda-forge/linux-ppc64le::c-ares-1.34.9-h3324e94_0 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.10.23-hbd8a1cb_0 
+  cmake              conda-forge/linux-ppc64le::cmake-3.27.9-h1403f77_0 
+  conda-gcc-specs    conda-forge/linux-ppc64le::conda-gcc-specs-15.2.0-h2a814e5_20 
+  dbus               conda-forge/linux-ppc64le::dbus-1.16.2-h8a4294c_2 
+  gcc                conda-forge/linux-ppc64le::gcc-15.2.0-heb18a16_20 
+  gcc_impl_linux-pp~ conda-forge/linux-ppc64le::gcc_impl_linux-ppc64le-15.2.0-hbd673f3_20 
+  git                conda-forge/linux-ppc64le::git-2.56.1-pl5440h7274cb0_1 
+  gxx                conda-forge/linux-ppc64le::gxx-15.2.0-ha64b7a3_20 
+  gxx_impl_linux-pp~ conda-forge/linux-ppc64le::gxx_impl_linux-ppc64le-15.2.0-hce17935_20 
+  icu                conda-forge/linux-ppc64le::icu-79.1-py313h9979539_0 
+  kernel-headers_li~ conda-forge/noarch::kernel-headers_linux-ppc64le-4.18.0-h3602f99_9 
+  keyutils           conda-forge/linux-ppc64le::keyutils-1.6.3-h35fc81f_1 
+  krb5               conda-forge/linux-ppc64le::krb5-1.22.2-hbc26ed4_2 
+  ld_impl_linux-ppc~ conda-forge/linux-ppc64le::ld_impl_linux-ppc64le-2.46.1-default_h9d33456_103 
+  libcurl            conda-forge/linux-ppc64le::libcurl-8.23.0-hbebbcb5_0 
+  libedit            conda-forge/linux-ppc64le::libedit-3.1.20260512-pl5321h89cf83c_0 
+  libegl             conda-forge/linux-ppc64le::libegl-1.7.0-h5d83ef4_5 
+  libegl-devel       conda-forge/linux-ppc64le::libegl-devel-1.7.0-h5d83ef4_5 
+  libev              conda-forge/linux-ppc64le::libev-4.33-h0558730_3 
+  libexpat           conda-forge/linux-ppc64le::libexpat-2.9.0-h4240cd9_0 
+  libffi             conda-forge/linux-ppc64le::libffi-3.7.0-h60bc699_1 
+  libgcc             conda-forge/linux-ppc64le::libgcc-16.2.0-hf62d488_7 
+  libgcc-devel_linu~ conda-forge/noarch::libgcc-devel_linux-ppc64le-15.2.0-heedfc7e_120 
+  libgcc-ng          conda-forge/linux-ppc64le::libgcc-ng-16.2.0-hfdc3801_7 
+  libgl              conda-forge/linux-ppc64le::libgl-1.7.0-h5d83ef4_5 
+  libgl-devel        conda-forge/linux-ppc64le::libgl-devel-1.7.0-h5d83ef4_5 
+  libglib            conda-forge/linux-ppc64le::libglib-2.90.1-h2112a49_3 
+  libglu             conda-forge/linux-ppc64le::libglu-9.0.3-h2621725_1 
+  libglvnd           conda-forge/linux-ppc64le::libglvnd-1.7.0-h5d83ef4_5 
+  libglx             conda-forge/linux-ppc64le::libglx-1.7.0-h5d83ef4_5 
+  libglx-devel       conda-forge/linux-ppc64le::libglx-devel-1.7.0-h5d83ef4_5 
+  libgomp            conda-forge/linux-ppc64le::libgomp-16.2.0-h80f490b_7 
+  libiconv           conda-forge/linux-ppc64le::libiconv-1.18-he797bc7_3 
+  libltdl            conda-forge/linux-ppc64le::libltdl-2.4.3a-h4240cd9_1 
+  liblzma            conda-forge/linux-ppc64le::liblzma-5.8.3-hfc7e52b_1 
+  liblzma-devel      conda-forge/linux-ppc64le::liblzma-devel-5.8.3-hfc7e52b_1 
+  libnghttp2         conda-forge/linux-ppc64le::libnghttp2-1.71.0-h44c69a5_0 
+  libnsl             conda-forge/linux-ppc64le::libnsl-2.0.1-h190368a_1 
+  libopengl          conda-forge/linux-ppc64le::libopengl-1.7.0-h5d83ef4_5 
+  libopengl-devel    conda-forge/linux-ppc64le::libopengl-devel-1.7.0-h5d83ef4_5 
+  libpng             conda-forge/linux-ppc64le::libpng-1.6.59-hf667b15_0 
+  libpsl             conda-forge/linux-ppc64le::libpsl-0.23.1-h3a4079f_2 
+  libpython          conda-forge/linux-ppc64le::libpython-3.12.16-hdb6309c_0_cpython 
+  libsanitizer       conda-forge/linux-ppc64le::libsanitizer-15.2.0-hef72abd_20 
+  libsqlite          conda-forge/linux-ppc64le::libsqlite-3.54.1-hd0adee6_1 
+  libssh2            conda-forge/linux-ppc64le::libssh2-1.11.1-he93bc11_1 
+  libstdcxx          conda-forge/linux-ppc64le::libstdcxx-16.2.0-h31c573d_7 
+  libstdcxx-devel_l~ conda-forge/noarch::libstdcxx-devel_linux-ppc64le-15.2.0-h6e26841_120 
+  libstdcxx-ng       conda-forge/linux-ppc64le::libstdcxx-ng-16.2.0-h6e3988f_7 
+  libtool            conda-forge/linux-ppc64le::libtool-2.5.4-h4240cd9_1 
+  libuuid            conda-forge/linux-ppc64le::libuuid-2.42.4-h6953f62_1 
+  libuv              conda-forge/linux-ppc64le::libuv-1.52.1-h0558730_1 
+  libxcb             conda-forge/linux-ppc64le::libxcb-1.17.0-h09f6f71_3 
+  libxcrypt          conda-forge/linux-ppc64le::libxcrypt-4.4.38-h0558730_0 
+  libzlib            conda-forge/linux-ppc64le::libzlib-1.3.2-h9ca6108_3 
+  m4                 conda-forge/linux-ppc64le::m4-1.4.21-h3324e94_0 
+  make               conda-forge/linux-ppc64le::make-4.4.1-h2d1acbf_4 
+  ncurses            conda-forge/linux-ppc64le::ncurses-6.6-h04d3579_1 
+  ninja              conda-forge/linux-ppc64le::ninja-1.13.2-h7cb76f5_1 
+  openssl            conda-forge/linux-ppc64le::openssl-3.6.5-h07617cc_0 
+  packaging          conda-forge/noarch::packaging-26.3-pyhc364b38_0 
+  pcre2              conda-forge/linux-ppc64le::pcre2-10.49-h186fb42_0 
+  perl               conda-forge/linux-ppc64le::perl-5.44.0-1_h7ab244a_perl5 
+  pip                conda-forge/noarch::pip-26.2.2-pyh8b19718_2 
+  pkg-config         conda-forge/linux-ppc64le::pkg-config-0.29.2-hb5658c1_1013 
+  pthread-stubs      conda-forge/linux-ppc64le::pthread-stubs-0.4-h35fc81f_1004 
+  python             conda-forge/linux-ppc64le::python-3.12.16-h9242c39_0_cpython 
+  readline           conda-forge/linux-ppc64le::readline-8.3-h8a67246_1 
+  rhash              conda-forge/linux-ppc64le::rhash-1.4.6-hfc7e52b_2 
+  setuptools         conda-forge/noarch::setuptools-84.2.1-pyhe730653_0 
+  sysroot_linux-ppc~ conda-forge/noarch::sysroot_linux-ppc64le-2.28-heb8a786_9 
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0 
+  wheel              conda-forge/noarch::wheel-0.48.0-pyhd8ed1ab_0 
+  xorg-libx11        conda-forge/linux-ppc64le::xorg-libx11-1.8.14-h2552c72_0 
+  xorg-libxau        conda-forge/linux-ppc64le::xorg-libxau-1.0.12-h35fc81f_2 
+  xorg-libxdmcp      conda-forge/linux-ppc64le::xorg-libxdmcp-1.1.5-h35fc81f_2 
+  xorg-libxext       conda-forge/linux-ppc64le::xorg-libxext-1.3.7-h35fc81f_1 
+  xorg-xorgproto     conda-forge/linux-ppc64le::xorg-xorgproto-2025.1-he76f63b_3 
+  xz                 conda-forge/linux-ppc64le::xz-5.8.3-h11d121e_1 
+  xz-gpl-tools       conda-forge/linux-ppc64le::xz-gpl-tools-5.8.3-h11d121e_1 
+  xz-tools           conda-forge/linux-ppc64le::xz-tools-5.8.3-hfc7e52b_1 
+  zlib               conda-forge/linux-ppc64le::zlib-1.3.2-h9ca6108_3 
+  zstd               conda-forge/linux-ppc64le::zstd-1.5.7-h3f5ebd5_7 
+
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+wrote envs/prusaslicer-power9/build.lock: commit it with env.yaml
+
+=== test environment: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/test (09:20:19)
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+
+=== setup: mkdir -p $BENCH_ENV_DIR/build/lib/bfd-plugins && ln -sf "$(gcc -print-prog-name=liblto_plugin.so)" $BENCH_ENV_DIR/build/lib/bfd-plugins/liblto_plugin.so (09:20:39)
+
+=== setup: t=$(mktemp -d) && cd $t && echo 'int lto_check(void) { return 1; }' > t.c && gcc -O2 -flto -c t.c && ar rcs t.a t.o && nm --print-armap t.a | grep -q 'lto_check in t.o' && rm -rf $t (09:20:39)
+
+=== setup: [ -d PrusaSlicer-version_2.9.6/deps ] || { curl -fsSL --retry 5 --connect-timeout 30 --max-time 600 -o prusaslicer.tar.gz https://github.com/prusa3d/PrusaSlicer/archive/refs/tags/version_2.9.6.tar.gz && tar xzf prusaslicer.tar.gz && rm prusaslicer.tar.gz; } (09:20:39)
+
+=== setup: grep -q BOOST_CONTEXT_ARCHITECTURE:STRING=ppc64 'PrusaSlicer-version_2.9.6/deps/+Boost/Boost.cmake' || sed -i 's/-DBOOST_EXCLUDE_LIBRARIES:STRING=contract|fiber|numpy|stacktrace|wave|test/& -DBOOST_CONTEXT_ARCHITECTURE:STRING=ppc64 -DBOOST_CONTEXT_ABI:STRING=sysv/' 'PrusaSlicer-version_2.9.6/deps/+Boost/Boost.cmake' (09:20:39)
+
+=== setup: CPATH=$BENCH_ENV_DIR/build/include LIBRARY_PATH=$BENCH_ENV_DIR/build/lib CMAKE_PREFIX_PATH=$BENCH_ENV_DIR/build cmake -S PrusaSlicer-version_2.9.6/deps -B prusa-deps-build -G Ninja -DDEP_DEBUG=OFF -DDESTDIR=$BENCH_ENV_DIR/prusa-deps -DDEP_DOWNLOAD_DIR=$BENCH_ENV_DIR/prusa-deps-download -DPrusaSlicer_deps_PACKAGE_EXCLUDES=wxWidgets (09:20:39)
+-- Forcing CMAKE_BUILD_TYPE to Release as it was not specified.
+-- PrusaSlicer_deps_DEP_INSTALL_PREFIX=/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build
+
+=== setup: mkdir -p prusa-deps-download/GMP prusa-deps-download/MPFR (09:20:40)
+
+=== setup: cd prusa-deps-download/GMP && curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 -o gmp-6.2.1.tar.bz2 https://ftp.gnu.org/gnu/gmp/gmp-6.2.1.tar.bz2 (09:20:40)
+
+=== setup: cd prusa-deps-download/MPFR && curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 -o mpfr-4.2.1.tar.bz2 https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.1.tar.bz2 (09:20:42)
+
+=== setup: CPATH=$BENCH_ENV_DIR/build/include LIBRARY_PATH=$BENCH_ENV_DIR/build/lib CMAKE_PREFIX_PATH=$BENCH_ENV_DIR/build cmake --build prusa-deps-build -j 32 (09:20:44)
+ninja: no work to do.
+
+=== env.json (09:20:44)
+environment prusaslicer-power9 f449180b3e15: 90 build packages, 90 test packages, 0 wheels
+ready: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.18kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf install -y --setopt=install_weak_deps=False --nodocs         glibc-devel kernel-headers binutils tar gzip xz bzip2 findutils which diffutils         procps-ng hostname file     && dnf clean all     && ln -s /etc/pki/tls/cert.pem /etc/ssl/cert.pem
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:708f357a2288e1ac4c72d6809c393ba96430eb64fe4bd18e446bce33ed636c2e done
+#6 naming to docker.io/library/build-bench-prusaslicer-power9 done
+#6 DONE 0.0s
+
+=== image build-bench-prusaslicer-power9 (docker)
+image build-bench-prusaslicer-power9 708f357a2288: registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073, 200 packages

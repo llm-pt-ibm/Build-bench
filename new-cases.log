@@ -1,0 +1,272 @@
+>> make new-case CASE=gxhash SOURCE="https://github.com/ogxd/gxhash/archive/refs/tags/3.5.0.tar.gz" ENV=rust-power9
+downloading https://github.com/ogxd/gxhash/archive/refs/tags/3.5.0.tar.gz
+  unpacked as gxhash/
+created:
+  data/x86_64_to_ppc64le/gxhash/build.sh
+  data/x86_64_to_ppc64le/gxhash/manifest.json
+  acceptance/x86_64_to_ppc64le/gxhash.sh
+  data/x86_64_to_ppc64le/gxhash/gxhash/
+  data/x86_64_to_ppc64le/gxhash/.gitignore
+
+build system: Cargo
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/gxhash.sh: check that what it built works
+  3. make baseline CASE=gxhash   (the original failure: log_failed.txt)
+  4. make check-case CASE=gxhash
+>> make new-case CASE=libco SOURCE="https://github.com/Tencent/libco/archive/dc6aafcc5e643d3b454a58acdc78e223634bbd1e.tar.gz" ENV=c-power9
+downloading https://github.com/Tencent/libco/archive/dc6aafcc5e643d3b454a58acdc78e223634bbd1e.tar.gz
+  unpacked as libco/
+created:
+  data/x86_64_to_ppc64le/libco/build.sh
+  data/x86_64_to_ppc64le/libco/manifest.json
+  acceptance/x86_64_to_ppc64le/libco.sh
+  data/x86_64_to_ppc64le/libco/libco/
+  data/x86_64_to_ppc64le/libco/.gitignore
+
+build system: CMake
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/libco.sh: check that what it built works
+  3. make baseline CASE=libco   (the original failure: log_failed.txt)
+  4. make check-case CASE=libco
+>> make new-case CASE=brpc SOURCE="https://github.com/apache/brpc/archive/refs/tags/1.18.0.tar.gz" ENV=c-power9
+downloading https://github.com/apache/brpc/archive/refs/tags/1.18.0.tar.gz
+  unpacked as brpc/
+created:
+  data/x86_64_to_ppc64le/brpc/build.sh
+  data/x86_64_to_ppc64le/brpc/manifest.json
+  acceptance/x86_64_to_ppc64le/brpc.sh
+  data/x86_64_to_ppc64le/brpc/brpc/
+  data/x86_64_to_ppc64le/brpc/.gitignore
+
+build system: Bazel
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/brpc.sh: check that what it built works
+  3. make baseline CASE=brpc   (the original failure: log_failed.txt)
+  4. make check-case CASE=brpc
+>> make new-case CASE=criterion SOURCE="https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz boxfort=https://github.com/Snaipe/BoxFort/archive/refs/tags/v0.1.8.tar.gz" ENV=c-power9
+downloading https://github.com/Snaipe/Criterion/releases/download/v2.5.0/criterion-2.5.0.tar.xz
+  unpacked as criterion/
+downloading https://github.com/Snaipe/BoxFort/archive/refs/tags/v0.1.8.tar.gz
+  unpacked as boxfort/
+created:
+  data/x86_64_to_ppc64le/criterion/build.sh
+  data/x86_64_to_ppc64le/criterion/manifest.json
+  acceptance/x86_64_to_ppc64le/criterion.sh
+  data/x86_64_to_ppc64le/criterion/criterion/
+  data/x86_64_to_ppc64le/criterion/boxfort/
+  data/x86_64_to_ppc64le/criterion/.gitignore
+
+build system: Meson
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/criterion.sh: check that what it built works
+  3. make baseline CASE=criterion   (the original failure: log_failed.txt)
+  4. make check-case CASE=criterion
+>> make new-case CASE=uftrace SOURCE="https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz" ENV=c-power9
+downloading https://github.com/namhyung/uftrace/archive/refs/tags/v0.20.tar.gz
+  unpacked as uftrace/
+created:
+  data/x86_64_to_ppc64le/uftrace/build.sh
+  data/x86_64_to_ppc64le/uftrace/manifest.json
+  acceptance/x86_64_to_ppc64le/uftrace.sh
+  data/x86_64_to_ppc64le/uftrace/uftrace/
+  data/x86_64_to_ppc64le/uftrace/.gitignore
+
+build system: Python (pip)
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/uftrace.sh: check that what it built works
+  3. make baseline CASE=uftrace   (the original failure: log_failed.txt)
+  4. make check-case CASE=uftrace
+>> make new-case CASE=wasm-micro-runtime SOURCE="https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz" ENV=c-power9
+downloading https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.4.5.tar.gz
+  unpacked as wasm-micro-runtime/
+created:
+  data/x86_64_to_ppc64le/wasm-micro-runtime/build.sh
+  data/x86_64_to_ppc64le/wasm-micro-runtime/manifest.json
+  acceptance/x86_64_to_ppc64le/wasm-micro-runtime.sh
+  data/x86_64_to_ppc64le/wasm-micro-runtime/wasm-micro-runtime/
+  data/x86_64_to_ppc64le/wasm-micro-runtime/.gitignore
+
+build system: CMake
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/wasm-micro-runtime.sh: check that what it built works
+  3. make baseline CASE=wasm-micro-runtime   (the original failure: log_failed.txt)
+  4. make check-case CASE=wasm-micro-runtime
+>> make new-case CASE=hatch SOURCE="https://github.com/pypa/hatch/archive/refs/tags/hatch-v1.18.0.tar.gz" ENV=py-power9
+downloading https://github.com/pypa/hatch/archive/refs/tags/hatch-v1.18.0.tar.gz
+  unpacked as hatch/
+created:
+  data/x86_64_to_ppc64le/hatch/build.sh
+  data/x86_64_to_ppc64le/hatch/manifest.json
+  acceptance/x86_64_to_ppc64le/hatch.sh
+  data/x86_64_to_ppc64le/hatch/hatch/
+  data/x86_64_to_ppc64le/hatch/.gitignore
+
+build system: Python (pip)
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/hatch.sh: check that what it built works
+  3. make baseline CASE=hatch   (the original failure: log_failed.txt)
+  4. make check-case CASE=hatch
+>> make new-case CASE=bwa-mem2 SOURCE="https://github.com/bwa-mem2/bwa-mem2/archive/refs/tags/v2.3.tar.gz safestringlib=https://github.com/intel/safestringlib/archive/245c4b8cff1d2e7338b7f3a82828fc8e72b29549.tar.gz" ENV=tools-power9
+downloading https://github.com/bwa-mem2/bwa-mem2/archive/refs/tags/v2.3.tar.gz
+  unpacked as bwa-mem2/
+downloading https://github.com/intel/safestringlib/archive/245c4b8cff1d2e7338b7f3a82828fc8e72b29549.tar.gz
+  unpacked as safestringlib/
+created:
+  data/x86_64_to_ppc64le/bwa-mem2/build.sh
+  data/x86_64_to_ppc64le/bwa-mem2/manifest.json
+  acceptance/x86_64_to_ppc64le/bwa-mem2.sh
+  data/x86_64_to_ppc64le/bwa-mem2/bwa-mem2/
+  data/x86_64_to_ppc64le/bwa-mem2/safestringlib/
+  data/x86_64_to_ppc64le/bwa-mem2/.gitignore
+
+build system: make
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/bwa-mem2.sh: check that what it built works
+  3. make baseline CASE=bwa-mem2   (the original failure: log_failed.txt)
+  4. make check-case CASE=bwa-mem2
+>> make new-case CASE=typst SOURCE="https://github.com/typst/typst/archive/refs/tags/v0.15.1.tar.gz" ENV=rust-power9
+downloading https://github.com/typst/typst/archive/refs/tags/v0.15.1.tar.gz
+  unpacked as typst/
+created:
+  data/x86_64_to_ppc64le/typst/build.sh
+  data/x86_64_to_ppc64le/typst/manifest.json
+  acceptance/x86_64_to_ppc64le/typst.sh
+  data/x86_64_to_ppc64le/typst/typst/
+  data/x86_64_to_ppc64le/typst/.gitignore
+
+build system: Cargo
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/typst.sh: check that what it built works
+  3. make baseline CASE=typst   (the original failure: log_failed.txt)
+  4. make check-case CASE=typst
+>> make new-case CASE=pwru SOURCE="https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz" ENV=go-power9
+downloading https://github.com/cilium/pwru/archive/refs/tags/v1.0.12.tar.gz
+  unpacked as pwru/
+created:
+  data/x86_64_to_ppc64le/pwru/build.sh
+  data/x86_64_to_ppc64le/pwru/manifest.json
+  acceptance/x86_64_to_ppc64le/pwru.sh
+  data/x86_64_to_ppc64le/pwru/pwru/
+  data/x86_64_to_ppc64le/pwru/.gitignore
+
+build system: Go
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/pwru.sh: check that what it built works
+  3. make baseline CASE=pwru   (the original failure: log_failed.txt)
+  4. make check-case CASE=pwru
+>> make new-case CASE=proot SOURCE="https://github.com/proot-me/proot/archive/refs/tags/v5.5.0.tar.gz" ENV=c-power9
+downloading https://github.com/proot-me/proot/archive/refs/tags/v5.5.0.tar.gz
+  unpacked as proot/
+created:
+  data/x86_64_to_ppc64le/proot/build.sh
+  data/x86_64_to_ppc64le/proot/manifest.json
+  acceptance/x86_64_to_ppc64le/proot.sh
+  data/x86_64_to_ppc64le/proot/proot/
+  data/x86_64_to_ppc64le/proot/.gitignore
+
+build system: no build system it knows
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/proot.sh: check that what it built works
+  3. make baseline CASE=proot   (the original failure: log_failed.txt)
+  4. make check-case CASE=proot
+>> make new-case CASE=breakpad SOURCE="https://github.com/google/breakpad/archive/refs/tags/v2024.02.16.tar.gz lss=https://chromium.googlesource.com/linux-syscall-support/+archive/9719c1e1e676814c456b55f5f070eabad6709d31.tar.gz" ENV=c-power9
+downloading https://github.com/google/breakpad/archive/refs/tags/v2024.02.16.tar.gz
+  unpacked as breakpad/
+downloading https://chromium.googlesource.com/linux-syscall-support/+archive/9719c1e1e676814c456b55f5f070eabad6709d31.tar.gz
+  unpacked as lss/
+created:
+  data/x86_64_to_ppc64le/breakpad/build.sh
+  data/x86_64_to_ppc64le/breakpad/manifest.json
+  acceptance/x86_64_to_ppc64le/breakpad.sh
+  data/x86_64_to_ppc64le/breakpad/breakpad/
+  data/x86_64_to_ppc64le/breakpad/lss/
+  data/x86_64_to_ppc64le/breakpad/.gitignore
+
+build system: autotools
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/breakpad.sh: check that what it built works
+  3. make baseline CASE=breakpad   (the original failure: log_failed.txt)
+  4. make check-case CASE=breakpad
+>> make new-case CASE=minidump-writer SOURCE="https://github.com/rust-minidump/minidump-writer/archive/refs/tags/0.13.0.tar.gz" ENV=rust-power9
+downloading https://github.com/rust-minidump/minidump-writer/archive/refs/tags/0.13.0.tar.gz
+  unpacked as minidump-writer/
+created:
+  data/x86_64_to_ppc64le/minidump-writer/build.sh
+  data/x86_64_to_ppc64le/minidump-writer/manifest.json
+  acceptance/x86_64_to_ppc64le/minidump-writer.sh
+  data/x86_64_to_ppc64le/minidump-writer/minidump-writer/
+  data/x86_64_to_ppc64le/minidump-writer/.gitignore
+
+build system: Cargo
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/minidump-writer.sh: check that what it built works
+  3. make baseline CASE=minidump-writer   (the original failure: log_failed.txt)
+  4. make check-case CASE=minidump-writer
+>> make new-case CASE=giada SOURCE="https://github.com/monocasual/giada/archive/refs/tags/v1.6.0.tar.gz" ENV=gui-power9
+downloading https://github.com/monocasual/giada/archive/refs/tags/v1.6.0.tar.gz
+error: downloading https://github.com/monocasual/giada/archive/refs/tags/v1.6.0.tar.gz: HTTP Error 404: Not Found
+make: *** [Makefile:60: new-case] Error 1
+FAILED: make new-case CASE=giada SOURCE="https://github.com/monocasual/giada/archive/refs/tags/v1.6.0.tar.gz" ENV=gui-power9
+>> make new-case CASE=PrusaSlicer SOURCE="https://github.com/prusa3d/PrusaSlicer/archive/refs/tags/version_2.9.6.tar.gz" ENV=gui-power9
+downloading https://github.com/prusa3d/PrusaSlicer/archive/refs/tags/version_2.9.6.tar.gz
+  unpacked as PrusaSlicer/
+created:
+  data/x86_64_to_ppc64le/PrusaSlicer/build.sh
+  data/x86_64_to_ppc64le/PrusaSlicer/manifest.json
+  acceptance/x86_64_to_ppc64le/PrusaSlicer.sh
+  data/x86_64_to_ppc64le/PrusaSlicer/PrusaSlicer/
+  data/x86_64_to_ppc64le/PrusaSlicer/.gitignore
+
+build system: CMake
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/PrusaSlicer.sh: check that what it built works
+  3. make baseline CASE=PrusaSlicer   (the original failure: log_failed.txt)
+  4. make check-case CASE=PrusaSlicer
+>> make new-case CASE=dolphin SOURCE="https://github.com/dolphin-emu/dolphin/archive/refs/tags/2609b.tar.gz" ENV=gui-power9
+downloading https://github.com/dolphin-emu/dolphin/archive/refs/tags/2609b.tar.gz
+  unpacked as dolphin/
+created:
+  data/x86_64_to_ppc64le/dolphin/build.sh
+  data/x86_64_to_ppc64le/dolphin/manifest.json
+  acceptance/x86_64_to_ppc64le/dolphin.sh
+  data/x86_64_to_ppc64le/dolphin/dolphin/
+  data/x86_64_to_ppc64le/dolphin/.gitignore
+
+build system: CMake
+next steps:
+  1. build.sh: the build as upstream runs it on x86_64
+  2. acceptance/x86_64_to_ppc64le/dolphin.sh: check that what it built works
+  3. make baseline CASE=dolphin   (the original failure: log_failed.txt)
+  4. make check-case CASE=dolphin
+>> make new-case CASE=bazel8 SOURCE="bazel=https://github.com/bazelbuild/bazel/releases/download/8.4.1/bazel-8.4.1-dist.zip" ENV=bazel-power9
+downloading https://github.com/bazelbuild/bazel/releases/download/8.4.1/bazel-8.4.1-dist.zip
+  unpacked as bazel/
+created:
+  data/x86_64_to_ppc64le/bazel8/build.sh
+  data/x86_64_to_ppc64le/bazel8/manifest.json
+  acceptance/x86_64_to_ppc64le/bazel8.sh
+  data/x86_64_to_ppc64le/bazel8/bazel/
+  envs/bazel-power9/env.yaml
+  data/x86_64_to_ppc64le/bazel8/.gitignore
+
+build system: Bazel
+next steps:
+  1. check envs/bazel-power9/env.yaml (written for Bazel), then make setup-env ENV=bazel-power9
+  2. build.sh: the build as upstream runs it on x86_64
+  3. acceptance/x86_64_to_ppc64le/bazel8.sh: check that what it built works
+  4. make baseline CASE=bazel8   (the original failure: log_failed.txt)
+  5. make check-case CASE=bazel8

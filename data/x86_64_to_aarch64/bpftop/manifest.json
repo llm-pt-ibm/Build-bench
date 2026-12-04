@@ -1,0 +1,48 @@
+{
+  "task": {
+    "package": "bpftop",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "ce6a167e45f54d7a516a0e58509d3bf7"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "_service",
+      "size": "891"
+    },
+    {
+      "name": "_servicedata",
+      "size": "223"
+    },
+    {
+      "name": "bpftop-0.9.1.obscpio",
+      "size": "3543564"
+    },
+    {
+      "name": "bpftop.changes",
+      "size": "1235"
+    },
+    {
+      "name": "bpftop.obsinfo",
+      "size": "95"
+    },
+    {
+      "name": "bpftop.spec",
+      "size": "1563"
+    },
+    {
+      "name": "vendor.tar.zst",
+      "size": "21167643"
+    }
+  ],
+  "created_at": 1794492264,
+  "version": 1
+}

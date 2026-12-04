@@ -1,0 +1,36 @@
+{
+  "task": {
+    "package": "perf",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "6380a5fd513dada073c6f1c1c550c557"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "_scmsync.obsinfo",
+      "size": "140"
+    },
+    {
+      "name": "build.specials.obscpio",
+      "size": "284"
+    },
+    {
+      "name": "perf.changes",
+      "size": "23241"
+    },
+    {
+      "name": "perf.spec",
+      "size": "8322"
+    }
+  ],
+  "created_at": 1794492230,
+  "version": 1
+}

@@ -1,0 +1,40 @@
+{
+  "task": {
+    "package": "soapy-remote",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "49f0269fe906d91aba70767cb4262d88"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "SoapySDRServer-order-after-avahi.patch",
+      "size": "556"
+    },
+    {
+      "name": "harden_SoapySDRServer.service.patch",
+      "size": "812"
+    },
+    {
+      "name": "soapy-remote-0.5.3.tar.gz",
+      "size": "74563"
+    },
+    {
+      "name": "soapy-remote.changes",
+      "size": "10570"
+    },
+    {
+      "name": "soapy-remote.spec",
+      "size": "4152"
+    }
+  ],
+  "created_at": 1794232185,
+  "version": 1
+}

@@ -1,0 +1,48 @@
+{
+  "task": {
+    "package": "cxref",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "c7402e8425bd478b82f7ec778d527063"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "allow_redirect_of_cxref_cpp_configure_output_in_postinst.patch",
+      "size": "1639"
+    },
+    {
+      "name": "cxref-1.6e.tgz",
+      "size": "381883"
+    },
+    {
+      "name": "cxref-1.6e.tgz.asc",
+      "size": "173"
+    },
+    {
+      "name": "cxref-new_float_types.patch",
+      "size": "1967"
+    },
+    {
+      "name": "cxref.changes",
+      "size": "1591"
+    },
+    {
+      "name": "cxref.keyring",
+      "size": "1389"
+    },
+    {
+      "name": "cxref.spec",
+      "size": "3918"
+    }
+  ],
+  "created_at": 1794492220,
+  "version": 1
+}

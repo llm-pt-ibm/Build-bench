@@ -1,0 +1,174 @@
+=== libco
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 9a677bba); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/libco/log_failed.txt (0.2 min)
+Key lines of the log:
+co_routine.cpp:(.text+0x530): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)' [x8]
+co_routine.cpp:(.text+0x750): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)' [x8]
+co_routine.cpp:(.text+0x1120): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)' [x8]
+co_routine.cpp:(.text+0x27b0): undefined reference to `coctx_make(coctx_t*, void* (*)(void*, void*), void const*, void const*)' [x8]
+co_routine.cpp:(.text+0x2a04): undefined reference to `coctx_init(coctx_t*)' [x8]
+collect2: error: ld returned 1 exit status [x8]
+gmake[2]: *** [CMakeFiles/example_thread.dir/build.make:102: example_thread] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:437: CMakeFiles/example_thread.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+co_hook_sys_call.cpp:(.text+0x3194): undefined reference to `clsCoMutex::CoLock()' [x7]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x31d4): undefined reference to `clsCoMutex::CoUnLock()' [x7]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/powerpc64le-conda-linux-gnu-ld: co_hook_sys_call.cpp:(.text+0x3220): undefined reference to `clsCoMutex::clsCoMutex()' [x7]
+...
+gmake[2]: *** [CMakeFiles/example_poll.dir/build.make:102: example_poll] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:341: CMakeFiles/example_poll.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/libco/log_failed.txt
+OK    case libco (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: libco
+OK    log_failed.txt (34 KiB), ending: gmake: *** [Makefile:91: all] Error 2
+OK    acceptance test acceptance/x86_64_to_ppc64le/libco.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== wasm-micro-runtime
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 f62c41d0); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/log_failed.txt (0.2 min)
+Key lines of the log:
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:19: Error: unrecognized opcode: `push'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:20: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:22: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:23: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:24: Error: missing operand
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:25: Error: unrecognized opcode: `je'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:26: Error: unrecognized opcode: `int3'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:28: Error: unrecognized opcode: `mov'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:29: Error: missing operand
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:30: Error: unrecognized opcode: `shl'
+/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/arch/invokeNative_em64_simd.s:31: Error: bad expression
+gcc: error: unrecognized command-line option '-mindirect-branch-register' [x48]
+...
+gmake[2]: *** [CMakeFiles/vmlib.dir/build.make:541: CMakeFiles/vmlib.dir/home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/core/iwasm/common/wasm_blocking_op.c.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:122: CMakeFiles/vmlib.dir/all] Error 2
+gmake: *** [Makefile:136: all] Error 2
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/wasm-micro-runtime/log_failed.txt
+OK    case wasm-micro-runtime (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: simde, wasm-micro-runtime
+OK    log_failed.txt (33 KiB), ending: gmake: *** [Makefile:136: all] Error 2
+OK    acceptance test acceptance/x86_64_to_ppc64le/wasm-micro-runtime.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== hatch
+Success: sources snapshotted for a build on the ppc64le build host (environment py-power9) (srcmd5 210c1f65); build started.
+Build failed! The package was built, but its acceptance test failed: the framework runs acceptance/x86_64_to_ppc64le/hatch.sh after every successful build to check that the built software works (you can read the test but not change it). The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/hatch/log_failed.txt (0.7 min)
+Key lines of the log:
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.10' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil='' [x3]
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='3.8' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='3.7' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.9' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy2.7' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.11' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+FAILED tests/python/test_resolve.py::TestDistributionPaths::test_pypy_custom
+FAILED tests/python/test_core.py::test_custom_source[pypy3.10] - hatch.errors...
+FAILED tests/python/test_core.py::test_custom_source[3.8] - hatch.errors.Pyth...
+FAILED tests/python/test_core.py::test_custom_source[3.7] - hatch.errors.Pyth...
+FAILED tests/python/test_core.py::test_custom_source[pypy3.9] - hatch.errors....
+FAILED tests/python/test_core.py::test_custom_source[pypy2.7] - hatch.errors....
+FAILED tests/python/test_core.py::test_custom_source[pypy3.11] - hatch.errors...
+FAILED tests/python/test_resolve.py::TestDistributionVersions::test_pypy_custom
+8 failed, 2358 passed, 218 skipped in 19.80s
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/hatch/log_failed.txt
+OK    case hatch (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment py-power9, image build-bench-py-power9
+OK    sources: hatch
+OK    log_failed.txt (24 KiB), ending: 8 failed, 2358 passed, 218 skipped in 19.80s
+OK    acceptance test acceptance/x86_64_to_ppc64le/hatch.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== pwru
+Success: sources snapshotted for a build on the ppc64le build host (environment pwru-power9) (srcmd5 79dad08f); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/pwru/log_failed.txt (0.7 min)
+Key lines of the log:
+gcc_amd64.S:27: Error: unrecognized opcode: `pushq'
+gcc_amd64.S:28: Error: unrecognized opcode: `pushq'
+gcc_amd64.S:29: Error: unrecognized opcode: `pushq'
+gcc_amd64.S:30: Error: unrecognized opcode: `pushq'
+gcc_amd64.S:31: Error: unrecognized opcode: `pushq'
+gcc_amd64.S:32: Error: unrecognized opcode: `pushq'
+gcc_amd64.S:39: Error: unrecognized opcode: `movq'
+gcc_amd64.S:40: Error: unrecognized opcode: `movq'
+gcc_amd64.S:41: Error: unrecognized opcode: `call'
+gcc_amd64.S:42: Error: unrecognized opcode: `call'
+gcc_amd64.S:45: Error: unrecognized opcode: `popq'
+gcc_amd64.S:46: Error: unrecognized opcode: `popq'
+...
+gcc_amd64.S:50: Error: unrecognized opcode: `popq'
+gcc_amd64.S:51: Error: unrecognized opcode: `ret'
+make: *** [Makefile:26: pwru] Error 1
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/pwru/log_failed.txt
+OK    case pwru (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment pwru-power9, image build-bench-pwru-power9
+OK    sources: pwru
+OK    log_failed.txt (13 KiB), ending: make: *** [Makefile:26: pwru] Error 1
+OK    acceptance test acceptance/x86_64_to_ppc64le/pwru.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== giada
+Success: sources snapshotted for a build on the ppc64le build host (environment giada-power9) (srcmd5 e843694b); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/giada/log_failed.txt (1.2 min)
+Key lines of the log:
+CMake Error at src/deps/juce/extras/Build/juceaide/CMakeLists.txt:157 (message): Failed to build juceaide [0/2] Re-checking globbed directories... [1/12] Building CXX object extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core_CompilationTime.cpp.o [2/12] Building C object
+  FAILED: [code=1] extras/Build/juceaide/juceaide_artefacts/Custom/juceaide
+  juce_graphics.cpp:(.text+0xa7050): undefined reference to
+  collect2: error: ld returned 1 exit status
+  ninja: build stopped: subcommand failed.
+...
+-- Configuring incomplete, errors occurred!
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/giada/log_failed.txt
+OK    case giada (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment giada-power9, image build-bench-giada-power9
+OK    sources: deps-concurrentqueue, deps-fltk, deps-geompp, deps-juce, deps-mcl-atomic-swapper, deps-mcl-audio-buffer ...
+OK    log_failed.txt (12 KiB), ending: -- Configuring incomplete, errors occurred!
+OK    acceptance test acceptance/x86_64_to_ppc64le/giada.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== PrusaSlicer
+Success: sources snapshotted for a build on the ppc64le build host (environment prusaslicer-power9) (srcmd5 96024718); build started.
+Build succeeded! The build has been successfully completed and its acceptance test passed. (6.9 min)
+
+make: *** [Makefile:68: baseline] Error 1
+OK    case PrusaSlicer (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment prusaslicer-power9, image build-bench-prusaslicer-power9
+OK    sources: PrusaSlicer
+OK    log_failed.txt (5 KiB), ending: -- Configuring incomplete, errors occurred!
+OK    acceptance test acceptance/x86_64_to_ppc64le/PrusaSlicer.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== dolphin
+Success: sources snapshotted for a build on the ppc64le build host (environment dolphin-power9) (srcmd5 86ef2df5); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/dolphin/log_failed.txt (0.4 min)
+Key lines of the log:
+CMake Error at CMakeLists.txt:233 (message): You're building on an unsupported platform: 'ppc64le' with 8-byte pointers. Enable generic build if you really want a JIT-less binary.
+...
+-- Looking for _LIBCPP_VERSION
+-- Looking for _LIBCPP_VERSION - not found
+-- Detected architecture: ppc64le
+-- Configuring incomplete, errors occurred!
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/dolphin/log_failed.txt
+OK    case dolphin (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment dolphin-power9, image build-bench-dolphin-power9
+OK    sources: dolphin
+OK    log_failed.txt (2 KiB), ending: Enable generic build if you really want a JIT-less binary.
+OK    acceptance test acceptance/x86_64_to_ppc64le/dolphin.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run

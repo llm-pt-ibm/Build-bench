@@ -1,0 +1,621 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_14/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_14/root
+[    0s] 
+[    0s] 
+[    0s] i02-armsrv1 started "build fstl.spec" at Tue Oct 13 12:46:56 UTC 2026.
+[    0s] 
+[    0s] Building fstl for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 '252a62da040f72bc605549c3a1d5b625'
+[    0s] 
+[    0s] processing recipe /var/cache/obs/worker/root_14/.build-srcdir/fstl.spec ...
+[    0s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_14/.build-srcdir/fstl.spec
+[    0s] init_buildsystem --configdir /var/run/obs/worker/14/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_14/.build.rpmlist /var/cache/obs/worker/root_14/.build-srcdir/fstl.spec build ...
+[    1s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-base [d9ff8d2211c02194fa7a2b6996071314]
+[    3s] 
+[    3s] copying packages...
+[    4s] reordering...cycle: gio-branding-upstream -> libgio-2_0-0
+[    4s]   breaking dependency libgio-2_0-0 -> gio-branding-upstream
+[    4s] cycle: libgio-2_0-0 -> glib2-tools
+[    4s]   breaking dependency libgio-2_0-0 -> glib2-tools
+[    4s] cycle: Mesa-dri -> Mesa
+[    4s]   breaking dependency Mesa -> Mesa-dri
+[    4s] cycle: Mesa-dri -> Mesa -> Mesa-libEGL1
+[    4s]   breaking dependency Mesa -> Mesa-libEGL1
+[    4s] cycle: Mesa -> Mesa-libGL1
+[    4s]   breaking dependency Mesa-libGL1 -> Mesa
+[    4s] cycle: Mesa-dri -> Mesa -> Mesa-libGL1
+[    4s]   breaking dependency Mesa-libGL1 -> Mesa-dri
+[    4s] cycle: libglvnd -> Mesa-dri -> Mesa -> Mesa-libGL1
+[    4s]   breaking dependency Mesa -> Mesa-libGL1
+[    4s] cycle: libglvnd -> Mesa-dri -> Mesa
+[    4s]   breaking dependency libglvnd -> Mesa-dri
+[    4s] cycle: libpython3_13-1_0 -> python313-base
+[    4s]   breaking dependency python313-base -> libpython3_13-1_0
+[    4s] cycle: fontconfig -> libfontconfig1
+[    4s]   breaking dependency libfontconfig1 -> fontconfig
+[    4s] done
+[    4s] Detected virtio-serial support
+[    6s] booting kvm...
+[    6s] ### VM INTERACTION START ###
+[    6s] Using virtio-serial support
+[    6s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_14/.mount/boot/kernel -initrd /var/cache/obs/worker/root_14/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 10240 -drive file=/var/cache/obs/worker/root_14/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_14/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_14/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[   12s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=f2a3e166dd7346539519dfba18670b7b;user=root;hostname=localhost;machineid=95db47d9513147c2a09c6c08687e3f95;bootid=7f8cc5e1a8ca4fa88d2382b0ff538020;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   12s] 2nd stage started in virtual machine
+[   12s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   12s] Linux version: 7.2.9-1-default #1 SMP PREEMPT_DYNAMIC Sun Oct  4 08:22:02 UTC 2026 (584f686)
+[   12s] Time: Tue Oct 13 12:47:08 UTC 2026
+[   12s] Increasing log level from now on...
+[   12s] [    5.114965][  T399] sysrq: Changing Loglevel
+[   12s] [    5.115018][  T399] sysrq: Loglevel set to 4
+[   12s] Enable sysrq operations
+[   12s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   12s] no label, UUID=8643a07c-fcb7-4de0-9bf5-9ec691fd606f
+[   12s] logging output to //.build.log...
+[   12s] processing recipe //.build-srcdir/fstl.spec ...
+[   12s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/fstl.spec build ...
+[   12s] initializing rpm db...
+[   12s] querying package ids...
+[   15s] [1/299] cumulate Mesa-KHR-devel-26.2.4-1.1
+[   15s] [2/299] preinstalled aaa_base-84.87+git20260924.144354a1-1.1
+[   15s] [3/299] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-1.1
+[   15s] [4/299] preinstalled alts-2.0+0.4f22c01-1.1
+[   15s] [5/299] preinstalled bash-5.3.20-9.1
+[   15s] [6/299] preinstalled bash-sh-5.3.20-9.1
+[   15s] [7/299] preinstalled binutils-2.47-1.1
+[   15s] [8/299] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   15s] [9/299] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   15s] [10/299] preinstalled build-mkbaselibs-20260505-1.3
+[   15s] [11/299] preinstalled bzip2-1.0.8-6.1
+[   15s] [12/299] preinstalled compat-usrmerge-build-84.87-5.29
+[   15s] [13/299] preinstalled compat-usrmerge-tools-84.87-5.29
+[   15s] [14/299] preinstalled coreutils-9.12-1.1
+[   15s] [15/299] preinstalled cpio-2.15-9.1
+[   15s] [16/299] preinstalled cpp-16-1.1
+[   15s] [17/299] preinstalled cpp16-16.2.1+git9713-1.1
+[   15s] [18/299] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   15s] [19/299] preinstalled debugedit-5.1-1.9
+[   15s] [20/299] cumulate desktop-translations-devel-84.87.20241104.9505069-1.6
+[   15s] [21/299] preinstalled diffutils-3.12-1.6
+[   15s] [22/299] preinstalled dwz-0.17-1.1
+[   15s] [23/299] preinstalled elfutils-0.196-2.1
+[   15s] [24/299] preinstalled envsubst-mini-1.0-4.1
+[   15s] [25/299] preinstalled file-5.48-2.2
+[   15s] [26/299] preinstalled file-magic-5.48-2.2
+[   15s] [27/299] preinstalled filesystem-84.87-21.2
+[   15s] [28/299] preinstalled fillup-1.42-281.9
+[   15s] [29/299] preinstalled findutils-4.11.0-1.2
+[   15s] [30/299] preinstalled gawk-5.4.1-1.2
+[   15s] [31/299] preinstalled gcc-16-1.1
+[   15s] [32/299] preinstalled gcc-PIE-16-1.1
+[   15s] [33/299] preinstalled gcc16-16.2.1+git9713-1.1
+[   15s] [34/299] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   15s] [35/299] preinstalled gettext-runtime-mini-1.0-4.1
+[   15s] [36/299] preinstalled gettext-tools-mini-1.0-4.1
+[   15s] [37/299] preinstalled glibc-2.44-3.1
+[   15s] [38/299] preinstalled glibc-devel-2.44-3.1
+[   15s] [39/299] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   15s] [40/299] preinstalled glibc-locale-base-2.44-3.1
+[   15s] [41/299] preinstalled grep-3.12-1.5
+[   15s] [42/299] preinstalled gzip-1.15-1.1
+[   15s] [43/299] cumulate hicolor-icon-theme-0.18-1.6
+[   15s] [44/299] preinstalled kernel-obs-build-7.2.9-1.1
+[   15s] [45/299] cumulate libICE6-1.1.2-1.7
+[   15s] [46/299] cumulate libSPIRV-Tools-2026_4_rc2-2026.4~rc2-1.1
+[   15s] [47/299] cumulate libX11-data-1.8.13-3.1
+[   15s] [48/299] cumulate libXau6-1.0.12-2.5
+[   15s] [49/299] preinstalled libacl1-2.4.0-1.2
+[   15s] [50/299] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   15s] [51/299] preinstalled libarchive13-3.8.9-1.1
+[   15s] [52/299] preinstalled libasan8-16.2.1+git9713-1.1
+[   15s] [53/299] preinstalled libasm1-0.196-2.1
+[   15s] [54/299] preinstalled libatomic1-16.2.1+git9713-1.1
+[   15s] [55/299] preinstalled libattr1-2.6.0-1.2
+[   15s] [56/299] preinstalled libaudit1-4.0.2-3.4
+[   15s] [57/299] preinstalled libblkid1-2.42.4-1.1
+[   15s] [58/299] cumulate libbrotlicommon1-1.2.0-2.3
+[   15s] [59/299] preinstalled libbz2-1-1.0.8-6.1
+[   15s] [60/299] preinstalled libcap-ng0-0.8.5-1.10
+[   15s] [61/299] preinstalled libcap2-2.78-1.4
+[   15s] [62/299] preinstalled libcrypt1-4.5.2-2.4
+[   15s] [63/299] preinstalled libctf-nobfd0-2.47-1.1
+[   15s] [64/299] preinstalled libctf0-2.47-1.1
+[   15s] [65/299] cumulate libdisplay-info3-0.3.0-2.5
+[   15s] [66/299] cumulate libdouble-conversion3-3.4.0-1.4
+[   15s] [67/299] cumulate libdrm2-2.4.134-2.2
+[   15s] [68/299] preinstalled libdw1-0.196-2.1
+[   15s] [69/299] preinstalled libeconf0-0.8.5-1.1
+[   15s] [70/299] cumulate libedit0-20250104.3.1-1.5
+[   15s] [71/299] preinstalled libelf1-0.196-2.1
+[   15s] [72/299] cumulate libevdev2-1.13.7-1.1
+[   15s] [73/299] cumulate libexpat1-2.9.0-1.1
+[   15s] [74/299] preinstalled libfdisk1-2.42.4-1.1
+[   15s] [75/299] cumulate libffi8-3.5.2-2.4
+[   15s] [76/299] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   15s] [77/299] preinstalled libgcrypt20-1.12.4-1.1
+[   15s] [78/299] preinstalled libgdbm6-1.26-1.6
+[   15s] [79/299] preinstalled libgdbm_compat4-1.26-1.6
+[   15s] [80/299] cumulate libglib-2_0-0-2.88.4-1.1
+[   15s] [81/299] preinstalled libgmp10-6.3.0-5.6
+[   15s] [82/299] preinstalled libgomp1-16.2.1+git9713-1.1
+[   15s] [83/299] preinstalled libgpg-error0-1.61-2.1
+[   15s] [84/299] cumulate libgraphite2-3-1.3.15-1.3
+[   15s] [85/299] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   15s] [86/299] cumulate libicu78-ledata-78.3-1.3
+[   15s] [87/299] preinstalled libisl23-0.27-1.8
+[   15s] [88/299] preinstalled libitm1-16.2.1+git9713-1.1
+[   15s] [89/299] preinstalled libjitterentropy3-3.6.3-2.1
+[   15s] [90/299] cumulate libjpeg8-8.3.2-85.1
+[   15s] [91/299] preinstalled liblsan0-16.2.1+git9713-1.1
+[   15s] [92/299] preinstalled liblua5_4-5-5.4.8-4.7
+[   15s] [93/299] preinstalled liblz1-1.16-2.1
+[   15s] [94/299] preinstalled liblz4-1-1.10.0-2.10
+[   15s] [95/299] preinstalled liblzma5-5.8.4-1.1
+[   15s] [96/299] preinstalled libmagic1-5.48-2.2
+[   15s] [97/299] preinstalled libmount1-2.42.4-1.1
+[   15s] [98/299] preinstalled libmpc3-1.4.1-1.3
+[   15s] [99/299] cumulate libmpdec4-4.0.1-2.6
+[   15s] [100/299] preinstalled libmpfr6-4.2.2-1.5
+[   15s] [101/299] cumulate libmtdev1-1.1.6-1.20
+[   15s] [102/299] preinstalled libncurses6-6.6.20260926-115.1
+[   15s] [103/299] preinstalled libopenssl3-3.5.3-8.3
+[   15s] [104/299] cumulate libpciaccess0-0.19-1.3
+[   15s] [105/299] cumulate libpcre2-16-0-10.49-1.1
+[   15s] [106/299] preinstalled libpcre2-8-0-10.49-1.1
+[   15s] [107/299] preinstalled libpkgconf7-2.5.1-1.5
+[   15s] [108/299] cumulate libpng16-16-1.6.59-1.1
+[   15s] [109/299] preinstalled libpopt0-1.19-2.3
+[   15s] [110/299] preinstalled libreadline8-8.3.6-3.1
+[   15s] [111/299] cumulate librhash1-1.4.6-2.3
+[   15s] [112/299] preinstalled librpmbuild10-4.20.1-11.1
+[   15s] [113/299] preinstalled libseccomp2-2.6.1-3.1
+[   15s] [114/299] preinstalled libselinux1-3.11-2.1
+[   15s] [115/299] cumulate libsemanage-conf-3.11-1.2
+[   15s] [116/299] cumulate libsepol2-3.11-1.2
+[   15s] [117/299] preinstalled libsframe3-2.47-1.1
+[   15s] [118/299] preinstalled libsmartcols1-2.42.4-1.1
+[   15s] [119/299] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   15s] [120/299] cumulate libstdc++6-devel-gcc16-16.2.1+git9713-1.1
+[   15s] [121/299] cumulate libsubid6-4.20.3-1.1
+[   15s] [122/299] cumulate libsystemd0-mini-261.3-1.1
+[   15s] [123/299] cumulate libts0-1.24-1.4
+[   15s] [124/299] preinstalled libtsan2-16.2.1+git9713-1.1
+[   15s] [125/299] preinstalled libubsan1-16.2.1+git9713-1.1
+[   15s] [126/299] cumulate libudev-mini1-261.3-1.1
+[   15s] [127/299] preinstalled libuuid1-2.42.4-1.1
+[   15s] [128/299] cumulate libuv1-1.52.0-1.3
+[   15s] [129/299] cumulate libvulkan1-1.4.363-1.1
+[   15s] [130/299] cumulate libwacom-data-2.19.1-1.1
+[   15s] [131/299] cumulate libwayland-egl1-1.26.0-1.2
+[   15s] [132/299] preinstalled libxcrypt-devel-4.5.2-2.4
+[   15s] [133/299] preinstalled libxml2-16-2.15.4-1.1
+[   15s] [134/299] cumulate libxshmfence1-1.3.3-1.7
+[   15s] [135/299] preinstalled libz1-1.3.1-3.3
+[   15s] [136/299] preinstalled libzstd1-1.5.7-6.1
+[   15s] [137/299] preinstalled linux-glibc-devel-7.2-2.1
+[   15s] [138/299] cumulate login_defs-4.20.3-1.1
+[   15s] [139/299] preinstalled lua-interpreter-5-3.4
+[   15s] [140/299] preinstalled lua54-5.4.8-4.7
+[   15s] [141/299] preinstalled make-4.4.1-3.10
+[   15s] [142/299] preinstalled ncurses-utils-6.6.20260926-115.1
+[   15s] [143/299] preinstalled pam-1.7.3-1.1
+[   15s] [144/299] preinstalled patch-2.8-3.2
+[   15s] [145/299] preinstalled perl-5.44.0-1.2
+[   15s] [146/299] cumulate perl-Class-Inspector-1.360.0-1.7
+[   15s] [147/299] preinstalled perl-base-5.44.0-1.2
+[   15s] [148/299] preinstalled perl-rpm-packaging-1.3-1.3
+[   15s] [149/299] preinstalled permctl-1699_20260917-1.1
+[   15s] [150/299] preinstalled permissions-1699_20260917-1.1
+[   15s] [151/299] preinstalled permissions-config-1699_20260917-1.1
+[   15s] [152/299] preinstalled pkgconf-2.5.1-1.5
+[   15s] [153/299] preinstalled pkgconf-m4-2.5.1-1.5
+[   15s] [154/299] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   15s] [155/299] preinstalled polkit-default-privs-1550+20261009.03465cb-1.1
+[   15s] [156/299] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   15s] [157/299] cumulate python-rpm-macros-20260909.65d2791-1.1
+[   15s] [158/299] preinstalled rpm-4.20.1-11.1
+[   15s] [159/299] preinstalled rpm-build-4.20.1-11.1
+[   15s] [160/299] preinstalled rpm-config-SUSE-20250904-1.4
+[   15s] [161/299] preinstalled rpmlint-mini-2.10.0+git20261009.041119a7-21.49
+[   15s] [162/299] preinstalled rpmlint-strict-2.10.0+git20261009.041119a7-1.1
+[   15s] [163/299] preinstalled sed-4.10-1.4
+[   15s] [164/299] preinstalled suse-reproducible-builds-1.0-1.2
+[   15s] [165/299] preinstalled system-user-root-20190513-2.23
+[   15s] [166/299] preinstalled systemd-rpm-macros-26-1.4
+[   15s] [167/299] cumulate sysuser-shadow-3.3-12.3
+[   15s] [168/299] preinstalled tar-1.35-10.1
+[   15s] [169/299] preinstalled terminfo-base-6.6.20260926-115.1
+[   15s] [170/299] cumulate timezone-2026e-1.1
+[   15s] [171/299] preinstalled util-linux-2.42.4-1.1
+[   15s] [172/299] preinstalled which-2.25-1.3
+[   15s] [173/299] cumulate xkeyboard-config-2.48-1.2
+[   15s] [174/299] cumulate xorgproto-devel-2026.1-1.1
+[   15s] [175/299] preinstalled xz-5.8.4-1.1
+[   15s] [176/299] cumulate zlib-devel-1.3.1-3.3
+[   15s] [177/299] cumulate dbus-1-common-1.14.10-5.5
+[   15s] [178/299] cumulate gcc16-c++-16.2.1+git9713-1.1
+[   15s] [179/299] cumulate icoutils-0.32.3-3.9
+[   15s] [180/299] cumulate libLLVM23-23.1.3-1.1
+[   15s] [181/299] cumulate libSM6-1.2.6-1.5
+[   15s] [182/299] cumulate libX11-xcb1-1.8.13-3.1
+[   15s] [183/299] cumulate libbrotlidec1-1.2.0-2.3
+[   15s] [184/299] cumulate libdrm_amdgpu1-2.4.134-2.2
+[   15s] [185/299] cumulate libdrm_etnaviv1-2.4.134-2.2
+[   15s] [186/299] cumulate libdrm_exynos1-2.4.134-2.2
+[   15s] [187/299] cumulate libdrm_freedreno1-2.4.134-2.2
+[   15s] [188/299] cumulate libdrm_nouveau2-2.4.134-2.2
+[   15s] [189/299] cumulate libdrm_radeon1-2.4.134-2.2
+[   15s] [190/299] cumulate libdrm_tegra0-2.4.134-2.2
+[   15s] [191/299] cumulate libffi-devel-3.5.2-2.4
+[   15s] [192/299] cumulate libgbm1-26.2.4-1.1
+[   15s] [193/299] cumulate libgmodule-2_0-0-2.88.4-1.1
+[   15s] [194/299] cumulate libwayland-client0-1.26.0-1.2
+[   15s] [195/299] cumulate libwayland-server0-1.26.0-1.2
+[   15s] [196/299] cumulate libxcb1-1.17.0-2.7
+[   15s] [197/299] cumulate libxkbcommon0-1.13.2-1.3
+[   15s] [198/299] cumulate perl-File-ShareDir-1.118-1.28
+[   15s] [199/299] cumulate shared-mime-info-2.5.1-1.1
+[   15s] [200/299] cumulate libXau-devel-1.0.12-2.5
+[   15s] [201/299] cumulate libdrm_intel1-2.4.134-2.2
+[   15s] [202/299] cumulate libgobject-2_0-0-2.88.4-1.1
+[   15s] [203/299] cumulate libicu78-78.3-1.3
+[   15s] [204/299] cumulate libpciaccess-devel-0.19-1.3
+[   15s] [205/299] cumulate libsemanage2-3.11-1.2
+[   15s] [206/299] cumulate gcc-c++-16-1.1
+[   15s] [207/299] cumulate libgbm-devel-26.2.4-1.1
+[   15s] [208/299] cumulate libwayland-cursor0-1.26.0-1.2
+[   15s] [209/299] cumulate libxcb-composite0-1.17.0-2.7
+[   15s] [210/299] cumulate libxcb-damage0-1.17.0-2.7
+[   15s] [211/299] cumulate libxcb-dbe0-1.17.0-2.7
+[   15s] [212/299] cumulate libxcb-dpms0-1.17.0-2.7
+[   15s] [213/299] cumulate libxcb-dri2-0-1.17.0-2.7
+[   15s] [214/299] cumulate libxcb-dri3-0-1.17.0-2.7
+[   15s] [215/299] cumulate libxcb-glx0-1.17.0-2.7
+[   15s] [216/299] cumulate libxcb-icccm4-0.4.2-1.12
+[   15s] [217/299] cumulate libxcb-keysyms1-0.4.1-1.12
+[   15s] [218/299] cumulate libxcb-present0-1.17.0-2.7
+[   15s] [219/299] cumulate libxcb-randr0-1.17.0-2.7
+[   15s] [220/299] cumulate libxcb-record0-1.17.0-2.7
+[   15s] [221/299] cumulate libxcb-render0-1.17.0-2.7
+[   15s] [222/299] cumulate libxcb-res0-1.17.0-2.7
+[   15s] [223/299] cumulate libxcb-screensaver0-1.17.0-2.7
+[   15s] [224/299] cumulate libxcb-shape0-1.17.0-2.7
+[   15s] [225/299] cumulate libxcb-shm0-1.17.0-2.7
+[   15s] [226/299] cumulate libxcb-sync1-1.17.0-2.7
+[   15s] [227/299] cumulate libxcb-util1-0.4.1-1.12
+[   15s] [228/299] cumulate libxcb-xf86dri0-1.17.0-2.7
+[   15s] [229/299] cumulate libxcb-xfixes0-1.17.0-2.7
+[   15s] [230/299] cumulate libxcb-xinerama0-1.17.0-2.7
+[   15s] [231/299] cumulate libxcb-xinput0-1.17.0-2.7
+[   15s] [232/299] cumulate libxcb-xkb1-1.17.0-2.7
+[   15s] [233/299] cumulate libxcb-xtest0-1.17.0-2.7
+[   15s] [234/299] cumulate libxcb-xv0-1.17.0-2.7
+[   15s] [235/299] cumulate libxcb-xvmc0-1.17.0-2.7
+[   15s] [236/299] cumulate libX11-6-1.8.13-3.1
+[   15s] [237/299] cumulate libdbus-1-3-1.14.10-5.5
+[   15s] [238/299] cumulate libfreetype6-2.14.3-1.2
+[   15s] [239/299] cumulate perl-XML-Parser-2.590.0-1.4
+[   15s] [240/299] cumulate libgudev-1_0-0-238-1.13
+[   15s] [241/299] cumulate shadow-4.20.3-1.1
+[   15s] [242/299] cumulate libQt5Core5-5.15.19+kde96-1.3
+[   15s] [243/299] cumulate libdrm-devel-2.4.134-2.2
+[   15s] [244/299] cumulate intltool-0.51.0-8.9
+[   15s] [245/299] cumulate libXext6-1.3.7-1.4
+[   15s] [246/299] cumulate libXrender1-0.9.12-2.1
+[   15s] [247/299] cumulate shadow-pw-mgmt-4.20.3-1.1
+[   15s] [248/299] cumulate libQt5DBus5-5.15.19+kde96-1.3
+[   15s] [249/299] cumulate libxcb-render-util0-0.3.10-1.12
+[   15s] [250/299] cumulate libharfbuzz0-14.6.0-1.1
+[   15s] [251/299] cumulate libxcb-image0-0.4.1-1.13
+[   15s] [252/299] cumulate libxkbcommon-x11-0-1.13.2-1.3
+[   15s] [253/299] cumulate Mesa-vulkan-device-select-26.2.4-1.1
+[   15s] [254/299] cumulate libwacom9-2.19.1-1.1
+[   15s] [255/299] cumulate wayland-devel-1.26.0-1.2
+[   15s] [256/299] cumulate libxcb-devel-1.17.0-2.7
+[   15s] [257/299] cumulate libXxf86vm1-1.1.7-1.4
+[   15s] [258/299] cumulate libXrandr2-1.5.5-1.4
+[   15s] [259/299] cumulate libX11-devel-1.8.13-3.1
+[   15s] [260/299] cumulate libinput10-1.32-1.1
+[   15s] [261/299] cumulate libvulkan_lvp-26.2.4-1.1
+[   15s] [262/299] cumulate libXext-devel-1.3.7-1.4
+[   15s] [263/299] cumulate libXrender-devel-0.9.12-2.1
+[   15s] [264/299] cumulate libXrandr-devel-1.5.5-1.4
+[   15s] [265/299] cumulate libglvnd-1.7.0-2.3
+[   15s] [266/299] cumulate libfontconfig1-2.18.3-1.1
+[   15s] [267/299] cumulate python313-base-3.13.15-2.1
+[   15s] [268/299] cumulate libgio-2_0-0-2.88.4-1.1
+[   15s] [269/299] cumulate gio-branding-upstream-2.88.4-1.1
+[   15s] [270/299] cumulate libglvnd-devel-1.7.0-2.3
+[   15s] [271/299] cumulate libpython3_13-1_0-3.13.15-2.1
+[   15s] [272/299] cumulate python313-packaging-26.3-1.1
+[   15s] [273/299] cumulate desktop-file-utils-0.28-3.4
+[   15s] [274/299] cumulate fontconfig-2.18.3-1.1
+[   15s] [275/299] cumulate libpxbackend-1_0-mini-0.5.12-2.4
+[   15s] [276/299] cumulate Mesa-26.2.4-1.1
+[   15s] [277/299] cumulate cmake-mini-4.4.3-2.1
+[   15s] [278/299] cumulate glib2-tools-2.88.4-1.1
+[   15s] [279/299] cumulate vulkan-headers-1.4.363-1.1
+[   15s] [280/299] cumulate Mesa-libGL1-26.2.4-1.1
+[   15s] [281/299] cumulate cmake-4.4.3-2.1
+[   15s] [282/299] cumulate vulkan-devel-1.4.363-1.1
+[   15s] [283/299] cumulate libproxy1-0.5.12-2.4
+[   15s] [284/299] cumulate python-rpm-packaging-20210526+a18ca48-2.1
+[   15s] [285/299] cumulate update-desktop-files-84.87-10.1
+[   15s] [286/299] cumulate Mesa-dri-26.2.4-1.1
+[   15s] [287/299] cumulate libQt5Network5-5.15.19+kde96-1.3
+[   15s] [288/299] cumulate libqt5-qtbase-common-devel-5.15.19+kde96-1.3
+[   15s] [289/299] cumulate Mesa-libEGL1-26.2.4-1.1
+[   15s] [290/299] cumulate libQt5Core-devel-5.15.19+kde96-1.3
+[   15s] [291/299] cumulate Mesa-libEGL-devel-26.2.4-1.1
+[   15s] [292/299] cumulate libQt5Gui5-5.15.19+kde96-1.3
+[   15s] [293/299] cumulate Mesa-libGLESv3-devel-26.2.4-1.1
+[   15s] [294/299] cumulate libQt5Widgets5-5.15.19+kde96-1.3
+[   15s] [295/299] cumulate Mesa-libGLESv2-devel-26.2.4-1.1
+[   15s] [296/299] cumulate libQt5OpenGL5-5.15.19+kde96-1.3
+[   15s] [297/299] cumulate libQt5Gui-devel-5.15.19+kde96-1.3
+[   15s] [298/299] cumulate libQt5Widgets-devel-5.15.19+kde96-1.3
+[   15s] [299/299] cumulate libQt5OpenGL-devel-5.15.19+kde96-1.3
+[   15s] now installing cumulated packages
+[   15s] Preparing...                          ########################################
+[   15s] Updating / installing...
+[   15s] libdrm2-2.4.134-2.2                   ########################################
+[   15s] libglib-2_0-0-2.88.4-1.1              ########################################
+[   15s] libexpat1-2.9.0-1.1                   ########################################
+[   15s] xorgproto-devel-2026.1-1.1            ########################################
+[   15s] libffi8-3.5.2-2.4                     ########################################
+[   15s] libgobject-2_0-0-2.88.4-1.1           ########################################
+[   15s] libwayland-client0-1.26.0-1.2         ########################################
+[   15s] libgbm1-26.2.4-1.1                    ########################################
+[   15s] libudev-mini1-261.3-1.1               ########################################
+[   15s] libpng16-16-1.6.59-1.1                ########################################
+[   15s] Mesa-KHR-devel-26.2.4-1.1             ########################################
+[   15s] libgmodule-2_0-0-2.88.4-1.1           ########################################
+[   15s] libdrm_amdgpu1-2.4.134-2.2            ########################################
+[   15s] libxshmfence1-1.3.3-1.7               ########################################
+[   15s] libvulkan1-1.4.363-1.1                ########################################
+[   15s] libuv1-1.52.0-1.3                     ########################################
+[   15s] libsystemd0-mini-261.3-1.1            ########################################
+[   15s] libpciaccess0-0.19-1.3                ########################################
+[   15s] libmtdev1-1.1.6-1.20                  ########################################
+[   15s] libevdev2-1.13.7-1.1                  ########################################
+[   15s] libXau6-1.0.12-2.5                    ########################################
+[   15s] libxcb1-1.17.0-2.7                    ########################################
+[   15s] libxcb-dri3-0-1.17.0-2.7              ########################################
+[   15s] libxcb-shm0-1.17.0-2.7                ########################################
+[   15s] libxcb-xfixes0-1.17.0-2.7             ########################################
+[   15s] libxcb-present0-1.17.0-2.7            ########################################
+[   15s] libxcb-randr0-1.17.0-2.7              ########################################
+[   15s] libxcb-sync1-1.17.0-2.7               ########################################
+[   15s] libxcb-render0-1.17.0-2.7             ########################################
+[   15s] libxcb-xkb1-1.17.0-2.7                ########################################
+[   15s] libxcb-glx0-1.17.0-2.7                ########################################
+[   15s] libxcb-shape0-1.17.0-2.7              ########################################
+[   15s] libxcb-xinerama0-1.17.0-2.7           ########################################
+[   15s] libxcb-xinput0-1.17.0-2.7             ########################################
+[   15s] libX11-data-1.8.13-3.1                ########################################
+[   15s] libX11-6-1.8.13-3.1                   ########################################
+[   15s] libX11-xcb1-1.8.13-3.1                ########################################
+[   15s] libXext6-1.3.7-1.4                    ########################################
+[   15s] libXrender1-0.9.12-2.1                ########################################
+[   16s] libSPIRV-Tools-2026_4_rc2-2026.4~rc2-1########################################
+[   16s] libICE6-1.1.2-1.7                     ########################################
+[   16s] libSM6-1.2.6-1.5                      ########################################
+[   16s] libXrandr2-1.5.5-1.4                  ########################################
+[   16s] libXxf86vm1-1.1.7-1.4                 ########################################
+[   16s] libxcb-render-util0-0.3.10-1.12       ########################################
+[   16s] Mesa-vulkan-device-select-26.2.4-1.1  ########################################
+[   16s] libxcb-composite0-1.17.0-2.7          ########################################
+[   16s] libxcb-damage0-1.17.0-2.7             ########################################
+[   16s] libxcb-dbe0-1.17.0-2.7                ########################################
+[   16s] libxcb-dpms0-1.17.0-2.7               ########################################
+[   16s] libxcb-dri2-0-1.17.0-2.7              ########################################
+[   16s] libxcb-icccm4-0.4.2-1.12              ########################################
+[   16s] libxcb-keysyms1-0.4.1-1.12            ########################################
+[   16s] libxcb-record0-1.17.0-2.7             ########################################
+[   16s] libxcb-res0-1.17.0-2.7                ########################################
+[   16s] libxcb-screensaver0-1.17.0-2.7        ########################################
+[   16s] libxcb-util1-0.4.1-1.12               ########################################
+[   16s] libxcb-image0-0.4.1-1.13              ########################################
+[   16s] libxcb-xf86dri0-1.17.0-2.7            ########################################
+[   16s] libxcb-xtest0-1.17.0-2.7              ########################################
+[   16s] libxcb-xv0-1.17.0-2.7                 ########################################
+[   16s] libxcb-xvmc0-1.17.0-2.7               ########################################
+[   16s] libXau-devel-1.0.12-2.5               ########################################
+[   16s] libxcb-devel-1.17.0-2.7               ########################################
+[   16s] libX11-devel-1.8.13-3.1               ########################################
+[   16s] libXext-devel-1.3.7-1.4               ########################################
+[   16s] libXrender-devel-0.9.12-2.1           ########################################
+[   16s] libXrandr-devel-1.5.5-1.4             ########################################
+[   16s] libdrm_intel1-2.4.134-2.2             ########################################
+[   16s] libgudev-1_0-0-238-1.13               ########################################
+[   16s] libgbm-devel-26.2.4-1.1               ########################################
+[   16s] libwayland-cursor0-1.26.0-1.2         ########################################
+[   16s] libffi-devel-3.5.2-2.4                ########################################
+[   16s] libwayland-server0-1.26.0-1.2         ########################################
+[   16s] shared-mime-info-2.5.1-1.1            ########################################
+[   17s] gio-branding-upstream-2.88.4-1.1      ########################################
+[   17s] libgio-2_0-0-2.88.4-1.1               ########################################
+[   17s] glib2-tools-2.88.4-1.1                ########################################
+[   17s] No schema files found: doing nothing.
+[   17s] desktop-file-utils-0.28-3.4           ########################################
+[   17s] setting SOURCE_DATE_EPOCH_MTIME to 1757314531
+[   17s] setting SOURCE_DATE_EPOCH_MTIME to 1757314531
+[   18s] libpxbackend-1_0-mini-0.5.12-2.4      ########################################
+[   18s] libproxy1-0.5.12-2.4                  ########################################
+[   18s] libdrm_etnaviv1-2.4.134-2.2           ########################################
+[   18s] libdrm_exynos1-2.4.134-2.2            ########################################
+[   18s] libdrm_freedreno1-2.4.134-2.2         ########################################
+[   18s] libdrm_nouveau2-2.4.134-2.2           ########################################
+[   18s] libdrm_radeon1-2.4.134-2.2            ########################################
+[   18s] libdrm_tegra0-2.4.134-2.2             ########################################
+[   18s] zlib-devel-1.3.1-3.3                  ########################################
+[   18s] libpciaccess-devel-0.19-1.3           ########################################
+[   18s] libdrm-devel-2.4.134-2.2              ########################################
+[   18s] xkeyboard-config-2.48-1.2             ########################################
+[   18s] libxkbcommon0-1.13.2-1.3              ########################################
+[   18s] libxkbcommon-x11-0-1.13.2-1.3         ########################################
+[   18s] timezone-2026e-1.1                    ########################################
+[   18s] python-rpm-macros-20260909.65d2791-1.1########################################
+[   18s] perl-Class-Inspector-1.360.0-1.7      ########################################
+[   18s] perl-File-ShareDir-1.118-1.28         ########################################
+[   18s] perl-XML-Parser-2.590.0-1.4           ########################################
+[   18s] intltool-0.51.0-8.9                   ########################################
+[   18s] login_defs-4.20.3-1.1                 ########################################
+[   18s] libwayland-egl1-1.26.0-1.2            ########################################
+[   18s] wayland-devel-1.26.0-1.2              ########################################
+[   18s] libwacom-data-2.19.1-1.1              ########################################
+[   18s] libwacom9-2.19.1-1.1                  ########################################
+[   18s] libinput10-1.32-1.1                   ########################################
+[   18s] libts0-1.24-1.4                       ########################################
+[   18s] libsubid6-4.20.3-1.1                  ########################################
+[   18s] libstdc++6-devel-gcc16-16.2.1+git9713-########################################
+[   19s] gcc16-c++-16.2.1+git9713-1.1          ########################################
+[   19s] gcc-c++-16-1.1                        ########################################
+[   19s] libsepol2-3.11-1.2                    ########################################
+[   19s] libsemanage-conf-3.11-1.2             ########################################
+[   19s] libsemanage2-3.11-1.2                 ########################################
+[   19s] shadow-pw-mgmt-4.20.3-1.1             ########################################
+[   19s] /usr/bin/newgidmap: setting to root:root 0755 "cap_setgid=ep". (missing capabilities)
+[   19s] /usr/bin/newuidmap: setting to root:root 0755 "cap_setuid=ep". (missing capabilities)
+[   19s] shadow-4.20.3-1.1                     ########################################
+[   19s] sysuser-shadow-3.3-12.3               ########################################
+[   19s] /usr/sbin/useradd -r -c User for D-Bus -d /run/dbus -U messagebus -s /usr/sbin/nologin
+[   19s] dbus-1-common-1.14.10-5.5             ########################################
+[   19s] libdbus-1-3-1.14.10-5.5               ########################################
+[   19s] librhash1-1.4.6-2.3                   ########################################
+[   19s] libpcre2-16-0-10.49-1.1               ########################################
+[   19s] libmpdec4-4.0.1-2.6                   ########################################
+[   19s] libpython3_13-1_0-3.13.15-2.1         ########################################
+[   19s] python313-base-3.13.15-2.1            ########################################
+[   19s] python313-packaging-26.3-1.1          ########################################
+[   20s] cmake-mini-4.4.3-2.1                  ########################################
+[   20s] cmake-4.4.3-2.1                       ########################################
+[   20s] vulkan-headers-1.4.363-1.1            ########################################
+[   20s] vulkan-devel-1.4.363-1.1              ########################################
+[   20s] libjpeg8-8.3.2-85.1                   ########################################
+[   20s] libicu78-ledata-78.3-1.3              ########################################
+[   20s] libicu78-78.3-1.3                     ########################################
+[   20s] libgraphite2-3-1.3.15-1.3             ########################################
+[   20s] libedit0-20250104.3.1-1.5             ########################################
+[   21s] libLLVM23-23.1.3-1.1                  ########################################
+[   21s] libdouble-conversion3-3.4.0-1.4       ########################################
+[   21s] libQt5Core5-5.15.19+kde96-1.3         ########################################
+[   21s] libQt5DBus5-5.15.19+kde96-1.3         ########################################
+[   21s] libQt5Network5-5.15.19+kde96-1.3      ########################################
+[   21s] libqt5-qtbase-common-devel-5.15.19+kde########################################
+[   22s] libQt5Core-devel-5.15.19+kde96-1.3    ########################################
+[   22s] libdisplay-info3-0.3.0-2.5            ########################################
+[   22s] libvulkan_lvp-26.2.4-1.1              ########################################
+[   22s] libglvnd-1.7.0-2.3                    ########################################
+[   22s] Mesa-libGL1-26.2.4-1.1                ########################################
+[   22s] Mesa-26.2.4-1.1                       ########################################
+[   22s] Mesa-dri-26.2.4-1.1                   ########################################
+[   22s] Mesa-libEGL1-26.2.4-1.1               ########################################
+[   22s] libglvnd-devel-1.7.0-2.3              ########################################
+[   22s] Mesa-libEGL-devel-26.2.4-1.1          ########################################
+[   22s] Mesa-libGLESv3-devel-26.2.4-1.1       ########################################
+[   22s] Mesa-libGLESv2-devel-26.2.4-1.1       ########################################
+[   22s] libbrotlicommon1-1.2.0-2.3            ########################################
+[   22s] libbrotlidec1-1.2.0-2.3               ########################################
+[   22s] libfreetype6-2.14.3-1.2               ########################################
+[   22s] libfontconfig1-2.18.3-1.1             ########################################
+[   22s] fontconfig-2.18.3-1.1                 ########################################
+[   22s] libharfbuzz0-14.6.0-1.1               ########################################
+[   22s] libQt5Gui5-5.15.19+kde96-1.3          ########################################
+[   22s] libQt5Widgets5-5.15.19+kde96-1.3      ########################################
+[   22s] libQt5Gui-devel-5.15.19+kde96-1.3     ########################################
+[   22s] libQt5Widgets-devel-5.15.19+kde96-1.3 ########################################
+[   22s] libQt5OpenGL5-5.15.19+kde96-1.3       ########################################
+[   23s] desktop-translations-devel-84.87.20241########################################
+[   23s] update-desktop-files-84.87-10.1       ########################################
+[   23s] libQt5OpenGL-devel-5.15.19+kde96-1.3  ########################################
+[   23s] python-rpm-packaging-20210526+a18ca48-########################################
+[   23s] icoutils-0.32.3-3.9                   ########################################
+[   23s] hicolor-icon-theme-0.18-1.6           ########################################
+[   24s] now finalizing build dir...
+[   24s] ... running 01-add_abuild_user_to_trusted_group
+[   24s] ... running 02-set_timezone_to_utc
+[   24s] ... running 03-set-permissions-secure
+[   24s] ... running 11-hack_uname_version_to_kernel_version
+[   24s] setting SOURCE_DATE_EPOCH_MTIME to 1757314531
+[   25s] -----------------------------------------------------------------
+[   25s] I have the following modifications for fstl.spec:
+[   25s] 21c21
+[   25s] < Release:        0
+[   25s] ---
+[   25s] > Release:        1.1
+[   26s] -----------------------------------------------------------------
+[   26s] ----- building fstl.spec (user abuild)
+[   26s] -----------------------------------------------------------------
+[   26s] -----------------------------------------------------------------
+[   26s] setting SOURCE_DATE_EPOCH_MTIME to 1757314531
+[   26s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/252a62da040f72bc605549c3a1d5b625-fstl' /home/abuild/rpmbuild/SOURCES/fstl.spec
+[   26s] using SOURCE_DATE_EPOCH with value 1757314530 as build time
+[   26s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.AvTW2j
+[   26s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.mIgmLt
+[   26s] + umask 022
+[   26s] + cd /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build
+[   26s] + cd /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build
+[   26s] + rm -rf fstl-0.11.1
+[   26s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/v0.11.1.tar.gz
+[   26s] + STATUS=0
+[   26s] + '[' 0 -ne 0 ']'
+[   26s] + cd fstl-0.11.1
+[   26s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   26s] + RPM_EC=0
+[   26s] ++ jobs -p
+[   26s] + exit 0
+[   26s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.op3fnx
+[   26s] + umask 022
+[   26s] + cd /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build
+[   26s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build/BUILDROOT
+[   26s] ++ dirname /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build/BUILDROOT
+[   26s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build
+[   26s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build/BUILDROOT
+[   26s] + cd fstl-0.11.1
+[   26s] + ref=/usr/lib/rpm
+[   26s] + mints=0
+[   26s] + case $(uname -m) in
+[   26s] ++ uname -m
+[   26s] + mints=20120610
+[   26s] + for s in guess sub
+[   26s] ++ find -maxdepth 8 -name config.guess
+[   26s] + for s in guess sub
+[   26s] ++ find -maxdepth 8 -name config.sub
+[   26s] + CFLAGS='-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g'
+[   26s] + export CFLAGS
+[   26s] + find . -type f -name CMakeLists.txt -exec sed -i -re '/^[[:blank:]]*[sS][eE][tT][[:blank:]]*\([[:blank:]]*(CMAKE_BUILD_TYPE|CMAKE_COLOR_MAKEFILE|CMAKE_INSTALL_PREFIX|CMAKE_VERBOSE_MAKEFILE).*\)/{s/^/#IGNORE /}' '{}' +
+[   27s] + mkdir -p build
+[   27s] + cd build
+[   27s] + /usr/bin/cmake /home/abuild/rpmbuild/BUILD/fstl-0.11.1-build/fstl-0.11.1/. '-GUnix Makefiles' -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_INSTALL_BINDIR:PATH=bin -DCMAKE_INSTALL_SBINDIR:PATH=sbin -DCMAKE_INSTALL_LIBEXECDIR:PATH=libexec -DCMAKE_INSTALL_SYSCONFDIR:PATH=etc -DCMAKE_INSTALL_SHAREDSTATEDIR:PATH=/var/lib -DCMAKE_INSTALL_LOCALSTATEDIR:PATH=var -DCMAKE_INSTALL_RUNSTATEDIR:PATH=run -DCMAKE_INSTALL_LIBDIR:PATH=lib64 -DCMAKE_INSTALL_INCLUDEDIR:PATH=include -DCMAKE_INSTALL_DATAROOTDIR:PATH=share -DCMAKE_INSTALL_DOCDIR:PATH=share/doc/packages/fstl -DCMAKE_INSTALL_MANDIR:PATH=share/man -DCMAKE_INSTALL_INFODIR:PATH=share/info -DINCLUDE_INSTALL_DIR:PATH=/usr/include -DLIB_INSTALL_DIR:PATH=/usr/lib64 -DSYSCONF_INSTALL_DIR:PATH=/etc -DSHARE_INSTALL_PREFIX:PATH=/usr/share -DCMAKE_BUILD_TYPE=RelWithDebInfo '-DCMAKE_C_FLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' '-DCMAKE_CXX_FLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' '-DCMAKE_Fortran_FLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' '-DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now' '-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed' '-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now' -DLIB_SUFFIX=64 -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON -DBUILD_SHARED_LIBS:BOOL=ON -DBUILD_STATIC_LIBS:BOOL=OFF -DCMAKE_COLOR_MAKEFILE:BOOL=OFF -DCMAKE_INSTALL_DO_STRIP:BOOL=OFF -DCMAKE_MODULES_INSTALL_DIR=/usr/lib64/cmake/fstl -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+[   27s] -- The C compiler identification is GNU 16.2.1
+[   28s] -- The CXX compiler identification is GNU 16.2.1
+[   28s] -- Detecting C compiler ABI info
+[   28s] -- Detecting C compiler ABI info - done
+[   28s] -- Check for working C compiler: /usr/bin/cc - skipped
+[   28s] -- Detecting C compile features
+[   28s] -- Detecting C compile features - done
+[   28s] -- Detecting CXX compiler ABI info
+[   29s] -- Detecting CXX compiler ABI info - done
+[   29s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[   29s] -- Detecting CXX compile features
+[   29s] -- Detecting CXX compile features - done
+[   29s] -- Version: 0.11.1
+[   29s] CMake Error at /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+[   29s]   Could NOT find OpenGL (missing: OPENGL_INCLUDE_DIR)
+[   29s] Call Stack (most recent call first):
+[   29s]   /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+[   29s]   /usr/share/cmake/Modules/FindOpenGL.cmake:702 (find_package_handle_standard_args)
+[   29s]   CMakeLists.txt:94 (find_package)
+[   29s] 
+[   29s] 
+[   29s] -- Configuring incomplete, errors occurred!
+[   29s] error: Bad exit status from /var/tmp/rpm-tmp.op3fnx (%build)
+[   29s] 
+[   29s] RPM build errors:
+[   29s]     Bad exit status from /var/tmp/rpm-tmp.op3fnx (%build)
+[   29s] ### VM INTERACTION START ###
+[   29s] [   21.995997][    T1] sysrq: Power Off
+[   29s] ### VM INTERACTION END ###
+[   29s] 
+[   29s] i02-armsrv1 failed "build fstl.spec" at Tue Oct 13 12:47:25 UTC 2026.
+[   29s] 

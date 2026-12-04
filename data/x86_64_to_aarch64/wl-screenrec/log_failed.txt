@@ -1,0 +1,820 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_5/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_5/root
+[    0s] 
+[    0s] 
+[    0s] i01-armsrv3 started "build wl-screenrec.spec" at Tue Oct 13 12:53:38 UTC 2026.
+[    0s] 
+[    0s] Building wl-screenrec for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 'daaae22e6ee02753bc85e6bdd7558e65'
+[    0s] 
+[    0s] processing recipe /var/cache/obs/worker/root_5/.build-srcdir/wl-screenrec.spec ...
+[    0s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_5/.build-srcdir/wl-screenrec.spec
+[    0s] init_buildsystem --configdir /var/run/obs/worker/5/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_5/.build.rpmlist /var/cache/obs/worker/root_5/.build-srcdir/wl-screenrec.spec build ...
+[    1s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-base [d9ff8d2211c02194fa7a2b6996071314]
+[    3s] 
+[    3s] copying packages...
+[    3s] reordering...cycle: python313-base -> libpython3_13-1_0
+[    3s]   breaking dependency python313-base -> libpython3_13-1_0
+[    3s] cycle: fontconfig -> libfontconfig1
+[    3s]   breaking dependency libfontconfig1 -> fontconfig
+[    3s] done
+[    4s] Detected virtio-serial support
+[    7s] booting kvm...
+[    7s] ### VM INTERACTION START ###
+[    7s] Using virtio-serial support
+[    7s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_5/.mount/boot/kernel -initrd /var/cache/obs/worker/root_5/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 32768 -drive file=/var/cache/obs/worker/root_5/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_5/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_5/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 8
+[   12s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=313256a5bea742b988fc1a32d0a14f80;user=root;hostname=localhost;machineid=8482ea93e6544cf28e0419ea41dc47c2;bootid=331c5112320043efa25093df2911f465;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   12s] 2nd stage started in virtual machine
+[   12s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   12s] Linux version: 7.2.9-1-default #1 SMP PREEMPT_DYNAMIC Sun Oct  4 08:22:02 UTC 2026 (584f686)
+[   12s] Time: Tue Oct 13 12:53:50 UTC 2026
+[   12s] Increasing log level from now on...
+[   12s] [    4.431820][  T456] sysrq: Changing Loglevel
+[   12s] [    4.431881][  T456] sysrq: Loglevel set to 4
+[   12s] Enable sysrq operations
+[   12s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   12s] no label, UUID=1ef5bb93-0c3d-4f77-b4aa-295920758a45
+[   12s] logging output to //.build.log...
+[   12s] processing recipe //.build-srcdir/wl-screenrec.spec ...
+[   12s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/wl-screenrec.spec build ...
+[   12s] initializing rpm db...
+[   12s] querying package ids...
+[   13s] [1/354] preinstalled aaa_base-84.87+git20260924.144354a1-1.1
+[   13s] [2/354] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-1.1
+[   13s] [3/354] preinstalled alts-2.0+0.4f22c01-1.1
+[   13s] [4/354] preinstalled bash-5.3.20-9.1
+[   13s] [5/354] preinstalled bash-sh-5.3.20-9.1
+[   13s] [6/354] preinstalled binutils-2.47-1.1
+[   13s] [7/354] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   13s] [8/354] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   13s] [9/354] preinstalled build-mkbaselibs-20260505-1.3
+[   13s] [10/354] preinstalled bzip2-1.0.8-6.1
+[   13s] [11/354] preinstalled compat-usrmerge-build-84.87-5.29
+[   13s] [12/354] preinstalled compat-usrmerge-tools-84.87-5.29
+[   13s] [13/354] preinstalled coreutils-9.12-1.1
+[   13s] [14/354] preinstalled cpio-2.15-9.1
+[   13s] [15/354] preinstalled cpp-16-1.1
+[   13s] [16/354] preinstalled cpp16-16.2.1+git9713-1.1
+[   13s] [17/354] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   13s] [18/354] preinstalled debugedit-5.1-1.9
+[   13s] [19/354] preinstalled diffutils-3.12-1.6
+[   13s] [20/354] preinstalled dwz-0.17-1.1
+[   13s] [21/354] preinstalled elfutils-0.196-2.1
+[   13s] [22/354] preinstalled envsubst-mini-1.0-4.1
+[   13s] [23/354] preinstalled file-5.48-2.2
+[   13s] [24/354] preinstalled file-magic-5.48-2.2
+[   13s] [25/354] preinstalled filesystem-84.87-21.2
+[   13s] [26/354] preinstalled fillup-1.42-281.9
+[   13s] [27/354] preinstalled findutils-4.11.0-1.2
+[   13s] [28/354] preinstalled gawk-5.4.1-1.2
+[   13s] [29/354] preinstalled gcc-16-1.1
+[   13s] [30/354] preinstalled gcc-PIE-16-1.1
+[   13s] [31/354] preinstalled gcc16-16.2.1+git9713-1.1
+[   13s] [32/354] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   13s] [33/354] preinstalled gettext-runtime-mini-1.0-4.1
+[   13s] [34/354] preinstalled gettext-tools-mini-1.0-4.1
+[   13s] [35/354] preinstalled glibc-2.44-3.1
+[   13s] [36/354] preinstalled glibc-devel-2.44-3.1
+[   13s] [37/354] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   13s] [38/354] preinstalled glibc-locale-base-2.44-3.1
+[   13s] [39/354] preinstalled grep-3.12-1.5
+[   13s] [40/354] preinstalled gzip-1.15-1.1
+[   13s] [41/354] preinstalled kernel-obs-build-7.2.9-1.1
+[   13s] [42/354] cumulate libSPIRV-Tools-2026_4_rc2-2026.4~rc2-1.1
+[   13s] [43/354] cumulate libSvtAv1Enc4-4.2.0-1.2
+[   13s] [44/354] cumulate libX11-data-1.8.13-3.1
+[   13s] [45/354] cumulate libXau6-1.0.12-2.5
+[   13s] [46/354] preinstalled libacl1-2.4.0-1.2
+[   13s] [47/354] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   13s] [48/354] preinstalled libarchive13-3.8.9-1.1
+[   13s] [49/354] preinstalled libasan8-16.2.1+git9713-1.1
+[   13s] [50/354] preinstalled libasm1-0.196-2.1
+[   13s] [51/354] cumulate libasound2-1.2.16.1-2.1
+[   13s] [52/354] preinstalled libatomic1-16.2.1+git9713-1.1
+[   13s] [53/354] preinstalled libattr1-2.6.0-1.2
+[   13s] [54/354] preinstalled libaudit1-4.0.2-3.4
+[   13s] [55/354] preinstalled libblkid1-2.42.4-1.1
+[   13s] [56/354] cumulate libbrotlicommon1-1.2.0-2.3
+[   13s] [57/354] cumulate libbs2b0-3.1.0-14.11
+[   13s] [58/354] preinstalled libbz2-1-1.0.8-6.1
+[   13s] [59/354] preinstalled libcap-ng0-0.8.5-1.10
+[   13s] [60/354] preinstalled libcap2-2.78-1.4
+[   13s] [61/354] cumulate libcdio19-2.2.0-1.7
+[   13s] [62/354] cumulate libcjson1-1.7.19-3.2
+[   13s] [63/354] cumulate libcodec2-1_2-1.2.0-2.8
+[   13s] [64/354] cumulate libcom_err2-1.47.3-2.2
+[   13s] [65/354] preinstalled libcrypt1-4.5.2-2.4
+[   13s] [66/354] preinstalled libctf-nobfd0-2.47-1.1
+[   13s] [67/354] preinstalled libctf0-2.47-1.1
+[   13s] [68/354] cumulate libdav1d7-1.5.4-1.2
+[   13s] [69/354] cumulate libdovi3-3.4.0-1.3
+[   13s] [70/354] cumulate libdrm2-2.4.134-2.2
+[   13s] [71/354] preinstalled libdw1-0.196-2.1
+[   13s] [72/354] preinstalled libeconf0-0.8.5-1.1
+[   13s] [73/354] cumulate libedit0-20250104.3.1-1.5
+[   13s] [74/354] preinstalled libelf1-0.196-2.1
+[   13s] [75/354] cumulate libexpat1-2.9.0-1.1
+[   13s] [76/354] preinstalled libfdisk1-2.42.4-1.1
+[   13s] [77/354] cumulate libffi8-3.5.2-2.4
+[   13s] [78/354] cumulate libfftw3-3-3.3.10-6.6
+[   13s] [79/354] cumulate libfribidi0-1.0.17-1.1
+[   13s] [80/354] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   13s] [81/354] preinstalled libgcrypt20-1.12.4-1.1
+[   13s] [82/354] preinstalled libgdbm6-1.26-1.6
+[   13s] [83/354] preinstalled libgdbm_compat4-1.26-1.6
+[   13s] [84/354] cumulate libglib-2_0-0-2.88.4-1.1
+[   13s] [85/354] preinstalled libgmp10-6.3.0-5.6
+[   13s] [86/354] preinstalled libgomp1-16.2.1+git9713-1.1
+[   13s] [87/354] preinstalled libgpg-error0-1.61-2.1
+[   13s] [88/354] cumulate libgraphite2-3-1.3.15-1.3
+[   13s] [89/354] cumulate libgsm1-1.0.24-1.3
+[   13s] [90/354] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   13s] [91/354] cumulate libhwy1-1.4.0-3.1
+[   13s] [92/354] preinstalled libisl23-0.27-1.8
+[   13s] [93/354] preinstalled libitm1-16.2.1+git9713-1.1
+[   13s] [94/354] cumulate libjack0-1.9.22-5.5
+[   13s] [95/354] preinstalled libjitterentropy3-3.6.3-2.1
+[   13s] [96/354] cumulate liblcms2-2-2.19.1-1.3
+[   13s] [97/354] cumulate libleancrypto1-1.8.0-3.2
+[   13s] [98/354] preinstalled liblsan0-16.2.1+git9713-1.1
+[   13s] [99/354] preinstalled liblua5_4-5-5.4.8-4.7
+[   13s] [100/354] preinstalled liblz1-1.16-2.1
+[   13s] [101/354] preinstalled liblz4-1-1.10.0-2.10
+[   13s] [102/354] preinstalled liblzma5-5.8.4-1.1
+[   13s] [103/354] preinstalled libmagic1-5.48-2.2
+[   13s] [104/354] preinstalled libmount1-2.42.4-1.1
+[   13s] [105/354] cumulate libmp3lame0-3.100-5.15
+[   13s] [106/354] preinstalled libmpc3-1.4.1-1.3
+[   13s] [107/354] cumulate libmpdec4-4.0.1-2.6
+[   13s] [108/354] preinstalled libmpfr6-4.2.2-1.5
+[   13s] [109/354] cumulate libmpg123-0-1.33.7-1.1
+[   13s] [110/354] cumulate libmysofa1-1.3.5-1.1
+[   13s] [111/354] preinstalled libncurses6-6.6.20260926-115.1
+[   13s] [112/354] cumulate libnettle9-4.0-1.1
+[   13s] [113/354] cumulate libnghttp2-14-1.70.0-1.1
+[   13s] [114/354] cumulate libnghttp3-9-1.18.0-2.1
+[   13s] [115/354] cumulate libngtcp2-16-1.25.0-2.1
+[   13s] [116/354] cumulate liboapv1-1.1.2.0-3.1
+[   13s] [117/354] cumulate libogg0-1.3.6-1.4
+[   13s] [118/354] cumulate libopencore-amrnb0-0.1.6-1.14
+[   13s] [119/354] cumulate libopencore-amrwb0-0.1.6-1.14
+[   13s] [120/354] cumulate libopenh264-8-2.6.0~noopenh264-1.5
+[   13s] [121/354] cumulate libopenjp2-7-2.5.4-2.6
+[   13s] [122/354] preinstalled libopenssl3-3.5.3-8.3
+[   13s] [123/354] cumulate libopus0-1.6.1-1.5
+[   13s] [124/354] cumulate libpciaccess0-0.19-1.3
+[   13s] [125/354] preinstalled libpcre2-8-0-10.49-1.1
+[   13s] [126/354] preinstalled libpkgconf7-2.5.1-1.5
+[   13s] [127/354] cumulate libpng16-16-1.6.59-1.1
+[   13s] [128/354] preinstalled libpopt0-1.19-2.3
+[   13s] [129/354] cumulate librav1e0_8-0.8.1-2.4
+[   13s] [130/354] cumulate libraw1394-11-2.1.2-2.9
+[   13s] [131/354] preinstalled libreadline8-8.3.6-3.1
+[   13s] [132/354] preinstalled librpmbuild10-4.20.1-11.1
+[   13s] [133/354] cumulate libsasl2-3-2.1.28-13.1
+[   13s] [134/354] preinstalled libseccomp2-2.6.1-3.1
+[   13s] [135/354] preinstalled libselinux1-3.11-2.1
+[   13s] [136/354] cumulate libsemanage-conf-3.11-1.2
+[   13s] [137/354] cumulate libsepol2-3.11-1.2
+[   13s] [138/354] cumulate libserd-0-0-0.32.10-1.1
+[   13s] [139/354] preinstalled libsframe3-2.47-1.1
+[   13s] [140/354] cumulate libsharpyuv0-1.6.0-2.3
+[   13s] [141/354] preinstalled libsmartcols1-2.42.4-1.1
+[   13s] [142/354] cumulate libsodium26-1.0.22-2.1
+[   13s] [143/354] cumulate libsoxr0-0.1.3-4.1
+[   13s] [144/354] cumulate libspeex1-1.2.1-2.10
+[   13s] [145/354] cumulate libsrt1_5-1.5.7-1.1
+[   13s] [146/354] cumulate libssh-config-0.11.5-3.1
+[   13s] [147/354] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   13s] [148/354] cumulate libsubid6-4.20.3-1.1
+[   13s] [149/354] cumulate libsystemd0-mini-261.3-1.1
+[   13s] [150/354] cumulate libtasn1-6-4.21.0-2.1
+[   13s] [151/354] cumulate libtheoradec2-1.2.0-3.1
+[   13s] [152/354] preinstalled libtsan2-16.2.1+git9713-1.1
+[   13s] [153/354] cumulate libtwolame0-0.4.0-1.25
+[   13s] [154/354] preinstalled libubsan1-16.2.1+git9713-1.1
+[   13s] [155/354] cumulate libudev-mini1-261.3-1.1
+[   13s] [156/354] cumulate libudfread3-1.2.0-1.4
+[   13s] [157/354] cumulate libunibreak6-6.1-1.5
+[   13s] [158/354] cumulate libunistring5-1.4.2-1.3
+[   13s] [159/354] cumulate libunwind8-1.8.3-3.3
+[   13s] [160/354] preinstalled libuuid1-2.42.4-1.1
+[   13s] [161/354] cumulate libva2-2.24.1-1.1
+[   13s] [162/354] cumulate libverto1-0.3.2-3.11
+[   13s] [163/354] cumulate libvidstab1_2-1.1.1-2.5
+[   13s] [164/354] cumulate libvmaf3-3.2.1-1.1
+[   13s] [165/354] cumulate libvo-amrwbenc0-0.1.3+5-1.12
+[   13s] [166/354] cumulate libvpx12-1.17.0-1.1
+[   13s] [167/354] cumulate libvulkan1-1.4.363-1.1
+[   13s] [168/354] cumulate libwayland-egl1-1.26.0-1.2
+[   13s] [169/354] preinstalled libxcrypt-devel-4.5.2-2.4
+[   13s] [170/354] preinstalled libxml2-16-2.15.4-1.1
+[   13s] [171/354] cumulate libxvidcore4-1.3.7-4.6
+[   13s] [172/354] preinstalled libz1-1.3.1-3.3
+[   13s] [173/354] cumulate libzimg2-3.0.6+20260720.g1ad1895-1.1
+[   13s] [174/354] cumulate libzix-0-0-0.8.0-1.4
+[   13s] [175/354] preinstalled libzstd1-1.5.7-6.1
+[   13s] [176/354] preinstalled linux-glibc-devel-7.2-2.1
+[   13s] [177/354] cumulate login_defs-4.20.3-1.1
+[   13s] [178/354] preinstalled lua-interpreter-5-3.4
+[   13s] [179/354] preinstalled lua54-5.4.8-4.7
+[   13s] [180/354] preinstalled make-4.4.1-3.10
+[   13s] [181/354] preinstalled ncurses-utils-6.6.20260926-115.1
+[   13s] [182/354] preinstalled pam-1.7.3-1.1
+[   13s] [183/354] preinstalled patch-2.8-3.2
+[   13s] [184/354] preinstalled perl-5.44.0-1.2
+[   13s] [185/354] preinstalled perl-base-5.44.0-1.2
+[   13s] [186/354] preinstalled perl-rpm-packaging-1.3-1.3
+[   13s] [187/354] preinstalled permctl-1699_20260917-1.1
+[   13s] [188/354] preinstalled permissions-1699_20260917-1.1
+[   13s] [189/354] preinstalled permissions-config-1699_20260917-1.1
+[   13s] [190/354] preinstalled pkgconf-2.5.1-1.5
+[   13s] [191/354] preinstalled pkgconf-m4-2.5.1-1.5
+[   13s] [192/354] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   13s] [193/354] preinstalled polkit-default-privs-1550+20261009.03465cb-1.1
+[   13s] [194/354] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   13s] [195/354] cumulate python-rpm-macros-20260909.65d2791-1.1
+[   13s] [196/354] preinstalled rpm-4.20.1-11.1
+[   13s] [197/354] preinstalled rpm-build-4.20.1-11.1
+[   13s] [198/354] preinstalled rpm-config-SUSE-20250904-1.4
+[   13s] [199/354] preinstalled rpmlint-mini-2.10.0+git20261009.041119a7-21.49
+[   13s] [200/354] preinstalled rpmlint-strict-2.10.0+git20261009.041119a7-1.1
+[   13s] [201/354] preinstalled sed-4.10-1.4
+[   13s] [202/354] preinstalled suse-reproducible-builds-1.0-1.2
+[   13s] [203/354] preinstalled system-user-root-20190513-2.23
+[   13s] [204/354] preinstalled systemd-rpm-macros-26-1.4
+[   13s] [205/354] cumulate sysuser-shadow-3.3-12.3
+[   13s] [206/354] preinstalled tar-1.35-10.1
+[   13s] [207/354] preinstalled terminfo-base-6.6.20260926-115.1
+[   13s] [208/354] preinstalled util-linux-2.42.4-1.1
+[   13s] [209/354] cumulate wayland-protocols-devel-1.49-1.3
+[   13s] [210/354] preinstalled which-2.25-1.3
+[   13s] [211/354] cumulate xorgproto-devel-2026.1-1.1
+[   13s] [212/354] preinstalled xz-5.8.4-1.1
+[   13s] [213/354] cumulate zlib-devel-1.3.1-3.3
+[   13s] [214/354] cumulate zstd-1.5.7-6.1
+[   13s] [215/354] cumulate dbus-1-common-1.14.10-5.5
+[   13s] [216/354] cumulate libFLAC14-1.5.0-1.8
+[   13s] [217/354] cumulate libLLVM23-23.1.3-1.1
+[   13s] [218/354] cumulate libX11-xcb1-1.8.13-3.1
+[   13s] [219/354] cumulate libaom3-3.13.1-2.5
+[   13s] [220/354] cumulate libavc1394-0-0.5.4-20.9
+[   13s] [221/354] cumulate libbrotlidec1-1.2.0-2.3
+[   13s] [222/354] cumulate libbrotlienc1-1.2.0-2.3
+[   13s] [223/354] cumulate libcdio_cdda2-10.2+2.0.1-1.19
+[   13s] [224/354] cumulate libdrm_amdgpu1-2.4.134-2.2
+[   13s] [225/354] cumulate libdrm_etnaviv1-2.4.134-2.2
+[   13s] [226/354] cumulate libdrm_exynos1-2.4.134-2.2
+[   13s] [227/354] cumulate libdrm_freedreno1-2.4.134-2.2
+[   13s] [228/354] cumulate libdrm_nouveau2-2.4.134-2.2
+[   13s] [229/354] cumulate libdrm_radeon1-2.4.134-2.2
+[   13s] [230/354] cumulate libdrm_tegra0-2.4.134-2.2
+[   13s] [231/354] cumulate libffi-devel-3.5.2-2.4
+[   13s] [232/354] cumulate libglslang16-16.6.0-1.1
+[   13s] [233/354] cumulate libhogweed7-4.0-1.1
+[   13s] [234/354] cumulate libidn2-0-2.3.8-1.5
+[   13s] [235/354] cumulate libiec61883-0-1.2.0-9.5
+[   13s] [236/354] cumulate libldap2-2.6.13-1.6
+[   13s] [237/354] cumulate libngtcp2_crypto_ossl0-1.25.0-2.1
+[   13s] [238/354] cumulate libp11-kit0-0.26.5-1.1
+[   13s] [239/354] cumulate librubberband3-4.0.0-1.6
+[   13s] [240/354] cumulate libtheoraenc2-1.2.0-3.1
+[   13s] [241/354] cumulate libusb-1_0-0-1.0.30-1.3
+[   13s] [242/354] cumulate libvorbis0-1.3.7-5.10
+[   13s] [243/354] cumulate libwayland-client0-1.26.0-1.2
+[   13s] [244/354] cumulate libwayland-server0-1.26.0-1.2
+[   13s] [245/354] cumulate libwebp7-1.6.0-2.3
+[   13s] [246/354] cumulate libxcb1-1.17.0-2.7
+[   13s] [247/354] cumulate libzvbi0-0.2.45-1.1
+[   13s] [248/354] cumulate krb5-mini-1.22.2-4.2
+[   13s] [249/354] cumulate libXau-devel-1.0.12-2.5
+[   13s] [250/354] cumulate libdrm_intel1-2.4.134-2.2
+[   13s] [251/354] cumulate libpciaccess-devel-0.19-1.3
+[   13s] [252/354] cumulate libsemanage2-3.11-1.2
+[   13s] [253/354] cumulate libsord-0-0-0.16.22-1.3
+[   13s] [254/354] cumulate libva-drm2-2.24.1-1.1
+[   13s] [255/354] cumulate libzmq5-4.3.5-1.12
+[   13s] [256/354] cumulate libclang-cpp23-23.1.3-1.1
+[   13s] [257/354] cumulate libvorbisenc2-1.3.7-5.10
+[   13s] [258/354] cumulate libwayland-cursor0-1.26.0-1.2
+[   13s] [259/354] cumulate libwebpmux3-1.6.0-2.3
+[   13s] [260/354] cumulate libxcb-composite0-1.17.0-2.7
+[   13s] [261/354] cumulate libxcb-damage0-1.17.0-2.7
+[   13s] [262/354] cumulate libxcb-dbe0-1.17.0-2.7
+[   13s] [263/354] cumulate libxcb-dpms0-1.17.0-2.7
+[   13s] [264/354] cumulate libxcb-dri2-0-1.17.0-2.7
+[   13s] [265/354] cumulate libxcb-dri3-0-1.17.0-2.7
+[   13s] [266/354] cumulate libxcb-glx0-1.17.0-2.7
+[   13s] [267/354] cumulate libxcb-present0-1.17.0-2.7
+[   13s] [268/354] cumulate libxcb-randr0-1.17.0-2.7
+[   13s] [269/354] cumulate libxcb-record0-1.17.0-2.7
+[   13s] [270/354] cumulate libxcb-render0-1.17.0-2.7
+[   13s] [271/354] cumulate libxcb-res0-1.17.0-2.7
+[   13s] [272/354] cumulate libxcb-screensaver0-1.17.0-2.7
+[   13s] [273/354] cumulate libxcb-shape0-1.17.0-2.7
+[   13s] [274/354] cumulate libxcb-shm0-1.17.0-2.7
+[   13s] [275/354] cumulate libxcb-sync1-1.17.0-2.7
+[   13s] [276/354] cumulate libxcb-xf86dri0-1.17.0-2.7
+[   13s] [277/354] cumulate libxcb-xfixes0-1.17.0-2.7
+[   13s] [278/354] cumulate libxcb-xinerama0-1.17.0-2.7
+[   13s] [279/354] cumulate libxcb-xinput0-1.17.0-2.7
+[   13s] [280/354] cumulate libxcb-xkb1-1.17.0-2.7
+[   13s] [281/354] cumulate libxcb-xtest0-1.17.0-2.7
+[   13s] [282/354] cumulate libxcb-xv0-1.17.0-2.7
+[   13s] [283/354] cumulate libxcb-xvmc0-1.17.0-2.7
+[   13s] [284/354] cumulate lld23-23.1.3-1.1
+[   13s] [285/354] cumulate libX11-6-1.8.13-3.1
+[   13s] [286/354] cumulate libcdio_paranoia2-10.2+2.0.1-1.19
+[   13s] [287/354] cumulate libdbus-1-3-1.14.10-5.5
+[   13s] [288/354] cumulate libdc1394-26-2.2.7-2.9
+[   13s] [289/354] cumulate libfreetype6-2.14.3-1.2
+[   13s] [290/354] cumulate libpsl5-0.23.3-1.1
+[   13s] [291/354] cumulate libshaderc_shared1-2026.4-1.1
+[   13s] [292/354] cumulate libsratom-0-0-0.6.22-1.3
+[   13s] [293/354] cumulate libssh4-0.11.5-3.1
+[   13s] [294/354] cumulate libvorbisfile3-1.3.7-5.10
+[   13s] [295/354] cumulate libjxl0_12-0.12.0-1.1
+[   13s] [296/354] cumulate shadow-4.20.3-1.1
+[   13s] [297/354] cumulate libgnutls30-3.8.13-3.2
+[   13s] [298/354] cumulate libdrm-devel-2.4.134-2.2
+[   13s] [299/354] cumulate libXext6-1.3.7-1.4
+[   13s] [300/354] cumulate libXfixes3-6.0.2-2.4
+[   13s] [301/354] cumulate libXrender1-0.9.12-2.1
+[   13s] [302/354] cumulate lld-23-1.1
+[   13s] [303/354] cumulate shadow-pw-mgmt-4.20.3-1.1
+[   13s] [304/354] cumulate libclang13-23.1.3-1.1
+[   13s] [305/354] cumulate libharfbuzz0-14.6.0-1.1
+[   13s] [306/354] cumulate libopenmpt0-0.8.9-1.1
+[   13s] [307/354] cumulate liblilv-0-0-0.28.0-1.3
+[   13s] [308/354] cumulate librist4-0.2.20-1.2
+[   13s] [309/354] cumulate libplacebo360-7.360.1-1.6
+[   13s] [310/354] cumulate libsndfile1-1.2.2-5.3
+[   13s] [311/354] cumulate wayland-devel-1.26.0-1.2
+[   13s] [312/354] cumulate libcurl4-8.22.0-1.1
+[   13s] [313/354] cumulate libxcb-devel-1.17.0-2.7
+[   13s] [314/354] cumulate libvdpau1-1.5-5.4
+[   13s] [315/354] cumulate libXrandr2-1.5.5-1.4
+[   13s] [316/354] cumulate libX11-devel-1.8.13-3.1
+[   13s] [317/354] cumulate libpulse0-17.0-7.5
+[   13s] [318/354] cumulate libva-x11-2-2.24.1-1.1
+[   13s] [319/354] cumulate libXext-devel-1.3.7-1.4
+[   13s] [320/354] cumulate libXrender-devel-0.9.12-2.1
+[   13s] [321/354] cumulate libavutil60-8.1.3-2.2
+[   13s] [322/354] cumulate ffmpeg-8-libavutil-devel-8.1.3-2.2
+[   13s] [323/354] cumulate libswresample6-8.1.3-2.2
+[   13s] [324/354] cumulate libswscale9-8.1.3-2.2
+[   13s] [325/354] cumulate libXrandr-devel-1.5.5-1.4
+[   13s] [326/354] cumulate ffmpeg-8-libswresample-devel-8.1.3-2.2
+[   13s] [327/354] cumulate ffmpeg-8-libswscale-devel-8.1.3-2.2
+[   13s] [328/354] cumulate libavcodec62-8.1.3-2.2
+[   13s] [329/354] cumulate ffmpeg-8-libavcodec-devel-8.1.3-2.2
+[   13s] [330/354] cumulate libfontconfig1-2.18.3-1.1
+[   13s] [331/354] cumulate python313-base-3.13.15-2.1
+[   13s] [332/354] cumulate libclang_rt23-23.1.3-1.1
+[   13s] [333/354] cumulate libpython3_13-1_0-3.13.15-2.1
+[   13s] [334/354] cumulate python313-packaging-26.3-1.1
+[   13s] [335/354] cumulate fontconfig-2.18.3-1.1
+[   13s] [336/354] cumulate libbluray4-1.5.0-1.1
+[   13s] [337/354] cumulate libass9-0.17.5-1.3
+[   13s] [338/354] cumulate vulkan-headers-1.4.363-1.1
+[   13s] [339/354] cumulate vulkan-devel-1.4.363-1.1
+[   13s] [340/354] cumulate python-rpm-packaging-20210526+a18ca48-2.1
+[   13s] [341/354] cumulate clang23-23.1.3-1.1
+[   13s] [342/354] cumulate libavformat62-8.1.3-2.2
+[   13s] [343/354] cumulate clang-23-1.1
+[   13s] [344/354] cumulate ffmpeg-8-libavformat-devel-8.1.3-2.2
+[   13s] [345/354] cumulate libavfilter11-8.1.3-2.2
+[   13s] [346/354] cumulate rust1.99-1.99.0-1.1
+[   13s] [347/354] cumulate ffmpeg-8-libavfilter-devel-8.1.3-2.2
+[   13s] [348/354] cumulate libavdevice62-8.1.3-2.2
+[   13s] [349/354] cumulate rust-1.99.0-1.1
+[   13s] [350/354] cumulate cargo1.99-1.99.0-1.1
+[   13s] [351/354] cumulate ffmpeg-8-libavdevice-devel-8.1.3-2.2
+[   13s] [352/354] cumulate cargo-1.99.0-1.1
+[   13s] [353/354] cumulate cargo-auditable-0.7.7~0-1.1
+[   13s] [354/354] cumulate cargo-packaging-1.5.0+0-1.4
+[   13s] now installing cumulated packages
+[   14s] Preparing...                          ########################################
+[   14s] Updating / installing...
+[   14s] libdrm2-2.4.134-2.2                   ########################################
+[   14s] xorgproto-devel-2026.1-1.1            ########################################
+[   14s] libva2-2.24.1-1.1                     ########################################
+[   14s] libogg0-1.3.6-1.4                     ########################################
+[   14s] libvorbis0-1.3.7-5.10                 ########################################
+[   14s] libffi8-3.5.2-2.4                     ########################################
+[   14s] libraw1394-11-2.1.2-2.9               ########################################
+[   14s] libunistring5-1.4.2-1.3               ########################################
+[   14s] libidn2-0-2.3.8-1.5                   ########################################
+[   14s] libserd-0-0-0.32.10-1.1               ########################################
+[   14s] libnettle9-4.0-1.1                    ########################################
+[   14s] libexpat1-2.9.0-1.1                   ########################################
+[   14s] libhogweed7-4.0-1.1                   ########################################
+[   14s] libwayland-client0-1.26.0-1.2         ########################################
+[   14s] libvorbisenc2-1.3.7-5.10              ########################################
+[   14s] libzix-0-0-0.8.0-1.4                  ########################################
+[   14s] libsord-0-0-0.16.22-1.3               ########################################
+[   14s] libvulkan1-1.4.363-1.1                ########################################
+[   14s] libvmaf3-3.2.1-1.1                    ########################################
+[   14s] libunwind8-1.8.3-3.3                  ########################################
+[   14s] libsystemd0-mini-261.3-1.1            ########################################
+[   14s] libpng16-16-1.6.59-1.1                ########################################
+[   14s] libpciaccess0-0.19-1.3                ########################################
+[   14s] libopus0-1.6.1-1.5                    ########################################
+[   14s] libngtcp2-16-1.25.0-2.1               ########################################
+[   14s] libfribidi0-1.0.17-1.1                ########################################
+[   14s] libcdio19-2.2.0-1.7                   ########################################
+[   14s] libcdio_cdda2-10.2+2.0.1-1.19         ########################################
+[   14s] libbrotlicommon1-1.2.0-2.3            ########################################
+[   14s] libbrotlidec1-1.2.0-2.3               ########################################
+[   14s] libfreetype6-2.14.3-1.2               ########################################
+[   14s] libfontconfig1-2.18.3-1.1             ########################################
+[   14s] fontconfig-2.18.3-1.1                 ########################################
+[   14s] libXau6-1.0.12-2.5                    ########################################
+[   14s] libxcb1-1.17.0-2.7                    ########################################
+[   14s] libxcb-dri3-0-1.17.0-2.7              ########################################
+[   14s] libxcb-shape0-1.17.0-2.7              ########################################
+[   14s] libxcb-shm0-1.17.0-2.7                ########################################
+[   14s] libxcb-xfixes0-1.17.0-2.7             ########################################
+[   14s] libX11-data-1.8.13-3.1                ########################################
+[   14s] libX11-6-1.8.13-3.1                   ########################################
+[   14s] libXext6-1.3.7-1.4                    ########################################
+[   14s] libXrender1-0.9.12-2.1                ########################################
+[   14s] libX11-xcb1-1.8.13-3.1                ########################################
+[   14s] libSPIRV-Tools-2026_4_rc2-2026.4~rc2-1########################################
+[   14s] libglslang16-16.6.0-1.1               ########################################
+[   14s] libshaderc_shared1-2026.4-1.1         ########################################
+[   14s] libXrandr2-1.5.5-1.4                  ########################################
+[   14s] libvdpau1-1.5-5.4                     ########################################
+[   14s] libXfixes3-6.0.2-2.4                  ########################################
+[   14s] libva-x11-2-2.24.1-1.1                ########################################
+[   14s] libxcb-composite0-1.17.0-2.7          ########################################
+[   14s] libxcb-damage0-1.17.0-2.7             ########################################
+[   14s] libxcb-dbe0-1.17.0-2.7                ########################################
+[   14s] libxcb-dpms0-1.17.0-2.7               ########################################
+[   14s] libxcb-dri2-0-1.17.0-2.7              ########################################
+[   14s] libxcb-glx0-1.17.0-2.7                ########################################
+[   14s] libxcb-present0-1.17.0-2.7            ########################################
+[   14s] libxcb-randr0-1.17.0-2.7              ########################################
+[   14s] libxcb-record0-1.17.0-2.7             ########################################
+[   14s] libxcb-render0-1.17.0-2.7             ########################################
+[   14s] libxcb-res0-1.17.0-2.7                ########################################
+[   14s] libxcb-screensaver0-1.17.0-2.7        ########################################
+[   14s] libxcb-sync1-1.17.0-2.7               ########################################
+[   14s] libxcb-xf86dri0-1.17.0-2.7            ########################################
+[   14s] libxcb-xinerama0-1.17.0-2.7           ########################################
+[   14s] libxcb-xinput0-1.17.0-2.7             ########################################
+[   14s] libxcb-xkb1-1.17.0-2.7                ########################################
+[   14s] libxcb-xtest0-1.17.0-2.7              ########################################
+[   14s] libxcb-xv0-1.17.0-2.7                 ########################################
+[   14s] libxcb-xvmc0-1.17.0-2.7               ########################################
+[   14s] libXau-devel-1.0.12-2.5               ########################################
+[   14s] libxcb-devel-1.17.0-2.7               ########################################
+[   14s] libX11-devel-1.8.13-3.1               ########################################
+[   14s] libXext-devel-1.3.7-1.4               ########################################
+[   14s] libXrender-devel-0.9.12-2.1           ########################################
+[   14s] libXrandr-devel-1.5.5-1.4             ########################################
+[   14s] libbrotlienc1-1.2.0-2.3               ########################################
+[   14s] libcdio_paranoia2-10.2+2.0.1-1.19     ########################################
+[   14s] libngtcp2_crypto_ossl0-1.25.0-2.1     ########################################
+[   14s] libdrm_intel1-2.4.134-2.2             ########################################
+[   14s] libzvbi0-0.2.45-1.1                   ########################################
+[   14s] libaom3-3.13.1-2.5                    ########################################
+[   14s] libsratom-0-0-0.6.22-1.3              ########################################
+[   14s] liblilv-0-0-0.28.0-1.3                ########################################
+[   14s] libwayland-cursor0-1.26.0-1.2         ########################################
+[   14s] libpsl5-0.23.3-1.1                    ########################################
+[   14s] libavc1394-0-0.5.4-20.9               ########################################
+[   15s] libiec61883-0-1.2.0-9.5               ########################################
+[   15s] libffi-devel-3.5.2-2.4                ########################################
+[   15s] libp11-kit0-0.26.5-1.1                ########################################
+[   15s] libwayland-server0-1.26.0-1.2         ########################################
+[   15s] libvorbisfile3-1.3.7-5.10             ########################################
+[   15s] libFLAC14-1.5.0-1.8                   ########################################
+[   15s] libsndfile1-1.2.2-5.3                 ########################################
+[   15s] libtheoraenc2-1.2.0-3.1               ########################################
+[   15s] libva-drm2-2.24.1-1.1                 ########################################
+[   15s] libavutil60-8.1.3-2.2                 ########################################
+[   15s] ffmpeg-8-libavutil-devel-8.1.3-2.2    ########################################
+[   15s] libswscale9-8.1.3-2.2                 ########################################
+[   15s] ffmpeg-8-libswscale-devel-8.1.3-2.2   ########################################
+[   15s] libdrm_amdgpu1-2.4.134-2.2            ########################################
+[   15s] libdrm_etnaviv1-2.4.134-2.2           ########################################
+[   15s] libdrm_exynos1-2.4.134-2.2            ########################################
+[   15s] libdrm_freedreno1-2.4.134-2.2         ########################################
+[   15s] libdrm_nouveau2-2.4.134-2.2           ########################################
+[   15s] libdrm_radeon1-2.4.134-2.2            ########################################
+[   15s] libdrm_tegra0-2.4.134-2.2             ########################################
+[   15s] zstd-1.5.7-6.1                        ########################################
+[   15s] zlib-devel-1.3.1-3.3                  ########################################
+[   15s] libpciaccess-devel-0.19-1.3           ########################################
+[   15s] python-rpm-macros-20260909.65d2791-1.1########################################
+[   15s] login_defs-4.20.3-1.1                 ########################################
+[   15s] libzimg2-3.0.6+20260720.g1ad1895-1.1  ########################################
+[   15s] libxvidcore4-1.3.7-4.6                ########################################
+[   15s] libwayland-egl1-1.26.0-1.2            ########################################
+[   15s] wayland-devel-1.26.0-1.2              ########################################
+[   15s] libvpx12-1.17.0-1.1                   ########################################
+[   15s] libvo-amrwbenc0-0.1.3+5-1.12          ########################################
+[   15s] libvidstab1_2-1.1.1-2.5               ########################################
+[   15s] libverto1-0.3.2-3.11                  ########################################
+[   15s] libunibreak6-6.1-1.5                  ########################################
+[   15s] libudfread3-1.2.0-1.4                 ########################################
+[   15s] libbluray4-1.5.0-1.1                  ########################################
+[   15s] libudev-mini1-261.3-1.1               ########################################
+[   15s] libusb-1_0-0-1.0.30-1.3               ########################################
+[   15s] libdc1394-26-2.2.7-2.9                ########################################
+[   15s] libtwolame0-0.4.0-1.25                ########################################
+[   15s] libtheoradec2-1.2.0-3.1               ########################################
+[   15s] libtasn1-6-4.21.0-2.1                 ########################################
+[   15s] libsubid6-4.20.3-1.1                  ########################################
+[   15s] libssh-config-0.11.5-3.1              ########################################
+[   15s] libsrt1_5-1.5.7-1.1                   ########################################
+[   15s] libspeex1-1.2.1-2.10                  ########################################
+[   15s] libsoxr0-0.1.3-4.1                    ########################################
+[   15s] libswresample6-8.1.3-2.2              ########################################
+[   15s] ffmpeg-8-libswresample-devel-8.1.3-2.2########################################
+[   15s] libsodium26-1.0.22-2.1                ########################################
+[   15s] libzmq5-4.3.5-1.12                    ########################################
+[   15s] libsharpyuv0-1.6.0-2.3                ########################################
+[   15s] libwebp7-1.6.0-2.3                    ########################################
+[   15s] libwebpmux3-1.6.0-2.3                 ########################################
+[   15s] libsepol2-3.11-1.2                    ########################################
+[   15s] libsemanage-conf-3.11-1.2             ########################################
+[   15s] libsemanage2-3.11-1.2                 ########################################
+[   15s] shadow-pw-mgmt-4.20.3-1.1             ########################################
+[   15s] /usr/bin/newgidmap: setting to root:root 0755 "cap_setgid=ep". (missing capabilities)
+[   15s] /usr/bin/newuidmap: setting to root:root 0755 "cap_setuid=ep". (missing capabilities)
+[   15s] shadow-4.20.3-1.1                     ########################################
+[   15s] sysuser-shadow-3.3-12.3               ########################################
+[   15s] /usr/sbin/useradd -r -c User for D-Bus -d /run/dbus -U messagebus -s /usr/sbin/nologin
+[   15s] dbus-1-common-1.14.10-5.5             ########################################
+[   15s] libdbus-1-3-1.14.10-5.5               ########################################
+[   15s] libpulse0-17.0-7.5                    ########################################
+[   15s] libsasl2-3-2.1.28-13.1                ########################################
+[   15s] libldap2-2.6.13-1.6                   ########################################
+[   15s] librav1e0_8-0.8.1-2.4                 ########################################
+[   15s] libopenjp2-7-2.5.4-2.6                ########################################
+[   15s] libopenh264-8-2.6.0~noopenh264-1.5    ########################################
+[   15s] libopencore-amrwb0-0.1.6-1.14         ########################################
+[   15s] libopencore-amrnb0-0.1.6-1.14         ########################################
+[   15s] liboapv1-1.1.2.0-3.1                  ########################################
+[   15s] libnghttp3-9-1.18.0-2.1               ########################################
+[   15s] libnghttp2-14-1.70.0-1.1              ########################################
+[   15s] libmysofa1-1.3.5-1.1                  ########################################
+[   15s] libmpg123-0-1.33.7-1.1                ########################################
+[   15s] libopenmpt0-0.8.9-1.1                 ########################################
+[   15s] libmpdec4-4.0.1-2.6                   ########################################
+[   15s] libpython3_13-1_0-3.13.15-2.1         ########################################
+[   16s] python313-base-3.13.15-2.1            ########################################
+[   16s] libclang_rt23-23.1.3-1.1              ########################################
+[   16s] python313-packaging-26.3-1.1          ########################################
+[   16s] vulkan-headers-1.4.363-1.1            ########################################
+[   16s] libmp3lame0-3.100-5.15                ########################################
+[   16s] libleancrypto1-1.8.0-3.2              ########################################
+[   16s] libgnutls30-3.8.13-3.2                ########################################
+[   16s] liblcms2-2-2.19.1-1.3                 ########################################
+[   16s] libjack0-1.9.22-5.5                   ########################################
+[   16s] libhwy1-1.4.0-3.1                     ########################################
+[   16s] libjxl0_12-0.12.0-1.1                 ########################################
+[   16s] libgsm1-1.0.24-1.3                    ########################################
+[   16s] libgraphite2-3-1.3.15-1.3             ########################################
+[   16s] libglib-2_0-0-2.88.4-1.1              ########################################
+[   16s] libharfbuzz0-14.6.0-1.1               ########################################
+[   16s] libass9-0.17.5-1.3                    ########################################
+[   16s] libfftw3-3-3.3.10-6.6                 ########################################
+[   16s] librubberband3-4.0.0-1.6              ########################################
+[   16s] libedit0-20250104.3.1-1.5             ########################################
+[   16s] libLLVM23-23.1.3-1.1                  ########################################
+[   17s] libclang-cpp23-23.1.3-1.1             ########################################
+[   17s] libclang13-23.1.3-1.1                 ########################################
+[   17s] clang23-23.1.3-1.1                    ########################################
+[   17s] clang-23-1.1                          ########################################
+[   17s] lld23-23.1.3-1.1                      ########################################
+[   17s] lld-23-1.1                            ########################################
+[   21s] rust1.99-1.99.0-1.1                   ########################################
+[   21s] rust-1.99.0-1.1                       ########################################
+[   21s] libdovi3-3.4.0-1.3                    ########################################
+[   21s] libplacebo360-7.360.1-1.6             ########################################
+[   21s] libdav1d7-1.5.4-1.2                   ########################################
+[   21s] libcom_err2-1.47.3-2.2                ########################################
+[   21s] krb5-mini-1.22.2-4.2                  ########################################
+[   21s] Updating /etc/sysconfig/kadmind ...
+[   21s] Updating /etc/sysconfig/krb5kdc ...
+[   21s] libssh4-0.11.5-3.1                    ########################################
+[   21s] libcurl4-8.22.0-1.1                   ########################################
+[   21s] cargo1.99-1.99.0-1.1                  ########################################
+[   21s] cargo-1.99.0-1.1                      ########################################
+[   21s] cargo-auditable-0.7.7~0-1.1           ########################################
+[   21s] libcodec2-1_2-1.2.0-2.8               ########################################
+[   21s] libcjson1-1.7.19-3.2                  ########################################
+[   21s] librist4-0.2.20-1.2                   ########################################
+[   21s] libbs2b0-3.1.0-14.11                  ########################################
+[   21s] libasound2-1.2.16.1-2.1               ########################################
+[   21s] libSvtAv1Enc4-4.2.0-1.2               ########################################
+[   21s] libavcodec62-8.1.3-2.2                ########################################
+[   21s] ffmpeg-8-libavcodec-devel-8.1.3-2.2   ########################################
+[   21s] libavformat62-8.1.3-2.2               ########################################
+[   21s] ffmpeg-8-libavformat-devel-8.1.3-2.2  ########################################
+[   21s] libavfilter11-8.1.3-2.2               ########################################
+[   21s] ffmpeg-8-libavfilter-devel-8.1.3-2.2  ########################################
+[   21s] libavdevice62-8.1.3-2.2               ########################################
+[   21s] ffmpeg-8-libavdevice-devel-8.1.3-2.2  ########################################
+[   21s] cargo-packaging-1.5.0+0-1.4           ########################################
+[   21s] vulkan-devel-1.4.363-1.1              ########################################
+[   21s] python-rpm-packaging-20210526+a18ca48-########################################
+[   21s] libdrm-devel-2.4.134-2.2              ########################################
+[   21s] wayland-protocols-devel-1.49-1.3      ########################################
+[   22s] now finalizing build dir...
+[   22s] ... running 01-add_abuild_user_to_trusted_group
+[   22s] ... running 02-set_timezone_to_utc
+[   22s] ... running 03-set-permissions-secure
+[   22s] ... running 11-hack_uname_version_to_kernel_version
+[   23s] setting SOURCE_DATE_EPOCH_MTIME to 1787500409
+[   23s] Running build time source services...
+[   24s] -----------------------------------------------------------------
+[   24s] I have the following modifications for wl-screenrec.spec:
+[   24s] 22c22
+[   24s] < Release:        0
+[   24s] ---
+[   24s] > Release:        1.1
+[   24s] -----------------------------------------------------------------
+[   24s] ----- building wl-screenrec.spec (user abuild)
+[   24s] -----------------------------------------------------------------
+[   24s] -----------------------------------------------------------------
+[   24s] setting SOURCE_DATE_EPOCH_MTIME to 1787500409
+[   24s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/daaae22e6ee02753bc85e6bdd7558e65-wl-screenrec' /home/abuild/rpmbuild/SOURCES/wl-screenrec.spec
+[   24s] using SOURCE_DATE_EPOCH with value 1787500408 as build time
+[   24s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.QTqGRL
+[   24s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.pgrvyi
+[   24s] + umask 022
+[   24s] + cd /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build
+[   24s] + cd /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build
+[   24s] + rm -rf wl-screenrec-0.3.2+git.20260810T091406.73b5890
+[   24s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/wl-screenrec-0.3.2+git.20260810T091406.73b5890.tar.gz
+[   24s] + STATUS=0
+[   24s] + '[' 0 -ne 0 ']'
+[   24s] + cd wl-screenrec-0.3.2+git.20260810T091406.73b5890
+[   24s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/vendor.tar.zst
+[   25s] + STATUS=0
+[   25s] + '[' 0 -ne 0 ']'
+[   25s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   25s] + RPM_EC=0
+[   25s] ++ jobs -p
+[   25s] + exit 0
+[   25s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.ZXJ9L4
+[   25s] + umask 022
+[   25s] + cd /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build
+[   25s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build/BUILDROOT
+[   25s] ++ dirname /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build/BUILDROOT
+[   25s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build
+[   25s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build/BUILDROOT
+[   25s] + cd wl-screenrec-0.3.2+git.20260810T091406.73b5890
+[   25s] + ref=/usr/lib/rpm
+[   25s] + mints=0
+[   25s] + case $(uname -m) in
+[   25s] ++ uname -m
+[   25s] + mints=20120610
+[   25s] + for s in guess sub
+[   25s] ++ find -maxdepth 8 -name config.guess
+[   25s] + for s in guess sub
+[   25s] ++ find -maxdepth 8 -name config.sub
+[   25s] + unset LIBSSH2_SYS_USE_PKG_CONFIG
+[   25s] + '[' -z '' ']'
+[   25s] + CARGO_AUDITABLE=auditable
+[   25s] + CARGO_INCREMENTAL=0
+[   25s] + CARGO_FEATURE_VENDORED=1
+[   25s] + RUSTFLAGS=' -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=2 -C strip=none'
+[   25s] + CARGO_TARGET_DIR=/home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build/wl-screenrec-0.3.2+git.20260810T091406.73b5890/target/
+[   25s] + /usr/bin/cargo auditable build -j8 --offline --release --all-features --locked
+[   25s]    Compiling proc-macro2 v1.0.107
+[   25s]    Compiling unicode-ident v1.0.24
+[   25s]    Compiling quote v1.0.47
+[   25s]    Compiling libc v0.2.189
+[   25s]    Compiling memchr v2.8.3
+[   25s]    Compiling pkg-config v0.3.34
+[   25s]    Compiling shlex v2.0.1
+[   25s]    Compiling find-msvc-tools v0.1.11
+[   25s]    Compiling glob v0.3.4
+[   26s]    Compiling cc v1.4.4
+[   26s]    Compiling cfg-if v1.0.4
+[   26s]    Compiling regex-syntax v0.8.11
+[   26s]    Compiling minimal-lexical v0.2.1
+[   26s]    Compiling nom v7.1.3
+[   26s]    Compiling clang-sys v1.9.1
+[   26s]    Compiling libloading v0.8.9
+[   26s]    Compiling either v1.18.0
+[   27s]    Compiling bindgen v0.72.1
+[   27s]    Compiling syn v3.0.3
+[   27s]    Compiling rustix v1.1.4
+[   27s]    Compiling log v0.4.34
+[   27s]    Compiling bitflags v2.13.1
+[   28s]    Compiling syn v2.0.119
+[   28s]    Compiling regex-automata v0.4.18
+[   28s]    Compiling itertools v0.13.0
+[   29s]    Compiling linux-raw-sys v0.12.1
+[   29s]    Compiling cexpr v0.6.0
+[   30s]    Compiling shlex v1.3.0
+[   30s]    Compiling rustc-hash v2.1.3
+[   30s]    Compiling num_cpus v1.17.0
+[   30s]    Compiling wayland-sys v0.31.11
+[   30s]    Compiling wayland-backend v0.3.17
+[   30s]    Compiling utf8parse v0.2.2
+[   30s]    Compiling anstyle-parse v1.0.0
+[   30s]    Compiling regex v1.13.1
+[   31s]    Compiling quick-xml v0.41.0
+[   31s]    Compiling anstyle v1.0.14
+[   31s]    Compiling is_terminal_polyfill v1.70.2
+[   31s]    Compiling anstyle-query v1.1.5
+[   31s]    Compiling smallvec v1.15.2
+[   31s]    Compiling downcast-rs v1.2.1
+[   31s]    Compiling colorchoice v1.0.5
+[   31s]    Compiling wayland-client v0.31.15
+[   32s]    Compiling drm-sys v0.8.1
+[   32s]    Compiling anstream v1.0.0
+[   32s]    Compiling errno v0.3.14
+[   32s]    Compiling heck v0.5.0
+[   32s]    Compiling clap_lex v1.1.0
+[   32s]    Compiling num-conv v0.2.2
+[   32s]    Compiling linux-raw-sys v0.9.4
+[   33s]    Compiling drm-fourcc v2.2.0
+[   33s]    Compiling strsim v0.11.1
+[   33s]    Compiling wayland-scanner v0.31.11
+[   33s]    Compiling time-core v0.1.9
+[   33s]    Compiling signal-hook v0.4.4
+[   33s]    Compiling clap_builder v4.6.6
+[   33s]    Compiling time-macros v0.2.32
+[   35s]    Compiling clap_derive v4.6.4
+[   36s]    Compiling bytemuck_derive v1.12.0
+[   36s]    Compiling signal-hook-registry v1.4.8
+[   37s]    Compiling ffmpeg-next v9.0.0
+[   37s]    Compiling thiserror v2.0.20
+[   37s]    Compiling anyhow v1.0.104
+[   38s]    Compiling ash v0.38.0+1.3.281
+[   38s]    Compiling powerfmt v0.2.0
+[   38s]    Compiling num_threads v0.1.7
+[   38s]    Compiling deranged v0.5.8
+[   38s]    Compiling bytemuck v1.25.2
+[   38s]    Compiling thiserror-impl v2.0.20
+[   39s]    Compiling clap v4.6.6
+[   39s]    Compiling mio v1.2.2
+[   39s]    Compiling termcolor v1.4.1
+[   39s]    Compiling wl-screenrec v0.3.2 (/home/abuild/rpmbuild/BUILD/wl-screenrec-0.3.2+git.20260810T091406.73b5890-build/wl-screenrec-0.3.2+git.20260810T091406.73b5890)
+[   39s]    Compiling drm-ffi v0.9.1
+[   40s]    Compiling signal-hook-mio v0.3.0
+[   40s]    Compiling clap_complete v4.6.9
+[   40s]    Compiling drm v0.15.0
+[   40s]    Compiling time v0.3.55
+[   42s]    Compiling log-once v0.4.1
+[   43s]    Compiling human-size v0.4.4
+[   43s]    Compiling simplelog v0.12.2
+[   44s]    Compiling wayland-protocols v0.32.13
+[   46s]    Compiling ffmpeg-sys-next v9.0.0
+[   54s]    Compiling wayland-protocols-wlr v0.3.12
+[   66s] error[E0308]: mismatched types
+[   66s]    --> src/avhw.rs:158:33
+[   66s]     |
+[   66s] 144 |   ...                   get_instance_proc_addr: mem::transmute::<
+[   66s]     |  _______________________________________________-
+[   66s] 145 | | ...                       unsafe extern "C" fn(
+[   66s] 146 | | ...                           *mut ffmpeg_sys_next::VkInstance_T,
+[   66s] 147 | | ...                           *const i8,
+[   66s] ...   |
+[   66s] 156 | | ...                       >,
+[   66s] 157 | | ...                   >(
+[   66s]     | |_______________________- arguments to this function are incorrect
+[   66s] 158 |   ...                       vk_hwctx.get_proc_addr.unwrap()
+[   66s]     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `i8`, found `u8`
+[   66s]     |
+[   66s]     = note: expected fn pointer `unsafe extern "C" fn(_, *const i8) -> Option<_>`
+[   66s]                found fn pointer `unsafe extern "C" fn(_, *const u8) -> Option<_>`
+[   66s] note: function defined here
+[   66s]    --> /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/intrinsics/mod.rs:862:20
+[   66s] 
+[   66s] error[E0308]: mismatched types
+[   66s]    --> src/avhw.rs:144:53
+[   66s]     |
+[   66s] 144 |   ...                   get_instance_proc_addr: mem::transmute::<
+[   66s]     |  _______________________________________________^
+[   66s] 145 | | ...                       unsafe extern "C" fn(
+[   66s] 146 | | ...                           *mut ffmpeg_sys_next::VkInstance_T,
+[   66s] 147 | | ...                           *const i8,
+[   66s] ...   |
+[   66s] 158 | | ...                       vk_hwctx.get_proc_addr.unwrap()
+[   66s] 159 | | ...                   ),
+[   66s]     | |_______________________^ expected `u8`, found `i8`
+[   66s]     |
+[   66s]     = note: expected fn pointer `unsafe extern "system" fn(Instance, *const u8) -> Option<_>`
+[   66s]                found fn pointer `unsafe extern "system" fn(Instance, *const i8) -> Option<_>`
+[   66s] 
+[   67s] For more information about this error, try `rustc --explain E0308`.
+[   67s] error: could not compile `wl-screenrec` (bin "wl-screenrec") due to 2 previous errors
+[   67s] error: Bad exit status from /var/tmp/rpm-tmp.ZXJ9L4 (%build)
+[   67s] 
+[   67s] RPM build errors:
+[   67s]     Bad exit status from /var/tmp/rpm-tmp.ZXJ9L4 (%build)
+[   67s] ### VM INTERACTION START ###
+[   67s] [   60.167828][    T1] sysrq: Power Off
+[   67s] ### VM INTERACTION END ###
+[   67s] 
+[   67s] i01-armsrv3 failed "build wl-screenrec.spec" at Tue Oct 13 12:54:45 UTC 2026.
+[   67s] 

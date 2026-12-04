@@ -9,9 +9,9 @@ os.chdir(ROOT)
 from tools.auto_repair.patch_check import check_patch_format  # noqa: E402
 from tools.auto_repair.log_excerpt import error_excerpt  # noqa: E402
 
-for path in glob.glob("data/**/*.patch", recursive=True):
-    if "/testdata/" not in path:
-        assert not check_patch_format(open(path, errors="replace").read()), path
+# the patches of the cases, not those inside the sources of build-recipe cases
+for path in glob.glob("data/*/*/*.patch"):
+    assert not check_patch_format(open(path, errors="replace").read()), path
 assert not check_patch_format("")
 assert not check_patch_format("diff --git a/x b/y\nsimilarity index 100%\nrename from x\nrename to y\n")
 assert check_patch_format("--- a/x\n+++ b/x\n@@ -1,1 +1,1 @@\n-a\n+b\n+c\n")

@@ -1,0 +1,1723 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_1/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_1/root
+[    0s] 
+[    0s] 
+[    0s] i02-armsrv3 started "build cxref.spec" at Tue Oct 13 12:46:50 UTC 2026.
+[    0s] 
+[    0s] Building cxref for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 'c7402e8425bd478b82f7ec778d527063'
+[    0s] 
+[    0s] processing recipe /var/cache/obs/worker/root_1/.build-srcdir/cxref.spec ...
+[    0s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_1/.build-srcdir/cxref.spec
+[    0s] init_buildsystem --configdir /var/run/obs/worker/1/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_1/.build.rpmlist /var/cache/obs/worker/root_1/.build-srcdir/cxref.spec build ...
+[    1s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-base [d9ff8d2211c02194fa7a2b6996071314]
+[    4s] 
+[    4s] copying packages...
+[    4s] reordering...done
+[    4s] Detected virtio-serial support
+[    6s] booting kvm...
+[    6s] ### VM INTERACTION START ###
+[    6s] Using virtio-serial support
+[    6s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_1/.mount/boot/kernel -initrd /var/cache/obs/worker/root_1/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 10240 -drive file=/var/cache/obs/worker/root_1/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_1/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_1/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[   13s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=489ec1c177244276bbaf8c315fef5f25;user=root;hostname=localhost;machineid=02c7dbb1fa5a47bfb8f6ae345afe50be;bootid=f39a232cd89c4389a4293bf6f4c1f2da;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   13s] 2nd stage started in virtual machine
+[   13s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   13s] Linux version: 7.2.9-1-default #1 SMP PREEMPT_DYNAMIC Sun Oct  4 08:22:02 UTC 2026 (584f686)
+[   13s] Time: Tue Oct 13 12:47:02 UTC 2026
+[   13s] Increasing log level from now on...
+[   13s] [    6.494963][  T399] sysrq: Changing Loglevel
+[   13s] [    6.495032][  T399] sysrq: Loglevel set to 4
+[   13s] Enable sysrq operations
+[   13s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   13s] no label, UUID=e7261969-c2c1-4f91-8c71-acaad6c66851
+[   13s] logging output to //.build.log...
+[   13s] processing recipe //.build-srcdir/cxref.spec ...
+[   13s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/cxref.spec build ...
+[   13s] initializing rpm db...
+[   13s] querying package ids...
+[   15s] [1/136] preinstalled aaa_base-84.87+git20260924.144354a1-1.1
+[   15s] [2/136] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-1.1
+[   15s] [3/136] preinstalled alts-2.0+0.4f22c01-1.1
+[   15s] [4/136] preinstalled bash-5.3.20-9.1
+[   15s] [5/136] preinstalled bash-sh-5.3.20-9.1
+[   15s] [6/136] preinstalled binutils-2.47-1.1
+[   15s] [7/136] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   15s] [8/136] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   15s] [9/136] preinstalled build-mkbaselibs-20260505-1.3
+[   15s] [10/136] preinstalled bzip2-1.0.8-6.1
+[   15s] [11/136] preinstalled compat-usrmerge-build-84.87-5.29
+[   15s] [12/136] preinstalled compat-usrmerge-tools-84.87-5.29
+[   15s] [13/136] preinstalled coreutils-9.12-1.1
+[   15s] [14/136] preinstalled cpio-2.15-9.1
+[   15s] [15/136] preinstalled cpp-16-1.1
+[   15s] [16/136] preinstalled cpp16-16.2.1+git9713-1.1
+[   15s] [17/136] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   15s] [18/136] preinstalled debugedit-5.1-1.9
+[   15s] [19/136] preinstalled diffutils-3.12-1.6
+[   15s] [20/136] preinstalled dwz-0.17-1.1
+[   15s] [21/136] preinstalled elfutils-0.196-2.1
+[   15s] [22/136] preinstalled envsubst-mini-1.0-4.1
+[   15s] [23/136] preinstalled file-5.48-2.2
+[   15s] [24/136] preinstalled file-magic-5.48-2.2
+[   15s] [25/136] preinstalled filesystem-84.87-21.2
+[   15s] [26/136] preinstalled fillup-1.42-281.9
+[   15s] [27/136] preinstalled findutils-4.11.0-1.2
+[   15s] [28/136] preinstalled gawk-5.4.1-1.2
+[   15s] [29/136] preinstalled gcc-16-1.1
+[   15s] [30/136] preinstalled gcc-PIE-16-1.1
+[   15s] [31/136] preinstalled gcc16-16.2.1+git9713-1.1
+[   15s] [32/136] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   15s] [33/136] preinstalled gettext-runtime-mini-1.0-4.1
+[   15s] [34/136] preinstalled gettext-tools-mini-1.0-4.1
+[   15s] [35/136] preinstalled glibc-2.44-3.1
+[   15s] [36/136] preinstalled glibc-devel-2.44-3.1
+[   15s] [37/136] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   15s] [38/136] preinstalled glibc-locale-base-2.44-3.1
+[   15s] [39/136] preinstalled grep-3.12-1.5
+[   15s] [40/136] preinstalled gzip-1.15-1.1
+[   15s] [41/136] preinstalled kernel-obs-build-7.2.9-1.1
+[   15s] [42/136] preinstalled libacl1-2.4.0-1.2
+[   15s] [43/136] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   15s] [44/136] preinstalled libarchive13-3.8.9-1.1
+[   15s] [45/136] preinstalled libasan8-16.2.1+git9713-1.1
+[   15s] [46/136] preinstalled libasm1-0.196-2.1
+[   15s] [47/136] preinstalled libatomic1-16.2.1+git9713-1.1
+[   15s] [48/136] preinstalled libattr1-2.6.0-1.2
+[   15s] [49/136] preinstalled libaudit1-4.0.2-3.4
+[   15s] [50/136] preinstalled libblkid1-2.42.4-1.1
+[   15s] [51/136] preinstalled libbz2-1-1.0.8-6.1
+[   15s] [52/136] preinstalled libcap-ng0-0.8.5-1.10
+[   15s] [53/136] preinstalled libcap2-2.78-1.4
+[   15s] [54/136] preinstalled libcrypt1-4.5.2-2.4
+[   15s] [55/136] preinstalled libctf-nobfd0-2.47-1.1
+[   15s] [56/136] preinstalled libctf0-2.47-1.1
+[   15s] [57/136] preinstalled libdw1-0.196-2.1
+[   15s] [58/136] preinstalled libeconf0-0.8.5-1.1
+[   15s] [59/136] preinstalled libelf1-0.196-2.1
+[   15s] [60/136] preinstalled libfdisk1-2.42.4-1.1
+[   15s] [61/136] cumulate libfl2-2.6.4-7.10
+[   15s] [62/136] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   15s] [63/136] preinstalled libgcrypt20-1.12.4-1.1
+[   15s] [64/136] preinstalled libgdbm6-1.26-1.6
+[   15s] [65/136] preinstalled libgdbm_compat4-1.26-1.6
+[   15s] [66/136] preinstalled libgmp10-6.3.0-5.6
+[   15s] [67/136] preinstalled libgomp1-16.2.1+git9713-1.1
+[   15s] [68/136] preinstalled libgpg-error0-1.61-2.1
+[   15s] [69/136] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   15s] [70/136] preinstalled libisl23-0.27-1.8
+[   15s] [71/136] preinstalled libitm1-16.2.1+git9713-1.1
+[   15s] [72/136] preinstalled libjitterentropy3-3.6.3-2.1
+[   15s] [73/136] preinstalled liblsan0-16.2.1+git9713-1.1
+[   15s] [74/136] preinstalled liblua5_4-5-5.4.8-4.7
+[   15s] [75/136] preinstalled liblz1-1.16-2.1
+[   15s] [76/136] preinstalled liblz4-1-1.10.0-2.10
+[   15s] [77/136] preinstalled liblzma5-5.8.4-1.1
+[   15s] [78/136] preinstalled libmagic1-5.48-2.2
+[   15s] [79/136] preinstalled libmount1-2.42.4-1.1
+[   15s] [80/136] preinstalled libmpc3-1.4.1-1.3
+[   15s] [81/136] preinstalled libmpfr6-4.2.2-1.5
+[   15s] [82/136] preinstalled libncurses6-6.6.20260926-115.1
+[   15s] [83/136] preinstalled libopenssl3-3.5.3-8.3
+[   15s] [84/136] preinstalled libpcre2-8-0-10.49-1.1
+[   15s] [85/136] preinstalled libpkgconf7-2.5.1-1.5
+[   15s] [86/136] preinstalled libpopt0-1.19-2.3
+[   15s] [87/136] preinstalled libreadline8-8.3.6-3.1
+[   15s] [88/136] preinstalled librpmbuild10-4.20.1-11.1
+[   15s] [89/136] preinstalled libseccomp2-2.6.1-3.1
+[   15s] [90/136] preinstalled libselinux1-3.11-2.1
+[   15s] [91/136] preinstalled libsframe3-2.47-1.1
+[   15s] [92/136] preinstalled libsmartcols1-2.42.4-1.1
+[   15s] [93/136] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   15s] [94/136] preinstalled libtsan2-16.2.1+git9713-1.1
+[   15s] [95/136] preinstalled libubsan1-16.2.1+git9713-1.1
+[   15s] [96/136] preinstalled libuuid1-2.42.4-1.1
+[   15s] [97/136] preinstalled libxcrypt-devel-4.5.2-2.4
+[   15s] [98/136] preinstalled libxml2-16-2.15.4-1.1
+[   15s] [99/136] preinstalled libz1-1.3.1-3.3
+[   15s] [100/136] preinstalled libzstd1-1.5.7-6.1
+[   15s] [101/136] preinstalled linux-glibc-devel-7.2-2.1
+[   15s] [102/136] preinstalled lua-interpreter-5-3.4
+[   15s] [103/136] preinstalled lua54-5.4.8-4.7
+[   15s] [104/136] cumulate m4-1.4.21-2.1
+[   15s] [105/136] preinstalled make-4.4.1-3.10
+[   15s] [106/136] preinstalled ncurses-utils-6.6.20260926-115.1
+[   15s] [107/136] preinstalled pam-1.7.3-1.1
+[   15s] [108/136] preinstalled patch-2.8-3.2
+[   15s] [109/136] preinstalled perl-5.44.0-1.2
+[   15s] [110/136] preinstalled perl-base-5.44.0-1.2
+[   15s] [111/136] preinstalled perl-rpm-packaging-1.3-1.3
+[   15s] [112/136] preinstalled permctl-1699_20260917-1.1
+[   15s] [113/136] preinstalled permissions-1699_20260917-1.1
+[   15s] [114/136] preinstalled permissions-config-1699_20260917-1.1
+[   15s] [115/136] preinstalled pkgconf-2.5.1-1.5
+[   15s] [116/136] preinstalled pkgconf-m4-2.5.1-1.5
+[   15s] [117/136] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   15s] [118/136] preinstalled polkit-default-privs-1550+20261009.03465cb-1.1
+[   15s] [119/136] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   15s] [120/136] preinstalled rpm-4.20.1-11.1
+[   15s] [121/136] preinstalled rpm-build-4.20.1-11.1
+[   15s] [122/136] preinstalled rpm-config-SUSE-20250904-1.4
+[   15s] [123/136] preinstalled rpmlint-mini-2.10.0+git20261009.041119a7-21.49
+[   15s] [124/136] preinstalled rpmlint-strict-2.10.0+git20261009.041119a7-1.1
+[   15s] [125/136] preinstalled sed-4.10-1.4
+[   15s] [126/136] preinstalled suse-reproducible-builds-1.0-1.2
+[   15s] [127/136] preinstalled system-user-root-20190513-2.23
+[   15s] [128/136] preinstalled systemd-rpm-macros-26-1.4
+[   15s] [129/136] preinstalled tar-1.35-10.1
+[   15s] [130/136] preinstalled terminfo-base-6.6.20260926-115.1
+[   15s] [131/136] preinstalled util-linux-2.42.4-1.1
+[   15s] [132/136] preinstalled which-2.25-1.3
+[   15s] [133/136] preinstalled xz-5.8.4-1.1
+[   15s] [134/136] cumulate bison-3.8.2-4.1
+[   15s] [135/136] cumulate libfl-devel-2.6.4-7.10
+[   15s] [136/136] cumulate flex-2.6.4-7.10
+[   15s] now installing cumulated packages
+[   15s] Preparing...                          ########################################
+[   15s] Updating / installing...
+[   15s] m4-1.4.21-2.1                         ########################################
+[   15s] libfl2-2.6.4-7.10                     ########################################
+[   15s] libfl-devel-2.6.4-7.10                ########################################
+[   15s] flex-2.6.4-7.10                       ########################################
+[   15s] bison-3.8.2-4.1                       ########################################
+[   15s] now finalizing build dir...
+[   15s] ... running 01-add_abuild_user_to_trusted_group
+[   15s] ... running 02-set_timezone_to_utc
+[   15s] ... running 03-set-permissions-secure
+[   15s] ... running 11-hack_uname_version_to_kernel_version
+[   16s] setting SOURCE_DATE_EPOCH_MTIME to 1708945284
+[   17s] -----------------------------------------------------------------
+[   17s] I have the following modifications for cxref.spec:
+[   17s] 22c22
+[   17s] < Release:        0
+[   17s] ---
+[   17s] > Release:        3.1
+[   17s] -----------------------------------------------------------------
+[   17s] ----- building cxref.spec (user abuild)
+[   17s] -----------------------------------------------------------------
+[   17s] -----------------------------------------------------------------
+[   18s] setting SOURCE_DATE_EPOCH_MTIME to 1708945284
+[   18s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/c7402e8425bd478b82f7ec778d527063-cxref' /home/abuild/rpmbuild/SOURCES/cxref.spec
+[   18s] using SOURCE_DATE_EPOCH with value 1708945283 as build time
+[   18s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.LsLrFM
+[   18s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.oclWnH
+[   18s] + umask 022
+[   18s] + cd /home/abuild/rpmbuild/BUILD/cxref-1.6e-build
+[   18s] + cd /home/abuild/rpmbuild/BUILD/cxref-1.6e-build
+[   18s] + rm -rf cxref-1.6e
+[   18s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/cxref-1.6e.tgz
+[   18s] + STATUS=0
+[   18s] + '[' 0 -ne 0 ']'
+[   18s] + cd cxref-1.6e
+[   18s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   18s] + echo 'Patch #0 (allow_redirect_of_cxref_cpp_configure_output_in_postinst.patch):'
+[   18s] Patch #0 (allow_redirect_of_cxref_cpp_configure_output_in_postinst.patch):
+[   18s] + /usr/bin/patch --no-backup-if-mismatch -f -p1 --fuzz=0
+[   18s] patching file cpp/cxref-cpp-configure.in
+[   18s] + echo 'Patch #1 (cxref-new_float_types.patch):'
+[   18s] Patch #1 (cxref-new_float_types.patch):
+[   18s] + /usr/bin/patch --no-backup-if-mismatch -f -p0 --fuzz=0
+[   18s] patching file src/parse.l
+[   18s] patching file src/parse.y
+[   18s] + RPM_EC=0
+[   18s] ++ jobs -p
+[   18s] + exit 0
+[   18s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.o8FHBJ
+[   18s] + umask 022
+[   18s] + cd /home/abuild/rpmbuild/BUILD/cxref-1.6e-build
+[   18s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/cxref-1.6e-build/BUILDROOT
+[   18s] ++ dirname /home/abuild/rpmbuild/BUILD/cxref-1.6e-build/BUILDROOT
+[   18s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/cxref-1.6e-build
+[   18s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/cxref-1.6e-build/BUILDROOT
+[   18s] + cd cxref-1.6e
+[   18s] + ref=/usr/lib/rpm
+[   18s] + mints=0
+[   18s] + case $(uname -m) in
+[   18s] ++ uname -m
+[   18s] + mints=20120610
+[   18s] + for s in guess sub
+[   18s] ++ find -maxdepth 8 -name config.guess
+[   18s] + for s in guess sub
+[   18s] ++ find -maxdepth 8 -name config.sub
+[   18s] + export 'CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g'
+[   18s] + CFLAGS='-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g'
+[   18s] + CONFIG_SHELL=/usr/bin/bash
+[   18s] + export CONFIG_SHELL
+[   18s] + CFLAGS='-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g'
+[   18s] + export CFLAGS
+[   18s] + CXXFLAGS='-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g'
+[   18s] + export CXXFLAGS
+[   18s] + FFLAGS='-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g '
+[   18s] + export FFLAGS
+[   18s] + FCFLAGS='-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g '
+[   18s] + export FCFLAGS
+[   18s] + LDFLAGS='-Wl,-z,gcs-report-dynamic=none -flto=auto'
+[   18s] + export LDFLAGS
+[   18s] + ./configure --host=aarch64-suse-linux --build=aarch64-suse-linux --program-prefix= --disable-dependency-tracking --prefix=/usr --exec-prefix=/usr --bindir=/usr/bin --sbindir=/usr/sbin --sysconfdir=/etc --datadir=/usr/share --includedir=/usr/include --libdir=/usr/lib64 --libexecdir=/usr/libexec --localstatedir=/var --sharedstatedir=/var/lib --mandir=/usr/share/man --infodir=/usr/share/info
+[   18s] checking for aarch64-suse-linux-gcc... no
+[   18s] checking for gcc... gcc
+[   19s] checking whether the C compiler works... yes
+[   19s] checking for C compiler default output file name... a.out
+[   19s] checking for suffix of executables... 
+[   19s] checking whether we are cross compiling... no
+[   20s] checking for suffix of object files... o
+[   20s] checking whether we are using the GNU C compiler... yes
+[   20s] checking whether gcc accepts -g... yes
+[   20s] checking for gcc option to accept ISO C89... none needed
+[   20s] checking for gawk... gawk
+[   20s] checking for bison... bison -y
+[   20s] checking how to run the C preprocessor... gcc -E
+[   20s] checking for flex... flex
+[   20s] checking lex output file root... lex.yy
+[   21s] checking lex library... -lfl
+[   22s] checking whether yytext is a pointer... yes
+[   22s] checking for a BSD-compatible install... /usr/bin/install -c
+[   22s] checking whether ln -s works... yes
+[   22s] checking whether make sets $(MAKE)... yes
+[   22s] checking for perl... perl
+[   22s] checking for latex... no
+[   22s] checking for dvips... no
+[   22s] checking for grep that handles long lines and -e... /usr/bin/grep
+[   22s] checking for egrep... /usr/bin/grep -E
+[   22s] checking for ANSI C header files... yes
+[   22s] checking for sys/wait.h that is POSIX.1 compatible... yes
+[   22s] checking for sys/types.h... yes
+[   22s] checking for sys/stat.h... yes
+[   23s] checking for stdlib.h... yes
+[   23s] checking for string.h... yes
+[   23s] checking for memory.h... yes
+[   23s] checking for strings.h... yes
+[   23s] checking for inttypes.h... yes
+[   23s] checking for stdint.h... yes
+[   23s] checking for unistd.h... yes
+[   23s] checking malloc.h usability... yes
+[   23s] checking malloc.h presence... yes
+[   23s] checking for malloc.h... yes
+[   23s] checking for unistd.h... (cached) yes
+[   23s] checking for an ANSI C-conforming const... yes
+[   23s] checking for pid_t... yes
+[   24s] checking for getcwd... yes
+[   24s] checking for mkdir... yes
+[   24s] checking for strerror... yes
+[   25s] checking for strstr... yes
+[   25s] configure: creating ./config.status
+[   25s] config.status: creating Makefile
+[   25s] config.status: creating src/Makefile
+[   25s] config.status: creating doc/Makefile
+[   25s] config.status: creating query/Makefile
+[   25s] config.status: creating src/autoconfig.h
+[   25s] === configuring in cpp (/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp)
+[   25s] configure: running /usr/bin/bash ./configure --disable-option-checking '--prefix=/usr'  '--host=aarch64-suse-linux' '--build=aarch64-suse-linux' '--program-prefix=' '--disable-dependency-tracking' '--exec-prefix=/usr' '--bindir=/usr/bin' '--sbindir=/usr/sbin' '--sysconfdir=/etc' '--datadir=/usr/share' '--includedir=/usr/include' '--libdir=/usr/lib64' '--libexecdir=/usr/libexec' '--localstatedir=/var' '--sharedstatedir=/var/lib' '--mandir=/usr/share/man' '--infodir=/usr/share/info' 'build_alias=aarch64-suse-linux' 'host_alias=aarch64-suse-linux' 'CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' 'LDFLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto' --cache-file=/dev/null --srcdir=.
+[   26s] checking for aarch64-suse-linux-gcc... no
+[   26s] checking for gcc... gcc
+[   26s] checking whether the C compiler works... yes
+[   26s] checking for C compiler default output file name... a.out
+[   26s] checking for suffix of executables... 
+[   26s] checking whether we are cross compiling... no
+[   27s] checking for suffix of object files... o
+[   27s] checking whether we are using the GNU C compiler... yes
+[   27s] checking whether gcc accepts -g... yes
+[   27s] checking for gcc option to accept ISO C89... none needed
+[   27s] checking for bison... bison -y
+[   27s] checking how to run the C preprocessor... gcc -E
+[   27s] checking for a BSD-compatible install... /usr/bin/install -c
+[   27s] checking whether ln -s works... yes
+[   27s] checking whether make sets $(MAKE)... yes
+[   27s] checking for grep that handles long lines and -e... /usr/bin/grep
+[   27s] checking for egrep... /usr/bin/grep -E
+[   27s] checking for ANSI C header files... yes
+[   27s] checking whether time.h and sys/time.h may both be included... yes
+[   27s] checking for sys/types.h... yes
+[   28s] checking for sys/stat.h... yes
+[   28s] checking for stdlib.h... yes
+[   28s] checking for string.h... yes
+[   28s] checking for memory.h... yes
+[   28s] checking for strings.h... yes
+[   28s] checking for inttypes.h... yes
+[   28s] checking for stdint.h... yes
+[   28s] checking for unistd.h... yes
+[   28s] checking fcntl.h usability... yes
+[   28s] checking fcntl.h presence... yes
+[   28s] checking for fcntl.h... yes
+[   28s] checking locale.h usability... yes
+[   28s] checking locale.h presence... yes
+[   28s] checking for locale.h... yes
+[   29s] checking for stdlib.h... (cached) yes
+[   29s] checking for string.h... (cached) yes
+[   29s] checking for strings.h... (cached) yes
+[   29s] checking time.h usability... yes
+[   29s] checking time.h presence... yes
+[   29s] checking for time.h... yes
+[   29s] checking for unistd.h... (cached) yes
+[   29s] checking sys/param.h usability... yes
+[   29s] checking sys/param.h presence... yes
+[   29s] checking for sys/param.h... yes
+[   29s] checking for sys/stat.h... (cached) yes
+[   29s] checking sys/time.h usability... yes
+[   29s] checking sys/time.h presence... yes
+[   29s] checking for sys/time.h... yes
+[   29s] checking sys/wait.h usability... yes
+[   29s] checking sys/wait.h presence... yes
+[   29s] checking for sys/wait.h... yes
+[   29s] checking for an ANSI C-conforming const... yes
+[   29s] checking whether struct tm is in sys/time.h or time.h... time.h
+[   30s] checking size of int... 4
+[   30s] checking size of long... 8
+[   30s] checking size of long long... 8
+[   31s] checking for bcmp... yes
+[   31s] checking for bcopy... yes
+[   32s] checking for bzero... yes
+[   32s] checking for index... yes
+[   32s] checking for rindex... yes
+[   33s] checking for strerror... yes
+[   33s] checking for strsignal... yes
+[   33s] checking if installed gcc is new enough to use instead of cxref-cpp... no, using cxref-cpp
+[   33s] configure: creating ./config.status
+[   33s] config.status: creating Makefile
+[   33s] config.status: creating autoconfig.h
+[   33s] configure: creating ./config.status
+[   34s] config.status: creating Makefile
+[   34s] config.status: creating cxref-cpp-configure
+[   34s] config.status: creating autoconfig.h
+[   34s] config.status: autoconfig.h is unchanged
+[   34s] + make -j4
+[   34s] cd cpp   && make programs
+[   34s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp'
+[   34s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g cccp.c -o cccp.o -I. -I. -DIN_GCC \
+[   34s]  '-DCXREF_CPP_DEFINES="/usr/share/cxref/cxref-cpp.defines"'
+[   34s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g cexp.c -o cexp.o -I. -I. -DIN_GCC
+[   34s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g prefix.c -o prefix.o -I. -I. -DIN_GCC -DPREFIX=\"/\"
+[   34s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g version.c -o version.o -I. -I. -DIN_GCC
+[   34s] prefix.c: In function ‘get_key_value’:
+[   34s] prefix.c:100:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]   100 | get_key_value (key)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] prefix.c: In function ‘save_string’:
+[   34s] prefix.c:181:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]   181 | save_string (s, len)
+[   34s]       | ^~~~~~~~~~~
+[   34s] prefix.c: In function ‘translate_name’:
+[   34s] prefix.c:245:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]   245 | translate_name (name)
+[   34s]       | ^~~~~~~~~~~~~~
+[   34s] prefix.c: In function ‘update_path’:
+[   34s] prefix.c:293:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]   293 | update_path (path, key)
+[   34s]       | ^~~~~~~~~~~
+[   34s] prefix.c: In function ‘set_std_prefix’:
+[   34s] prefix.c:342:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]   342 | set_std_prefix (prefix, len)
+[   34s]       | ^~~~~~~~~~~~~~
+[   34s] ./cxref-cpp-configure gcc -o cxref-cpp.defines
+[   34s] cccp.c: In function ‘safe_read’:
+[   34s] cccp.c:1041:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  1041 | safe_read (desc, ptr, len)
+[   34s]       | ^~~~~~~~~
+[   34s] cccp.c: In function ‘safe_write’:
+[   34s] cccp.c:1090:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  1090 | safe_write (desc, ptr, len)
+[   34s]       | ^~~~~~~~~~
+[   34s] cccp.c: In function ‘eprint_string’:
+[   34s] cccp.c:1125:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  1125 | eprint_string (string, length)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘main’:
+[   34s] cccp.c:1216:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  1216 | main (argc, argv)
+[   34s]       | ^~~~
+[   34s] cccp.c: In function ‘path_include’:
+[   34s] cccp.c:2312:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2312 | path_include (path)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cccp.c: In function ‘index0’:
+[   34s] cccp.c:2349:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2349 | index0 (s, c, n)
+[   34s]       | ^~~~~~
+[   34s] cccp.c: In function ‘trigraph_pcp’:
+[   34s] cccp.c:2380:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2380 | trigraph_pcp (buf)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cccp.c: In function ‘newline_fix’:
+[   34s] cccp.c:2454:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2454 | newline_fix (bp)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘name_newline_fix’:
+[   34s] cccp.c:2487:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2487 | name_newline_fix (bp)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘get_lintcmd’:
+[   34s] cccp.c:2526:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2526 | get_lintcmd (ibp, limit, argstart, arglen, cmdlen)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘rescan’:
+[   34s] cccp.c:2608:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2608 | rescan (op, output_marks)
+[   34s]       | ^~~~~~
+[   34s] cccp.c: In function ‘expand_to_temp_buffer’:
+[   34s] cccp.c:3679:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  3679 | expand_to_temp_buffer (buf, limit, output_marks, assertions)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘handle_directive’:
+[   34s] cccp.c:3769:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  3769 | handle_directive (ip, op)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘special_symbol’:
+[   34s] cccp.c:4232:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4232 | special_symbol (hp, op)
+[   34s]       | ^~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘do_include’:
+[   34s] cccp.c:4416:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4416 | do_include (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~~
+[   34s] cccp.c: In function ‘is_system_include’:
+[   34s] cccp.c:4867:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4867 | is_system_include (filename)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘base_name’:
+[   34s] cccp.c:4882:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4882 | base_name (fname)
+[   34s]       | ^~~~~~~~~
+[   34s] cccp.c: In function ‘absolute_filename’:
+[   34s] cccp.c:4907:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4907 | absolute_filename (filename)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘is_dir_separator’:
+[   34s] cccp.c:4932:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4932 | is_dir_separator(ch)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘simplify_filename’:
+[   34s] cccp.c:4951:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  4951 | simplify_filename (filename)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cexp.c: In function ‘parse_number’:
+[   34s] cexp.c:2086:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2086 | parse_number (olen)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cccp.c: In function ‘read_filename_string’:
+[   34s] cccp.c:5037:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5037 | read_filename_string (ch, f)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘read_name_map’:
+[   34s] cccp.c:5070:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5070 | read_name_map (dirname)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] cexp.c:2125:27: warning: logical not is only applied to the left hand side of comparison [-Wlogical-not-parentheses]
+[   34s]  2125 |             if (!pedantic < spec_long)
+[   34s]       |                           ^
+[   34s] cexp.c:2125:17: note: add parentheses around left hand side expression to silence this warning
+[   34s]  2125 |             if (!pedantic < spec_long)
+[   34s]       |                 ^~~~~~~~~
+[   34s]       |                 (        )
+[   34s] cccp.c:5142:11: warning: this ‘while’ clause does not guard... [-Wmisleading-indentation]
+[   34s]  5142 |           while ((ch = getc (f)) != '\n')
+[   34s]       |           ^~~~~
+[   34s] cccp.c:5145:13: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘while’
+[   34s]  5145 |             if (ch == EOF)
+[   34s]       |             ^~
+[   34s] cccp.c: In function ‘open_include_file’:
+[   34s] cccp.c:5168:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5168 | open_include_file (filename, searchptr, importing, pinc)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘remap_include_file’:
+[   34s] cccp.c:5246:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5246 | remap_include_file (filename, searchptr)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘lookup_ino_include’:
+[   34s] cccp.c:5294:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5294 | lookup_ino_include (inc)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘finclude’:
+[   34s] cccp.c:5322:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5322 | finclude (f, inc, op, system_header_p, dirptr)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘record_control_macro’:
+[   34s] cccp.c:5435:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5435 | record_control_macro (inc, macro_name)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘check_precompiled’:
+[   34s] cccp.c:5456:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5456 | check_precompiled (pcf, st, fname, limit)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘check_preconditions’:
+[   34s] cccp.c:5512:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5512 | check_preconditions (prec)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘pcfinclude’:
+[   34s] cccp.c:5572:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5572 | pcfinclude (buf, name, op)
+[   34s]       | ^~~~~~~~~~
+[   34s] cccp.c: In function ‘pcstring_used’:
+[   34s] cccp.c:5688:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5688 | pcstring_used (hp)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘pass_thru_directive’:
+[   34s] cccp.c:5755:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5755 | pass_thru_directive (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘create_definition’:
+[   34s] cccp.c:5801:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  5801 | create_definition (buf, limit, op)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cexp.c: In function ‘parse_escape’:
+[   34s] cexp.c:2519:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2519 | parse_escape (string_ptr, result_mask)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cexp.c: In function ‘left_shift’:
+[   34s] cexp.c:2624:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2624 | left_shift (a, b)
+[   34s]       | ^~~~~~~~~~
+[   34s] cexp.c: In function ‘right_shift’:
+[   34s] cexp.c:2638:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2638 | right_shift (a, b)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cexp.c: In function ‘parse_c_expression’:
+[   34s] cexp.c:2661:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  2661 | parse_c_expression (string, warn_undefined)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘do_define’:
+[   34s] cccp.c:6011:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6011 | do_define (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~
+[   34s] cccp.c: In function ‘check_macro_name’:
+[   34s] cccp.c:6080:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6080 | check_macro_name (symname, assertion)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘compare_defs’:
+[   34s] cccp.c:6105:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6105 | compare_defs (d1, d2)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cccp.c: In function ‘comp_def_part’:
+[   34s] cccp.c:6149:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6149 | comp_def_part (first, beg1, len1, beg2, len2, last)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘collect_expansion’:
+[   34s] cccp.c:6192:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6192 | collect_expansion (buf, end, nargs, arglist)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘do_assert’:
+[   34s] cccp.c:6505:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6505 | do_assert (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~
+[   34s] cccp.c: In function ‘do_unassert’:
+[   34s] cccp.c:6582:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6582 | do_unassert (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘check_assertion’:
+[   34s] cccp.c:6682:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6682 | check_assertion (name, sym_length, tokens_specified, tokens)
+[   34s]       | ^~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘compare_token_lists’:
+[   34s] cccp.c:6725:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6725 | compare_token_lists (l1, l2)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘read_token_list’:
+[   34s] cccp.c:6748:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6748 | read_token_list (bpp, limit, error_flag)
+[   34s]       | ^~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘free_token_list’:
+[   34s] cccp.c:6813:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6813 | free_token_list (tokens)
+[   34s]       | ^~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘assertion_install’:
+[   34s] cccp.c:6833:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6833 | assertion_install (name, len, hash)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘assertion_lookup’:
+[   34s] cccp.c:6872:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6872 | assertion_lookup (name, len, hash)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘delete_assertion’:
+[   34s] cccp.c:6889:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6889 | delete_assertion (hp)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘do_line’:
+[   34s] cccp.c:6913:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  6913 | do_line (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘do_undef’:
+[   34s] cccp.c:7064:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7064 | do_undef (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘do_error’:
+[   34s] cccp.c:7104:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7104 | do_error (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘do_warning’:
+[   34s] cccp.c:7123:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7123 | do_warning (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~~
+[   34s] cccp.c: In function ‘do_ident’:
+[   34s] cccp.c:7161:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7161 | do_ident (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘do_pragma’:
+[   34s] cccp.c:7192:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7192 | do_pragma (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~
+[   34s] cccp.c: In function ‘do_if’:
+[   34s] cccp.c:7287:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7287 | do_if (buf, limit, op, keyword)
+[   34s]       | ^~~~~
+[   34s] cccp.c: In function ‘do_elif’:
+[   34s] cccp.c:7304:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7304 | do_elif (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘eval_if_expression’:
+[   34s] cccp.c:7348:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7348 | eval_if_expression (buf, length)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘do_xifdef’:
+[   34s] cccp.c:7377:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7377 | do_xifdef (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~~
+[   34s] cccp.c: In function ‘conditional_skip’:
+[   34s] cccp.c:7473:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7473 | conditional_skip (ip, skip, type, control_macro, op)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘skip_if_group’:
+[   34s] cccp.c:7506:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7506 | skip_if_group (ip, any, op)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘do_else’:
+[   34s] cccp.c:7875:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7875 | do_else (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘do_endif’:
+[   34s] cccp.c:7922:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7922 | do_endif (buf, limit, op, keyword)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘validate_else’:
+[   34s] cccp.c:7985:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  7985 | validate_else (p, limit)
+[   34s]       | ^~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘skip_to_end_of_comment’:
+[   34s] cccp.c:8045:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8045 | skip_to_end_of_comment (ip, line_counter, nowarn)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘skip_quoted_string’:
+[   34s] cccp.c:8174:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8174 | skip_quoted_string (bp, limit, start_line, count_newlines, backslash_newlines_p, eofp)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘quote_string’:
+[   34s] cccp.c:8258:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8258 | quote_string (dst, src, srclen)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cccp.c: In function ‘skip_paren_group’:
+[   34s] cccp.c:8298:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8298 | skip_paren_group (ip)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘output_line_directive’:
+[   34s] cccp.c:8349:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8349 | output_line_directive (ip, op, conditional, file_change)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘macroexpand’:
+[   34s] cccp.c:8447:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8447 | macroexpand (hp, op)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘macarg’:
+[   34s] cccp.c:8857:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8857 | macarg (argptr, rest_args)
+[   34s]       | ^~~~~~
+[   34s] cccp.c: In function ‘macarg1’:
+[   34s] cccp.c:8991:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  8991 | macarg1 (start, limit, macro, depthptr, newlines, comments, rest_args)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘discard_comments’:
+[   34s] cccp.c:9127:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9127 | discard_comments (start, length, newlines)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘change_newlines’:
+[   34s] cccp.c:9283:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9283 | change_newlines (start, length)
+[   34s]       | ^~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘my_strerror’:
+[   34s] cccp.c:9357:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9357 | my_strerror (errnum)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘vnotice’:
+[   34s] cccp.c:9406:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9406 | vnotice (msgid, args)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘verror’:
+[   34s] cccp.c:9434:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9434 | verror (msgid, args)
+[   34s]       | ^~~~~~
+[   34s] cccp.c: In function ‘error_from_errno’:
+[   34s] cccp.c:9461:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9461 | error_from_errno (name)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘vwarning’:
+[   34s] cccp.c:9507:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9507 | vwarning (msgid, args)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘verror_with_line’:
+[   34s] cccp.c:9559:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9559 | verror_with_line (line, msgid, args)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘vwarning_with_line’:
+[   34s] cccp.c:9605:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9605 | vwarning_with_line (line, msgid, args)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘pedwarn_strange_white_space’:
+[   34s] cccp.c:9723:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9723 | pedwarn_strange_white_space (ch)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘line_for_error’:
+[   34s] cccp.c:9790:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9790 | line_for_error (line)
+[   34s]       | ^~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘grow_outbuf’:
+[   34s] cccp.c:9822:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9822 | grow_outbuf (obuf, needed)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘install’:
+[   34s] cccp.c:9866:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9866 | install (name, len, type, value, hash)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘lookup’:
+[   34s] cccp.c:9920:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9920 | lookup (name, len, hash)
+[   34s]       | ^~~~~~
+[   34s] cccp.c: In function ‘delete_macro’:
+[   34s] cccp.c:9960:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9960 | delete_macro (hp)
+[   34s]       | ^~~~~~~~~~~~
+[   34s] cccp.c: In function ‘hashf’:
+[   34s] cccp.c:9995:1: warning: old-style function definition [-Wold-style-definition]
+[   34s]  9995 | hashf (name, len, hashsize)
+[   34s]       | ^~~~~
+[   34s] cccp.c: In function ‘dump_single_macro’:
+[   34s] cccp.c:10012:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10012 | dump_single_macro (hp, of)
+[   34s]       | ^~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘dump_defn_1’:
+[   34s] cccp.c:10119:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10119 | dump_defn_1 (base, start, length, of)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘dump_arg_n’:
+[   34s] cccp.c:10152:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10152 | dump_arg_n (defn, argnum, of)
+[   34s]       | ^~~~~~~~~~
+[   34s] cccp.c: In function ‘initialize_builtins’:
+[   34s] cccp.c:10213:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10213 | initialize_builtins (inp, outp)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘make_definition’:
+[   34s] cccp.c:10327:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10327 | make_definition (str)
+[   34s]       | ^~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘make_undef’:
+[   34s] cccp.c:10411:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10411 | make_undef (str, op)
+[   34s]       | ^~~~~~~~~~
+[   34s] cccp.c: In function ‘make_assertion’:
+[   34s] cccp.c:10441:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10441 | make_assertion (option, str)
+[   34s]       | ^~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘new_include_prefix’:
+[   34s] cccp.c:10513:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10513 | new_include_prefix (prev_file_name, component, prefix, name)
+[   34s]       | ^~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘append_include_chain’:
+[   34s] cccp.c:10609:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10609 | append_include_chain (first, last)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘quote_string_for_make’:
+[   34s] cccp.c:10640:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10640 | quote_string_for_make (dst, src)
+[   34s]       | ^~~~~~~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘deps_output’:
+[   34s] cccp.c:10703:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10703 | deps_output (string, spacer)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘perror_with_name’:
+[   34s] cccp.c:10772:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10772 | perror_with_name (name)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘pfatal_with_name’:
+[   34s] cccp.c:10780:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10780 | pfatal_with_name (name)
+[   34s]       | ^~~~~~~~~~~~~~~~
+[   34s] cccp.c: In function ‘pipe_closed’:
+[   34s] cccp.c:10794:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10794 | pipe_closed (signo)
+[   34s]       | ^~~~~~~~~~~
+[   34s] cccp.c: In function ‘xmalloc’:
+[   34s] cccp.c:10808:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10808 | xmalloc (size)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘xrealloc’:
+[   34s] cccp.c:10818:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10818 | xrealloc (old, size)
+[   34s]       | ^~~~~~~~
+[   34s] cccp.c: In function ‘xcalloc’:
+[   34s] cccp.c:10833:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10833 | xcalloc (number, size)
+[   34s]       | ^~~~~~~
+[   34s] cccp.c: In function ‘xstrdup’:
+[   34s] cccp.c:10845:1: warning: old-style function definition [-Wold-style-definition]
+[   34s] 10845 | xstrdup (input)
+[   34s]       | ^~~~~~~
+[   35s] gcc -Wl,-z,gcs-report-dynamic=none -flto=auto cccp.o cexp.o prefix.o version.o -o cxref-cpp 
+[   39s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp'
+[   39s] cd src   && make programs
+[   39s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/src'
+[   39s] [ ! -f ../cpp/cxref-cpp ] || gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g cxref.c -o cxref.o -I. -I. "-DCXREF_CPP=\"/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp/cxref-cpp -cxref-cpp-defines /home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp/cxref-cpp.defines -lang-c -C -dD -dI\""
+[   39s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g func.c -o func.o -I. -I.
+[   39s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g type.c -o type.o -I. -I.
+[   39s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g var.c -o var.o -I. -I.
+[   39s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g preproc.c -o preproc.o -I. -I.
+[   39s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g comment.c -o comment.o -I. -I.
+[   39s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g file.c -o file.o -I. -I.
+[   39s] cxref.c: In function ‘popen_execvp’:
+[   39s] cxref.c:951:5: warning: ignoring return value of ‘dup’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   39s]   951 |     dup(fdr[1]);
+[   39s]       |     ^~~~~~~~~~~
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g slist.c -o slist.o -I. -I.
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g memory.c -o memory.o -I. -I.
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g xref.c -o xref.o -I. -I.
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g warn-raw.c -o warn-raw.o -I. -I.
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g latex.c -o latex.o -I. -I.
+[   40s] [   -f ../cpp/cxref-cpp ] || gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g cxref.c -o cxref.o -I. -I.
+[   40s] xref.c: In function ‘CrossReference’:
+[   40s] xref.c:118:14: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   118 |              fscanf(in,"%s%c",include,&ch);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:225:14: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   225 |              fscanf(in,"%s%c",called,&ch);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:303:14: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   303 |              fscanf(in,"%s%c",funcname,&ch);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:375:11: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   375 |           fgets(typename,TYPE_MAX_LEN,in);
+[   40s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c: In function ‘CreateAppendix’:
+[   40s] xref.c:647:14: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   647 |              fscanf(in,"%s%c",include,&ch);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:670:14: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   670 |              fscanf(in,"%s%c",called,&ch);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:693:14: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   693 |              fscanf(in,"%s%c",funcname,&ch);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:714:14: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   714 |              fgets(typename,TYPE_MAX_LEN,in);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:721:14: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   721 |              fgets(typename,TYPE_MAX_LEN,in);
+[   40s]       |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c: In function ‘CrossReferenceDelete’:
+[   40s] xref.c:765:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   765 |           fscanf(in,"%s%c",include,&ch);
+[   40s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:811:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   811 |           fscanf(in,"%s%c",called,&ch);
+[   40s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:856:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   856 |           fscanf(in,"%s%c",funcname,&ch);
+[   40s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] xref.c:899:8: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   899 |        fgets(typename,TYPE_MAX_LEN,in);
+[   40s]       |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   40s] Created latex-style.c
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g html.c -o html.o -I. -I.
+[   40s] Created html-style.c
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g rtf.c -o rtf.o -DPAGE=\"A4\" -I. -I.
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g sgml.c -o sgml.o -I. -I.
+[   40s] [ ! "flex" = "flex" ] || flex -p -B -F -8 -s ./parse.l
+[   40s] [   "flex" = "flex" ] || flex   ./parse.l
+[   40s] Created parse-lex.c
+[   40s] [ ! "bison -y" = "bison" ] || bison -y -d ./parse.y
+[   40s] [   "bison -y" = "bison" ] || bison -y -d  ./parse.y
+[   40s] ./parse.y: warning: 18 shift/reduce conflicts [-Wconflicts-sr]
+[   40s] ./parse.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+[   40s] [ ! "bison -y" = "bison" ] || bison -y -d ./parse.y
+[   40s] [ ! -f ../cpp/cxref-cpp ] || gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g cxref.c -o cxref-inst.o -I. -I. '-DCXREF_CPP="cxref-cpp -lang-c -C -dD -dI"'
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g latex-style.c -o latex-style.o -I. -I.
+[   40s] [   "bison -y" = "bison" ] || bison -y -d  ./parse.y
+[   40s] cxref.c: In function ‘popen_execvp’:
+[   40s] cxref.c:951:5: warning: ignoring return value of ‘dup’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   40s]   951 |     dup(fdr[1]);
+[   40s]       |     ^~~~~~~~~~~
+[   40s] ./parse.y: warning: 18 shift/reduce conflicts [-Wconflicts-sr]
+[   40s] ./parse.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+[   40s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g html-style.c -o html-style.o -I. -I.
+[   40s] [   -f ../cpp/cxref-cpp ] || gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g cxref.c -o cxref-inst.o -I. -I.
+[   41s] Created parse-yacc.c
+[   41s] mv: cannot stat 'y.tab.c': No such file or directory
+[   41s] Created parse-yacc.c
+[   41s] Created parse-yacc.h
+[   41s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g parse-lex.c -o parse-lex.o -I. -I.
+[   41s] mv: cannot stat 'y.tab.h': No such file or directory
+[   41s] Created parse-yacc.h
+[   41s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g parse-yacc.c -o parse-yacc.o -I. -I.
+[   41s] gcc -Wl,-z,gcs-report-dynamic=none -flto=auto cxref.o func.o type.o var.o preproc.o comment.o file.o slist.o memory.o xref.o warn-raw.o latex.o latex-style.o html.o html-style.o rtf.o sgml.o parse-lex.o parse-yacc.o -o cxref 
+[   41s] gcc -Wl,-z,gcs-report-dynamic=none -flto=auto cxref-inst.o func.o type.o var.o preproc.o comment.o file.o slist.o memory.o xref.o warn-raw.o latex.o latex-style.o html.o html-style.o rtf.o sgml.o parse-lex.o parse-yacc.o -o cxref-inst 
+[   47s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/src'
+[   47s] cd query && make programs
+[   47s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/query'
+[   47s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g query.c -o query.o -I./../src
+[   47s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g input.c -o input.o -I./../src
+[   47s] gcc -c  -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g output.c -o output.o -I./../src
+[   48s] input.c: In function ‘LoadInCrossRefs’:
+[   48s] input.c:111:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   48s]   111 |           fscanf(in,"%s%c",include,&ch);
+[   48s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   48s] input.c:184:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   48s]   184 |           fscanf(in,"%s%c",called,&ch);
+[   48s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   48s] input.c:251:11: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   48s]   251 |           fscanf(in,"%s%c",funcname,&ch);
+[   48s]       |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   48s] input.c:287:8: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+[   48s]   287 |        fgets(typetype,TYPE_MAX_LEN,in);
+[   48s]       |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[   48s] output.c: In function ‘OutputInclude’:
+[   48s] output.c:153:6: warning: variable ‘c’ set but not used [-Wunused-but-set-variable=]
+[   48s]   153 |  int c,i;
+[   48s]       |      ^
+[   48s] gcc -Wl,-z,gcs-report-dynamic=none -flto=auto query.o input.o output.o ../src/memory.o ../src/slist.o -o cxref-query 
+[   49s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/query'
+[   49s] + make -j4 docs
+[   49s] cd cpp   && make programs
+[   49s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp'
+[   49s] make[1]: Nothing to be done for 'programs'.
+[   49s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/cpp'
+[   49s] cd src   && make programs
+[   49s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/src'
+[   49s] make[1]: Nothing to be done for 'programs'.
+[   49s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/src'
+[   49s] cd query && make programs
+[   49s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/query'
+[   49s] make[1]: Nothing to be done for 'programs'.
+[   49s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/query'
+[   49s] cd doc   && make docs
+[   49s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/doc'
+[   49s] [ "xperl" = "x" ] || perl ./FAQ-html.pl < ./FAQ > FAQ.html
+[   49s] [ -f README.c ] || cp ./README.c .
+[   49s] ../src/cxref -O. -NREADME-TMP -xref README.c
+[   49s] make[1]: [Makefile:113: examples] Error 1 (ignored)
+[   49s] Cross referencing cxref.c
+[   49s] /usr/include/linux/types.h:12: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 258 :       IDENTIFIER : __kernel_uid16_t
+[   49s]  -9 |  59 :              ';' : ;
+[   49s]  -8 | 285 :          TYPEDEF : typedef
+[   49s]  -7 | 299 :         UNSIGNED : unsigned
+[   49s]  -6 | 295 :            SHORT : short
+[   49s]  -5 | 258 :       IDENTIFIER : __kernel_gid16_t
+[   49s]  -4 |  59 :              ';' : ;
+[   49s]  -3 | 285 :          TYPEDEF : typedef
+[   49s]  -2 | 298 :           SIGNED : signed
+[   49s]  -1 | 258 :       IDENTIFIER : __int128
+[   49s]   0 | 258 :       IDENTIFIER : __s128
+[   49s]   1 |  59 :              ';' : ;
+[   49s]   2 | 285 :          TYPEDEF : typedef
+[   49s]   3 | 299 :         UNSIGNED : unsigned
+[   49s]   4 | 258 :       IDENTIFIER : __int128
+[   49s]   5 | 258 :       IDENTIFIER : __u128
+[   49s]   6 |  59 :              ';' : ;
+[   49s]   7 | 285 :          TYPEDEF : typedef
+[   49s]   8 | 259 :        TYPE_NAME : __u16
+[   49s]   9 | 258 :       IDENTIFIER : __le16
+[   49s]  10 |  59 :              ';' : ;
+[   49s] 
+[   49s] /usr/include/bits/math-vector.h:196: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 258 :       IDENTIFIER : __overflow
+[   49s]  -9 |  40 :              '(' : (
+[   49s]  -8 | 259 :        TYPE_NAME : FILE
+[   49s]  -7 |  42 :              '*' : *
+[   49s]  -6 |  44 :              ',' : ,
+[   49s]  -5 | 296 :              INT : int
+[   49s]  -4 |  41 :              ')' : )
+[   49s]  -3 |  59 :              ';' : ;
+[   49s]  -2 | 285 :          TYPEDEF : typedef
+[   49s]  -1 | 258 :       IDENTIFIER : __Float32x4_t
+[   49s]   0 | 258 :       IDENTIFIER : __f32x4_t
+[   49s]   1 |  59 :              ';' : ;
+[   49s]   2 | 285 :          TYPEDEF : typedef
+[   49s]   3 | 258 :       IDENTIFIER : __Float64x2_t
+[   49s]   4 | 258 :       IDENTIFIER : __f64x2_t
+[   49s]   5 |  59 :              ';' : ;
+[   49s]   6 | 285 :          TYPEDEF : typedef
+[   49s]   7 | 258 :       IDENTIFIER : __SVFloat32_t
+[   49s]   8 | 258 :       IDENTIFIER : __sv_f32_t
+[   49s]   9 |  59 :              ';' : ;
+[   49s]  10 | 285 :          TYPEDEF : typedef
+[   49s] 
+[   49s] Cross referencing cxref.h
+[   49s] ../src/cxref -O. -NREADME-TMP -xref README.c -latex -html-src -rtf -sgml
+[   49s] Cross referencing autoconfig.h
+[   49s] Cross referencing datatype.h
+[   49s] /usr/include/bits/math-vector.h:196: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 258 :       IDENTIFIER : __overflow
+[   49s]  -9 |  40 :              '(' : (
+[   49s]  -8 | 259 :        TYPE_NAME : FILE
+[   49s]  -7 |  42 :              '*' : *
+[   49s]  -6 |  44 :              ',' : ,
+[   49s]  -5 | 296 :              INT : int
+[   49s]  -4 |  41 :              ')' : )
+[   49s]  -3 |  59 :              ';' : ;
+[   49s]  -2 | 285 :          TYPEDEF : typedef
+[   49s]  -1 | 258 :       IDENTIFIER : __Float32x4_t
+[   49s]   0 | 258 :       IDENTIFIER : __f32x4_t
+[   49s]   1 |  59 :              ';' : ;
+[   49s]   2 | 285 :          TYPEDEF : typedef
+[   49s]   3 | 258 :       IDENTIFIER : __Float64x2_t
+[   49s]   4 | 258 :       IDENTIFIER : __f64x2_t
+[   49s]   5 |  59 :              ';' : ;
+[   49s]   6 | 285 :          TYPEDEF : typedef
+[   49s]   7 | 258 :       IDENTIFIER : __SVFloat32_t
+[   49s]   8 | 258 :       IDENTIFIER : __sv_f32_t
+[   49s]   9 |  59 :              ';' : ;
+[   49s]  10 | 285 :          TYPEDEF : typedef
+[   49s] 
+[   49s] mv README.c.tex README_c.tex
+[   49s] mv: cannot stat 'README.c.tex': No such file or directory
+[   49s] Cross referencing comment.c
+[   49s] make[1]: *** [Makefile:103: readme] Error 1
+[   49s] make[1]: *** Waiting for unfinished jobs....
+[   49s] comment.c:217: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 |  40 :              '(' : (
+[   49s]  -9 | 258 :       IDENTIFIER : c
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing file.c
+[   49s] Cross referencing func.c
+[   49s] func.c:139: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 258 :       IDENTIFIER : i
+[   49s]  -9 |  93 :              ']' : ]
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strchr
+[   49s] 
+[   49s] Cross referencing preproc.c
+[   49s] Cross referencing type.c
+[   49s] type.c:138: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 |  40 :              '(' : (
+[   49s]  -9 | 258 :       IDENTIFIER : name
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strchr
+[   49s] 
+[   49s] Cross referencing var.c
+[   49s] Cross referencing xref.c
+[   49s] Cross referencing warn-raw.c
+[   49s] warn-raw.c:314: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 275 :           PTR_OP : ->
+[   49s]  -9 | 258 :       IDENTIFIER : name
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing latex.c
+[   49s] latex.c:262: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 275 :           PTR_OP : ->
+[   49s]  -9 | 258 :       IDENTIFIER : comment
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing latex-style.c
+[   49s] Cross referencing html.c
+[   49s] html.c:265: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 275 :           PTR_OP : ->
+[   49s]  -9 | 258 :       IDENTIFIER : comment
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing html-style.c
+[   49s] Cross referencing rtf.c
+[   49s] rtf.c:241: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 275 :           PTR_OP : ->
+[   49s]  -9 | 258 :       IDENTIFIER : comment
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing sgml.c
+[   49s] sgml.c:244: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 275 :           PTR_OP : ->
+[   49s]  -9 | 258 :       IDENTIFIER : comment
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing parse-yacc.h
+[   49s] Cross referencing parse-lex.c
+[   49s] Cross referencing parse-yacc.c
+[   49s] parse-yacc.c:243: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 260 :          LITERAL : 0
+[   49s]  -9 |  93 :              ']' : ]
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Cross referencing parse-yy.h
+[   49s] Cross referencing slist.c
+[   49s] Cross referencing memory.h
+[   49s] Cross referencing memory.c
+[   49s] Cross referencing version.h
+[   49s] Documenting cxref.c
+[   49s] /usr/include/linux/types.h:12: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 258 :       IDENTIFIER : __kernel_uid16_t
+[   49s]  -9 |  59 :              ';' : ;
+[   49s]  -8 | 285 :          TYPEDEF : typedef
+[   49s]  -7 | 299 :         UNSIGNED : unsigned
+[   49s]  -6 | 295 :            SHORT : short
+[   49s]  -5 | 258 :       IDENTIFIER : __kernel_gid16_t
+[   49s]  -4 |  59 :              ';' : ;
+[   49s]  -3 | 285 :          TYPEDEF : typedef
+[   49s]  -2 | 298 :           SIGNED : signed
+[   49s]  -1 | 258 :       IDENTIFIER : __int128
+[   49s]   0 | 258 :       IDENTIFIER : __s128
+[   49s]   1 |  59 :              ';' : ;
+[   49s]   2 | 285 :          TYPEDEF : typedef
+[   49s]   3 | 299 :         UNSIGNED : unsigned
+[   49s]   4 | 258 :       IDENTIFIER : __int128
+[   49s]   5 | 258 :       IDENTIFIER : __u128
+[   49s]   6 |  59 :              ';' : ;
+[   49s]   7 | 285 :          TYPEDEF : typedef
+[   49s]   8 | 259 :        TYPE_NAME : __u16
+[   49s]   9 | 258 :       IDENTIFIER : __le16
+[   49s]  10 |  59 :              ';' : ;
+[   49s] 
+[   49s] Documenting cxref.h
+[   49s] Documenting autoconfig.h
+[   49s] Documenting datatype.h
+[   49s] Documenting comment.c
+[   49s] comment.c:217: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 |  40 :              '(' : (
+[   49s]  -9 | 258 :       IDENTIFIER : c
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strstr
+[   49s] 
+[   49s] Documenting file.c
+[   49s] Warning           file.c : Variable 'CurFile' has an unknown global definition.
+[   49s] Warning           file.c : Function 'DeleteFile()' is not used anywhere.
+[   49s] Warning           file.c : Function 'NewFile()' is not used anywhere.
+[   49s] Warning           file.c : Function 'SeenFileComment()' references variable 'CurFile' whose definition is unknown.
+[   49s] Warning           file.c : Function 'SeenFileComment()' is not used anywhere.
+[   49s] Documenting func.c
+[   49s] func.c:139: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 | 258 :       IDENTIFIER : i
+[   49s]  -9 |  93 :              ']' : ]
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strchr
+[   49s] 
+[   49s] Documenting preproc.c
+[   49s] Warning        preproc.c : Variable 'CurFile' has an unknown global definition.
+[   49s] Warning        preproc.c : Variable 'option_incdirs' has an unknown global definition.
+[   49s] Warning        preproc.c : Variable 'option_incdirs' is extern but only used in this file.
+[   49s] Warning        preproc.c : Variable 'option_nincdirs' has an unknown global definition.
+[   49s] Warning        preproc.c : Variable 'option_nincdirs' is extern but only used in this file.
+[   49s] Warning        preproc.c : Function 'ResetPreProcAnalyser()' is not used anywhere.
+[   49s] Warning        preproc.c : Function 'SeenDefine()' references variable 'CurFile' whose definition is unknown.
+[   49s] Warning        preproc.c : Function 'SeenFileChange()' references variable 'CurFile' whose definition is unknown.
+[   49s] Warning        preproc.c : Function 'SeenInclude()' references variable 'CurFile' whose definition is unknown.
+[   49s] Warning        preproc.c : Function 'SeenInclude()' references variable 'option_incdirs' whose definition is unknown.
+[   49s] Warning        preproc.c : Function 'SeenInclude()' references variable 'option_nincdirs' whose definition is unknown.
+[   49s] Documenting type.c
+[   49s] type.c:138: cxref: syntax error
+[   49s] 
+[   49s] The previous 10, current and next 10 symbols are:
+[   49s] -10 |  40 :              '(' : (
+[   49s]  -9 | 258 :       IDENTIFIER : name
+[   49s]  -8 |  41 :              ')' : )
+[   49s]  -7 |  58 :              ':' : :
+[   49s]  -6 |  40 :              '(' : (
+[   49s]  -5 | 292 :             VOID : void
+[   49s]  -4 |  42 :              '*' : *
+[   49s]  -3 |  41 :              ')' : )
+[   49s]  -2 | 260 :          LITERAL : 1
+[   49s]  -1 |  44 :              ',' : ,
+[   49s]   0 | 290 :            CONST : const
+[   49s]   1 | 292 :             VOID : void
+[   49s]   2 |  42 :              '*' : *
+[   49s]   3 |  58 :              ':' : :
+[   49s]   4 |  40 :              '(' : (
+[   49s]   5 | 290 :            CONST : const
+[   49s]   6 | 294 :             CHAR : char
+[   49s]   7 |  42 :              '*' : *
+[   49s]   8 |  41 :              ')' : )
+[   49s]   9 |  40 :              '(' : (
+[   49s]  10 | 258 :       IDENTIFIER : strchr
+[   49s] 
+[   49s] Documenting var.c
+[   50s] Warning            var.c : Variable 'CurFile' has an unknown global definition.
+[   50s] Warning            var.c : Function 'DownScope()' is not used anywhere.
+[   50s] Warning            var.c : Function 'ResetVariableAnalyser()' is not used anywhere.
+[   50s] Warning            var.c : Function 'SeenScopeVariable()' is not used anywhere.
+[   50s] Warning            var.c : Function 'SeenVariableDefinition()' references variable 'CurFile' whose definition is unknown.
+[   50s] Warning            var.c : Function 'SeenVariableDefinition()' is not used anywhere.
+[   50s] Warning            var.c : Function 'UpScope()' is not used anywhere.
+[   50s] Documenting xref.c
+[   50s] Warning           xref.c : Variable 'option_odir' has an unknown global definition.
+[   50s] Warning           xref.c : Variable 'option_odir' is extern but only used in this file.
+[   50s] Warning           xref.c : Variable 'option_name' has an unknown global definition.
+[   50s] Warning           xref.c : Variable 'option_name' is extern but only used in this file.
+[   50s] Warning           xref.c : Variable 'option_xref' has an unknown global definition.
+[   50s] Warning           xref.c : Variable 'option_xref' is extern but only used in this file.
+[   50s] Warning           xref.c : Variable 'option_index' has an unknown global definition.
+[   50s] Warning           xref.c : Variable 'option_index' is extern but only used in this file.
+[   50s] Warning           xref.c : Function 'CreateAppendix()' references variable 'option_index' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CreateAppendix()' references variable 'option_name' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CreateAppendix()' references variable 'option_odir' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CreateAppendix()' is not used anywhere.
+[   50s] Warning           xref.c : Function 'CrossReference()' references variable 'option_name' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CrossReference()' references variable 'option_odir' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CrossReference()' references variable 'option_xref' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CrossReference()' is not used anywhere.
+[   50s] Warning           xref.c : Function 'CrossReferenceDelete()' references variable 'option_name' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CrossReferenceDelete()' references variable 'option_odir' whose definition is unknown.
+[   50s] Warning           xref.c : Function 'CrossReferenceDelete()' is not used anywhere.
+[   50s] Documenting warn-raw.c
+[   50s] warn-raw.c:314: cxref: syntax error
+[   50s] 
+[   50s] The previous 10, current and next 10 symbols are:
+[   50s] -10 | 275 :           PTR_OP : ->
+[   50s]  -9 | 258 :       IDENTIFIER : name
+[   50s]  -8 |  41 :              ')' : )
+[   50s]  -7 |  58 :              ':' : :
+[   50s]  -6 |  40 :              '(' : (
+[   50s]  -5 | 292 :             VOID : void
+[   50s]  -4 |  42 :              '*' : *
+[   50s]  -3 |  41 :              ')' : )
+[   50s]  -2 | 260 :          LITERAL : 1
+[   50s]  -1 |  44 :              ',' : ,
+[   50s]   0 | 290 :            CONST : const
+[   50s]   1 | 292 :             VOID : void
+[   50s]   2 |  42 :              '*' : *
+[   50s]   3 |  58 :              ':' : :
+[   50s]   4 |  40 :              '(' : (
+[   50s]   5 | 290 :            CONST : const
+[   50s]   6 | 294 :             CHAR : char
+[   50s]   7 |  42 :              '*' : *
+[   50s]   8 |  41 :              ')' : )
+[   50s]   9 |  40 :              '(' : (
+[   50s]  10 | 258 :       IDENTIFIER : strstr
+[   50s] 
+[   50s] Documenting latex.c
+[   50s] latex.c:262: cxref: syntax error
+[   50s] 
+[   50s] The previous 10, current and next 10 symbols are:
+[   50s] -10 | 275 :           PTR_OP : ->
+[   50s]  -9 | 258 :       IDENTIFIER : comment
+[   50s]  -8 |  41 :              ')' : )
+[   50s]  -7 |  58 :              ':' : :
+[   50s]  -6 |  40 :              '(' : (
+[   50s]  -5 | 292 :             VOID : void
+[   50s]  -4 |  42 :              '*' : *
+[   50s]  -3 |  41 :              ')' : )
+[   50s]  -2 | 260 :          LITERAL : 1
+[   50s]  -1 |  44 :              ',' : ,
+[   50s]   0 | 290 :            CONST : const
+[   50s]   1 | 292 :             VOID : void
+[   50s]   2 |  42 :              '*' : *
+[   50s]   3 |  58 :              ':' : :
+[   50s]   4 |  40 :              '(' : (
+[   50s]   5 | 290 :            CONST : const
+[   50s]   6 | 294 :             CHAR : char
+[   50s]   7 |  42 :              '*' : *
+[   50s]   8 |  41 :              ')' : )
+[   50s]   9 |  40 :              '(' : (
+[   50s]  10 | 258 :       IDENTIFIER : strstr
+[   50s] 
+[   50s] Documenting latex-style.c
+[   50s] Warning    latex-style.c : Variable 'latex_fonts_style' is not used anywhere.
+[   50s] Warning    latex-style.c : Variable 'latex_page_style' is not used anywhere.
+[   50s] Warning    latex-style.c : Variable 'latex_cxref_style' is not used anywhere.
+[   50s] Documenting html.c
+[   50s] html.c:265: cxref: syntax error
+[   50s] 
+[   50s] The previous 10, current and next 10 symbols are:
+[   50s] -10 | 275 :           PTR_OP : ->
+[   50s]  -9 | 258 :       IDENTIFIER : comment
+[   50s]  -8 |  41 :              ')' : )
+[   50s]  -7 |  58 :              ':' : :
+[   50s]  -6 |  40 :              '(' : (
+[   50s]  -5 | 292 :             VOID : void
+[   50s]  -4 |  42 :              '*' : *
+[   50s]  -3 |  41 :              ')' : )
+[   50s]  -2 | 260 :          LITERAL : 1
+[   50s]  -1 |  44 :              ',' : ,
+[   50s]   0 | 290 :            CONST : const
+[   50s]   1 | 292 :             VOID : void
+[   50s]   2 |  42 :              '*' : *
+[   50s]   3 |  58 :              ':' : :
+[   50s]   4 |  40 :              '(' : (
+[   50s]   5 | 290 :            CONST : const
+[   50s]   6 | 294 :             CHAR : char
+[   50s]   7 |  42 :              '*' : *
+[   50s]   8 |  41 :              ')' : )
+[   50s]   9 |  40 :              '(' : (
+[   50s]  10 | 258 :       IDENTIFIER : strstr
+[   50s] 
+[   50s] Documenting html-style.c
+[   50s] Warning     html-style.c : Variable 'html_cxref_style' is not used anywhere.
+[   50s] Documenting rtf.c
+[   50s] rtf.c:241: cxref: syntax error
+[   50s] 
+[   50s] The previous 10, current and next 10 symbols are:
+[   50s] -10 | 275 :           PTR_OP : ->
+[   50s]  -9 | 258 :       IDENTIFIER : comment
+[   50s]  -8 |  41 :              ')' : )
+[   50s]  -7 |  58 :              ':' : :
+[   50s]  -6 |  40 :              '(' : (
+[   50s]  -5 | 292 :             VOID : void
+[   50s]  -4 |  42 :              '*' : *
+[   50s]  -3 |  41 :              ')' : )
+[   50s]  -2 | 260 :          LITERAL : 1
+[   50s]  -1 |  44 :              ',' : ,
+[   50s]   0 | 290 :            CONST : const
+[   50s]   1 | 292 :             VOID : void
+[   50s]   2 |  42 :              '*' : *
+[   50s]   3 |  58 :              ':' : :
+[   50s]   4 |  40 :              '(' : (
+[   50s]   5 | 290 :            CONST : const
+[   50s]   6 | 294 :             CHAR : char
+[   50s]   7 |  42 :              '*' : *
+[   50s]   8 |  41 :              ')' : )
+[   50s]   9 |  40 :              '(' : (
+[   50s]  10 | 258 :       IDENTIFIER : strstr
+[   50s] 
+[   50s] Documenting sgml.c
+[   50s] sgml.c:244: cxref: syntax error
+[   50s] 
+[   50s] The previous 10, current and next 10 symbols are:
+[   50s] -10 | 275 :           PTR_OP : ->
+[   50s]  -9 | 258 :       IDENTIFIER : comment
+[   50s]  -8 |  41 :              ')' : )
+[   50s]  -7 |  58 :              ':' : :
+[   50s]  -6 |  40 :              '(' : (
+[   50s]  -5 | 292 :             VOID : void
+[   50s]  -4 |  42 :              '*' : *
+[   50s]  -3 |  41 :              ')' : )
+[   50s]  -2 | 260 :          LITERAL : 1
+[   50s]  -1 |  44 :              ',' : ,
+[   50s]   0 | 290 :            CONST : const
+[   50s]   1 | 292 :             VOID : void
+[   50s]   2 |  42 :              '*' : *
+[   50s]   3 |  58 :              ':' : :
+[   50s]   4 |  40 :              '(' : (
+[   50s]   5 | 290 :            CONST : const
+[   50s]   6 | 294 :             CHAR : char
+[   50s]   7 |  42 :              '*' : *
+[   50s]   8 |  41 :              ')' : )
+[   50s]   9 |  40 :              '(' : (
+[   50s]  10 | 258 :       IDENTIFIER : strstr
+[   50s] 
+[   50s] Documenting parse-yacc.h
+[   50s] Warning     parse-yacc.h : Variable 'yylval' has an unknown global definition.
+[   50s] Warning     parse-yacc.h : Variable 'yylval' is extern but not used in this file.
+[   50s] Documenting parse-lex.c
+[   50s] Warning      parse-lex.c : Variable 'yyleng' is global but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'yyin' is global but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'yyout' is global but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'yylineno' is global but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'yytext' is global but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'yy_flex_debug' is global but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'option_all_comments' has an unknown global definition.
+[   50s] Warning      parse-lex.c : Variable 'option_all_comments' is extern but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'option_block_comments' has an unknown global definition.
+[   50s] Warning      parse-lex.c : Variable 'option_block_comments' is extern but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'option_no_comments' has an unknown global definition.
+[   50s] Warning      parse-lex.c : Variable 'option_no_comments' is extern but only used in this file.
+[   50s] Warning      parse-lex.c : Variable 'option_warn' has an unknown global definition.
+[   50s] Warning      parse-lex.c : Variable 'option_warn' is extern but only used in this file.
+[   50s] Warning      parse-lex.c : Function 'ResetLexer()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yy_create_buffer()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yy_delete_buffer()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yy_flush_buffer()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yy_scan_buffer()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yy_scan_bytes()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yy_scan_string()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yy_switch_to_buffer()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yyalloc()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yyfree()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yyget_debug()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyget_in()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyget_leng()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyget_lineno()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyget_out()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyget_text()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yylex()' references variable 'option_all_comments' whose definition is unknown.
+[   50s] Warning      parse-lex.c : Function 'yylex()' references variable 'option_block_comments' whose definition is unknown.
+[   50s] Warning      parse-lex.c : Function 'yylex()' references variable 'option_no_comments' whose definition is unknown.
+[   50s] Warning      parse-lex.c : Function 'yylex()' references variable 'option_warn' whose definition is unknown.
+[   50s] Warning      parse-lex.c : Function 'yylex()' references variable 'yylval' whose definition is unknown.
+[   50s] Warning      parse-lex.c : Function 'yylex()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yylex_destroy()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yypop_buffer_state()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yypush_buffer_state()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyrealloc()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yyrestart()' is global but is only used in this file.
+[   50s] Warning      parse-lex.c : Function 'yyset_debug()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyset_in()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyset_lineno()' is not used anywhere.
+[   50s] Warning      parse-lex.c : Function 'yyset_out()' is not used anywhere.
+[   50s] Documenting parse-yacc.c
+[   50s] parse-yacc.c:243: cxref: syntax error
+[   50s] 
+[   50s] The previous 10, current and next 10 symbols are:
+[   50s] -10 | 260 :          LITERAL : 0
+[   50s]  -9 |  93 :              ']' : ]
+[   50s]  -8 |  41 :              ')' : )
+[   50s]  -7 |  58 :              ':' : :
+[   50s]  -6 |  40 :              '(' : (
+[   50s]  -5 | 292 :             VOID : void
+[   50s]  -4 |  42 :              '*' : *
+[   50s]  -3 |  41 :              ')' : )
+[   50s]  -2 | 260 :          LITERAL : 1
+[   50s]  -1 |  44 :              ',' : ,
+[   50s]   0 | 290 :            CONST : const
+[   50s]   1 | 292 :             VOID : void
+[   50s]   2 |  42 :              '*' : *
+[   50s]   3 |  58 :              ':' : :
+[   50s]   4 |  40 :              '(' : (
+[   50s]   5 | 290 :            CONST : const
+[   50s]   6 | 294 :             CHAR : char
+[   50s]   7 |  42 :              '*' : *
+[   50s]   8 |  41 :              ')' : )
+[   50s]   9 |  40 :              '(' : (
+[   50s]  10 | 258 :       IDENTIFIER : strstr
+[   50s] 
+[   50s] Documenting parse-yy.h
+[   50s] Warning       parse-yy.h : Variable 'yydebug' has an unknown global definition.
+[   50s] Warning       parse-yy.h : Variable 'yydebug' is not used anywhere.
+[   50s] Warning       parse-yy.h : Variable 'parse_file' is extern but not used in this file.
+[   50s] Warning       parse-yy.h : Variable 'parse_line' is extern but not used in this file.
+[   50s] Warning       parse-yy.h : Variable 'yylval' has an unknown global definition.
+[   50s] Warning       parse-yy.h : Variable 'yylval' is extern but not used in this file.
+[   50s] Warning       parse-yy.h : Variable 'yyin' is extern but not used in this file.
+[   50s] Documenting slist.c
+[   50s] Documenting memory.h
+[   50s] Documenting memory.c
+[   50s] Warning         memory.c : Function 'PrintMemoryStatistics()' is not used anywhere.
+[   50s] Warning         memory.c : Function 'TidyMemory()' is not used anywhere.
+[   50s] Documenting version.h
+[   50s] Warning        version.h : Header file 'version.h' is not included in any files.
+[   50s] Indexing
+[   50s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/cxref-1.6e-build/cxref-1.6e/doc'
+[   50s] make: *** [Makefile:28: docs] Error 2
+[   50s] error: Bad exit status from /var/tmp/rpm-tmp.o8FHBJ (%build)
+[   50s] 
+[   50s] RPM build errors:
+[   50s]     Bad exit status from /var/tmp/rpm-tmp.o8FHBJ (%build)
+[   50s] ### VM INTERACTION START ###
+[   50s] [   43.615804][    T1] sysrq: Power Off
+[   50s] ### VM INTERACTION END ###
+[   50s] 
+[   50s] i02-armsrv3 failed "build cxref.spec" at Tue Oct 13 12:47:40 UTC 2026.
+[   50s] 

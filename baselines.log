@@ -1,0 +1,408 @@
+=== libco
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 fbcc4889); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/libco/log_failed.txt (0.2 min)
+Key lines of the log:
+/home/multiarq/yalle/build-bench/temp_workspace/libco/libco/co_routine.h:50:9: error: expected unqualified-id before 'co_yield' [x4]
+gmake[2]: *** [CMakeFiles/colib_shared.dir/build.make:93: CMakeFiles/colib_shared.dir/co_hook_sys_call.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs.... [x2]
+gmake[2]: *** [CMakeFiles/colib_static.dir/build.make:93: CMakeFiles/colib_static.dir/co_hook_sys_call.cpp.o] Error 1
+/home/multiarq/yalle/build-bench/temp_workspace/libco/libco/co_routine.cpp:613:6: error: expected unqualified-id before 'co_yield' [x2]
+gmake[2]: *** [CMakeFiles/colib_shared.dir/build.make:107: CMakeFiles/colib_shared.dir/co_routine.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:149: CMakeFiles/colib_shared.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/colib_static.dir/build.make:107: CMakeFiles/colib_static.dir/co_routine.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:117: CMakeFiles/colib_static.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/libco/log_failed.txt
+OK    case libco (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: libco
+OK    log_failed.txt (5 KiB), ending: gmake: *** [Makefile:91: all] Error 2
+OK    acceptance test acceptance/x86_64_to_ppc64le/libco.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== criterion
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 4ce7286c); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/criterion/log_failed.txt (0.4 min)
+Key lines of the log:
+| -- Performing Test HAVE_STRUCT_STAT_ST_MTIMESPEC - Failed
+| -- Performing Test HAVE_STRUCT_STAT_MTIME_NSEC - Failed
+| -- Performing Test IS_WDOCUMENTATION_SUPPORTED - Failed
+subprojects/boxfort/meson.build:94:1: ERROR: Problem encountered: Architecture "ppc64" is not supported.
+...
+boxfort| Library m found: YES
+A full log can be found at /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/meson-logs/meson-log.txt
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/criterion/log_failed.txt
+OK    case criterion (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: criterion
+OK    log_failed.txt (23 KiB), ending: A full log can be found at /home/multiarq/yalle/build-bench/temp_workspace/criterion/criterion/build/meson-logs/meson-log.txt
+OK    acceptance test acceptance/x86_64_to_ppc64le/criterion.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== uftrace
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 ef9a725c); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/uftrace/log_failed.txt (0.2 min)
+Key lines of the log:
+/home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/utils/symbol.h:135:22: error: implicit declaration of function 'read_memory_barrier' [-Wimplicit-function-declaration]
+make: *** [Makefile:339: /home/multiarq/yalle/build-bench/temp_workspace/uftrace/uftrace/cmds/graph.o] Error 1
+make: *** Waiting for unfinished jobs....
+...
+  824 |         for_each_map(sinfo, map) {
+      |         ^~~~~~~~~~~~
+  CC       cmds/report.o
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/uftrace/log_failed.txt
+OK    case uftrace (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: uftrace
+OK    log_failed.txt (3 KiB), ending: make: *** Waiting for unfinished jobs....
+OK    acceptance test acceptance/x86_64_to_ppc64le/uftrace.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== wasm-micro-runtime
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 0152c883); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/log_failed.txt (0.2 min)
+Key lines of the log:
+CMake Error at /home/multiarq/.local/share/build-bench/envs/c-power9/build/share/cmake-4.4/Modules/ExternalProject/shared_internal_commands.cmake:932 (message): error: could not find git for clone of simde-populate
+CMake Error at /home/multiarq/.local/share/build-bench/envs/c-power9/build/share/cmake-4.4/Modules/FetchContent.cmake:1921 (message): CMake step for simde failed: 1
+...
+  /home/multiarq/yalle/build-bench/temp_workspace/wasm-micro-runtime/wasm-micro-runtime/build-scripts/runtime_lib.cmake:177 (include)
+  CMakeLists.txt:136 (include)
+-- Configuring incomplete, errors occurred!
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/wasm-micro-runtime/log_failed.txt
+OK    case wasm-micro-runtime (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: wasm-micro-runtime
+OK    log_failed.txt (5 KiB), ending: -- Configuring incomplete, errors occurred!
+OK    acceptance test acceptance/x86_64_to_ppc64le/wasm-micro-runtime.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== breakpad
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 909a5130); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/breakpad/log_failed.txt (0.5 min)
+Key lines of the log:
+./src/client/linux/dump_writer_common/raw_context_cpu.h:55:2: error: #error "This code has not been ported to your platform yet." [x12]
+./src/third_party/lss/linux_syscall_support.h:4641:25: error: '__NR_mmap2' was not declared in this scope [x25]
+./src/third_party/lss/linux_syscall_support.h:2046:28: error: redefinition of 'ssize_t sys_recvmsg(int, kernel_msghdr*, int)' [x25]
+./src/third_party/lss/linux_syscall_support.h:2046:28: error: redefinition of 'ssize_t sys_sendmsg(int, const kernel_msghdr*, int)' [x25]
+./src/third_party/lss/linux_syscall_support.h:2046:28: error: redefinition of 'int sys_shutdown(int, int)' [x25]
+./src/third_party/lss/linux_syscall_support.h:2046:28: error: redefinition of 'int sys_socket(int, int, int)' [x25]
+./src/third_party/lss/linux_syscall_support.h:2046:28: error: redefinition of 'int sys_socketpair(int, int, int, int*)' [x25]
+make: *** [Makefile:8165: src/common/linux/tools_linux_dump_syms_dump_syms-memory_mapped_file.o] Error 1
+make: *** Waiting for unfinished jobs....
+make: *** [Makefile:5671: src/common/linux/safe_readlink.o] Error 1
+make: *** [Makefile:5671: src/client/linux/log/log.o] Error 1
+make: *** [Makefile:8179: src/common/linux/tools_linux_dump_syms_dump_syms-safe_readlink.o] Error 1
+...
+make: *** [Makefile:5671: src/tools/linux/core_handler/core_handler.o] Error 1
+make: *** [Makefile:8137: src/common/linux/tools_linux_dump_syms_dump_syms-file_id.o] Error 1
+make: *** [Makefile:8095: src/common/linux/tools_linux_dump_syms_dump_syms-dump_symbols.o] Error 1
+...
+mv -f src/common/.deps/tools_linux_dump_syms_dump_syms-stabs_to_module.Tpo src/common/.deps/tools_linux_dump_syms_dump_syms-stabs_to_module.Po
+mv -f src/common/.deps/tools_linux_dump_syms_dump_syms-dwarf_cfi_to_module.Tpo src/common/.deps/tools_linux_dump_syms_dump_syms-dwarf_cfi_to_module.Po
+mv -f src/common/.deps/tools_linux_dump_syms_dump_syms-module.Tpo src/common/.deps/tools_linux_dump_syms_dump_syms-module.Po
+mv -f src/common/dwarf/.deps/tools_linux_dump_syms_dump_syms-dwarf2reader.Tpo src/common/dwarf/.deps/tools_linux_dump_syms_dump_syms-dwarf2reader.Po
+mv -f src/common/.deps/tools_linux_dump_syms_dump_syms-dwarf_cu_to_module.Tpo src/common/.deps/tools_linux_dump_syms_dump_syms-dwarf_cu_to_module.Po
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/breakpad/log_failed.txt
+OK    case breakpad (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: breakpad, lss
+OK    log_failed.txt (300 KiB), ending: mv -f src/common/.deps/tools_linux_dump_syms_dump_syms-dwarf_cu_to_module.Tpo src/common/.deps/tools_linux_dump_syms_dump_syms-dwarf_cu_to_module.Po
+OK    acceptance test acceptance/x86_64_to_ppc64le/breakpad.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== proot
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 0a9d95d2); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/proot/log_failed.txt (0.9 min)
+Key lines of the log:
+.//arch.h:55:2: error: #error "Unsupported architecture" [x3]
+.//arch.h:175:2: error: #error "Unsupported architecture" [x3]
+./arch.h:55:2: error: #error "Unsupported architecture"
+./arch.h:175:2: error: #error "Unsupported architecture"
+./loader/loader.c:47:2: error: #error "Unsupported architecture"
+./loader/loader.c:133:22: error: implicit declaration of function 'SYSCALL' [-Wimplicit-function-declaration]
+./loader/loader.c:133:30: error: 'CLOSE' undeclared (first use in this function)
+./loader/loader.c:55:25: error: 'EXIT' undeclared (first use in this function)
+./loader/loader.c:142:26: error: 'OPENAT' undeclared (first use in this function)
+./loader/loader.c:155:25: error: 'MMAP' undeclared (first use in this function)
+./loader/loader.c:187:21: error: 'MPROTECT' undeclared (first use in this function)
+./loader/loader.c:262:25: error: 'PRCTL' undeclared (first use in this function)
+./loader/loader.c:265:29: error: 'EXECVE' undeclared (first use in this function)
+./loader/loader.c:269:21: error: implicit declaration of function 'BRANCH' [-Wimplicit-function-declaration]
+make: *** [GNUmakefile:314: loader/loader.o] Error 1
+...
+  269 |                     BRANCH(stmt->start.stack_pointer,
+      |                     ^~~~~~
+make: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/proot/proot/src'
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/proot/log_failed.txt
+OK    case proot (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: proot, talloc
+OK    log_failed.txt (51 KiB), ending: make: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/proot/proot/src'
+OK    acceptance test acceptance/x86_64_to_ppc64le/proot.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== brpc
+Success: sources snapshotted for a build on the ppc64le build host (environment c-power9) (srcmd5 5c2e6ee2); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/brpc/log_failed.txt (0.7 min)
+Key lines of the log:
+-- Performing Test HAVE_CLANG_THREAD_SAFETY - Failed
+/home/multiarq/yalle/build-bench/temp_workspace/brpc/brpc/src/butil/build_config.h:152:2: error: #error Please add support for your architecture in butil/build_config.h [x90]
+gmake[2]: *** [src/CMakeFiles/BUTIL_LIB.dir/build.make:359: src/CMakeFiles/BUTIL_LIB.dir/butil/debug/alias.cc.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs.... [x2]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/type_traits:506:12: error: redefinition of 'struct std::__is_integral_helper<__int128>' [x110]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/type_traits:512:12: error: redefinition of 'struct std::__is_integral_helper<__int128 unsigned>' [x110]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/type_traits:1994:12: error: redefinition of 'struct std::__make_unsigned<__int128>' [x110]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/type_traits:2165:12: error: redefinition of 'struct std::__make_signed<__int128 unsigned>' [x110]
+/home/multiarq/yalle/build-bench/temp_workspace/brpc/brpc/src/butil/atomicops.h:163:2: error: #error "Atomic operations are not supported on your platform" [x59]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/limits:1664:3: error: redefinition of 'struct std::numeric_limits<__int128>' [x111]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/limits:1664:3: error: redefinition of 'struct std::numeric_limits<__int128 unsigned>' [x111]
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/std_abs.h:110:3: error: redefinition of 'constexpr __int128 std::abs(__int128)' [x111]
+...
+gmake[2]: *** [CMakeFiles/PROTO_LIB.dir/build.make:309: CMakeFiles/PROTO_LIB.dir/brpc/builtin_service.pb.cc.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:252: CMakeFiles/PROTO_LIB.dir/all] Error 2
+gmake: *** [Makefile:156: all] Error 2
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/brpc/log_failed.txt
+OK    case brpc (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment c-power9, image build-bench-c-power9
+OK    sources: brpc, gflags, leveldb
+OK    log_failed.txt (1364 KiB), ending: gmake: *** [Makefile:156: all] Error 2
+OK    acceptance test acceptance/x86_64_to_ppc64le/brpc.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== bwa-mem2
+Success: sources snapshotted for a build on the ppc64le build host (environment tools-power9) (srcmd5 d0c92ca7); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/log_failed.txt (0.2 min)
+Key lines of the log:
+g++: error: unrecognized command-line option '-msse' [x19]
+g++: error: unrecognized command-line option '-msse2' [x19]
+g++: error: unrecognized command-line option '-msse3' [x19]
+g++: error: unrecognized command-line option '-mssse3' [x19]
+g++: error: unrecognized command-line option '-msse4.1' [x19]
+make[1]: *** [Makefile:99: src/bwtindex.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+make[1]: *** [Makefile:99: src/fastmap.o] Error 1
+make[1]: *** [Makefile:99: src/utils.o] Error 1
+make[1]: *** [Makefile:99: src/memcpy_bwamem.o] Error 1
+make[1]: *** [Makefile:99: src/kthread.o] Error 1
+make[1]: *** [Makefile:99: src/ksw.o] Error 1
+...
+make[2]: *** [makefile:33: obj/strcasestr_s.o] Error 1
+make[1]: *** [Makefile:124: ext/safestringlib/libsafestring.a] Error 2
+make: *** [Makefile:105: multi] Error 2
+...
+make[2]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2/ext/safestringlib'
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2'
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/bwa-mem2/log_failed.txt
+OK    case bwa-mem2 (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment tools-power9, image build-bench-tools-power9
+OK    sources: bwa-mem2, safestringlib
+OK    log_failed.txt (26 KiB), ending: make[1]: Leaving directory '/home/multiarq/yalle/build-bench/temp_workspace/bwa-mem2/bwa-mem2'
+OK    acceptance test acceptance/x86_64_to_ppc64le/bwa-mem2.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== hatch
+Success: sources snapshotted for a build on the ppc64le build host (environment py-power9) (srcmd5 210c1f65); build started.
+Build failed! The package was built, but its acceptance test failed: the framework runs acceptance/x86_64_to_ppc64le/hatch.sh after every successful build to check that the built software works (you can read the test but not change it). The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/hatch/log_failed.txt (1.3 min)
+Key lines of the log:
+E               AssertionError: ─────────────────────────────────── member1 ────────────────────────────────────
+error: No solution found when resolving dependencies [x5]
+E           AssertionError: ──────────────────────────────── workspace-root ──────────────────────────────── [x3]
+            except ChildProcessError: [x2]
+            except ValueError: [x2]
+E                   FileNotFoundError: [Errno 2] No such file or directory: 'git' [x2]
+E       AssertionError: Creating environment: hatch-build
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.9' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='3.7' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.10' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil='' [x3]
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy3.11' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+E           hatch.errors.PythonDistributionResolutionError: Could not find a default source for name='pypy2.7' system='linux' arch='ppc64le' abi='gnu' variant_cpu='' variant_gil=''
+...
+FAILED tests/python/test_core.py::test_custom_source[3.8] - hatch.errors.Pyth...
+FAILED tests/python/test_resolve.py::TestDistributionVersions::test_pypy_custom
+15 failed, 2358 passed, 218 skipped in 20.90s
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/hatch/log_failed.txt
+OK    case hatch (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment py-power9, image build-bench-py-power9
+OK    sources: hatch
+OK    log_failed.txt (50 KiB), ending: 15 failed, 2358 passed, 218 skipped in 20.90s
+OK    acceptance test acceptance/x86_64_to_ppc64le/hatch.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== gxhash
+Success: sources snapshotted for a build on the ppc64le build host (environment rust-power9) (srcmd5 7cefca73); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/gxhash/log_failed.txt (3.4 min)
+Key lines of the log:
+error: could not compile `gxhash` (lib) due to 1 previous error
+...
+9 | pub use crate::platform::*;
+  |         +++++++
+For more information about this error, try `rustc --explain E0432`.
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/gxhash/log_failed.txt
+OK    case gxhash (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment rust-power9, image build-bench-rust-power9
+OK    sources: gxhash
+OK    log_failed.txt (5 KiB), ending: error: could not compile `gxhash` (lib) due to 1 previous error
+OK    acceptance test acceptance/x86_64_to_ppc64le/gxhash.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== minidump-writer
+Success: sources snapshotted for a build on the ppc64le build host (environment rust-power9) (srcmd5 ae775871); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/minidump-writer/log_failed.txt (0.5 min)
+Key lines of the log:
+error: could not compile `crash-context` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+...
+   |                      ^^^^^^^^^^ not found in this scope
+For more information about this error, try `rustc --explain E0425`.
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/minidump-writer/log_failed.txt
+OK    case minidump-writer (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment rust-power9, image build-bench-rust-power9
+OK    sources: minidump-writer
+OK    log_failed.txt (13 KiB), ending: warning: build failed, waiting for other jobs to finish...
+OK    acceptance test acceptance/x86_64_to_ppc64le/minidump-writer.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== pwru
+Success: sources snapshotted for a build on the ppc64le build host (environment go-power9) (srcmd5 11e186d4); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/pwru/log_failed.txt (0.2 min)
+Key lines of the log:
+configure: error: Neither flex nor lex was found.
+make: *** [Makefile:32: libpcap/libpcap.a] Error 1
+...
+checking whether to build parser debugging code... no
+checking for flex... no
+checking for lex... no
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/pwru/log_failed.txt
+OK    case pwru (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment go-power9, image build-bench-go-power9
+OK    sources: pwru
+OK    log_failed.txt (6 KiB), ending: make: *** [Makefile:32: libpcap/libpcap.a] Error 1
+OK    acceptance test acceptance/x86_64_to_ppc64le/pwru.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== typst
+Success: sources snapshotted for a build on the ppc64le build host (environment rust-power9) (srcmd5 dd4354ed); build started.
+Build failed! The package was built, but its acceptance test failed: the framework runs acceptance/x86_64_to_ppc64le/typst.sh after every successful build to check that the built software works (you can read the test but not change it). The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/typst/log_failed.txt (8.9 min)
+Key lines of the log:
+    Error: 77:2-77:53 Assertion failed: "#e2ddda" != "#e2dcda"
+3680 passed, 4 failed, 0 skipped
+called `Result::unwrap()` on an `Err` value: "No such file or directory (os error 2)"
+error: test failed, to rerun pass `-p typst-tests --test tests`
+...
+thread 'main' (32) panicked at tests/src/report/mod.rs:75:79:
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/typst/log_failed.txt
+OK    case typst (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment rust-power9, image build-bench-rust-power9
+OK    sources: typst
+OK    log_failed.txt (3 KiB), ending: error: test failed, to rerun pass `-p typst-tests --test tests`
+OK    acceptance test acceptance/x86_64_to_ppc64le/typst.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== giada
+Success: sources snapshotted for a build on the ppc64le build host (environment giada-power9) (srcmd5 e843694b); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/giada/log_failed.txt (0.6 min)
+Key lines of the log:
+CMake Error at src/deps/juce/extras/Build/juceaide/CMakeLists.txt:157 (message): Failed to build juceaide [0/2] Re-checking globbed directories... [1/12] Building CXX object extras/Build/juceaide/CMakeFiles/juceaide.dir/__/__/__/modules/juce_core/juce_core_CompilationTime.cpp.o [2/12] Building C object
+  FAILED: [code=1] [x3]
+  fatal error: ft2build.h: No such file or directory [x2]
+  fatal error: X11/extensions/Xrandr.h: No such file or directory
+  ninja: build stopped: subcommand failed.
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/giada/log_failed.txt
+OK    case giada (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment giada-power9, image build-bench-giada-power9
+OK    sources: deps-concurrentqueue, deps-fltk, deps-geompp, deps-juce, deps-mcl-atomic-swapper, deps-mcl-audio-buffer ...
+OK    log_failed.txt (16 KiB), ending: ninja: build stopped: subcommand failed.
+OK    acceptance test acceptance/x86_64_to_ppc64le/giada.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== dolphin
+Success: sources snapshotted for a build on the ppc64le build host (environment dolphin-power9) (srcmd5 86ef2df5); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/dolphin/log_failed.txt (0.2 min)
+Key lines of the log:
+error: build environment dolphin-power9 is not set up in /home/multiarq/.local/share/build-bench/envs/dolphin-power9: run make setup-env ENV=dolphin-power9
+error: the build environment could not be set up
+...
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/dolphin/log_failed.txt
+OK    case dolphin (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+FAIL  build environment dolphin-power9 is not set up in /home/multiarq/.local/share/build-bench/envs/dolphin-power9: make setup-env ENV=dolphin-power9
+OK    sources: dolphin
+WARN  log_failed.txt may not be a build failure (only 305 characters)
+OK    acceptance test acceptance/x86_64_to_ppc64le/dolphin.sh
+OK    leak check: no built copy of the package within the model's reach
+
+FAILED: 1 check(s)
+make: *** [Makefile:56: check-case] Error 1
+=== PrusaSlicer
+Success: sources snapshotted for a build on the ppc64le build host (environment prusaslicer-power9) (srcmd5 96024718); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/PrusaSlicer/log_failed.txt (0.2 min)
+Key lines of the log:
+CMake Error at /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build/share/cmake-3.27/Modules/FindPackageHandleStandardArgs.cmake:230 (message): Could NOT find PNG (missing: PNG_LIBRARY PNG_PNG_INCLUDE_DIR)
+...
+  /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build/share/cmake-3.27/Modules/FindPNG.cmake:177 (find_package_handle_standard_args)
+  CMakeLists.txt:472 (find_package)
+-- Configuring incomplete, errors occurred!
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/PrusaSlicer/log_failed.txt
+OK    case PrusaSlicer (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment prusaslicer-power9, image build-bench-prusaslicer-power9
+OK    sources: PrusaSlicer
+OK    log_failed.txt (5 KiB), ending: -- Configuring incomplete, errors occurred!
+OK    acceptance test acceptance/x86_64_to_ppc64le/PrusaSlicer.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run
+=== bazel8
+Success: sources snapshotted for a build on the ppc64le build host (environment bazel-power9) (srcmd5 4169f175); build started.
+Build failed! The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/bazel8/log_failed.txt (2.2 min)
+Key lines of the log:
+[1A[K[31m[1mERROR: [0m/home/multiarq/yalle/build-bench/temp_workspace/bazel8/bazel/src/main/java/net/starlark/java/eval/BUILD:107:10: Compiling src/main/java/net/starlark/java/eval/cpu_profiler_posix.cc failed: (Exit 1): gcc failed: error executing CppCompile command (from target //src/main/java/net/starlark/java/eval:libcpu_profiler.so)
+bazel-out/ppc-opt/bin/external/rules_java+/toolchains/include/jni.h:45:10: fatal error: jni_md.h: No such file or directory
+[1A[KTarget //src:bazel_nojdk failed to build
+[1A[K[31m[1mERROR: [0mBuild did NOT complete successfully
+ERROR: Could not build Bazel
+...
+[32m[1,059 / 5,020][0m checking cached actions
+[0m
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/bazel8/log_failed.txt
+OK    case bazel8 (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment bazel-power9, image build-bench-bazel-power9
+OK    sources: bazel
+OK    log_failed.txt (31 KiB), ending: ERROR: Could not build Bazel
+OK    acceptance test acceptance/x86_64_to_ppc64le/bazel8.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run

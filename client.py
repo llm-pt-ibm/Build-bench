@@ -178,6 +178,22 @@ def cut_tool_result(text: str) -> str:
     return (f"{text[:half]}\n[... {len(text) - 2 * half} chars cut by the framework ...]\n{text[-half:]}")
 
 
+PATH_ARGS = ("file_path", "package_path", "input_dir", "path")
+
+
+def resolve_paths(args: dict, package_dir: str, temp_root: str) -> dict:
+    """The relative paths of a tool call as the model means them: from the package
+    directory, else from the workspace or the current directory where they exist.
+    The server still refuses what is outside the workspace."""
+    for key in PATH_ARGS:
+        value = args.get(key)
+        if package_dir and isinstance(value, str) and value and not os.path.isabs(value):
+            found = [os.path.join(b, value) for b in (package_dir, temp_root, os.getcwd())
+                     if os.path.exists(os.path.join(b, value))]
+            args[key] = os.path.normpath(found[0] if found else os.path.join(package_dir, value))
+    return args
+
+
 def valid_arguments(call: dict) -> dict:
     """A tool call whose arguments are not valid JSON goes back into the history with {}:
     providers reject the whole request otherwise; the model gets the error as the call's result."""
@@ -800,6 +816,7 @@ class AutoRepairClient:
             tool_args = json.loads(tc.function.arguments or "{}")
         except json.JSONDecodeError:
             return tool_name, f"Error: invalid JSON arguments for {tool_name}."
+        tool_args = resolve_paths(tool_args, getattr(self, "package_path", ""), self.temp_work_dir)
         self.usage["tool_calls"] += 1
         self._log(package_name, f"Tool call: {tool_name}({json.dumps(tool_args, ensure_ascii=False)[:500]})")
 

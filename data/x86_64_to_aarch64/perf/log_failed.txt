@@ -1,0 +1,2249 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_10/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_10/root
+[    0s] 
+[    1s] 
+[    1s] i02-armsrv2 started "build perf.spec" at Tue Nov  3 17:28:15 UTC 2026.
+[    1s] 
+[    1s] Building perf for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 '6380a5fd513dada073c6f1c1c550c557'
+[    1s] 
+[    1s] processing recipe /var/cache/obs/worker/root_10/.build-srcdir/perf.spec ...
+[    1s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_10/.build-srcdir/perf.spec
+[    1s] init_buildsystem --configdir /var/run/obs/worker/10/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_10/.build.rpmlist /var/cache/obs/worker/root_10/.build-srcdir/perf.spec build ...
+[    2s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-gtk2-devel [d75d8f9e594ec19a16c4ec86b2e5d77b]
+[    5s] 
+[    5s] copying packages...
+[    6s] reordering...cycle: gstreamer -> libgstreamer-1_0-0
+[    6s]   breaking dependency libgstreamer-1_0-0 -> gstreamer
+[    6s] cycle: libgstallocators-1_0-0 -> gstreamer-plugins-base
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstallocators-1_0-0
+[    6s] cycle: gstreamer-plugins-base -> libgstapp-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstapp-1_0-0
+[    6s] cycle: gstreamer-plugins-base -> libgstaudio-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstaudio-1_0-0
+[    6s] cycle: libgstallocators-1_0-0 -> gstreamer-plugins-base -> libgstgl-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstgl-1_0-0
+[    6s] cycle: gstreamer-plugins-base -> libgstpbutils-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstpbutils-1_0-0
+[    6s] cycle: gstreamer-plugins-base -> libgstriff-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstriff-1_0-0
+[    6s] cycle: gstreamer-plugins-base -> libgsttag-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgsttag-1_0-0
+[    6s] cycle: gstreamer-plugins-base -> libgstvideo-1_0-0
+[    6s]   breaking dependency libgstvideo-1_0-0 -> gstreamer-plugins-base
+[    6s] cycle: libgstallocators-1_0-0 -> gstreamer-plugins-base -> libgstvideo-1_0-0
+[    6s]   breaking dependency gstreamer-plugins-base -> libgstvideo-1_0-0
+[    6s] cycle: libpython3_14-1_0 -> python314-base
+[    6s]   breaking dependency python314-base -> libpython3_14-1_0
+[    6s] cycle: openssl -> openssl-3
+[    6s]   breaking dependency openssl-3 -> openssl
+[    6s] cycle: ruby4.0 -> ruby-common -> ruby4.0-rubygem-gem2rpm
+[    6s]   breaking dependency ruby4.0-rubygem-gem2rpm -> ruby4.0
+[    6s] cycle: mozilla-nss -> libsoftokn3
+[    6s]   breaking dependency mozilla-nss -> libsoftokn3
+[    6s] cycle: libopenssl-3-devel -> libopenssl-devel
+[    6s]   breaking dependency libopenssl-devel -> libopenssl-3-devel
+[    7s] done
+[    7s] setting source mtime to 1793699509
+[    7s] Detected virtio-serial support
+[    9s] booting kvm...
+[    9s] ### VM INTERACTION START ###
+[    9s] Using virtio-serial support
+[    9s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_10/.mount/boot/kernel -initrd /var/cache/obs/worker/root_10/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 10240 -drive file=/var/cache/obs/worker/root_10/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_10/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_10/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[   14s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=db13334fd1644b169726aa590f7d9c55;user=root;hostname=localhost;machineid=3241d60617e145fba9d1faf48cfe8194;bootid=9ce33eb2f9f24ceebf51e4bc49e20b62;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   14s] 2nd stage started in virtual machine
+[   14s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   14s] Linux version: 7.3.1-1-default #1 SMP PREEMPT_DYNAMIC Sat Oct 31 11:17:21 UTC 2026 (8815021)
+[   14s] Time: Tue Nov  3 17:28:28 UTC 2026
+[   14s] Increasing log level from now on...
+[   14s] [    4.108091][  T447] sysrq: Changing Loglevel
+[   14s] [    4.111207][  T447] sysrq: Loglevel set to 4
+[   14s] Enable sysrq operations
+[   14s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   14s] no label, UUID=ba2d3ce0-5e81-4ce7-9692-e9667455d01f
+[   14s] logging output to //.build.log...
+[   14s] processing recipe //.build-srcdir/perf.spec ...
+[   14s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/perf.spec build ...
+[   14s] initializing rpm db...
+[   14s] querying package ids...
+[   17s] [1/465] preinstalled aaa_base-84.87+git20260924.144354a1-2.1
+[   17s] [2/465] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-2.1
+[   17s] [3/465] cumulate adwaita-icon-theme-51.0-1.1
+[   17s] [4/465] preinstalled alts-2.0+0.4f22c01-1.1
+[   17s] [5/465] preinstalled at-spi2-core-2.62.1-1.1
+[   17s] [6/465] preinstalled at-spi2-core-devel-2.62.1-1.1
+[   17s] [7/465] cumulate babeltrace-1.5.8-4.9
+[   17s] [8/465] preinstalled bash-5.3.20-10.1
+[   17s] [9/465] preinstalled bash-sh-5.3.20-10.1
+[   17s] [10/465] preinstalled binutils-2.47-2.1
+[   17s] [11/465] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   17s] [12/465] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   17s] [13/465] preinstalled build-mkbaselibs-20260901-1.1
+[   17s] [14/465] preinstalled bzip2-1.0.8-7.1
+[   17s] [15/465] preinstalled cairo-devel-1.18.6-1.1
+[   17s] [16/465] preinstalled compat-usrmerge-build-84.87-5.29
+[   17s] [17/465] preinstalled compat-usrmerge-tools-84.87-5.29
+[   17s] [18/465] preinstalled coreutils-9.12-1.1
+[   17s] [19/465] preinstalled cpio-2.15-10.1
+[   17s] [20/465] preinstalled cpp-16-1.1
+[   17s] [21/465] preinstalled cpp16-16.2.1+git9713-1.1
+[   17s] [22/465] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   17s] [23/465] preinstalled cups-config-2.4.20-2.1
+[   17s] [24/465] preinstalled dbus-1-1.14.10-5.5
+[   17s] [25/465] preinstalled dbus-1-common-1.14.10-5.5
+[   17s] [26/465] preinstalled dbus-1-daemon-1.14.10-5.5
+[   17s] [27/465] preinstalled dbus-1-devel-1.14.10-5.5
+[   17s] [28/465] preinstalled dbus-1-tools-1.14.10-5.5
+[   17s] [29/465] preinstalled dbus-broker-37-2.4
+[   17s] [30/465] preinstalled dbus-broker-block-restart-37-2.4
+[   17s] [31/465] preinstalled debugedit-5.1-1.9
+[   17s] [32/465] preinstalled diffutils-3.12-1.6
+[   17s] [33/465] preinstalled dwz-0.17-1.1
+[   17s] [34/465] preinstalled elfutils-0.196-2.1
+[   17s] [35/465] preinstalled envsubst-mini-1.0-5.1
+[   17s] [36/465] cumulate fdupes-2.4.0-1.5
+[   17s] [37/465] preinstalled file-5.48-2.2
+[   17s] [38/465] preinstalled file-magic-5.48-2.2
+[   17s] [39/465] preinstalled filesystem-84.87-21.2
+[   17s] [40/465] preinstalled fillup-1.42-281.9
+[   17s] [41/465] preinstalled findutils-4.11.0-1.2
+[   17s] [42/465] preinstalled fontconfig-2.18.3-1.1
+[   17s] [43/465] preinstalled fontconfig-devel-2.18.3-1.1
+[   17s] [44/465] preinstalled freetype2-devel-2.15.0-2.1
+[   17s] [45/465] preinstalled fribidi-devel-1.0.17-1.1
+[   17s] [46/465] preinstalled gawk-5.4.1-1.2
+[   17s] [47/465] preinstalled gcc-16-1.1
+[   17s] [48/465] preinstalled gcc-PIE-16-1.1
+[   17s] [49/465] preinstalled gcc16-16.2.1+git9713-1.1
+[   17s] [50/465] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   17s] [51/465] cumulate gcc16-c++-16.2.1+git9713-1.1
+[   17s] [52/465] preinstalled gdk-pixbuf-devel-2.44.8-1.1
+[   17s] [53/465] preinstalled gdk-pixbuf-query-loaders-2.44.8-1.1
+[   17s] [54/465] cumulate gettext-its-gtk4-4.24.1-1.1
+[   17s] [55/465] preinstalled gettext-runtime-mini-1.0-5.1
+[   17s] [56/465] preinstalled gettext-tools-mini-1.0-5.1
+[   17s] [57/465] preinstalled gio-branding-upstream-2.90.1-1.1
+[   17s] [58/465] preinstalled girepository-1_0-1.86.0-4.1
+[   17s] [59/465] preinstalled glib2-devel-2.90.1-1.1
+[   17s] [60/465] preinstalled glib2-tools-2.90.1-1.1
+[   17s] [61/465] preinstalled glibc-2.44-3.1
+[   17s] [62/465] preinstalled glibc-devel-2.44-3.1
+[   17s] [63/465] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   17s] [64/465] preinstalled glibc-locale-base-2.44-3.1
+[   17s] [65/465] preinstalled graphite2-devel-1.3.15-1.3
+[   17s] [66/465] preinstalled grep-3.12-1.5
+[   17s] [67/465] preinstalled gtk2-devel-2.24.33-20.1
+[   17s] [68/465] preinstalled gtk2-tools-2.24.33-20.1
+[   17s] [69/465] cumulate gtk4-schema-4.24.1-1.1
+[   17s] [70/465] preinstalled gzip-1.15-1.1
+[   17s] [71/465] preinstalled harfbuzz-devel-15.0.0-1.1
+[   17s] [72/465] preinstalled hicolor-icon-theme-0.18-1.6
+[   17s] [73/465] cumulate javapackages-filesystem-6.5.1-3.2
+[   17s] [74/465] cumulate jitterentropy-devel-3.6.3-2.1
+[   17s] [75/465] cumulate kernel-macros-7.3.1-1.1
+[   17s] [76/465] preinstalled kernel-obs-build-7.3.1-1.1
+[   17s] [77/465] preinstalled krb5-mini-1.22.2-6.1
+[   17s] [78/465] cumulate libLerc4-4.2.0-1.1
+[   17s] [79/465] preinstalled libX11-6-1.8.14-1.1
+[   17s] [80/465] preinstalled libX11-data-1.8.14-1.1
+[   17s] [81/465] preinstalled libX11-devel-1.8.14-1.1
+[   17s] [82/465] preinstalled libX11-xcb1-1.8.14-1.1
+[   17s] [83/465] preinstalled libXau-devel-1.0.12-2.5
+[   17s] [84/465] preinstalled libXau6-1.0.12-2.5
+[   17s] [85/465] preinstalled libXcomposite1-0.4.7-1.4
+[   17s] [86/465] preinstalled libXcursor1-1.2.3-1.8
+[   17s] [87/465] preinstalled libXdamage1-1.1.7-1.4
+[   17s] [88/465] preinstalled libXext-devel-1.3.7-1.4
+[   17s] [89/465] preinstalled libXext6-1.3.7-1.4
+[   17s] [90/465] preinstalled libXfixes-devel-6.0.2-2.4
+[   17s] [91/465] preinstalled libXfixes3-6.0.2-2.4
+[   17s] [92/465] preinstalled libXft-devel-2.3.9-1.5
+[   17s] [93/465] preinstalled libXft2-2.3.9-1.5
+[   17s] [94/465] preinstalled libXi-devel-1.8.4-1.1
+[   17s] [95/465] preinstalled libXi6-1.8.4-1.1
+[   17s] [96/465] preinstalled libXinerama1-1.1.6-1.4
+[   17s] [97/465] cumulate libXrandr-devel-1.5.5-1.4
+[   17s] [98/465] preinstalled libXrandr2-1.5.5-1.4
+[   17s] [99/465] preinstalled libXrender-devel-0.9.13-1.1
+[   17s] [100/465] preinstalled libXrender1-0.9.13-1.1
+[   17s] [101/465] preinstalled libXtst-devel-1.2.6-1.1
+[   17s] [102/465] preinstalled libXtst6-1.2.6-1.1
+[   17s] [103/465] cumulate libXv1-1.0.13-1.7
+[   17s] [104/465] preinstalled libacl1-2.4.0-1.2
+[   17s] [105/465] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   17s] [106/465] preinstalled libarchive13-3.8.10-1.1
+[   17s] [107/465] preinstalled libasan8-16.2.1+git9713-1.1
+[   17s] [108/465] preinstalled libasm1-0.196-2.1
+[   17s] [109/465] cumulate libasound2-1.2.16.1-3.1
+[   17s] [110/465] preinstalled libatk-1_0-0-2.62.1-1.1
+[   17s] [111/465] preinstalled libatk-bridge-2_0-0-2.62.1-1.1
+[   17s] [112/465] preinstalled libatomic1-16.2.1+git9713-1.1
+[   17s] [113/465] preinstalled libatspi0-2.62.1-1.1
+[   17s] [114/465] preinstalled libattr1-2.6.0-1.2
+[   17s] [115/465] preinstalled libaudit1-4.0.2-3.4
+[   17s] [116/465] cumulate libauparse0-4.0.2-3.4
+[   17s] [117/465] preinstalled libavahi-client3-0.8-45.2
+[   17s] [118/465] preinstalled libavahi-common3-0.8-45.2
+[   17s] [119/465] preinstalled libblkid-devel-2.42.4-2.1
+[   17s] [120/465] preinstalled libblkid1-2.42.4-2.1
+[   17s] [121/465] preinstalled libbrotli-devel-1.2.1-1.1
+[   17s] [122/465] preinstalled libbrotlicommon1-1.2.1-1.1
+[   17s] [123/465] preinstalled libbrotlidec1-1.2.1-1.1
+[   17s] [124/465] preinstalled libbrotlienc1-1.2.1-1.1
+[   17s] [125/465] preinstalled libbz2-1-1.0.8-7.1
+[   17s] [126/465] preinstalled libbz2-devel-1.0.8-7.1
+[   17s] [127/465] preinstalled libcairo-gobject2-1.18.6-1.1
+[   17s] [128/465] preinstalled libcairo-script-interpreter2-1.18.6-1.1
+[   17s] [129/465] preinstalled libcairo2-1.18.6-1.1
+[   17s] [130/465] preinstalled libcap-ng0-0.8.5-1.10
+[   17s] [131/465] preinstalled libcap2-2.78-1.4
+[   17s] [132/465] cumulate libclang_rt23-23.1.4-1.1
+[   17s] [133/465] cumulate libcloudproviders0-0.4.1-1.1
+[   17s] [134/465] preinstalled libcom_err2-1.47.4-1.1
+[   17s] [135/465] preinstalled libcrypt1-4.5.2-2.4
+[   17s] [136/465] preinstalled libctf-nobfd0-2.47-2.1
+[   17s] [137/465] preinstalled libctf0-2.47-2.1
+[   17s] [138/465] preinstalled libcups2-2.4.20-2.1
+[   17s] [139/465] preinstalled libdatrie-devel-0.2.14-1.6
+[   17s] [140/465] preinstalled libdatrie1-0.2.14-1.6
+[   17s] [141/465] preinstalled libdbus-1-3-1.14.10-5.5
+[   17s] [142/465] cumulate libdrm2-2.4.134-2.2
+[   17s] [143/465] preinstalled libdw1-0.196-2.1
+[   17s] [144/465] preinstalled libeconf-devel-0.8.6-1.1
+[   17s] [145/465] preinstalled libeconf0-0.8.6-1.1
+[   17s] [146/465] cumulate libedit0-20250104.3.1-1.5
+[   17s] [147/465] preinstalled libelf1-0.196-2.1
+[   17s] [148/465] cumulate libepoxy0-1.5.10-2.11
+[   17s] [149/465] preinstalled libexpat-devel-2.10.0-1.1
+[   17s] [150/465] preinstalled libexpat1-2.10.0-1.1
+[   17s] [151/465] preinstalled libfdisk1-2.42.4-2.1
+[   17s] [152/465] preinstalled libffi-devel-3.5.2-2.4
+[   17s] [153/465] preinstalled libffi8-3.5.2-2.4
+[   17s] [154/465] cumulate libfl2-2.6.4-7.10
+[   17s] [155/465] preinstalled libfontconfig1-2.18.3-1.1
+[   17s] [156/465] cumulate libfreebl3-3.130-1.1
+[   17s] [157/465] preinstalled libfreetype6-2.15.0-2.1
+[   17s] [158/465] preinstalled libfribidi0-1.0.17-1.1
+[   17s] [159/465] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   17s] [160/465] preinstalled libgcrypt20-1.12.4-1.1
+[   17s] [161/465] preinstalled libgdbm6-1.26-1.6
+[   17s] [162/465] preinstalled libgdbm_compat4-1.26-1.6
+[   17s] [163/465] preinstalled libgdk_pixbuf-2_0-0-2.44.8-1.1
+[   17s] [164/465] cumulate libgif7-5.2.2-4.3
+[   17s] [165/465] preinstalled libgio-2_0-0-2.90.1-1.1
+[   17s] [166/465] preinstalled libgirepository-1_0-1-1.86.0-4.1
+[   17s] [167/465] preinstalled libgirepository-2_0-0-2.90.1-1.1
+[   17s] [168/465] preinstalled libglib-2_0-0-2.90.1-1.1
+[   17s] [169/465] cumulate libglvnd-1.7.0-2.3
+[   17s] [170/465] preinstalled libglycin-2-0-2.2.5-1.1
+[   17s] [171/465] preinstalled libglycin-devel-2.2.5-1.1
+[   17s] [172/465] preinstalled libgmodule-2_0-0-2.90.1-1.1
+[   17s] [173/465] preinstalled libgmp10-6.3.0-5.6
+[   17s] [174/465] preinstalled libgnutls30-3.8.13-4.1
+[   17s] [175/465] preinstalled libgobject-2_0-0-2.90.1-1.1
+[   17s] [176/465] preinstalled libgomp1-16.2.1+git9713-1.1
+[   17s] [177/465] preinstalled libgpg-error0-1.61-2.1
+[   17s] [178/465] cumulate libgraphene-1_0-0-1.10.8-3.1
+[   17s] [179/465] preinstalled libgraphite2-3-1.3.15-1.3
+[   17s] [180/465] preinstalled libgthread-2_0-0-2.90.1-1.1
+[   17s] [181/465] preinstalled libgtk-2_0-0-2.24.33-20.1
+[   17s] [182/465] preinstalled libharfbuzz-cairo0-15.0.0-1.1
+[   17s] [183/465] preinstalled libharfbuzz-gobject0-15.0.0-1.1
+[   17s] [184/465] preinstalled libharfbuzz-gpu0-15.0.0-1.1
+[   17s] [185/465] preinstalled libharfbuzz-icu0-15.0.0-1.1
+[   17s] [186/465] preinstalled libharfbuzz-raster0-15.0.0-1.1
+[   17s] [187/465] preinstalled libharfbuzz-subset0-15.0.0-1.1
+[   17s] [188/465] preinstalled libharfbuzz-vector0-15.0.0-1.1
+[   17s] [189/465] preinstalled libharfbuzz0-15.0.0-1.1
+[   17s] [190/465] preinstalled libhogweed7-4.0-1.1
+[   17s] [191/465] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   17s] [192/465] preinstalled libicu-devel-78.3-1.3
+[   17s] [193/465] preinstalled libicu78-78.3-1.3
+[   17s] [194/465] preinstalled libicu78-ledata-78.3-1.3
+[   17s] [195/465] preinstalled libidn2-0-2.3.8-1.5
+[   17s] [196/465] preinstalled libisl23-0.27-1.8
+[   17s] [197/465] preinstalled libitm1-16.2.1+git9713-1.1
+[   17s] [198/465] cumulate libjbig2-2.2-1.1
+[   17s] [199/465] preinstalled libjitterentropy3-3.6.3-2.1
+[   17s] [200/465] cumulate libjpeg8-8.3.2-86.1
+[   17s] [201/465] cumulate libjson-glib-1_0-0-1.10.8-2.1
+[   17s] [202/465] cumulate liblcms2-2-2.20-1.1
+[   17s] [203/465] preinstalled libleancrypto1-1.8.0-3.2
+[   17s] [204/465] preinstalled liblsan0-16.2.1+git9713-1.1
+[   17s] [205/465] preinstalled liblua5_4-5-5.4.8-4.7
+[   17s] [206/465] preinstalled liblz1-1.16-2.1
+[   17s] [207/465] preinstalled liblz4-1-1.10.0-2.10
+[   17s] [208/465] preinstalled liblzma5-5.8.4-1.1
+[   17s] [209/465] preinstalled liblzo2-2-2.10-9.10
+[   17s] [210/465] preinstalled libmagic1-5.48-2.2
+[   17s] [211/465] preinstalled libmount-devel-2.42.4-2.1
+[   17s] [212/465] preinstalled libmount1-2.42.4-2.1
+[   17s] [213/465] preinstalled libmpc3-1.4.1-1.3
+[   17s] [214/465] preinstalled libmpdec4-4.0.1-2.6
+[   17s] [215/465] preinstalled libmpfr6-4.2.2-1.5
+[   17s] [216/465] preinstalled libncurses6-6.6.20261017-116.1
+[   17s] [217/465] preinstalled libnettle9-4.0-1.1
+[   17s] [218/465] cumulate libnuma1-2.0.19.27.gc9475de-1.3
+[   17s] [219/465] cumulate libogg0-1.3.6-1.4
+[   17s] [220/465] cumulate libopencsd1-1.8.3-1.2
+[   17s] [221/465] preinstalled libopenssl3-3.5.3-9.1
+[   17s] [222/465] cumulate libopus0-1.6.1-1.5
+[   17s] [223/465] cumulate liborc-0_4-0-0.4.44-1.1
+[   17s] [224/465] preinstalled libp11-kit0-0.26.5-1.1
+[   17s] [225/465] preinstalled libpango-1_0-0-1.58.2-1.1
+[   17s] [226/465] preinstalled libpcre2-16-0-10.49-2.1
+[   17s] [227/465] preinstalled libpcre2-32-0-10.49-2.1
+[   17s] [228/465] preinstalled libpcre2-8-0-10.49-2.1
+[   17s] [229/465] preinstalled libpcre2-posix3-10.49-2.1
+[   17s] [230/465] cumulate libpcsclite1-2.5.3-2.1
+[   17s] [231/465] preinstalled libpixman-1-0-0.46.4-2.6
+[   17s] [232/465] preinstalled libpixman-1-0-devel-0.46.4-2.6
+[   17s] [233/465] preinstalled libpkgconf7-2.5.1-1.5
+[   17s] [234/465] preinstalled libpng16-16-1.6.59-1.1
+[   17s] [235/465] preinstalled libpng16-compat-devel-1.6.59-1.1
+[   17s] [236/465] preinstalled libpng16-devel-1.6.59-1.1
+[   17s] [237/465] preinstalled libpopt0-1.19-2.3
+[   17s] [238/465] cumulate libpsx2-2.78-1.4
+[   17s] [239/465] preinstalled libpython3_13-1_0-3.13.16-2.1
+[   17s] [240/465] preinstalled libreadline8-8.3.6-3.1
+[   17s] [241/465] preinstalled librpmbuild10-4.20.1-11.1
+[   17s] [242/465] cumulate libruby4_0-4_0-4.0.9-2.1
+[   17s] [243/465] preinstalled libseccomp-devel-2.6.1-3.1
+[   17s] [244/465] preinstalled libseccomp2-2.6.1-3.1
+[   17s] [245/465] preinstalled libselinux-devel-3.11-2.1
+[   17s] [246/465] preinstalled libselinux1-3.11-2.1
+[   17s] [247/465] preinstalled libsemanage-conf-3.11-1.2
+[   17s] [248/465] preinstalled libsemanage2-3.11-1.2
+[   17s] [249/465] preinstalled libsepol-devel-3.11-1.2
+[   17s] [250/465] preinstalled libsepol2-3.11-1.2
+[   17s] [251/465] preinstalled libsframe3-2.47-2.1
+[   17s] [252/465] cumulate libslang2-2.3.3+git16.89d32bb-3.1
+[   17s] [253/465] preinstalled libsmartcols1-2.42.4-2.1
+[   17s] [254/465] cumulate libsqlite3-0-3.54.1-1.1
+[   17s] [255/465] preinstalled libstdc++-devel-16-1.1
+[   17s] [256/465] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   17s] [257/465] preinstalled libstdc++6-devel-gcc16-16.2.1+git9713-1.1
+[   17s] [258/465] preinstalled libsubid6-4.20.3-1.1
+[   17s] [259/465] preinstalled libsystemd0-mini-261.4-1.1
+[   17s] [260/465] preinstalled libtasn1-6-4.21.0-2.1
+[   17s] [261/465] preinstalled libthai-data-0.1.30-1.4
+[   17s] [262/465] preinstalled libthai-devel-0.1.30-1.4
+[   17s] [263/465] preinstalled libthai0-0.1.30-1.4
+[   17s] [264/465] cumulate libtheoradec2-1.2.0-3.1
+[   17s] [265/465] cumulate libtraceevent1-1.9.1-1.1
+[   17s] [266/465] preinstalled libtsan2-16.2.1+git9713-1.1
+[   17s] [267/465] preinstalled libubsan1-16.2.1+git9713-1.1
+[   17s] [268/465] cumulate libudev-mini1-261.4-1.1
+[   17s] [269/465] preinstalled libunistring5-1.5-1.1
+[   17s] [270/465] cumulate libunwind8-1.8.3-3.3
+[   17s] [271/465] cumulate libuuid-devel-2.42.4-2.1
+[   17s] [272/465] preinstalled libuuid1-2.42.4-2.1
+[   17s] [273/465] preinstalled libverto1-0.3.2-3.11
+[   17s] [274/465] cumulate libvulkan1-1.4.363-1.1
+[   17s] [275/465] cumulate libwayland-client0-1.26.0-1.2
+[   17s] [276/465] cumulate libwayland-egl1-1.26.0-1.2
+[   17s] [277/465] cumulate libwayland-server0-1.26.0-1.2
+[   17s] [278/465] preinstalled libxcb-composite0-1.17.0-2.7
+[   17s] [279/465] preinstalled libxcb-damage0-1.17.0-2.7
+[   17s] [280/465] preinstalled libxcb-dbe0-1.17.0-2.7
+[   17s] [281/465] preinstalled libxcb-devel-1.17.0-2.7
+[   17s] [282/465] preinstalled libxcb-dpms0-1.17.0-2.7
+[   17s] [283/465] preinstalled libxcb-dri2-0-1.17.0-2.7
+[   17s] [284/465] preinstalled libxcb-dri3-0-1.17.0-2.7
+[   17s] [285/465] preinstalled libxcb-glx0-1.17.0-2.7
+[   17s] [286/465] preinstalled libxcb-present0-1.17.0-2.7
+[   17s] [287/465] preinstalled libxcb-randr0-1.17.0-2.7
+[   17s] [288/465] preinstalled libxcb-record0-1.17.0-2.7
+[   17s] [289/465] preinstalled libxcb-render0-1.17.0-2.7
+[   17s] [290/465] preinstalled libxcb-res0-1.17.0-2.7
+[   17s] [291/465] preinstalled libxcb-screensaver0-1.17.0-2.7
+[   17s] [292/465] preinstalled libxcb-shape0-1.17.0-2.7
+[   17s] [293/465] preinstalled libxcb-shm0-1.17.0-2.7
+[   17s] [294/465] preinstalled libxcb-sync1-1.17.0-2.7
+[   17s] [295/465] preinstalled libxcb-xf86dri0-1.17.0-2.7
+[   17s] [296/465] preinstalled libxcb-xfixes0-1.17.0-2.7
+[   17s] [297/465] preinstalled libxcb-xinerama0-1.17.0-2.7
+[   17s] [298/465] preinstalled libxcb-xinput0-1.17.0-2.7
+[   17s] [299/465] preinstalled libxcb-xkb1-1.17.0-2.7
+[   17s] [300/465] preinstalled libxcb-xtest0-1.17.0-2.7
+[   17s] [301/465] preinstalled libxcb-xv0-1.17.0-2.7
+[   17s] [302/465] preinstalled libxcb-xvmc0-1.17.0-2.7
+[   17s] [303/465] preinstalled libxcb1-1.17.0-2.7
+[   17s] [304/465] preinstalled libxcrypt-devel-4.5.2-2.4
+[   17s] [305/465] preinstalled libxml2-16-2.15.4-1.1
+[   17s] [306/465] cumulate libyaml-0-2-0.2.5-2.14
+[   17s] [307/465] preinstalled libz1-1.3.1-3.3
+[   17s] [308/465] cumulate libzstd-devel-1.5.7-6.1
+[   17s] [309/465] preinstalled libzstd1-1.5.7-6.1
+[   17s] [310/465] preinstalled linux-glibc-devel-7.3-1.1
+[   17s] [311/465] preinstalled login_defs-4.20.3-1.1
+[   17s] [312/465] preinstalled logrotate-3.22.0-2.8
+[   17s] [313/465] preinstalled lua-interpreter-5-3.4
+[   17s] [314/465] preinstalled lua54-5.4.8-4.7
+[   17s] [315/465] preinstalled lzo-devel-2.10-9.10
+[   17s] [316/465] cumulate m4-1.4.21-2.1
+[   17s] [317/465] preinstalled make-4.4.1-3.10
+[   17s] [318/465] cumulate mozilla-nspr-4.40-2.1
+[   17s] [319/465] preinstalled ncurses-utils-6.6.20261017-116.1
+[   17s] [320/465] cumulate p11-kit-0.26.5-1.1
+[   17s] [321/465] cumulate p11-kit-tools-0.26.5-1.1
+[   17s] [322/465] preinstalled pam-1.7.3-1.1
+[   17s] [323/465] preinstalled pango-devel-1.58.2-1.1
+[   17s] [324/465] preinstalled patch-2.8.1-2.1
+[   17s] [325/465] preinstalled pcre2-devel-10.49-2.1
+[   17s] [326/465] preinstalled perl-5.44.0-1.2
+[   17s] [327/465] preinstalled perl-base-5.44.0-1.2
+[   17s] [328/465] preinstalled perl-rpm-packaging-1.3-1.3
+[   17s] [329/465] preinstalled permctl-1699_20260917-1.1
+[   17s] [330/465] preinstalled permissions-1699_20260917-1.1
+[   17s] [331/465] preinstalled permissions-config-1699_20260917-1.1
+[   17s] [332/465] preinstalled pkgconf-2.5.1-1.5
+[   17s] [333/465] preinstalled pkgconf-m4-2.5.1-1.5
+[   17s] [334/465] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   17s] [335/465] preinstalled polkit-default-privs-1550+20261016.b8e1631-1.1
+[   17s] [336/465] cumulate popt-devel-1.19-2.3
+[   17s] [337/465] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   17s] [338/465] preinstalled python-rpm-macros-20260912.881b918-1.1
+[   17s] [339/465] preinstalled python-rpm-packaging-20210526+a18ca48-2.1
+[   17s] [340/465] preinstalled python313-base-3.13.16-2.1
+[   17s] [341/465] cumulate python313-devel-3.13.16-2.1
+[   17s] [342/465] preinstalled python313-packaging-26.3-1.1
+[   17s] [343/465] cumulate python313-setuptools-84.0.0-1.1
+[   17s] [344/465] preinstalled rpm-4.20.1-11.1
+[   17s] [345/465] preinstalled rpm-build-4.20.1-11.1
+[   17s] [346/465] preinstalled rpm-config-SUSE-20250904-1.4
+[   17s] [347/465] preinstalled rpmlint-mini-2.10.0+git20261020.513f17e8-21.56
+[   17s] [348/465] preinstalled rpmlint-strict-2.10.0+git20261020.513f17e8-1.1
+[   17s] [349/465] preinstalled sed-4.10-1.4
+[   17s] [350/465] preinstalled shadow-4.20.3-1.1
+[   17s] [351/465] preinstalled shadow-pw-mgmt-4.20.3-1.1
+[   17s] [352/465] preinstalled shared-mime-info-2.5.1-1.1
+[   17s] [353/465] preinstalled suse-reproducible-builds-1.0-1.2
+[   17s] [354/465] preinstalled system-user-lp-20250822-2.3
+[   17s] [355/465] preinstalled system-user-root-20190513-2.23
+[   17s] [356/465] preinstalled systemd-mini-261.4-1.1
+[   17s] [357/465] preinstalled systemd-rpm-macros-26-1.4
+[   17s] [358/465] preinstalled sysuser-shadow-3.3-12.3
+[   17s] [359/465] preinstalled tar-1.35-10.1
+[   17s] [360/465] preinstalled terminfo-base-6.6.20261017-116.1
+[   17s] [361/465] preinstalled timezone-2026e-1.1
+[   17s] [362/465] preinstalled typelib-1_0-Atk-1_0-2.62.1-1.1
+[   17s] [363/465] preinstalled typelib-1_0-Atspi-2_0-2.62.1-1.1
+[   17s] [364/465] preinstalled typelib-1_0-GIRepository-3_0-2.90.1-1.1
+[   17s] [365/465] preinstalled typelib-1_0-GLib-2_0-2.90.1-1.1
+[   17s] [366/465] preinstalled typelib-1_0-GLibUnix-2_0-2.90.1-1.1
+[   17s] [367/465] preinstalled typelib-1_0-GModule-2_0-2.90.1-1.1
+[   17s] [368/465] preinstalled typelib-1_0-GObject-2_0-2.90.1-1.1
+[   17s] [369/465] preinstalled typelib-1_0-GdkPixbuf-2_0-2.44.8-1.1
+[   17s] [370/465] preinstalled typelib-1_0-GdkPixdata-2_0-2.44.8-1.1
+[   17s] [371/465] preinstalled typelib-1_0-Gio-2_0-2.90.1-1.1
+[   17s] [372/465] preinstalled typelib-1_0-Gly_2-2.2.5-1.1
+[   17s] [373/465] preinstalled typelib-1_0-Gtk-2_0-2.24.33-20.1
+[   17s] [374/465] preinstalled typelib-1_0-HarfBuzz-0_0-15.0.0-1.1
+[   17s] [375/465] preinstalled typelib-1_0-Pango-1_0-1.58.2-1.1
+[   17s] [376/465] preinstalled util-linux-2.42.4-2.1
+[   17s] [377/465] preinstalled which-2.25-1.3
+[   17s] [378/465] cumulate xkeyboard-config-2.48-2.1
+[   17s] [379/465] preinstalled xorgproto-devel-2026.1-1.1
+[   17s] [380/465] preinstalled xz-5.8.4-1.1
+[   17s] [381/465] cumulate xz-devel-5.8.4-1.1
+[   17s] [382/465] preinstalled zlib-devel-1.3.1-3.3
+[   17s] [383/465] cumulate audit-devel-4.0.2-3.4
+[   17s] [384/465] cumulate binutils-devel-2.47-2.1
+[   17s] [385/465] cumulate bison-3.8.2-4.1
+[   17s] [386/465] cumulate gcc-c++-16-1.1
+[   17s] [387/465] cumulate javapackages-tools-6.5.1-3.2
+[   17s] [388/465] cumulate kernel-devel-7.3.1-1.1
+[   17s] [389/465] cumulate libLLVM23-23.1.4-1.1
+[   17s] [390/465] cumulate libcap-devel-2.78-1.4
+[   17s] [391/465] cumulate libelf-devel-0.196-2.1
+[   17s] [392/465] cumulate libfl-devel-2.6.4-7.10
+[   17s] [393/465] cumulate libgbm1-26.2.5-1.1
+[   17s] [394/465] cumulate libgudev-1_0-0-238-1.13
+[   17s] [395/465] cumulate libnewt0_52-0.52.25-3.1
+[   17s] [396/465] cumulate libnuma-devel-2.0.19.27.gc9475de-1.3
+[   17s] [397/465] cumulate libopencsd_c_api1-1.8.3-1.2
+[   17s] [398/465] cumulate libtheoraenc2-1.2.0-3.1
+[   17s] [399/465] cumulate libtraceevent-devel-1.9.1-1.1
+[   17s] [400/465] cumulate libunwind-coredump0-1.8.3-3.3
+[   17s] [401/465] cumulate libunwind-ptrace0-1.8.3-3.3
+[   17s] [402/465] cumulate libunwind-setjmp0-1.8.3-3.3
+[   17s] [403/465] cumulate libvorbis0-1.3.7-5.10
+[   17s] [404/465] cumulate libwayland-cursor0-1.26.0-1.2
+[   17s] [405/465] cumulate libxkbcommon0-1.13.2-1.3
+[   17s] [406/465] cumulate mozilla-nss-certs-3.130-1.1
+[   17s] [407/465] cumulate slang-devel-2.3.3+git16.89d32bb-3.1
+[   17s] [408/465] cumulate typelib-1_0-Graphene-1_0-1.10.8-3.1
+[   17s] [409/465] cumulate ca-certificates-2+git20260727.241e0ff-1.1
+[   17s] [410/465] cumulate libcolord2-1.4.8-3.1
+[   17s] [411/465] cumulate libtracker-sparql-3_0-0-3.12.0-1.1
+[   17s] [412/465] cumulate babeltrace-devel-1.5.8-4.9
+[   17s] [413/465] cumulate libtiff6-4.7.2-1.2
+[   17s] [414/465] cumulate kernel-source-7.3.1-1.1
+[   17s] [415/465] cumulate libclang-cpp23-23.1.4-1.1
+[   17s] [416/465] cumulate libvorbisenc2-1.3.7-5.10
+[   17s] [417/465] cumulate libxkbcommon-devel-1.13.2-1.3
+[   17s] [418/465] cumulate llvm23-23.1.4-1.1
+[   17s] [419/465] cumulate OpenCSD-devel-1.8.3-1.2
+[   17s] [420/465] cumulate flex-2.6.4-7.10
+[   17s] [421/465] cumulate libgraphene-devel-1.10.8-3.1
+[   17s] [422/465] cumulate libdw-devel-0.196-2.1
+[   17s] [423/465] cumulate libunwind-devel-1.8.3-3.3
+[   17s] [424/465] cumulate newt-devel-0.52.25-3.1
+[   17s] [425/465] cumulate wayland-devel-1.26.0-1.2
+[   17s] [426/465] cumulate llvm-23-1.1
+[   17s] [427/465] cumulate libclang13-23.1.4-1.1
+[   17s] [428/465] cumulate vulkan-headers-1.4.363-1.1
+[   17s] [429/465] cumulate vulkan-devel-1.4.363-1.1
+[   17s] [430/465] cumulate clang23-23.1.4-1.1
+[   17s] [431/465] cumulate clang-23-1.1
+[   17s] [432/465] cumulate openssl-3-3.5.3-9.1
+[   17s] [433/465] cumulate python314-base-3.14.8-2.1
+[   17s] [434/465] cumulate ruby4.0-rubygem-gem2rpm-0.10.1-30.3
+[   17s] [435/465] cumulate libgstreamer-1_0-0-1.28.8-1.1
+[   17s] [436/465] cumulate mozilla-nss-3.130-1.1
+[   17s] [437/465] cumulate gstreamer-1.28.8-1.1
+[   17s] [438/465] cumulate libpython3_14-1_0-3.14.8-2.1
+[   17s] [439/465] cumulate openssl-3.5.3-1.3
+[   17s] [440/465] cumulate python314-setuptools-84.0.0-1.1
+[   17s] [441/465] cumulate python314-devel-3.14.8-2.1
+[   17s] [442/465] cumulate ruby-common-4.0.0-4.2
+[   17s] [443/465] cumulate libsoftokn3-3.130-1.1
+[   17s] [444/465] cumulate libopenssl-devel-3.5.3-1.3
+[   17s] [445/465] cumulate ruby4.0-4.0.9-2.1
+[   17s] [446/465] cumulate java-25-openjdk-headless-25.0.5.0-2.1
+[   17s] [447/465] cumulate gstreamer-plugins-base-1.28.8-1.1
+[   17s] [448/465] cumulate ruby4.0-rubygem-asciidoctor-2.0.23-2.1
+[   17s] [449/465] cumulate libgstapp-1_0-0-1.28.8-1.1
+[   17s] [450/465] cumulate libgsttag-1_0-0-1.28.8-1.1
+[   17s] [451/465] cumulate libopenssl-3-devel-3.5.3-9.1
+[   17s] [452/465] cumulate java-25-openjdk-25.0.5.0-2.1
+[   17s] [453/465] cumulate libgstallocators-1_0-0-1.28.8-1.1
+[   17s] [454/465] cumulate java-25-openjdk-devel-25.0.5.0-2.1
+[   17s] [455/465] cumulate libgstaudio-1_0-0-1.28.8-1.1
+[   17s] [456/465] cumulate libgstvideo-1_0-0-1.28.8-1.1
+[   17s] [457/465] cumulate libgstriff-1_0-0-1.28.8-1.1
+[   17s] [458/465] cumulate libgstpbutils-1_0-0-1.28.8-1.1
+[   17s] [459/465] cumulate libgstgl-1_0-0-1.28.8-1.1
+[   17s] [460/465] cumulate libgstplay-1_0-0-1.28.8-2.1
+[   17s] [461/465] cumulate libgtk-4-1-4.24.1-1.1
+[   17s] [462/465] cumulate gtk4-tools-4.24.1-1.1
+[   17s] [463/465] cumulate typelib-1_0-Gtk-4_0-4.24.1-1.1
+[   17s] [464/465] cumulate gtk4-devel-tools-4.24.1-1.1
+[   17s] [465/465] cumulate gtk4-devel-4.24.1-1.1
+[   17s] now installing cumulated packages
+[   18s] Preparing...                          ########################################
+[   18s] Updating / installing...
+[   18s] libjpeg8-8.3.2-86.1                   ########################################
+[   18s] libwayland-client0-1.26.0-1.2         ########################################
+[   18s] libunwind8-1.8.3-3.3                  ########################################
+[   18s] gstreamer-1.28.8-1.1                  ########################################
+[   18s] /usr/libexec/gstreamer-1.0/gst-ptp-helper: setting to root:root 0755 "cap_net_bind_service=ep". (missing capabilities)
+[   18s] libgstreamer-1_0-0-1.28.8-1.1         ########################################
+[   18s] libgraphene-1_0-0-1.10.8-3.1          ########################################
+[   18s] libwayland-egl1-1.26.0-1.2            ########################################
+[   18s] libpython3_14-1_0-3.14.8-2.1          ########################################
+[   18s] python314-base-3.14.8-2.1             ########################################
+[   18s] mozilla-nspr-4.40-2.1                 ########################################
+[   18s] libzstd-devel-1.5.7-6.1               ########################################
+[   18s] libvulkan1-1.4.363-1.1                ########################################
+[   19s] liborc-0_4-0-0.4.44-1.1               ########################################
+[   19s] libogg0-1.3.6-1.4                     ########################################
+[   19s] libdrm2-2.4.134-2.2                   ########################################
+[   19s] libvorbis0-1.3.7-5.10                 ########################################
+[   19s] typelib-1_0-Graphene-1_0-1.10.8-3.1   ########################################
+[   19s] libwayland-cursor0-1.26.0-1.2         ########################################
+[   19s] popt-devel-1.19-2.3                   ########################################
+[   19s] m4-1.4.21-2.1                         ########################################
+[   19s] libudev-mini1-261.4-1.1               ########################################
+[   19s] libsqlite3-0-3.54.1-1.1               ########################################
+[   19s] libslang2-2.3.3+git16.89d32bb-3.1     ########################################
+[   19s] libopencsd1-1.8.3-1.2                 ########################################
+[   19s] liblcms2-2-2.20-1.1                   ########################################
+[   19s] libcolord2-1.4.8-3.1                  ########################################
+[   19s] libfreebl3-3.130-1.1                  ########################################
+[   19s] libepoxy0-1.5.10-2.11                 ########################################
+[   19s] libcloudproviders0-0.4.1-1.1          ########################################
+[   19s] libasound2-1.2.16.1-3.1               ########################################
+[   19s] libopencsd_c_api1-1.8.3-1.2           ########################################
+[   19s] libnewt0_52-0.52.25-3.1               ########################################
+[   19s] slang-devel-2.3.3+git16.89d32bb-3.1   ########################################
+[   19s] libgudev-1_0-0-238-1.13               ########################################
+[   19s] libgraphene-devel-1.10.8-3.1          ########################################
+[   19s] libvorbisenc2-1.3.7-5.10              ########################################
+[   19s] libgbm1-26.2.5-1.1                    ########################################
+[   19s] libtheoraenc2-1.2.0-3.1               ########################################
+[   19s] libelf-devel-0.196-2.1                ########################################
+[   19s] mozilla-nss-certs-3.130-1.1           ########################################
+[   19s] mozilla-nss-3.130-1.1                 ########################################
+[   19s] libsoftokn3-3.130-1.1                 ########################################
+[   19s] libunwind-coredump0-1.8.3-3.3         ########################################
+[   19s] libunwind-ptrace0-1.8.3-3.3           ########################################
+[   19s] libunwind-setjmp0-1.8.3-3.3           ########################################
+[   19s] openssl-3.5.3-1.3                     ########################################
+[   19s] openssl-3-3.5.3-9.1                   ########################################
+[   19s] xz-devel-5.8.4-1.1                    ########################################
+[   19s] xkeyboard-config-2.48-2.1             ########################################
+[   19s] libxkbcommon0-1.13.2-1.3              ########################################
+[   19s] libxkbcommon-devel-1.13.2-1.3         ########################################
+[   19s] python313-devel-3.13.16-2.1           ########################################
+[   19s] p11-kit-tools-0.26.5-1.1              ########################################
+[   20s] p11-kit-0.26.5-1.1                    ########################################
+[   20s] libyaml-0-2-0.2.5-2.14                ########################################
+[   20s] libwayland-server0-1.26.0-1.2         ########################################
+[   20s] wayland-devel-1.26.0-1.2              ########################################
+[   20s] libuuid-devel-2.42.4-2.1              ########################################
+[   20s] libtraceevent1-1.9.1-1.1              ########################################
+[   20s] libtheoradec2-1.2.0-3.1               ########################################
+[   20s] libruby4_0-4_0-4.0.9-2.1              ########################################
+[   20s] libpsx2-2.78-1.4                      ########################################
+[   20s] libpcsclite1-2.5.3-2.1                ########################################
+[   20s] libopus0-1.6.1-1.5                    ########################################
+[   20s] libnuma1-2.0.19.27.gc9475de-1.3       ########################################
+[   20s] libjson-glib-1_0-0-1.10.8-2.1         ########################################
+[   20s] libtracker-sparql-3_0-0-3.12.0-1.1    ########################################
+[   20s] libjbig2-2.2-1.1                      ########################################
+[   20s] libglvnd-1.7.0-2.3                    ########################################
+[   20s] libgif7-5.2.2-4.3                     ########################################
+[   20s] libfl2-2.6.4-7.10                     ########################################
+[   20s] libfl-devel-2.6.4-7.10                ########################################
+[   20s] libedit0-20250104.3.1-1.5             ########################################
+[   21s] libLLVM23-23.1.4-1.1                  ########################################
+[   21s] libclang-cpp23-23.1.4-1.1             ########################################
+[   21s] libclang13-23.1.4-1.1                 ########################################
+[   21s] llvm23-23.1.4-1.1                     ########################################
+[   21s] libclang_rt23-23.1.4-1.1              ########################################
+[   22s] clang23-23.1.4-1.1                    ########################################
+[   22s] libauparse0-4.0.2-3.4                 ########################################
+[   22s] libXv1-1.0.13-1.7                     ########################################
+[   22s] libgstapp-1_0-0-1.28.8-1.1            ########################################
+[   22s] libgsttag-1_0-0-1.28.8-1.1            ########################################
+[   22s] libgstallocators-1_0-0-1.28.8-1.1     ########################################
+[   22s] libgstaudio-1_0-0-1.28.8-1.1          ########################################
+[   22s] libgstgl-1_0-0-1.28.8-1.1             ########################################
+[   22s] libgstvideo-1_0-0-1.28.8-1.1          ########################################
+[   22s] libgstriff-1_0-0-1.28.8-1.1           ########################################
+[   22s] libgstpbutils-1_0-0-1.28.8-1.1        ########################################
+[   22s] gstreamer-plugins-base-1.28.8-1.1     ########################################
+[   22s] libgstplay-1_0-0-1.28.8-2.1           ########################################
+[   22s] libXrandr-devel-1.5.5-1.4             ########################################
+[   22s] vulkan-headers-1.4.363-1.1            ########################################
+[   22s] vulkan-devel-1.4.363-1.1              ########################################
+[   22s] libLerc4-4.2.0-1.1                    ########################################
+[   22s] libtiff6-4.7.2-1.2                    ########################################
+[   22s] kernel-macros-7.3.1-1.1               ########################################
+[   28s] kernel-devel-7.3.1-1.1                ########################################
+[   28s] jitterentropy-devel-3.6.3-2.1         ########################################
+[   28s] libopenssl-3-devel-3.5.3-9.1          ########################################
+[   28s] javapackages-filesystem-6.5.1-3.2     ########################################
+[   28s] javapackages-tools-6.5.1-3.2          ########################################
+[   30s] java-25-openjdk-headless-25.0.5.0-2.1 ########################################
+[   30s] java-25-openjdk-25.0.5.0-2.1          ########################################
+[   30s] gtk4-schema-4.24.1-1.1                ########################################
+[   30s] libgtk-4-1-4.24.1-1.1                 ########################################
+[   30s] gtk4-tools-4.24.1-1.1                 ########################################
+[   30s] adwaita-icon-theme-51.0-1.1           ########################################
+[   30s] typelib-1_0-Gtk-4_0-4.24.1-1.1        ########################################
+[   30s] gtk4-devel-tools-4.24.1-1.1           ########################################
+[   30s] gettext-its-gtk4-4.24.1-1.1           ########################################
+[   31s] gcc16-c++-16.2.1+git9713-1.1          ########################################
+[   31s] gcc-c++-16-1.1                        ########################################
+[   31s] fdupes-2.4.0-1.5                      ########################################
+[   31s] ruby4.0-rubygem-gem2rpm-0.10.1-30.3   ########################################
+[   31s] ruby-common-4.0.0-4.2                 ########################################
+[   31s] ruby4.0-4.0.9-2.1                     ########################################
+[   31s] babeltrace-1.5.8-4.9                  ########################################
+[   31s] babeltrace-devel-1.5.8-4.9            ########################################
+[   31s] ruby4.0-rubygem-asciidoctor-2.0.23-2.1########################################
+[   31s] python314-devel-3.14.8-2.1            ########################################
+[   32s] gtk4-devel-4.24.1-1.1                 ########################################
+[   32s] java-25-openjdk-devel-25.0.5.0-2.1    ########################################
+[   32s] libopenssl-devel-3.5.3-1.3            ########################################
+[  117s] kernel-source-7.3.1-1.1               ########################################
+[  119s] audit-devel-4.0.2-3.4                 ########################################
+[  119s] clang-23-1.1                          ########################################
+[  119s] llvm-23-1.1                           ########################################
+[  120s] flex-2.6.4-7.10                       ########################################
+[  120s] libnuma-devel-2.0.19.27.gc9475de-1.3  ########################################
+[  120s] libcap-devel-2.78-1.4                 ########################################
+[  120s] libtraceevent-devel-1.9.1-1.1         ########################################
+[  120s] ca-certificates-2+git20260727.241e0ff-########################################
+[  120s] newt-devel-0.52.25-3.1                ########################################
+[  120s] libdw-devel-0.196-2.1                 ########################################
+[  120s] libunwind-devel-1.8.3-3.3             ########################################
+[  120s] OpenCSD-devel-1.8.3-1.2               ########################################
+[  120s] bison-3.8.2-4.1                       ########################################
+[  120s] binutils-devel-2.47-2.1               ########################################
+[  120s] python314-setuptools-84.0.0-1.1       ########################################
+[  120s] python313-setuptools-84.0.0-1.1       ########################################
+[  120s] '//etc/ssl/certs' -> '../../var/lib/ca-certificates/pem'
+[  121s] now finalizing build dir...
+[  121s] ... running 01-add_abuild_user_to_trusted_group
+[  121s] ... running 02-set_timezone_to_utc
+[  121s] ... running 03-set-permissions-secure
+[  121s] ... running 11-hack_uname_version_to_kernel_version
+[  122s] setting SOURCE_DATE_EPOCH_MTIME to 1793695961
+[  122s] Unpacking build.specials.obscpio ...
+[  122s] setting SOURCE_DATE_EPOCH_MTIME to 1793699510
+[  122s] 1 block
+[  123s] spec file parser line 21: cannot expand %(...)
+[  123s] spec file parser line 35: cannot expand %(...)
+[  123s] spec file parser line 166: cannot expand %(...)
+[  123s] -----------------------------------------------------------------
+[  123s] I have the following modifications for perf.spec:
+[  123s] 36c36
+[  123s] < Release:        0
+[  123s] ---
+[  123s] > Release:        96.1
+[  123s] -----------------------------------------------------------------
+[  123s] ----- building perf.spec (user abuild)
+[  123s] -----------------------------------------------------------------
+[  123s] -----------------------------------------------------------------
+[  124s] setting SOURCE_DATE_EPOCH_MTIME to 1793699510
+[  124s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/6380a5fd513dada073c6f1c1c550c557-perf' /home/abuild/rpmbuild/SOURCES/perf.spec
+[  124s] warning: /home/abuild/rpmbuild/SOURCES/perf.spec line 166: autopatch: no matching patches in range
+[  124s] using SOURCE_DATE_EPOCH with value 1793699509 as build time
+[  124s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.X2P1Nc
+[  124s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.tqf7wU
+[  124s] + umask 022
+[  124s] + cd /home/abuild/rpmbuild/BUILD/perf-7.3.1-build
+[  124s] + cd /usr/src/linux
+[  124s] + tar -cf - COPYING CREDITS README tools include scripts Kbuild Makefile arch/alpha/include arch/arc/include arch/arm/include arch/arm64/include arch/csky/include arch/hexagon/include arch/loongarch/include arch/m68k/include arch/microblaze/include arch/mips/include arch/nios2/include arch/openrisc/include arch/parisc/include arch/powerpc/include arch/riscv/include arch/s390/include arch/sh/include arch/sparc/include arch/um/include arch/x86/include arch/xtensa/include arch/alpha/lib arch/arc/lib arch/arm/lib arch/arm64/lib arch/csky/lib arch/hexagon/lib arch/loongarch/lib arch/m68k/lib arch/microblaze/lib arch/mips/lib arch/nios2/lib arch/openrisc/lib arch/parisc/lib arch/powerpc/lib arch/riscv/lib arch/s390/lib arch/sh/lib arch/sparc/lib arch/x86/lib arch/xtensa/lib arch/arm/tools arch/arm64/tools arch/m68k/tools arch/mips/tools arch/powerpc/tools arch/riscv/tools arch/s390/tools arch/sh/tools arch/x86/tools arch/alpha/Makefile arch/arc/Makefile arch/arm/Makefile arch/arm64/Makefile arch/csky/Makefile arch/hexagon/Makefile arch/loongarch/Makefile arch/m68k/Makefile arch/microblaze/Makefile arch/mips/Makefile arch/nios2/Makefile arch/openrisc/Makefile arch/parisc/Makefile arch/powerpc/Makefile arch/riscv/Makefile arch/s390/Makefile arch/sh/Makefile arch/sparc/Makefile arch/um/Makefile arch/x86/Makefile arch/xtensa/Makefile lib kernel/bpf/disasm.c kernel/bpf/disasm.h
+[  124s] + tar -xf -
+[  125s] + cmdlist=tools/perf/util/generate-cmdlist.sh
+[  125s] + test -f tools/perf/util/generate-cmdlist.sh
+[  125s] + sed -i 's@ignored "-Wstrict-prototypes"@&\n#pragma GCC diagnostic ignored "-Wdeprecated-declarations"@' tools/build/feature/test-gtk2.c
+[  125s] + sed -i.old 's@\(all: .*\)info@\1@' tools/perf/Documentation/Makefile
+[  125s] + RPM_EC=0
+[  125s] ++ jobs -p
+[  125s] + exit 0
+[  125s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.c3IX7M
+[  125s] + umask 022
+[  125s] + cd /home/abuild/rpmbuild/BUILD/perf-7.3.1-build
+[  125s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT
+[  125s] ++ dirname /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT
+[  125s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/perf-7.3.1-build
+[  125s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT
+[  125s] + ref=/usr/lib/rpm
+[  125s] + mints=0
+[  125s] + case $(uname -m) in
+[  125s] ++ uname -m
+[  125s] + mints=20120610
+[  125s] + for s in guess sub
+[  125s] ++ find -maxdepth 8 -name config.guess
+[  125s] + for s in guess sub
+[  125s] ++ find -maxdepth 8 -name config.sub
+[  126s] + cd tools/perf
+[  126s] + export WERROR=0
+[  126s] + WERROR=0
+[  126s] + make -j4 -f Makefile.perf V=0 VF=0 JDIR=/usr/lib64/jvm/java-25-openjdk-25 LIBTRACEEVENT_DYNAMIC=1 BUILD_BPF_SKEL=1 'EXTRA_CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' ASCIIDOC8=1 USE_ASCIIDOCTOR=1 CORESIGHT=1 GTK2=1 prefix=/usr libdir=/usr/lib64 perfexecdir=lib/perf-core tipdir=share/doc/packages/perf all
+[  126s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  145s] Makefile.config:565: No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent
+[  146s] Makefile.config:606: No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev
+[  148s] Makefile.config:939: No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev
+[  149s] Makefile.config:1045: No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el]
+[  149s] Makefile.config:1061: No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel
+[  149s] Makefile.config:1110: libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev
+[  150s] Makefile.config:1135: Rust is not found. Test workloads with rust are disabled.
+[  150s] 
+[  150s] Auto-detecting system features:
+[  150s] ...                                   libdw: [ [32mon[m  ]
+[  150s] ...                                   glibc: [ [32mon[m  ]
+[  150s] ...                                  libelf: [ [32mon[m  ]
+[  150s] ...                                 libnuma: [ [32mon[m  ]
+[  150s] ...                  numa_num_possible_cpus: [ [32mon[m  ]
+[  150s] ...                               libpython: [ [32mon[m  ]
+[  150s] ...                             libcapstone: [ [31mOFF[m ]
+[  150s] ...                               llvm-perf: [ [31mOFF[m ]
+[  150s] ...                                    zlib: [ [32mon[m  ]
+[  150s] ...                                    lzma: [ [32mon[m  ]
+[  150s] ...                                     bpf: [ [32mon[m  ]
+[  150s] ...                                  libaio: [ [32mon[m  ]
+[  150s] ...                                 libzstd: [ [32mon[m  ]
+[  150s] ...                              libopenssl: [ [32mon[m  ]
+[  150s] ...                                    rust: [ [31mOFF[m ]
+[  150s] 
+[  150s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/arch/arm64/tools'
+[  150s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  150s]   CC      dlfilters/dlfilter-test-api-v0.o
+[  150s]   GEN     /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/arch/arm64/include/generated/asm/sysreg-defs.h
+[  150s]   PERF_VERSION = 7.3.1
+[  150s]   CC      dlfilters/dlfilter-test-api-v2.o
+[  150s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/arch/arm64/tools'
+[  150s]   CC      dlfilters/dlfilter-show-cycles.o
+[  150s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/api'
+[  150s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/subcmd'
+[  150s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/bpf/bpftool'
+[  150s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fd/
+[  150s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fd/array.o
+[  150s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/core.o
+[  151s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fd/libapi-in.o
+[  151s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fs/
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fs/fs.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/cpumap.o
+[  151s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fs/
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fs/tracing_path.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fs/cgroup.o
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/include/subcmd/exec-cmd.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/include/subcmd/help.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/include/subcmd/pager.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/include/subcmd/parse-options.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/include/subcmd/run-command.h
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/exec-cmd.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/threadmap.o
+[  151s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/fs/libapi-in.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/cpu.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/help.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/evsel.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/debug.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/str_error_r.o
+[  151s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/libapi-in.o
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/cpu.h
+[  151s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf
+[  151s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/
+[  151s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/debug.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/hashmap.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/io.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/relo_core.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/io_dir.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/libbpf_internal.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/fd/array.h
+[  151s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/bpf'
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/fs/fs.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/include/api/fs/tracing_path.h
+[  151s]   AR      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libapi/libapi.a
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/pager.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/evlist.o
+[  151s]   INSTALL libapi_headers
+[  151s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/api'
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/parse-options.o
+[  151s]   GEN     /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/bpf_helper_defs.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/bpf_perf.h
+[  151s]   INSTALL libsubcmd_headers
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/bpf.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/libbpf.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/btf.h
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/run-command.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/mmap.o
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/libbpf_common.h
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/zalloc.o
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/libbpf_legacy.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/bpf_helpers.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/bpf_tracing.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/bpf_endian.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/bpf_core_read.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/skel_internal.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/libbpf_version.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/usdt.bpf.h
+[  151s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/include/bpf/bpf_helper_defs.h
+[  151s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/symbol'
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/sigchain.o
+[  151s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsymbol/kallsyms.o
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/xyarray.o
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/subcmd-config.o
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/lib.o
+[  152s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsymbol/libsymbol-in.o
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsymbol/include/symbol/kallsyms.h
+[  152s]   AR      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsymbol/libsymbol.a
+[  152s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/libsubcmd-in.o
+[  152s]   INSTALL libsymbol_headers
+[  152s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/symbol'
+[  152s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/bpf'
+[  152s]   AR      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libsubcmd/libsubcmd.a
+[  152s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/libperf-in.o
+[  152s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/subcmd'
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/core.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/cpumap.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/threadmap.h
+[  152s]   INSTALL libbpf_headers
+[  152s]   GEN     perf-archive
+[  152s]   GEN     perf-iostat
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/evlist.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/evsel.h
+[  152s]   LINK    dlfilters/dlfilter-test-api-v0.so
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/event.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/mmap.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/schedstat-v15.h
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/libbpf.o
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/schedstat-v16.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/perf/schedstat-v17.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/cpumap.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/evlist.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/evsel.h
+[  152s]   GEN     /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/bpf_helper_defs.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/lib.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/mmap.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/rc_check.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/threadmap.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/include/internal/xyarray.h
+[  152s]   AR      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libperf/libperf.a
+[  152s]   INSTALL libperf_headers
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/bpf.o
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/bpf.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/libbpf.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/btf.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/libbpf_common.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/libbpf_legacy.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/bpf_helpers.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/bpf_tracing.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/bpf_endian.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/bpf_core_read.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/skel_internal.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/libbpf_version.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/usdt.bpf.h
+[  152s]   INSTALL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/include/bpf/bpf_helper_defs.h
+[  152s]   LINK    dlfilters/dlfilter-test-api-v2.so
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/libbpf.o
+[  152s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/bpf.o
+[  153s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/nlattr.o
+[  153s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/nlattr.o
+[  153s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/btf.o
+[  153s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/btf.o
+[  153s]   INSTALL libbpf_headers
+[  153s]   LINK    dlfilters/dlfilter-show-cycles.so
+[  153s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/libbpf_utils.o
+[  153s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/netlink.o
+[  154s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  154s]   GEN     pmu-events/arch/common/common/legacy-cache.json
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a34/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/bpf_prog_linfo.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a35/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/libbpf_probes.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a510/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/hashmap.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a53/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/btf_dump.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a55/extra-metrics.json
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a57-a72/extra-metrics.json
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a65-e1/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/ringbuf.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a710/extra-metrics.json
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a73/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/strset.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a75/extra-metrics.json
+[  154s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/linker.o
+[  154s]   GEN     pmu-events/arch/arm64/arm/cortex-a76/extra-metrics.json
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-a77/extra-metrics.json
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-a78/extra-metrics.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/gen_loader.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-x1/extra-metrics.json
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-x2/extra-metrics.json
+[  155s]   GEN     pmu-events/arch/arm64/arm/neoverse-n1/extra-metrics.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/relo_core.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/neoverse-n2-v2/extra-metrics.json
+[  155s]   GEN     pmu-events/arch/arm64/arm/neoverse-n3/extra-metrics.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/usdt.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/neoverse-v1/extra-metrics.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/libbpf_utils.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/neoverse-v3/extra-metrics.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/zip.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-a34/extra-metricgroups.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/elf.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-a35/extra-metricgroups.json
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/netlink.o
+[  155s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/features.o
+[  155s]   GEN     pmu-events/arch/arm64/arm/cortex-a510/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a53/extra-metricgroups.json
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/btf_iter.o
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a55/extra-metricgroups.json
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/btf_relocate.o
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a57-a72/extra-metricgroups.json
+[  156s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/staticobjs/libbpf-in.o
+[  156s]   LINK    /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/libbpf/libbpf.a
+[  156s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/bpf'
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a65-e1/extra-metricgroups.json
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/bpf_prog_linfo.o
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a710/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a73/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a75/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a76/extra-metricgroups.json
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/libbpf_probes.o
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a77/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-a78/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-x1/extra-metricgroups.json
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/hashmap.o
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/btf_dump.o
+[  156s]   GEN     pmu-events/arch/arm64/arm/cortex-x2/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/neoverse-n1/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/neoverse-n2-v2/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/neoverse-n3/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/neoverse-v1/extra-metricgroups.json
+[  156s]   GEN     pmu-events/arch/arm64/arm/neoverse-v3/extra-metricgroups.json
+[  156s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/ringbuf.o
+[  156s]   TEST    pmu-events/metric_test.log
+[  157s]   GEN     pmu-events/test-empty-pmu-events.c
+[  157s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/strset.o
+[  157s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/linker.o
+[  157s]   TEST    pmu-events/empty-pmu-events.log
+[  157s]   GEN     pmu-events/pmu-events.c
+[  157s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/gen_loader.o
+[  158s]   CC      pmu-events/pmu-events.o
+[  158s]   CC      pmu-events/pmu-events-string.o
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/relo_core.o
+[  158s]   LD      pmu-events/pmu-events-in.o
+[  158s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  158s]   AR      libpmu-events.a
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/usdt.o
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/zip.o
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/elf.o
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/features.o
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/btf_iter.o
+[  158s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/btf_relocate.o
+[  159s]   LD      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/staticobjs/libbpf-in.o
+[  159s]   LINK    /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/libbpf/libbpf.a
+[  159s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/bpf'
+[  159s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/main.o
+[  159s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/common.o
+[  159s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/json_writer.o
+[  159s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/gen.o
+[  159s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/btf.o
+[  159s]   CC      /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/sign.o
+[  160s]   LINK    /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bootstrap/bpftool
+[  160s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/bpf/bpftool'
+[  160s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  160s]   CC      tests/builtin-test.o
+[  160s]   CC      ui/setup.o
+[  160s]   CC      builtin-annotate.o
+[  160s]   MKDIR   trace/beauty/generated/
+[  160s]   GEN     trace/beauty/generated/syscalltbl.c
+[  160s]   CC      ui/helpline.o
+[  160s]   CC      ui/progress.o
+[  160s]   CC      tests/tests-scripts.o
+[  160s]   CC      builtin-check.o
+[  160s]   CC      ui/util.o
+[  160s]   CC      ui/hist.o
+[  160s]   CC      builtin-config.o
+[  160s]   CC      tests/parse-events.o
+[  160s]   CC      builtin-diff.o
+[  160s]   CC      ui/stdio/hist.o
+[  161s]   MKDIR   trace/beauty/generated/
+[  161s]   GEN     trace/beauty/generated/arch_errno_name_array.c
+[  161s]   CC      ui/browser.o
+[  161s]   CC      builtin-evlist.o
+[  161s]   CC      tests/uncore-event-sorting.o
+[  161s]   CC      ui/keysyms.o
+[  161s]   CC      tests/dso-data.o
+[  161s]   CC      builtin-ftrace.o
+[  161s]   CC      trace/beauty/syscalltbl.o
+[  161s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  161s]   CC      ui/browsers/annotate.o
+[  161s]   CC      trace/beauty/arch_errno_names.o
+[  161s]   CC      tests/vmlinux-kallsyms.o
+[  161s]   LD      trace/beauty/perf-util-in.o
+[  161s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  161s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  161s]   CC      tests/openat-syscall.o
+[  161s]   CC      ui/browsers/annotate-data.o
+[  161s]   CC      builtin-help.o
+[  161s]   CC      tests/openat-syscall-all-cpus.o
+[  161s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  161s]   CC      util/annotate-arch/annotate-arc.o
+[  161s]   CC      util/annotate-arch/annotate-arm.o
+[  161s]   CC      builtin-buildid-list.o
+[  161s]   CC      tests/openat-syscall-tp-fields.o
+[  161s]   CC      ui/browsers/hists.o
+[  161s]   CC      util/annotate-arch/annotate-arm64.o
+[  161s]   CC      builtin-buildid-cache.o
+[  161s]   CC      tests/mmap-basic.o
+[  162s]   CC      util/annotate-arch/annotate-csky.o
+[  162s]   CC      util/annotate-arch/annotate-loongarch.o
+[  162s]   CC      tests/perf-record.o
+[  162s]   CC      builtin-kallsyms.o
+[  162s]   CC      util/annotate-arch/annotate-mips.o
+[  162s]   CC      builtin-list.o
+[  162s]   CC      util/annotate-arch/annotate-x86.o
+[  162s]   CC      tests/evsel-roundtrip-name.o
+[  162s]   CC      ui/browsers/map.o
+[  162s]   CC      builtin-record.o
+[  162s]   CC      tests/evsel-tp-sched.o
+[  162s]   CC      ui/browsers/scripts.o
+[  162s]   CC      util/annotate-arch/annotate-powerpc.o
+[  162s]   CC      tests/fdarray.o
+[  162s]   CC      util/annotate-arch/annotate-riscv64.o
+[  162s]   CC      tests/pmu.o
+[  162s]   CC      util/annotate-arch/annotate-s390.o
+[  162s]   CC      ui/browsers/header.o
+[  162s]   CC      tests/pmu-events.o
+[  162s]   CC      ui/browsers/res_sample.o
+[  162s]   CC      util/annotate-arch/annotate-sparc.o
+[  162s]   LD      util/annotate-arch/perf-util-in.o
+[  162s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  162s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  162s]   CC      builtin-report.o
+[  162s]   CC      util/perf-regs-arch/perf_regs_aarch64.o
+[  162s]   CC      ui/browsers/c2c-function.o
+[  163s]   CC      tests/hists_common.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_arm.o
+[  163s]   LD      ui/browsers/perf-ui-in.o
+[  163s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s]   CC      ui/tui/setup.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_csky.o
+[  163s]   CC      tests/hists_link.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_loongarch.o
+[  163s]   CC      ui/tui/util.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_mips.o
+[  163s]   CC      builtin-stat.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_powerpc.o
+[  163s]   CC      ui/tui/helpline.o
+[  163s]   CC      tests/hists_filter.o
+[  163s]   CC      ui/tui/progress.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_riscv.o
+[  163s]   LD      ui/tui/perf-ui-in.o
+[  163s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s]   LD      ui/perf-ui-in.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_s390.o
+[  163s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s]   LD      perf-ui-in.o
+[  163s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s] make[5]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s]   CC      arch/arm64/tests/regs_load.o
+[  163s]   CC      util/perf-regs-arch/perf_regs_x86.o
+[  163s]   CC      tests/hists_output.o
+[  163s]   CC      arch/arm64/tests/dwarf-unwind.o
+[  163s]   LD      util/perf-regs-arch/perf-util-in.o
+[  163s]   CC      arch/arm64/tests/arch-tests.o
+[  163s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s]   CC      util/kvm-stat-arch/kvm-stat-arm64.o
+[  163s]   CC      arch/arm64/tests/cpuid-match.o
+[  163s]   CC      builtin-top.o
+[  163s]   CC      tests/hists_cumulate.o
+[  163s]   CC      util/kvm-stat-arch/kvm-stat-loongarch.o
+[  163s]   LD      arch/arm64/tests/perf-test-in.o
+[  163s] make[5]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  163s]   LD      arch/arm64/perf-test-in.o
+[  164s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s]   LD      arch/perf-test-in.o
+[  164s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s]   CC      arch/common.o
+[  164s]   CC      util/kvm-stat-arch/kvm-stat-powerpc.o
+[  164s]   CC      tests/bp_signal.o
+[  164s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s] make[5]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s]   CC      arch/arm64/util/../../arm/util/auxtrace.o
+[  164s]   CC      tests/bp_signal_overflow.o
+[  164s]   CC      builtin-script.o
+[  164s]   CC      util/kvm-stat-arch/kvm-stat-riscv.o
+[  164s]   CC      arch/arm64/util/../../arm/util/cs-etm.o
+[  164s]   CC      tests/bp_account.o
+[  164s]   CC      util/kvm-stat-arch/kvm-stat-s390.o
+[  164s]   CC      tests/wp.o
+[  164s]   CC      arch/arm64/util/../../arm/util/pmu.o
+[  164s]   CC      tests/task-exit.o
+[  164s]   CC      util/kvm-stat-arch/kvm-stat-x86.o
+[  164s]   CC      arch/arm64/util/arm-spe.o
+[  164s]   CC      tests/sw-clock.o
+[  164s]   LD      util/kvm-stat-arch/perf-util-in.o
+[  164s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  164s]   CC      util/intel-pt-decoder/intel-pt-pkt-decoder.o
+[  164s]   CC      tests/mmap-thread-lookup.o
+[  164s]   CC      arch/arm64/util/header.o
+[  164s]   CC      util/intel-pt-decoder/intel-pt-insn-decoder.o
+[  164s]   CC      builtin-kvm.o
+[  164s]   CC      util/intel-pt-decoder/intel-pt-log.o
+[  164s]   CC      arch/arm64/util/hisi-ptt.o
+[  165s]   CC      tests/thread-maps-share.o
+[  165s]   CC      util/intel-pt-decoder/intel-pt-decoder.o
+[  165s]   CC      tests/switch-tracking.o
+[  165s]   CC      arch/arm64/util/mem-events.o
+[  165s]   CC      arch/arm64/util/pmu.o
+[  165s]   CC      arch/arm64/util/tsc.o
+[  165s]   CC      tests/keep-tracking.o
+[  165s]   GEN     util/intel-pt-decoder/inat-tables.c
+[  165s]   CC      builtin-inject.o
+[  165s]   LD      arch/arm64/util/perf-util-in.o
+[  165s] make[5]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   LD      arch/arm64/perf-util-in.o
+[  165s]   CC      util/intel-pt-decoder/insn.o
+[  165s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   LD      arch/perf-util-in.o
+[  165s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   CC      scripts/python/Perf-Trace-Util/Context.o
+[  165s]   CC      tests/code-reading.o
+[  165s]   CC      util/intel-pt-decoder/inat.o
+[  165s]   LD      util/intel-pt-decoder/perf-util-in.o
+[  165s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   CC      util/arm-spe-decoder/arm-spe-pkt-decoder.o
+[  165s]   LD      scripts/python/Perf-Trace-Util/perf-util-in.o
+[  165s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   LD      scripts/perf-util-in.o
+[  165s]   CC      tests/sample-parsing.o
+[  165s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   CC      builtin-mem.o
+[  165s]   CC      tests/parse-no-sample-id-all.o
+[  165s]   CC      util/arm-spe-decoder/arm-spe-decoder.o
+[  165s]   CC      tests/kmod-path.o
+[  165s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  165s]   CC      jvmti/libjvmti.o
+[  165s]   CC      builtin-data.o
+[  165s]   LD      util/arm-spe-decoder/perf-util-in.o
+[  166s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      util/hisi-ptt-decoder/hisi-ptt-pkt-decoder.o
+[  166s]   CC      jvmti/jvmti_agent.o
+[  166s]   CC      tests/thread-map.o
+[  166s]   CC      builtin-version.o
+[  166s]   LD      util/hisi-ptt-decoder/perf-util-in.o
+[  166s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      util/cs-etm-decoder/cs-etm-decoder.o
+[  166s]   CC      tests/topology.o
+[  166s]   CC      jvmti/libstring.o
+[  166s]   CC      builtin-c2c.o
+[  166s]   CC      jvmti/libctype.o
+[  166s]   LD      util/cs-etm-decoder/perf-util-in.o
+[  166s]   LD      jvmti/jvmti-in.o
+[  166s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-arm64.o
+[  166s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      tests/mem.o
+[  166s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      util/scripting-engines/trace-event-python.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-arm.o
+[  166s]   CC      tests/cpumap.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-csky.o
+[  166s]   CC      tests/stat.o
+[  166s]   CC      tests/event_update.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-loongarch.o
+[  166s]   CC      builtin-daemon.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-mips.o
+[  166s]   CC      tests/event-times.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-powerpc.o
+[  166s]   LD      util/scripting-engines/perf-util-in.o
+[  166s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      util/arm64-frame-pointer-unwind-support.o
+[  166s]   CC      builtin-kmem.o
+[  166s]   CC      tests/expr.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-riscv.o
+[  166s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  166s]   CC      ui/gtk/browser.o
+[  166s]   CC      util/dwarf-regs-arch/dwarf-regs-s390.o
+[  167s]   CC      tests/backward-ring-buffer.o
+[  167s]   CC      util/dwarf-regs-arch/dwarf-regs-x86.o
+[  167s]   CC      builtin-kwork.o
+[  167s]   CC      tests/sdt.o
+[  167s]   LD      util/dwarf-regs-arch/perf-util-in.o
+[  167s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  167s]   CC      util/addr2line.o
+[  167s]   CC      tests/is_printable_array.o
+[  167s]   CC      tests/bitmap.o
+[  167s]   CC      ui/gtk/hists.o
+[  167s]   CC      util/addr_location.o
+[  167s]   CC      tests/perf-hooks.o
+[  167s]   CC      util/annotate.o
+[  167s]   CC      tests/unit_number__scnprintf.o
+[  167s]   CC      builtin-lock.o
+[  167s]   CC      tests/mem2node.o
+[  167s]   CC      tests/maps.o
+[  167s]   CC      tests/time-utils-test.o
+[  167s]   CC      ui/gtk/setup.o
+[  167s]   CC      builtin-sched.o
+[  167s]   CC      tests/genelf.o
+[  167s]   CC      util/aslr.o
+[  168s]   CC      tests/api-io.o
+[  168s]   CC      tests/demangle-java-test.o
+[  168s]   CC      tests/demangle-ocaml-test.o
+[  168s]   CC      ui/gtk/util.o
+[  168s]   CC      util/blake2s.o
+[  168s]   CC      tests/demangle-rust-v0-test.o
+[  168s]   CC      tests/pfm.o
+[  168s]   CC      util/block-info.o
+[  168s]   CC      tests/parse-metric.o
+[  168s]   CC      util/block-range.o
+[  168s]   CC      ui/gtk/helpline.o
+[  168s]   CC      tests/pe-file-parsing.o
+[  168s]   CC      util/build-id.o
+[  168s]   CC      tests/expand-cgroup.o
+[  168s]   CC      builtin-timechart.o
+[  168s]   CC      tests/perf-time-to-tsc.o
+[  169s]   CC      ui/gtk/progress.o
+[  169s]   CC      util/c2c.o
+[  169s]   CC      tests/dlfilter-test.o
+[  169s]   CC      builtin-trace.o
+[  169s]   CC      util/c2c-function.o
+[  169s]   CC      tests/sigtrap.o
+[  169s]   CC      tests/event_groups.o
+[  169s]   CC      ui/gtk/annotate.o
+[  169s]   CC      util/cacheline.o
+[  169s]   CC      util/config.o
+[  169s]   CC      tests/symbols.o
+[  169s]   CC      tests/util.o
+[  169s]   CC      util/copyfile.o
+[  169s]   CC      tests/hwmon_pmu.o
+[  169s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  169s]   GEN     trace/beauty/generated/clone_flags_array.c
+[  169s]   CC      util/ctype.o
+[  169s]   CC      trace/beauty/fcntl.o
+[  169s]   CC      util/db-export.o
+[  169s]   CC      tests/tool_pmu.o
+[  169s]   CC      trace/beauty/flock.o
+[  169s]   CC      ui/gtk/zalloc.o
+[  169s]   GEN     trace/beauty/generated/fs_at_flags_array.c
+[  169s]   GEN     trace/beauty/generated/fsmount_arrays.c
+[  169s]   LD      ui/gtk/gtk-in.o
+[  169s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  169s]   GEN     trace/beauty/generated/fsmount_attr_arrays.c
+[  169s]   LD      gtk-in.o
+[  170s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  170s]   GEN     trace/beauty/generated/fspick_arrays.c
+[  170s]   CC      util/disasm.o
+[  170s]   CC      tests/subcmd-help.o
+[  170s]   GEN     trace/beauty/generated/kcmp_type_array.c
+[  170s]   AR      libperf-ui.a
+[  170s]   GEN     trace/beauty/generated/mount_flags_array.c
+[  170s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  170s]   LD      arch/perf-in.o
+[  170s]   GEN     trace/beauty/generated/move_mount_flags_array.c
+[  170s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  170s]   GEN     trace/beauty/generated/pkey_alloc_access_rights_array.c
+[  170s]   GEN     trace/beauty/generated/x86_arch_prctl_code_array.c
+[  170s]   LINK    libperf-jvmti.so
+[  170s]   CC      tests/kallsyms-split.o
+[  170s]   GEN     trace/beauty/generated/prctl_option_array.c
+[  170s]   GEN     trace/beauty/generated/rename_flags_array.c
+[  170s]   GEN     trace/beauty/generated/sockaddr.c
+[  170s]   GEN     trace/beauty/generated/socket.c
+[  170s]   GEN     trace/beauty/generated/statx_mask_array.c
+[  170s]   GEN     trace/beauty/generated/sync_file_range_arrays.c
+[  170s]   CC      tests/dwarf-unwind.o
+[  170s]   CC      trace/beauty/timespec.o
+[  170s]   CC      util/env.o
+[  170s]   GEN     trace/beauty/generated/fsconfig_arrays.c
+[  170s]   CC      trace/beauty/eventfd.o
+[  170s]   CC      trace/beauty/futex_op.o
+[  170s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  170s]   CC      tests/workloads/noploop.o
+[  170s]   CC      trace/beauty/futex_val3.o
+[  170s]   CC      tests/workloads/thloop.o
+[  170s]   GEN     trace/beauty/generated/mmap_prot_array.c
+[  170s]   GEN     trace/beauty/generated/mmap_flags_array.c
+[  170s]   CC      util/event.o
+[  170s]   CC      tests/workloads/named_threads.o
+[  170s]   GEN     trace/beauty/generated/mremap_flags_array.c
+[  170s]   GEN     trace/beauty/generated/madvise_behavior_array.c
+[  170s]   CC      trace/beauty/mode_t.o
+[  170s]   CC      tests/workloads/leafloop.o
+[  170s]   CC      trace/beauty/msg_flags.o
+[  170s]   CC      tests/workloads/sqrtloop.o
+[  170s]   CC      builtin-probe.o
+[  170s]   CC      trace/beauty/open_flags.o
+[  170s]   CC      tests/workloads/brstack.o
+[  170s]   CC      trace/beauty/perf_event_open.o
+[  170s]   CC      util/evlist.o
+[  170s]   CC      tests/workloads/datasym.o
+[  170s]   CC      trace/beauty/pid.o
+[  170s]   CC      tests/workloads/landlock.o
+[  170s]   CC      perf.o
+[  170s]   CC      tests/workloads/traploop.o
+[  171s]   CC      tests/workloads/inlineloop.o
+[  171s]   CC      trace/beauty/sched_policy.o
+[  171s]   CC      trace/beauty/seccomp.o
+[  171s]   CC      tests/workloads/jitdump.o
+[  171s]   CC      util/sideband_evlist.o
+[  171s]   CC      trace/beauty/signum.o
+[  171s]   CC      tests/workloads/context_switch_loop.o
+[  171s]   CC      trace/beauty/socket_type.o
+[  171s]   CC      trace/beauty/waitid_options.o
+[  171s]   CC      tests/workloads/deterministic.o
+[  171s]   CC      tests/workloads/callchain.o
+[  171s]   CC      util/evsel.o
+[  171s]   CC      util/evsel_fprintf.o
+[  171s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  171s]   LD      tests/workloads/perf-test-in.o
+[  171s]   GEN     trace/beauty/generated/x86_arch_irq_vectors_array.c
+[  171s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  171s]   LD      tests/perf-test-in.o
+[  171s]   GEN     trace/beauty/generated/x86_arch_MSRs_array.c
+[  171s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  171s]   LD      perf-test-in.o
+[  171s]   CC      trace/beauty/tracepoints/x86_irq_vectors.o
+[  171s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  171s]   CC      util/perf_event_attr_fprintf.o
+[  171s]   CC      trace/beauty/tracepoints/x86_msr.o
+[  171s]   CC      trace/beauty/clone.o
+[  171s]   LD      trace/beauty/tracepoints/perf-in.o
+[  171s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  171s]   CC      trace/beauty/fs_at_flags.o
+[  171s]   CC      util/evswitch.o
+[  171s]   AR      libperf-test.a
+[  171s]   CC      trace/beauty/fsmount.o
+[  171s]   CC      util/find_bit.o
+[  171s]   CC      trace/beauty/fspick.o
+[  171s]   CC      util/levenshtein.o
+[  171s]   CC      trace/beauty/kcmp.o
+[  171s]   CC      trace/beauty/mount_flags.o
+[  171s]   CC      util/llvm.o
+[  171s]   CC      trace/beauty/move_mount.o
+[  171s]   CC      trace/beauty/pkey_alloc.o
+[  171s]   CC      util/mmap.o
+[  171s]   CC      trace/beauty/arch_prctl.o
+[  171s]   CC      util/memswap.o
+[  172s]   CC      trace/beauty/prctl.o
+[  172s]   CC      trace/beauty/renameat.o
+[  172s]   BISON   util/parse-events-bison.c
+[  172s]   CC      trace/beauty/sockaddr.o
+[  172s]   CC      util/print-events.o
+[  172s]   CC      trace/beauty/socket.o
+[  172s]   CC      trace/beauty/statx.o
+[  172s]   CC      util/tracepoint.o
+[  172s]   CC      trace/beauty/sync_file_range.o
+[  172s]   CC      util/perf_regs.o
+[  172s]   CC      trace/beauty/fsconfig.o
+[  172s]   CC      trace/beauty/mmap.o
+[  172s]   CC      util/path.o
+[  172s]   CC      util/print_binary.o
+[  172s]   CC      util/print_insn.o
+[  172s]   LD      trace/beauty/perf-in.o
+[  172s]   CC      util/rlimit.o
+[  172s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  172s]   LD      perf-in.o
+[  172s]   CC      util/argv_split.o
+[  172s]   CC      util/rbtree.o
+[  172s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  172s]   CC      util/libstring.o
+[  172s]   CC      util/bitmap.o
+[  172s]   CC      util/hweight.o
+[  172s]   CC      util/smt.o
+[  172s]   CC      util/strbuf.o
+[  172s]   CC      util/string.o
+[  172s]   CC      util/strlist.o
+[  172s]   CC      util/strfilter.o
+[  172s]   CC      util/top.o
+[  172s]   CC      util/usage.o
+[  172s]   CC      util/dso.o
+[  172s]   CC      util/dsos.o
+[  172s]   CC      util/symbol.o
+[  172s]   CC      util/symbol_fprintf.o
+[  172s]   CC      util/map_symbol.o
+[  172s]   CC      util/color.o
+[  172s]   CC      util/color_config.o
+[  172s]   CC      util/metricgroup.o
+[  173s]   CC      util/header.o
+[  173s]   CC      util/callchain.o
+[  173s]   CC      util/values.o
+[  173s]   CC      util/debug.o
+[  173s]   CC      util/fncache.o
+[  173s]   CC      util/machine.o
+[  173s]   CC      util/map.o
+[  173s]   CC      util/maps.o
+[  173s]   CC      util/pstack.o
+[  173s]   CC      util/session.o
+[  173s]   CC      util/tool.o
+[  173s]   CC      util/sample.o
+[  173s]   CC      util/sample-raw.o
+[  173s]   CC      util/s390-sample-raw.o
+[  173s]   CC      util/amd-sample-raw.o
+[  173s]   CC      util/ordered-events.o
+[  174s]   CC      util/namespaces.o
+[  174s]   CC      util/comm.o
+[  174s]   CC      util/thread.o
+[  174s]   CC      util/threads.o
+[  174s]   CC      util/thread_map.o
+[  174s]   CC      util/parse-events-bison.o
+[  174s]   BISON   util/pmu-bison.c
+[  174s]   CC      util/pmus.o
+[  174s]   CC      util/pmu-bison.o
+[  174s]   CC      util/drm_pmu.o
+[  174s]   CC      util/hwmon_pmu.o
+[  174s]   CC      util/tool_pmu.o
+[  174s]   CC      util/tp_pmu.o
+[  174s]   CC      util/svghelper.o
+[  174s]   CC      util/trace-event-info.o
+[  174s]   CC      util/trace-event-scripting.o
+[  174s]   CC      util/trace-event.o
+[  174s]   CC      util/trace-event-parse.o
+[  174s]   CC      util/trace-event-read.o
+[  174s]   CC      util/sort.o
+[  174s]   CC      util/hist.o
+[  174s]   CC      util/util.o
+[  174s]   CC      util/cpumap.o
+[  174s]   CC      util/affinity.o
+[  174s]   CC      util/cputopo.o
+[  174s]   CC      util/cgroup.o
+[  175s]   CC      util/target.o
+[  175s]   CC      util/rblist.o
+[  175s]   CC      util/intlist.o
+[  175s]   CC      util/vdso.o
+[  175s]   CC      util/counts.o
+[  175s]   CC      util/stat.o
+[  175s]   CC      util/stat-shadow.o
+[  175s]   CC      util/stat-display.o
+[  175s]   CC      util/perf_api_probe.o
+[  175s]   CC      util/record.o
+[  175s]   CC      util/srcline.o
+[  175s]   CC      util/srccode.o
+[  175s]   CC      util/synthetic-events.o
+[  175s]   CC      util/data.o
+[  175s]   CC      util/tsc.o
+[  175s]   CC      util/cloexec.o
+[  175s]   CC      util/call-path.o
+[  175s]   CC      util/rwsem.o
+[  175s]   CC      util/thread-stack.o
+[  175s]   CC      util/spark.o
+[  175s]   CC      util/topdown.o
+[  175s]   CC      util/iostat.o
+[  175s]   CC      util/stream.o
+[  176s]   CC      util/kvm-stat.o
+[  176s]   CC      util/lock-contention.o
+[  176s]   CC      util/auxtrace.o
+[  176s]   CC      util/intel-pt.o
+[  176s]   CC      util/intel-bts.o
+[  176s]   CC      util/arm-spe.o
+[  176s]   CC      util/hisi-ptt.o
+[  176s]   CC      util/s390-cpumsf.o
+[  176s]   CC      util/powerpc-vpadtl.o
+[  176s]   CC      util/cs-etm.o
+[  176s]   CC      util/cs-etm-base.o
+[  176s]   CC      util/parse-branch-options.o
+[  176s]   CC      util/parse-regs-options.o
+[  176s]   CC      util/parse-sublevel-options.o
+[  176s]   CC      util/term.o
+[  176s]   CC      util/help-unknown-cmd.o
+[  176s]   CC      util/dlfilter.o
+[  176s]   CC      util/mem-events.o
+[  177s]   CC      util/mem-info.o
+[  177s]   CC      util/vsprintf.o
+[  177s]   CC      util/units.o
+[  177s]   CC      util/time-utils.o
+[  177s]   BISON   util/expr-bison.c
+[  177s]   CC      util/branch.o
+[  177s]   CC      util/mem2node.o
+[  177s]   CC      util/clockid.o
+[  177s]   CC      util/list_sort.o
+[  177s]   CC      util/mutex.o
+[  177s]   CC      util/sharded_mutex.o
+[  177s]   CC      util/intel-tpebs.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bpf_prog_profiler.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bperf_leader.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bperf_follower.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/bperf_cgroup.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/func_latency.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/off_cpu.bpf.o
+[  177s]   BISON   util/bpf-filter-bison.c
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/sample_filter.bpf.o
+[  177s]   CC      util/btf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/syscall_summary.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/augmented_raw_syscalls.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/lock_contention.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/kwork_trace.bpf.o
+[  177s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/.tmp/kwork_top.bpf.o
+[  177s]   CC      util/symbol-elf.o
+[  177s]   CC      util/probe-file.o
+[  177s]   CC      util/probe-event.o
+[  177s]   CC      util/unwind.o
+[  177s]   CC      util/probe-finder.o
+[  177s]   CC      util/dwarf-aux.o
+[  178s]   CC      util/dwarf-regs.o
+[  178s]   CC      util/debuginfo.o
+[  178s]   CC      util/annotate-data.o
+[  178s]   CC      util/libdw.o
+[  178s]   CC      util/unwind-libdw.o
+[  178s]   CC      util/data-convert-json.o
+[  178s]   CC      util/zlib.o
+[  178s]   CC      util/lzma.o
+[  178s]   CC      util/zstd.o
+[  178s]   CC      util/cap.o
+[  178s]   CXX     util/demangle-cxx.o
+[  178s]   CC      util/demangle-ocaml.o
+[  178s]   CC      util/demangle-java.o
+[  178s]   CC      util/demangle-rust-v0.o
+[  178s]   CC      util/jitdump.o
+[  178s]   CC      util/genelf.o
+[  178s]   CC      util/genelf_debug.o
+[  178s]   CC      util/perf-hooks.o
+[  178s]   CC      util/bpf-event.o
+[  178s]   CC      util/bpf-utils.o
+[  178s]   FLEX    util/parse-events-flex.c
+[  178s]   FLEX    util/pmu-flex.c
+[  178s]   FLEX    util/expr-flex.c
+[  178s]   CC      util/expr-bison.o
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/bpf_prog_profiler.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/bperf_leader.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/bperf_follower.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/bperf_cgroup.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/func_latency.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/off_cpu.skel.h
+[  178s]   FLEX    util/bpf-filter-flex.c
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/sample_filter.skel.h
+[  178s]   CC      util/bpf-filter-bison.o
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/syscall_summary.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/augmented_raw_syscalls.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/lock_contention.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/kwork_trace.skel.h
+[  178s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/util/bpf_skel/kwork_top.skel.h
+[  178s]   CC      util/parse-events.o
+[  178s]   CC      util/parse-events-flex.o
+[  178s]   CC      util/pmu.o
+[  178s]   CC      util/pmu-flex.o
+[  179s]   CC      util/expr-flex.o
+[  179s]   CC      util/expr.o
+[  179s]   CC      util/bpf_counter.o
+[  179s]   CC      util/bpf_counter_cgroup.o
+[  179s]   CC      util/bpf_ftrace.o
+[  179s]   CC      util/bpf_off_cpu.o
+[  179s]   CC      util/bpf-filter.o
+[  179s]   CC      util/bpf-filter-flex.o
+[  179s]   CC      util/bpf-trace-summary.o
+[  179s]   CC      util/bpf_trace_augment.o
+[  179s]   CC      util/bpf_lock_contention.o
+[  179s]   CC      util/bpf_kwork.o
+[  179s]   CC      util/bpf_kwork_top.o
+[  179s]   LD      util/perf-util-in.o
+[  180s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  180s]   LD      perf-util-in.o
+[  180s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  180s]   AR      libperf-util.a
+[  180s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  180s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  180s]   CC      builtin-bench.o
+[  180s]   GEN     python/perf.cpython-313-aarch64-linux-gnu.so
+[  180s]   CC      bench/sched-messaging.o
+[  180s]   CC      bench/sched-pipe.o
+[  180s]   CC      bench/sched-seccomp-notify.o
+[  180s]   CC      bench/syscall.o
+[  180s]   CC      bench/mem-functions.o
+[  180s]   CC      bench/futex.o
+[  180s]   CC      bench/futex-hash.o
+[  180s]   CC      bench/futex-wake.o
+[  180s]   CC      bench/futex-wake-parallel.o
+[  180s]   CC      bench/futex-requeue.o
+[  181s]   CC      bench/futex-lock-pi.o
+[  181s]   CC      bench/epoll-wait.o
+[  181s]   CC      bench/epoll-ctl.o
+[  181s]   CC      bench/synthesize.o
+[  181s]   CC      bench/kallsyms-parse.o
+[  181s]   CC      bench/find-bit-bench.o
+[  181s]   CC      bench/inject-buildid.o
+[  181s]   CC      bench/evlist-open-close.o
+[  181s]   CC      bench/breakpoint.o
+[  181s]   CC      bench/pmu-scan.o
+[  181s]   MKDIR   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/bench/bpf_skel/.tmp/
+[  181s]   CLANG   /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/bench/bpf_skel/.tmp/bench_uprobe.bpf.o
+[  181s]   CC      bench/numa.o
+[  181s]   GENSKEL /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/bench/bpf_skel/bench_uprobe.skel.h
+[  181s]   CC      bench/uprobe.o
+[  181s]   LD      bench/perf-bench-in.o
+[  181s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  181s]   LD      perf-bench-in.o
+[  181s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  181s]   AR      libperf-bench.a
+[  181s]   LINK    perf
+[  181s]   LINK    libperf-gtk.so
+[  196s] util/tp_pmu.c: In function ‘tp_pmu__id’:
+[  196s] util/tp_pmu.c:26:16: warning: ‘id’ may be used uninitialized [-Wmaybe-uninitialized]
+[  196s]    26 |         return id;
+[  196s]       |                ^
+[  196s] util/tp_pmu.c:15:13: note: ‘id’ was declared here
+[  196s]    15 |         int id, err;
+[  196s]       |             ^
+[  196s] In function ‘snprintf’,
+[  196s]     inlined from ‘for_each_event_cb’ at util/tp_pmu.c:130:3:
+[  196s] /usr/include/bits/stdio2.h:68:10: warning: ‘id’ may be used uninitialized [-Wmaybe-uninitialized]
+[  196s]    68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+[  196s]       |          ^
+[  196s] util/tp_pmu.c: In function ‘for_each_event_cb’:
+[  196s] util/tp_pmu.c:122:13: note: ‘id’ was declared here
+[  196s]   122 |         int id, err;
+[  196s]       |             ^
+[  213s] In function ‘__zfree’,
+[  213s]     inlined from ‘add_drm_pmu’ at util/drm_pmu.c:110:3,
+[  213s]     inlined from ‘read_drm_pmus_cb’ at util/drm_pmu.c:174:10:
+[  213s] ../lib/perf/../../lib/zalloc.c:13:9: warning: ‘drm’ may be used uninitialized [-Wmaybe-uninitialized]
+[  213s]    13 |         free(*ptr);
+[  213s]       |         ^
+[  213s] util/drm_pmu.c: In function ‘read_drm_pmus_cb’:
+[  213s] util/drm_pmu.c:76:25: note: ‘drm’ was declared here
+[  213s]    76 |         struct drm_pmu *drm;
+[  213s]       |                         ^
+[  229s] In function ‘parse_events_terms__exit’,
+[  229s]     inlined from ‘test__pmu_config_helpers’ at tests/pmu.c:296:2:
+[  229s] util/parse-events.c:2849:9: warning: ‘terms.terms.next’ may be used uninitialized [-Wmaybe-uninitialized]
+[  229s]  2849 |         list_for_each_entry_safe(term, h, &terms->terms, list) {
+[  229s]       |         ^
+[  229s] tests/pmu.c: In function ‘test__pmu_config_helpers’:
+[  229s] tests/pmu.c:209:35: note: ‘terms’ declared here
+[  229s]   209 |         struct parse_events_terms terms;
+[  229s]       |                                   ^
+[  234s] In function ‘__zfree’,
+[  234s]     inlined from ‘add_drm_pmu’ at util/drm_pmu.c:110:3,
+[  234s]     inlined from ‘read_drm_pmus_cb’ at util/drm_pmu.c:174:10:
+[  234s] ../lib/perf/../../lib/zalloc.c:13:9: warning: ‘drm’ may be used uninitialized [-Wmaybe-uninitialized]
+[  234s]    13 |         free(*ptr);
+[  234s]       |         ^
+[  234s] util/drm_pmu.c: In function ‘read_drm_pmus_cb’:
+[  234s] util/drm_pmu.c:76:25: note: ‘drm’ was declared here
+[  234s]    76 |         struct drm_pmu *drm;
+[  234s]       |                         ^
+[  241s] In function ‘fprintf’,
+[  241s]     inlined from ‘check_lock.constprop’ at builtin-daemon.c:1155:3:
+[  241s] /usr/include/bits/stdio2.h:111:10: warning: ‘pid’ may be used uninitialized [-Wmaybe-uninitialized]
+[  241s]   111 |   return __fprintf_chk (__stream, __USE_FORTIFY_LEVEL - 1, __fmt,
+[  241s]       |          ^
+[  241s] builtin-daemon.c: In function ‘check_lock.constprop’:
+[  241s] builtin-daemon.c:1144:17: note: ‘pid’ was declared here
+[  241s]  1144 |         int fd, pid;
+[  241s]       |                 ^
+[  248s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  248s] + make -j4 -f Makefile.perf V=0 VF=0 JDIR=/usr/lib64/jvm/java-25-openjdk-25 LIBTRACEEVENT_DYNAMIC=1 BUILD_BPF_SKEL=1 'EXTRA_CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' ASCIIDOC8=1 USE_ASCIIDOCTOR=1 CORESIGHT=1 GTK2=1 prefix=/usr libdir=/usr/lib64 perfexecdir=lib/perf-core tipdir=share/doc/packages/perf doc
+[  249s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  257s] Makefile.config:565: No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent
+[  257s] Makefile.config:606: No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev
+[  258s] Makefile.config:939: No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev
+[  258s] Makefile.config:1045: No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el]
+[  258s] Makefile.config:1061: No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel
+[  259s] Makefile.config:1110: libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev
+[  259s] Makefile.config:1135: Rust is not found. Test workloads with rust are disabled.
+[  259s] 
+[  259s] Auto-detecting system features:
+[  259s] ...                                   libdw: [ [32mon[m  ]
+[  259s] ...                                   glibc: [ [32mon[m  ]
+[  259s] ...                                  libelf: [ [32mon[m  ]
+[  259s] ...                                 libnuma: [ [32mon[m  ]
+[  259s] ...                  numa_num_possible_cpus: [ [32mon[m  ]
+[  259s] ...                               libpython: [ [32mon[m  ]
+[  259s] ...                             libcapstone: [ [31mOFF[m ]
+[  259s] ...                               llvm-perf: [ [31mOFF[m ]
+[  259s] ...                                    zlib: [ [32mon[m  ]
+[  259s] ...                                    lzma: [ [32mon[m  ]
+[  259s] ...                                     bpf: [ [32mon[m  ]
+[  259s] ...                                  libaio: [ [32mon[m  ]
+[  259s] ...                                 libzstd: [ [32mon[m  ]
+[  259s] ...                              libopenssl: [ [32mon[m  ]
+[  259s] ...                                    rust: [ [31mOFF[m ]
+[  259s] 
+[  259s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/Documentation'
+[  259s]   GEN      doc.dep
+[  259s]   ASCIIDOC perf-annotate.html
+[  259s]   ASCIIDOC perf-amd-ibs.html
+[  259s]   ASCIIDOC perf-archive.html
+[  259s]   ASCIIDOC perf-arm-spe.html
+[  259s]   ASCIIDOC perf-bench.html
+[  259s]   ASCIIDOC perf-buildid-cache.html
+[  259s]   ASCIIDOC perf-buildid-list.html
+[  259s]   ASCIIDOC perf-c2c.html
+[  259s]   ASCIIDOC perf-check.html
+[  259s]   ASCIIDOC perf-config.html
+[  259s]   ASCIIDOC perf-daemon.html
+[  260s]   ASCIIDOC perf-data.html
+[  260s] asciidoctor: ERROR: perf-check.txt: line 1: non-conforming manpage title
+[  260s] asciidoctor: ERROR: perf-check.txt: line 1: name section expected
+[  260s] asciidoctor: WARNING: perf-check.txt: line 2: unterminated example block
+[  260s] asciidoctor: WARNING: perf-check.txt: line 5: unterminated listing block
+[  260s]   ASCIIDOC perf-diff.html
+[  260s]   ASCIIDOC perf-dlfilter.html
+[  260s]   ASCIIDOC perf-evlist.html
+[  260s]   ASCIIDOC perf-ftrace.html
+[  260s]   ASCIIDOC perf-help.html
+[  260s]   ASCIIDOC perf-inject.html
+[  260s]   ASCIIDOC perf-intel-pt.html
+[  260s]   ASCIIDOC perf-iostat.html
+[  260s]   ASCIIDOC perf-kallsyms.html
+[  260s]   ASCIIDOC perf-kmem.html
+[  260s]   ASCIIDOC perf-kvm.html
+[  260s]   ASCIIDOC perf-kwork.html
+[  260s]   ASCIIDOC perf-list.html
+[  260s]   ASCIIDOC perf-lock.html
+[  260s] asciidoctor: WARNING: perf-kwork.txt: line 186: unterminated listing block
+[  260s]   ASCIIDOC perf-mem.html
+[  260s]   ASCIIDOC perf-probe.html
+[  261s]   ASCIIDOC perf-record.html
+[  261s]   ASCIIDOC perf-report.html
+[  261s]   ASCIIDOC perf-sched.html
+[  261s]   ASCIIDOC perf-script-perl.html
+[  261s]   ASCIIDOC perf-script-python.html
+[  261s]   ASCIIDOC perf-script.html
+[  261s]   ASCIIDOC perf-stat.html
+[  261s]   ASCIIDOC perf-test.html
+[  261s]   ASCIIDOC perf-timechart.html
+[  261s]   ASCIIDOC perf-top.html
+[  261s]   ASCIIDOC perf-trace.html
+[  261s]   ASCIIDOC perf-version.html
+[  261s]   ASCIIDOC perf.html
+[  261s] /bin/sh: line 1: git: command not found
+[  261s] /bin/sh: line 1: git: command not found
+[  261s]   ASCIIDOC perf-amd-ibs.1
+[  261s] /bin/sh: line 1: git: command not found
+[  261s]   ASCIIDOC perf-annotate.1
+[  261s]   ASCIIDOC perf-archive.1
+[  261s] /bin/sh: line 1: git: command not found
+[  261s]   ASCIIDOC perf-arm-spe.1
+[  261s] /bin/sh: line 1: git: command not found
+[  261s] Makefile:263: warning: pattern recipe did not update peer target 'perf-amd-ibs.7'.
+[  261s] Makefile:263: warning: pattern recipe did not update peer target 'perf-amd-ibs.5'.
+[  261s] /bin/sh: line 1: git: command not found
+[  261s]   ASCIIDOC perf-bench.1
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-annotate.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-annotate.5'.
+[  262s]   ASCIIDOC perf-buildid-cache.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-archive.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-archive.5'.
+[  262s] /bin/sh: line 1: git: command not found
+[  262s]   ASCIIDOC perf-buildid-list.1
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-arm-spe.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-arm-spe.5'.
+[  262s]   ASCIIDOC perf-c2c.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-bench.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-bench.5'.
+[  262s]   ASCIIDOC perf-check.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-buildid-cache.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-buildid-cache.5'.
+[  262s] /bin/sh: line 1: git: command not found
+[  262s]   ASCIIDOC perf-config.1
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-buildid-list.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-buildid-list.5'.
+[  262s]   ASCIIDOC perf-daemon.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-c2c.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-c2c.5'.
+[  262s] /bin/sh: line 1: git: command not found
+[  262s]   ASCIIDOC perf-data.1
+[  262s] asciidoctor: ERROR: perf-check.txt: line 1: non-conforming manpage title
+[  262s] asciidoctor: ERROR: perf-check.txt: line 1: name section expected
+[  262s] asciidoctor: WARNING: perf-check.txt: line 2: unterminated example block
+[  262s] asciidoctor: WARNING: perf-check.txt: line 5: unterminated listing block
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-check.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-check.5'.
+[  262s]   ASCIIDOC perf-diff.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-daemon.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-daemon.5'.
+[  262s]   ASCIIDOC perf-dlfilter.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-data.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-data.5'.
+[  262s]   ASCIIDOC perf-evlist.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-config.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-config.5'.
+[  262s]   ASCIIDOC perf-ftrace.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-dlfilter.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-dlfilter.5'.
+[  262s]   ASCIIDOC perf-help.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-diff.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-diff.5'.
+[  262s]   ASCIIDOC perf-inject.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-evlist.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-evlist.5'.
+[  262s]   ASCIIDOC perf-intel-pt.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-help.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-help.5'.
+[  262s]   ASCIIDOC perf-iostat.1
+[  262s] /bin/sh: line 1: git: command not found
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-inject.7'.
+[  262s] Makefile:263: warning: pattern recipe did not update peer target 'perf-inject.5'.
+[  262s] /bin/sh: line 1: git: command not found
+[  262s]   ASCIIDOC perf-kallsyms.1
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-intel-pt.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-intel-pt.5'.
+[  263s]   ASCIIDOC perf-kmem.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-ftrace.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-ftrace.5'.
+[  263s] /bin/sh: line 1: git: command not found
+[  263s]   ASCIIDOC perf-kvm.1
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-iostat.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-iostat.5'.
+[  263s]   ASCIIDOC perf-kwork.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kmem.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kmem.5'.
+[  263s]   ASCIIDOC perf-list.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kallsyms.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kallsyms.5'.
+[  263s]   ASCIIDOC perf-lock.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] asciidoctor: WARNING: perf-kwork.txt: line 186: unterminated listing block
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kwork.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kwork.5'.
+[  263s]   ASCIIDOC perf-mem.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-list.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-list.5'.
+[  263s]   ASCIIDOC perf-probe.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kvm.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-kvm.5'.
+[  263s]   ASCIIDOC perf-record.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-lock.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-lock.5'.
+[  263s]   ASCIIDOC perf-report.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-mem.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-mem.5'.
+[  263s]   ASCIIDOC perf-sched.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-probe.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-probe.5'.
+[  263s]   ASCIIDOC perf-script-perl.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-report.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-report.5'.
+[  263s]   ASCIIDOC perf-script-python.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-sched.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-sched.5'.
+[  263s]   ASCIIDOC perf-script.1
+[  263s] /bin/sh: line 1: git: command not found
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-script-perl.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-script-perl.5'.
+[  263s] /bin/sh: line 1: git: command not found
+[  263s]   ASCIIDOC perf-stat.1
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-record.7'.
+[  263s] Makefile:263: warning: pattern recipe did not update peer target 'perf-record.5'.
+[  263s]   ASCIIDOC perf-test.1
+[  263s] /bin/sh: line 1: git: command not found
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-script-python.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-script-python.5'.
+[  264s]   ASCIIDOC perf-timechart.1
+[  264s] /bin/sh: line 1: git: command not found
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-stat.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-stat.5'.
+[  264s] /bin/sh: line 1: git: command not found
+[  264s]   ASCIIDOC perf-top.1
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-script.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-script.5'.
+[  264s]   ASCIIDOC perf-trace.1
+[  264s] /bin/sh: line 1: git: command not found
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-timechart.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-timechart.5'.
+[  264s]   ASCIIDOC perf-version.1
+[  264s] /bin/sh: line 1: git: command not found
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-test.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-test.5'.
+[  264s]   ASCIIDOC perf.1
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-version.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-version.5'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-trace.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-trace.5'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf.5'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-top.7'.
+[  264s] Makefile:263: warning: pattern recipe did not update peer target 'perf-top.5'.
+[  264s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/Documentation'
+[  264s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  264s] + RPM_EC=0
+[  264s] ++ jobs -p
+[  264s] + exit 0
+[  264s] Executing(%install): /usr/bin/bash -e /var/tmp/rpm-tmp.7C2oVs
+[  264s] + umask 022
+[  264s] + cd /home/abuild/rpmbuild/BUILD/perf-7.3.1-build
+[  264s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT
+[  264s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/perf-7.3.1-build
+[  264s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT
+[  264s] + cd tools/perf
+[  264s] + export WERROR=0
+[  264s] + WERROR=0
+[  264s] + make -f Makefile.perf JDIR=/usr/lib64/jvm/java-25-openjdk-25 LIBTRACEEVENT_DYNAMIC=1 BUILD_BPF_SKEL=1 'EXTRA_CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' ASCIIDOC8=1 USE_ASCIIDOCTOR=1 CORESIGHT=1 GTK2=1 prefix=/usr libdir=/usr/lib64 perfexecdir=lib/perf-core tipdir=share/doc/packages/perf DESTDIR=/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT install install-doc
+[  264s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  274s] Makefile.config:565: No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent
+[  274s] Makefile.config:606: No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev
+[  275s] Makefile.config:939: No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev
+[  275s] Makefile.config:1045: No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el]
+[  275s] Makefile.config:1061: No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel
+[  276s] Makefile.config:1110: libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev
+[  276s] Makefile.config:1135: Rust is not found. Test workloads with rust are disabled.
+[  276s] 
+[  276s] Auto-detecting system features:
+[  276s] ...                                   libdw: [ [32mon[m  ]
+[  276s] ...                                   glibc: [ [32mon[m  ]
+[  276s] ...                                  libelf: [ [32mon[m  ]
+[  276s] ...                                 libnuma: [ [32mon[m  ]
+[  276s] ...                  numa_num_possible_cpus: [ [32mon[m  ]
+[  276s] ...                               libpython: [ [32mon[m  ]
+[  276s] ...                             libcapstone: [ [31mOFF[m ]
+[  276s] ...                               llvm-perf: [ [31mOFF[m ]
+[  276s] ...                                    zlib: [ [32mon[m  ]
+[  276s] ...                                    lzma: [ [32mon[m  ]
+[  276s] ...                                     bpf: [ [32mon[m  ]
+[  276s] ...                                  libaio: [ [32mon[m  ]
+[  276s] ...                                 libzstd: [ [32mon[m  ]
+[  276s] ...                              libopenssl: [ [32mon[m  ]
+[  276s] ...                                    rust: [ [31mOFF[m ]
+[  276s] 
+[  276s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/api'
+[  276s]   INSTALL libapi_headers
+[  276s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/api'
+[  276s]   INSTALL libperf_headers
+[  276s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/subcmd'
+[  276s]   INSTALL libsubcmd_headers
+[  276s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/subcmd'
+[  276s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/symbol'
+[  276s]   INSTALL libsymbol_headers
+[  276s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/symbol'
+[  276s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/bpf'
+[  277s]   INSTALL libbpf_headers
+[  277s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/lib/bpf'
+[  277s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/arch/arm64/tools'
+[  277s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/arch/arm64/tools'
+[  277s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  277s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[4]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[4]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[3]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s]   LINK    libperf-jvmti.so
+[  278s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  278s]   INSTALL GTK UI
+[  278s]   INSTALL binaries
+[  279s]   INSTALL libperf-jvmti.so
+[  279s]   INSTALL libexec
+[  279s]   INSTALL perf-archive
+[  279s]   INSTALL perf-iostat
+[  279s]   INSTALL python-scripts
+[  279s]   INSTALL dlfilters
+[  279s]   INSTALL perf_completion-script
+[  279s]   INSTALL perf-tip
+[  279s]   INSTALL tests
+[  279s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/Documentation'
+[  279s]   INSTALL Documentation-man
+[  279s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/Documentation'
+[  279s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/Documentation'
+[  279s]   INSTALL Documentation-man
+[  279s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf/Documentation'
+[  279s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  279s] make: Nothing to be done for 'install-doc'.
+[  279s] ++ '[' -f _current_flavor ']'
+[  279s] ++ true
+[  279s] + last_flavor=
+[  279s] + '[' -z '' ']'
+[  279s] + last_flavor=tmp
+[  279s] + '[' tmp '!=' python314 ']'
+[  279s] + '[' -d build ']'
+[  279s] + '[' -d _build.python314 ']'
+[  279s] + echo python314
+[  279s] + python_flavor=python314
+[  279s] + rm -rf python_ext_build/lib python_ext_build/tmp
+[  279s] + make -f Makefile.perf PYTHON=python3.14 JDIR=/usr/lib64/jvm/java-25-openjdk-25 LIBTRACEEVENT_DYNAMIC=1 BUILD_BPF_SKEL=1 'EXTRA_CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' ASCIIDOC8=1 USE_ASCIIDOCTOR=1 CORESIGHT=1 GTK2=1 prefix=/usr libdir=/usr/lib64 perfexecdir=lib/perf-core tipdir=share/doc/packages/perf DESTDIR=/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT install-python_ext
+[  279s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  286s] Makefile.config:565: No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent
+[  286s] Makefile.config:606: No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev
+[  287s] Makefile.config:939: No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev
+[  287s] Makefile.config:1045: No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el]
+[  288s] Makefile.config:1061: No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel
+[  288s] Makefile.config:1110: libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev
+[  288s] Makefile.config:1135: Rust is not found. Test workloads with rust are disabled.
+[  288s] 
+[  288s] Auto-detecting system features:
+[  288s] ...                                   libdw: [ [32mon[m  ]
+[  288s] ...                                   glibc: [ [32mon[m  ]
+[  288s] ...                                  libelf: [ [32mon[m  ]
+[  288s] ...                                 libnuma: [ [32mon[m  ]
+[  288s] ...                  numa_num_possible_cpus: [ [32mon[m  ]
+[  288s] ...                               libpython: [ [32mon[m  ]
+[  288s] ...                             libcapstone: [ [31mOFF[m ]
+[  288s] ...                               llvm-perf: [ [31mOFF[m ]
+[  288s] ...                                    zlib: [ [32mon[m  ]
+[  288s] ...                                    lzma: [ [32mon[m  ]
+[  288s] ...                                     bpf: [ [32mon[m  ]
+[  288s] ...                                  libaio: [ [32mon[m  ]
+[  288s] ...                                 libzstd: [ [32mon[m  ]
+[  288s] ...                              libopenssl: [ [32mon[m  ]
+[  288s] ...                                    rust: [ [31mOFF[m ]
+[  288s] 
+[  288s] '/usr/bin/python3.14' util/setup.py --quiet install --root='//home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT'
+[  288s] /usr/lib/python3.14/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+[  288s] !!
+[  288s] 
+[  288s]         ********************************************************************************
+[  288s]         Please avoid running ``setup.py`` directly.
+[  288s]         Instead, use pypa/build, pypa/installer or other
+[  288s]         standards-based tools.
+[  288s] 
+[  288s]         This deprecation is overdue, please update your project and remove deprecated
+[  288s]         calls to avoid build errors in the future.
+[  288s] 
+[  288s]         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+[  288s]         ********************************************************************************
+[  288s] 
+[  288s] !!
+[  288s]   self.initialize_options()
+[  291s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  291s] ++ '[' -f _current_flavor ']'
+[  291s] ++ cat _current_flavor
+[  291s] + last_flavor=python314
+[  291s] + '[' -z python314 ']'
+[  291s] + '[' python314 '!=' python313 ']'
+[  291s] + '[' -d build ']'
+[  291s] + '[' -d _build.python313 ']'
+[  291s] + echo python313
+[  291s] + python_flavor=python313
+[  291s] + rm -rf python_ext_build/lib python_ext_build/tmp
+[  291s] + make -f Makefile.perf PYTHON=python3.13 JDIR=/usr/lib64/jvm/java-25-openjdk-25 LIBTRACEEVENT_DYNAMIC=1 BUILD_BPF_SKEL=1 'EXTRA_CFLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' ASCIIDOC8=1 USE_ASCIIDOCTOR=1 CORESIGHT=1 GTK2=1 prefix=/usr libdir=/usr/lib64 perfexecdir=lib/perf-core tipdir=share/doc/packages/perf DESTDIR=/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT install-python_ext
+[  291s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  299s] Makefile.config:565: No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent
+[  299s] Makefile.config:606: No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev
+[  300s] Makefile.config:939: No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev
+[  300s] Makefile.config:1045: No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el]
+[  300s] Makefile.config:1061: No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel
+[  300s] Makefile.config:1110: libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev
+[  300s] Makefile.config:1135: Rust is not found. Test workloads with rust are disabled.
+[  300s] 
+[  300s] Auto-detecting system features:
+[  300s] ...                                   libdw: [ [32mon[m  ]
+[  300s] ...                                   glibc: [ [32mon[m  ]
+[  300s] ...                                  libelf: [ [32mon[m  ]
+[  300s] ...                                 libnuma: [ [32mon[m  ]
+[  300s] ...                  numa_num_possible_cpus: [ [32mon[m  ]
+[  300s] ...                               libpython: [ [32mon[m  ]
+[  300s] ...                             libcapstone: [ [31mOFF[m ]
+[  300s] ...                               llvm-perf: [ [31mOFF[m ]
+[  300s] ...                                    zlib: [ [32mon[m  ]
+[  300s] ...                                    lzma: [ [32mon[m  ]
+[  300s] ...                                     bpf: [ [32mon[m  ]
+[  300s] ...                                  libaio: [ [32mon[m  ]
+[  300s] ...                                 libzstd: [ [32mon[m  ]
+[  300s] ...                              libopenssl: [ [32mon[m  ]
+[  300s] ...                                    rust: [ [31mOFF[m ]
+[  300s] 
+[  300s] '/usr/bin/python3.13' util/setup.py --quiet install --root='//home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT'
+[  300s] /usr/lib/python3.13/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+[  300s] !!
+[  300s] 
+[  300s]         ********************************************************************************
+[  300s]         Please avoid running ``setup.py`` directly.
+[  300s]         Instead, use pypa/build, pypa/installer or other
+[  300s]         standards-based tools.
+[  300s] 
+[  300s]         This deprecation is overdue, please update your project and remove deprecated
+[  300s]         calls to avoid build errors in the future.
+[  300s] 
+[  300s]         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+[  300s]         ********************************************************************************
+[  300s] 
+[  300s] !!
+[  300s]   self.initialize_options()
+[  303s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/perf-7.3.1-build/tools/perf'
+[  303s] + mkdir -p /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/usr/share/bash-completion/completions/
+[  303s] + mv /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/etc/bash_completion.d/perf /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/usr/share/bash-completion/completions/
+[  303s] + mkdir -p /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/usr/lib64/perf
+[  303s] + mv /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/usr/lib64/libperf-jvmti.so /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/usr/lib64/perf/
+[  303s] + rm -rf /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT//usr/lib64/traceevent
+[  303s] + /usr/lib/rpm/fdupes_wrapper /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT//usr/lib/perf-core
+[  303s] Linking /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT//usr/lib/perf-core/scripts/python/bin/syscall-counts-by-pid-record -> /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT//usr/lib/perf-core/scripts/python/bin/syscall-counts-record
+[  303s] Linking /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT//usr/lib/perf-core/scripts/python/bin/sctop-record -> /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT//usr/lib/perf-core/scripts/python/bin/syscall-counts-record
+[  303s] + /usr/lib/rpm/find-debuginfo -j4 -n --run-dwz --dwz-low-mem-die-limit 10000000 --dwz-max-die-limit 50000000 -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/
+[  303s] find-debuginfo: starting
+[  303s] /home/abuild/rpmbuild/BUILD/perf-7.3.1-build/BUILDROOT/usr/lib/perf-core/tests/pe-file.exe.debug is not an ELF file, skipping
+[  304s] Extracting debug info from 8 files
+[  305s] DWARF-compressing 9 files
+[  306s] sepdebugcrcfix: Updated 8 CRC32s, 0 CRC32s did match.
+[  306s] Copying sources found by 'debugedit -l' to /usr/src/debug
+[  306s] find-debuginfo: done
+[  306s] + /usr/lib/rpm/brp-compress
+[  307s] + /usr/lib/rpm/brp-suse
+[  307s] calling /usr/lib/rpm/brp-suse.d/brp-05-permissions
+[  307s] calling /usr/lib/rpm/brp-suse.d/brp-15-strip-debug
+[  307s] calling /usr/lib/rpm/brp-suse.d/brp-25-symlink
+[  307s] calling /usr/lib/rpm/brp-suse.d/brp-50-generate-fips-hmac
+[  307s] calling /usr/lib/rpm/brp-suse.d/brp-75-ar
+[  307s] Executing(%check): /usr/bin/bash -e /var/tmp/rpm-tmp.W9vVOP
+[  307s] + umask 022
+[  307s] + cd /home/abuild/rpmbuild/BUILD/perf-7.3.1-build
+[  307s] + cd tools/perf
+[  307s] + ./perf test demangle kallsyms 'perf stat' print 'Simple expression' 'DSO data tests'
+[  307s] + tee test_log
+[  307s]   1: vmlinux symtab matches kallsyms                                                                           : Running (11 active)
+[  307s]   1: vmlinux symtab matches kallsyms                                                                           : Skip
+[  307s]   7: Simple expression parser                                                                                  : Ok
+[  307s]  13: DSO data tests                                                                                            :
+[  307s]  13.1: read                                                                                                    : Ok
+[  307s]  13.2: cache                                                                                                   : Ok
+[  307s]  13.3: reopen                                                                                                  : Ok
+[  307s]  39: CPU map                                                                                                   :
+[  307s]  39.2: Print cpu map                                                                                           : Ok
+[  307s]  47: is_printable_array                                                                                        : Ok
+[  307s]  48: Print bitmap                                                                                              : Ok
+[  307s]  50: unit_number__scnprintf                                                                                    : Ok
+[  307s]  57: Demangle Java                                                                                             : Ok
+[  307s]  58: Demangle OCaml                                                                                            : Ok
+[  307s]  59: Demangle Rust                                                                                             : Ok
+[  307s]  70: split kallsyms                                                                                            : Ok
+[  307s]  91: perf kallsyms tests                                                                                       : Skip
+[  307s] 112: perf stat CSV output linter                                                                               : Ok
+[  307s] 113: perf stat csv summary test                                                                                : Ok
+[  307s] 114: perf stat events uniquifying                                                                              : Ok
+[  307s] 115: perf stat JSON output linter                                                                              : Ok
+[  307s] 116: perf stat metrics (shadow stat) test                                                                      : Ok
+[  307s] 117: perf stat STD output linter                                                                               : FAILED!
+[  311s] 118: perf stat tests                                                                                           : Ok
+[  311s] 122: perf stat --bpf-counters --for-each-cgroup test                                                           : Skip
+[  311s] 123: perf stat metrics --for-each-cgroup test                                                                  : Skip
+[  311s] 156: perf stat --bpf-counters test                                                                             : Skip
+[  311s] 
+[  311s] === Test Summary ===
+[  311s] Passed main tests : 14
+[  311s] Passed subtests   : 4
+[  311s] Skipped tests     : 5
+[  311s] Failed tests      : 1
+[  311s] List of failed tests:
+[  311s]   117: perf stat STD output linter
+[  311s] + grep -q '^Failed tests *: *0$' test_log
+[  311s] error: Bad exit status from /var/tmp/rpm-tmp.W9vVOP (%check)
+[  311s] 
+[  311s] RPM build warnings:
+[  311s]     /home/abuild/rpmbuild/SOURCES/perf.spec line 166: autopatch: no matching patches in range
+[  311s] 
+[  311s] RPM build errors:
+[  311s]     Bad exit status from /var/tmp/rpm-tmp.W9vVOP (%check)
+[  311s] ### VM INTERACTION START ###
+[  311s] Powering off.
+[  311s] ### VM INTERACTION END ###
+[  311s] 
+[  311s] i02-armsrv2 failed "build perf.spec" at Tue Nov  3 17:33:25 UTC 2026.
+[  311s] 

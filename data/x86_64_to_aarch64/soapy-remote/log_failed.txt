@@ -1,0 +1,812 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_3/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_3/root
+[    0s] 
+[    1s] 
+[    1s] i03-armsrv2 started "build soapy-remote.spec" at Thu Oct 15 10:24:27 UTC 2026.
+[    1s] 
+[    1s] Building soapy-remote for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 '49f0269fe906d91aba70767cb4262d88'
+[    1s] 
+[    1s] processing recipe /var/cache/obs/worker/root_3/.build-srcdir/soapy-remote.spec ...
+[    1s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_3/.build-srcdir/soapy-remote.spec
+[    1s] init_buildsystem --configdir /var/run/obs/worker/3/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_3/.build.rpmlist /var/cache/obs/worker/root_3/.build-srcdir/soapy-remote.spec build ...
+[    1s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-base [945433d3443b43ca93c50b2f1684d0d3]
+[    4s] 
+[    4s] copying packages...
+[    4s] reordering...cycle: libpython3_13-1_0 -> python313-base
+[    4s]   breaking dependency python313-base -> libpython3_13-1_0
+[    4s] done
+[    4s] Detected virtio-serial support
+[    6s] booting kvm...
+[    6s] ### VM INTERACTION START ###
+[    6s] Using virtio-serial support
+[    6s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_3/.mount/boot/kernel -initrd /var/cache/obs/worker/root_3/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 10240 -drive file=/var/cache/obs/worker/root_3/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_3/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_3/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[   12s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=2f167fc9d4a74e21ab8ea8fa872bfb30;user=root;hostname=localhost;machineid=8443d1a16193476697764056634c7f61;bootid=b15b9f86a93c444fb465f032300cc3e8;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   12s] 2nd stage started in virtual machine
+[   12s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   12s] Linux version: 7.2.10-1-default #1 SMP PREEMPT_DYNAMIC Mon Oct 12 05:33:14 UTC 2026 (2583b2f)
+[   12s] Time: Thu Oct 15 10:24:37 UTC 2026
+[   12s] Increasing log level from now on...
+[   12s] [    4.619758][  T397] sysrq: Changing Loglevel
+[   12s] [    4.620401][  T397] sysrq: Loglevel set to 4
+[   12s] Enable sysrq operations
+[   12s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   12s] no label, UUID=b7b00630-4243-43b3-bf10-f27c664a5d18
+[   12s] logging output to //.build.log...
+[   12s] processing recipe //.build-srcdir/soapy-remote.spec ...
+[   12s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/soapy-remote.spec build ...
+[   12s] initializing rpm db...
+[   12s] querying package ids...
+[   13s] [1/172] preinstalled aaa_base-84.87+git20260924.144354a1-1.1
+[   13s] [2/172] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-1.1
+[   13s] [3/172] preinstalled alts-2.0+0.4f22c01-1.1
+[   13s] [4/172] preinstalled bash-5.3.20-9.1
+[   13s] [5/172] preinstalled bash-sh-5.3.20-9.1
+[   13s] [6/172] preinstalled binutils-2.47-1.1
+[   13s] [7/172] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   13s] [8/172] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   13s] [9/172] preinstalled build-mkbaselibs-20260901-1.1
+[   13s] [10/172] preinstalled bzip2-1.0.8-6.1
+[   13s] [11/172] preinstalled compat-usrmerge-build-84.87-5.29
+[   13s] [12/172] preinstalled compat-usrmerge-tools-84.87-5.29
+[   13s] [13/172] preinstalled coreutils-9.12-1.1
+[   13s] [14/172] preinstalled cpio-2.15-9.1
+[   13s] [15/172] preinstalled cpp-16-1.1
+[   13s] [16/172] preinstalled cpp16-16.2.1+git9713-1.1
+[   13s] [17/172] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   13s] [18/172] cumulate dbus-broker-block-restart-37-2.4
+[   13s] [19/172] preinstalled debugedit-5.1-1.9
+[   13s] [20/172] preinstalled diffutils-3.12-1.6
+[   13s] [21/172] preinstalled dwz-0.17-1.1
+[   13s] [22/172] preinstalled elfutils-0.196-2.1
+[   13s] [23/172] preinstalled envsubst-mini-1.0-4.1
+[   13s] [24/172] preinstalled file-5.48-2.2
+[   13s] [25/172] preinstalled file-magic-5.48-2.2
+[   13s] [26/172] preinstalled filesystem-84.87-21.2
+[   13s] [27/172] preinstalled fillup-1.42-281.9
+[   13s] [28/172] preinstalled findutils-4.11.0-1.2
+[   13s] [29/172] preinstalled gawk-5.4.1-1.2
+[   13s] [30/172] preinstalled gcc-16-1.1
+[   13s] [31/172] preinstalled gcc-PIE-16-1.1
+[   13s] [32/172] preinstalled gcc16-16.2.1+git9713-1.1
+[   13s] [33/172] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   13s] [34/172] preinstalled gettext-runtime-mini-1.0-4.1
+[   13s] [35/172] preinstalled gettext-tools-mini-1.0-4.1
+[   13s] [36/172] preinstalled glibc-2.44-3.1
+[   13s] [37/172] preinstalled glibc-devel-2.44-3.1
+[   13s] [38/172] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   13s] [39/172] preinstalled glibc-locale-base-2.44-3.1
+[   13s] [40/172] preinstalled grep-3.12-1.5
+[   13s] [41/172] preinstalled gzip-1.15-1.1
+[   13s] [42/172] preinstalled kernel-obs-build-7.2.10-1.1
+[   13s] [43/172] cumulate libSoapySDR0_8-3-0.8.1+git20250223.6e99da1-2.6
+[   13s] [44/172] preinstalled libacl1-2.4.0-1.2
+[   13s] [45/172] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   13s] [46/172] preinstalled libarchive13-3.8.9-1.1
+[   13s] [47/172] preinstalled libasan8-16.2.1+git9713-1.1
+[   13s] [48/172] preinstalled libasm1-0.196-2.1
+[   13s] [49/172] preinstalled libatomic1-16.2.1+git9713-1.1
+[   13s] [50/172] preinstalled libattr1-2.6.0-1.2
+[   13s] [51/172] preinstalled libaudit1-4.0.2-3.4
+[   13s] [52/172] cumulate libavahi-common3-0.8-45.2
+[   13s] [53/172] preinstalled libblkid1-2.42.4-1.1
+[   13s] [54/172] preinstalled libbz2-1-1.0.8-6.1
+[   13s] [55/172] preinstalled libcap-ng0-0.8.5-1.10
+[   13s] [56/172] preinstalled libcap2-2.78-1.4
+[   13s] [57/172] preinstalled libcrypt1-4.5.2-2.4
+[   13s] [58/172] preinstalled libctf-nobfd0-2.47-1.1
+[   13s] [59/172] preinstalled libctf0-2.47-1.1
+[   13s] [60/172] preinstalled libdw1-0.196-2.1
+[   13s] [61/172] preinstalled libeconf0-0.8.5-1.1
+[   13s] [62/172] preinstalled libelf1-0.196-2.1
+[   13s] [63/172] cumulate libevent-2_1-7-2.1.12-5.7
+[   13s] [64/172] cumulate libexpat1-2.9.0-1.1
+[   13s] [65/172] preinstalled libfdisk1-2.42.4-1.1
+[   13s] [66/172] cumulate libffi8-3.5.2-2.4
+[   13s] [67/172] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   13s] [68/172] preinstalled libgcrypt20-1.12.4-1.1
+[   13s] [69/172] preinstalled libgdbm6-1.26-1.6
+[   13s] [70/172] preinstalled libgdbm_compat4-1.26-1.6
+[   13s] [71/172] preinstalled libgmp10-6.3.0-5.6
+[   13s] [72/172] preinstalled libgomp1-16.2.1+git9713-1.1
+[   13s] [73/172] preinstalled libgpg-error0-1.61-2.1
+[   13s] [74/172] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   13s] [75/172] preinstalled libisl23-0.27-1.8
+[   13s] [76/172] preinstalled libitm1-16.2.1+git9713-1.1
+[   13s] [77/172] preinstalled libjitterentropy3-3.6.3-2.1
+[   13s] [78/172] preinstalled liblsan0-16.2.1+git9713-1.1
+[   13s] [79/172] preinstalled liblua5_4-5-5.4.8-4.7
+[   13s] [80/172] preinstalled liblz1-1.16-2.1
+[   13s] [81/172] preinstalled liblz4-1-1.10.0-2.10
+[   13s] [82/172] preinstalled liblzma5-5.8.4-1.1
+[   13s] [83/172] preinstalled libmagic1-5.48-2.2
+[   13s] [84/172] preinstalled libmount1-2.42.4-1.1
+[   13s] [85/172] preinstalled libmpc3-1.4.1-1.3
+[   13s] [86/172] cumulate libmpdec4-4.0.1-2.6
+[   13s] [87/172] preinstalled libmpfr6-4.2.2-1.5
+[   13s] [88/172] preinstalled libncurses6-6.6.20260926-115.1
+[   13s] [89/172] preinstalled libopenssl3-3.5.3-8.3
+[   13s] [90/172] preinstalled libpcre2-8-0-10.49-1.1
+[   13s] [91/172] preinstalled libpkgconf7-2.5.1-1.5
+[   13s] [92/172] preinstalled libpopt0-1.19-2.3
+[   13s] [93/172] preinstalled libreadline8-8.3.6-3.1
+[   13s] [94/172] cumulate librhash1-1.4.6-2.3
+[   13s] [95/172] preinstalled librpmbuild10-4.20.1-11.1
+[   13s] [96/172] preinstalled libseccomp2-2.6.1-3.1
+[   13s] [97/172] preinstalled libselinux1-3.11-2.1
+[   13s] [98/172] cumulate libsemanage-conf-3.11-1.2
+[   13s] [99/172] cumulate libsepol2-3.11-1.2
+[   13s] [100/172] preinstalled libsframe3-2.47-1.1
+[   13s] [101/172] preinstalled libsmartcols1-2.42.4-1.1
+[   13s] [102/172] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   13s] [103/172] cumulate libstdc++6-devel-gcc16-16.2.1+git9713-1.1
+[   13s] [104/172] cumulate libsubid6-4.20.3-1.1
+[   13s] [105/172] cumulate libsystemd0-mini-261.3-1.1
+[   13s] [106/172] preinstalled libtsan2-16.2.1+git9713-1.1
+[   13s] [107/172] preinstalled libubsan1-16.2.1+git9713-1.1
+[   13s] [108/172] preinstalled libuuid1-2.42.4-1.1
+[   13s] [109/172] cumulate libuv1-1.52.0-1.3
+[   13s] [110/172] preinstalled libxcrypt-devel-4.5.2-2.4
+[   13s] [111/172] preinstalled libxml2-16-2.15.4-1.1
+[   13s] [112/172] preinstalled libz1-1.3.1-3.3
+[   13s] [113/172] preinstalled libzstd1-1.5.7-6.1
+[   13s] [114/172] preinstalled linux-glibc-devel-7.2-2.1
+[   13s] [115/172] cumulate login_defs-4.20.3-1.1
+[   13s] [116/172] preinstalled lua-interpreter-5-3.4
+[   13s] [117/172] preinstalled lua54-5.4.8-4.7
+[   13s] [118/172] preinstalled make-4.4.1-3.10
+[   14s] [119/172] preinstalled ncurses-utils-6.6.20260926-115.1
+[   14s] [120/172] preinstalled pam-1.7.3-1.1
+[   14s] [121/172] preinstalled patch-2.8-3.2
+[   14s] [122/172] preinstalled perl-5.44.0-1.2
+[   14s] [123/172] preinstalled perl-base-5.44.0-1.2
+[   14s] [124/172] preinstalled perl-rpm-packaging-1.3-1.3
+[   14s] [125/172] preinstalled permctl-1699_20260917-1.1
+[   14s] [126/172] preinstalled permissions-1699_20260917-1.1
+[   14s] [127/172] preinstalled permissions-config-1699_20260917-1.1
+[   14s] [128/172] preinstalled pkgconf-2.5.1-1.5
+[   14s] [129/172] preinstalled pkgconf-m4-2.5.1-1.5
+[   14s] [130/172] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   14s] [131/172] preinstalled polkit-default-privs-1550+20261014.754cdd0-1.1
+[   14s] [132/172] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   14s] [133/172] cumulate python-rpm-macros-20260909.65d2791-1.1
+[   14s] [134/172] preinstalled rpm-4.20.1-11.1
+[   14s] [135/172] preinstalled rpm-build-4.20.1-11.1
+[   14s] [136/172] preinstalled rpm-config-SUSE-20250904-1.4
+[   14s] [137/172] preinstalled rpmlint-mini-2.10.0+git20261009.041119a7-21.50
+[   14s] [138/172] preinstalled rpmlint-strict-2.10.0+git20261009.041119a7-1.1
+[   14s] [139/172] preinstalled sed-4.10-1.4
+[   14s] [140/172] preinstalled suse-reproducible-builds-1.0-1.2
+[   14s] [141/172] preinstalled system-user-root-20190513-2.23
+[   14s] [142/172] cumulate systemd-mini-261.3-1.1
+[   14s] [143/172] preinstalled systemd-rpm-macros-26-1.4
+[   14s] [144/172] cumulate sysuser-shadow-3.3-12.3
+[   14s] [145/172] preinstalled tar-1.35-10.1
+[   14s] [146/172] preinstalled terminfo-base-6.6.20260926-115.1
+[   14s] [147/172] preinstalled util-linux-2.42.4-1.1
+[   14s] [148/172] preinstalled which-2.25-1.3
+[   14s] [149/172] preinstalled xz-5.8.4-1.1
+[   14s] [150/172] cumulate dbus-1-common-1.14.10-5.5
+[   14s] [151/172] cumulate gcc16-c++-16.2.1+git9713-1.1
+[   14s] [152/172] cumulate libavahi-core7-0.8-45.2
+[   14s] [153/172] cumulate soapy-sdr-devel-0.8.1+git20250223.6e99da1-2.6
+[   14s] [154/172] cumulate libavahi-libevent1-0.8-45.2
+[   14s] [155/172] cumulate libsemanage2-3.11-1.2
+[   14s] [156/172] cumulate gcc-c++-16-1.1
+[   14s] [157/172] cumulate libdbus-1-3-1.14.10-5.5
+[   14s] [158/172] cumulate shadow-4.20.3-1.1
+[   14s] [159/172] cumulate dbus-broker-37-2.4
+[   14s] [160/172] cumulate dbus-1-tools-1.14.10-5.5
+[   14s] [161/172] cumulate shadow-pw-mgmt-4.20.3-1.1
+[   14s] [162/172] cumulate libavahi-client3-0.8-45.2
+[   14s] [163/172] cumulate dbus-1-1.14.10-5.5
+[   14s] [164/172] cumulate dbus-1-devel-1.14.10-5.5
+[   14s] [165/172] cumulate python313-base-3.13.16-1.1
+[   14s] [166/172] cumulate libpython3_13-1_0-3.13.16-1.1
+[   14s] [167/172] cumulate python313-packaging-26.3-1.1
+[   14s] [168/172] cumulate libevent-devel-2.1.12-5.7
+[   14s] [169/172] cumulate cmake-mini-4.4.4-1.1
+[   14s] [170/172] cumulate cmake-4.4.4-1.1
+[   14s] [171/172] cumulate python-rpm-packaging-20210526+a18ca48-2.1
+[   14s] [172/172] cumulate libavahi-devel-0.8-45.2
+[   14s] now installing cumulated packages
+[   14s] Preparing...                          ########################################
+[   14s] Updating / installing...
+[   14s] libavahi-common3-0.8-45.2             ########################################
+[   14s] libexpat1-2.9.0-1.1                   ########################################
+[   14s] libuv1-1.52.0-1.3                     ########################################
+[   14s] libsystemd0-mini-261.3-1.1            ########################################
+[   14s] libevent-2_1-7-2.1.12-5.7             ########################################
+[   14s] libavahi-libevent1-0.8-45.2           ########################################
+[   14s] libavahi-core7-0.8-45.2               ########################################
+[   14s] systemd-mini-261.3-1.1                ########################################
+[   14s] python-rpm-macros-20260909.65d2791-1.1########################################
+[   14s] login_defs-4.20.3-1.1                 ########################################
+[   14s] libsubid6-4.20.3-1.1                  ########################################
+[   14s] libstdc++6-devel-gcc16-16.2.1+git9713-########################################
+[   14s] gcc16-c++-16.2.1+git9713-1.1          ########################################
+[   14s] libsepol2-3.11-1.2                    ########################################
+[   14s] libsemanage-conf-3.11-1.2             ########################################
+[   15s] libsemanage2-3.11-1.2                 ########################################
+[   15s] shadow-pw-mgmt-4.20.3-1.1             ########################################
+[   15s] /usr/bin/newgidmap: setting to root:root 0755 "cap_setgid=ep". (missing capabilities)
+[   15s] /usr/bin/newuidmap: setting to root:root 0755 "cap_setuid=ep". (missing capabilities)
+[   15s] shadow-4.20.3-1.1                     ########################################
+[   15s] sysuser-shadow-3.3-12.3               ########################################
+[   15s] /usr/bin/systemd-sysusers --replace=/usr/lib/sysusers.d/dbus.conf -
+[   15s] Creating group 'systemd-journal' with GID 499.
+[   15s] Creating group 'messagebus' with GID 498.
+[   15s] Creating user 'messagebus' (User for D-Bus) with UID 498 and GID 498.
+[   15s] dbus-1-common-1.14.10-5.5             ########################################
+[   15s] libdbus-1-3-1.14.10-5.5               ########################################
+[   15s] dbus-1-tools-1.14.10-5.5              ########################################
+[   15s] libavahi-client3-0.8-45.2             ########################################
+[   15s] librhash1-1.4.6-2.3                   ########################################
+[   15s] libmpdec4-4.0.1-2.6                   ########################################
+[   15s] libffi8-3.5.2-2.4                     ########################################
+[   15s] libpython3_13-1_0-3.13.16-1.1         ########################################
+[   15s] python313-base-3.13.16-1.1            ########################################
+[   15s] python313-packaging-26.3-1.1          ########################################
+[   15s] libevent-devel-2.1.12-5.7             ########################################
+[   16s] cmake-mini-4.4.4-1.1                  ########################################
+[   16s] libSoapySDR0_8-3-0.8.1+git20250223.6e9########################################
+[   16s] dbus-broker-block-restart-37-2.4      ########################################
+[   16s] dbus-broker-37-2.4                    ########################################
+[   16s] dbus-1-1.14.10-5.5                    ########################################
+[   16s] dbus-1-devel-1.14.10-5.5              ########################################
+[   16s] libavahi-devel-0.8-45.2               ########################################
+[   16s] soapy-sdr-devel-0.8.1+git20250223.6e99########################################
+[   16s] cmake-4.4.4-1.1                       ########################################
+[   16s] python-rpm-packaging-20210526+a18ca48-########################################
+[   16s] gcc-c++-16-1.1                        ########################################
+[   17s] now finalizing build dir...
+[   17s] ... running 01-add_abuild_user_to_trusted_group
+[   17s] ... running 02-set_timezone_to_utc
+[   17s] ... running 03-set-permissions-secure
+[   17s] ... running 11-hack_uname_version_to_kernel_version
+[   17s] setting SOURCE_DATE_EPOCH_MTIME to 1791710697
+[   18s] -----------------------------------------------------------------
+[   18s] I have the following modifications for soapy-remote.spec:
+[   18s] 24c24
+[   18s] < Release:        0
+[   18s] ---
+[   18s] > Release:        1.1
+[   18s] -----------------------------------------------------------------
+[   18s] ----- building soapy-remote.spec (user abuild)
+[   18s] -----------------------------------------------------------------
+[   18s] -----------------------------------------------------------------
+[   19s] setting SOURCE_DATE_EPOCH_MTIME to 1791710697
+[   19s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/49f0269fe906d91aba70767cb4262d88-soapy-remote' /home/abuild/rpmbuild/SOURCES/soapy-remote.spec
+[   19s] using SOURCE_DATE_EPOCH with value 1791710696 as build time
+[   19s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.14Ou8w
+[   19s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.bMrmqX
+[   19s] + umask 022
+[   19s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   19s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   19s] + rm -rf SoapyRemote-soapy-remote-0.5.3
+[   19s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/soapy-remote-0.5.3.tar.gz
+[   19s] + STATUS=0
+[   19s] + '[' 0 -ne 0 ']'
+[   19s] + cd SoapyRemote-soapy-remote-0.5.3
+[   19s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   19s] + /usr/lib/rpm/rpmuncompress /home/abuild/rpmbuild/SOURCES/harden_SoapySDRServer.service.patch
+[   19s] + /usr/bin/patch -p1 -s --fuzz=0 --no-backup-if-mismatch -f
+[   19s] + /usr/bin/patch -p1 -s --fuzz=0 --no-backup-if-mismatch -f
+[   19s] + /usr/lib/rpm/rpmuncompress /home/abuild/rpmbuild/SOURCES/SoapySDRServer-order-after-avahi.patch
+[   19s] + RPM_EC=0
+[   19s] ++ jobs -p
+[   19s] + exit 0
+[   19s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.1BNhqP
+[   19s] + umask 022
+[   19s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   19s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   19s] ++ dirname /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   19s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   19s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   19s] + cd SoapyRemote-soapy-remote-0.5.3
+[   19s] + ref=/usr/lib/rpm
+[   19s] + mints=0
+[   19s] + case $(uname -m) in
+[   19s] ++ uname -m
+[   19s] + mints=20120610
+[   19s] + for s in guess sub
+[   19s] ++ find -maxdepth 8 -name config.guess
+[   19s] + for s in guess sub
+[   19s] ++ find -maxdepth 8 -name config.sub
+[   19s] + find . -type f -name CMakeLists.txt -exec sed -i -re '/^[[:blank:]]*[sS][eE][tT][[:blank:]]*\([[:blank:]]*(CMAKE_BUILD_TYPE|CMAKE_COLOR_MAKEFILE|CMAKE_INSTALL_PREFIX|CMAKE_VERBOSE_MAKEFILE).*\)/{s/^/#IGNORE /}' '{}' +
+[   19s] + mkdir -p build
+[   19s] + cd build
+[   19s] + /usr/bin/cmake /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/. '-GUnix Makefiles' -DCMAKE_INSTALL_PREFIX:PATH=/usr -DCMAKE_INSTALL_BINDIR:PATH=bin -DCMAKE_INSTALL_SBINDIR:PATH=sbin -DCMAKE_INSTALL_LIBEXECDIR:PATH=libexec -DCMAKE_INSTALL_SYSCONFDIR:PATH=etc -DCMAKE_INSTALL_SHAREDSTATEDIR:PATH=/var/lib -DCMAKE_INSTALL_LOCALSTATEDIR:PATH=var -DCMAKE_INSTALL_RUNSTATEDIR:PATH=run -DCMAKE_INSTALL_LIBDIR:PATH=lib64 -DCMAKE_INSTALL_INCLUDEDIR:PATH=include -DCMAKE_INSTALL_DATAROOTDIR:PATH=share -DCMAKE_INSTALL_DOCDIR:PATH=share/doc/packages/soapy-remote -DCMAKE_INSTALL_MANDIR:PATH=share/man -DCMAKE_INSTALL_INFODIR:PATH=share/info -DINCLUDE_INSTALL_DIR:PATH=/usr/include -DLIB_INSTALL_DIR:PATH=/usr/lib64 -DSYSCONF_INSTALL_DIR:PATH=/etc -DSHARE_INSTALL_PREFIX:PATH=/usr/share -DCMAKE_BUILD_TYPE=RelWithDebInfo '-DCMAKE_C_FLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' '-DCMAKE_CXX_FLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' '-DCMAKE_Fortran_FLAGS=-mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g' '-DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now' '-DCMAKE_MODULE_LINKER_FLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed' '-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now' -DLIB_SUFFIX=64 -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON -DBUILD_SHARED_LIBS:BOOL=ON -DBUILD_STATIC_LIBS:BOOL=OFF -DCMAKE_COLOR_MAKEFILE:BOOL=OFF -DCMAKE_INSTALL_DO_STRIP:BOOL=OFF -DCMAKE_MODULES_INSTALL_DIR=/usr/lib64/cmake/soapy-remote -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+[   19s] -- The CXX compiler identification is GNU 16.2.1
+[   20s] -- The C compiler identification is GNU 16.2.1
+[   20s] -- Detecting CXX compiler ABI info
+[   20s] -- Detecting CXX compiler ABI info - done
+[   20s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[   20s] -- Detecting CXX compile features
+[   20s] -- Detecting CXX compile features - done
+[   20s] -- Detecting C compiler ABI info
+[   20s] -- Detecting C compiler ABI info - done
+[   20s] -- Check for working C compiler: /usr/bin/cc - skipped
+[   20s] -- Detecting C compile features
+[   20s] -- Detecting C compile features - done
+[   20s] -- SoapySDR root directory: /usr
+[   20s] -- Looking for include file winsock2.h
+[   21s] -- Looking for include file winsock2.h - not found
+[   21s] -- Looking for include file ws2tcpip.h
+[   21s] -- Looking for include file ws2tcpip.h - not found
+[   21s] -- Looking for include file netdb.h
+[   21s] -- Looking for include file netdb.h - found
+[   21s] -- Looking for include file unistd.h
+[   21s] -- Looking for include file unistd.h - found
+[   21s] -- Looking for include file netinet/in.h
+[   22s] -- Looking for include file netinet/in.h - found
+[   22s] -- Looking for include file netinet/tcp.h
+[   22s] -- Looking for include file netinet/tcp.h - found
+[   22s] -- Looking for include file sys/types.h
+[   23s] -- Looking for include file sys/types.h - found
+[   23s] -- Looking for include file sys/socket.h
+[   23s] -- Looking for include file sys/socket.h - found
+[   23s] -- Looking for include file arpa/inet.h
+[   23s] -- Looking for include file arpa/inet.h - found
+[   23s] -- Looking for include file ifaddrs.h
+[   24s] -- Looking for include file ifaddrs.h - found
+[   24s] -- Looking for include file net/if.h
+[   24s] -- Looking for include file net/if.h - found
+[   24s] -- Looking for include file fcntl.h
+[   24s] -- Looking for include file fcntl.h - found
+[   24s] -- Performing Test STRERROR_R_XSI
+[   24s] -- Performing Test STRERROR_R_XSI - Failed
+[   24s] -- Found Avahi: /usr/lib64/libavahi-common.so
+[   24s] -- Avahi discovery support will be compiled.
+[   24s] -- Avahi_INCLUDE_DIRS=/usr/include
+[   24s] -- Avahi_LIBRARIES=/usr/lib64/libavahi-common.so;/usr/lib64/libavahi-client.so
+[   24s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[   25s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[   25s] -- Found Threads: TRUE
+[   25s] -- CMAKE_THREAD_LIBS_INIT: 
+[   25s] -- Module remoteSupport configured with version: 0.5.3
+[   25s] -- SoapyRemote version: v0.5.3-unknown
+[   25s] -- Install prefix: /usr
+[   25s] -- Configuring done (6.1s)
+[   25s] -- Generating done (0.0s)
+[   25s] CMake Warning (unused-cli):
+[   25s]   Manually-specified variables were not used by the project:
+[   25s] 
+[   25s]     BUILD_STATIC_LIBS
+[   25s]     CMAKE_Fortran_FLAGS
+[   25s]     CMAKE_INSTALL_DO_STRIP
+[   25s]     CMAKE_MODULES_INSTALL_DIR
+[   25s]     INCLUDE_INSTALL_DIR
+[   25s]     LIB_INSTALL_DIR
+[   25s]     SHARE_INSTALL_PREFIX
+[   25s]     SYSCONF_INSTALL_DIR
+[   25s] 
+[   25s] 
+[   25s] -- Build files have been written to: /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build
+[   25s] + /usr/bin/make -O VERBOSE=1 -j4
+[   25s] /usr/bin/cmake -S/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 -B/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build --check-build-system CMakeFiles/Makefile.cmake 0
+[   25s] /usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/CMakeFiles /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build//CMakeFiles/progress.marks
+[   25s] /usr/bin/make  -f CMakeFiles/Makefile2 all
+[   25s] /usr/bin/make  -f common/CMakeFiles/SoapySDRRemoteCommon.dir/build.make common/CMakeFiles/SoapySDRRemoteCommon.dir/depend
+[   25s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   25s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common/CMakeFiles/SoapySDRRemoteCommon.dir/DependInfo.cmake SoapySDRRemoteCommon
+[   25s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   25s] /usr/bin/make  -f common/CMakeFiles/SoapySDRRemoteCommon.dir/build.make common/CMakeFiles/SoapySDRRemoteCommon.dir/build
+[   26s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] [ 11%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCPacker.cpp.o
+[   26s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCPacker.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCPacker.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCPacker.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyRPCPacker.cpp
+[   26s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] [  3%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCSocket.cpp.o
+[   26s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCSocket.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCSocket.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCSocket.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyRPCSocket.cpp
+[   26s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] [  7%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyURLUtils.cpp.o
+[   26s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyURLUtils.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyURLUtils.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyURLUtils.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyURLUtils.cpp
+[   26s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   26s] [ 22%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyHTTPUtils.cpp.o
+[   26s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyHTTPUtils.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyHTTPUtils.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyHTTPUtils.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyHTTPUtils.cpp
+[   26s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] [ 18%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyStreamEndpoint.cpp.o
+[   27s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyStreamEndpoint.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyStreamEndpoint.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyStreamEndpoint.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyStreamEndpoint.cpp
+[   27s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] [ 29%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrs.cpp.o
+[   27s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrs.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrs.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrs.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyIfAddrs.cpp
+[   27s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] [ 14%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCUnpacker.cpp.o
+[   27s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCUnpacker.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCUnpacker.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCUnpacker.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyRPCUnpacker.cpp
+[   27s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] [ 33%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrsUnix.cpp.o
+[   27s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrsUnix.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrsUnix.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrsUnix.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyIfAddrsUnix.cpp
+[   27s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   27s] [ 37%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyInfoUtils.cpp.o
+[   27s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyInfoUtils.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyInfoUtils.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyInfoUtils.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common/SoapyInfoUtils.cpp
+[   27s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   28s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   28s] [ 25%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapySSDPEndpoint.cpp.o
+[   28s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapySSDPEndpoint.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapySSDPEndpoint.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapySSDPEndpoint.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapySSDPEndpoint.cpp
+[   28s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] [ 40%] Building CXX object common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyMDNSEndpointAvahi.cpp.o
+[   29s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -Wall -Wextra -Wnon-virtual-dtor -MD -MT common/CMakeFiles/SoapySDRRemoteCommon.dir/SoapyMDNSEndpointAvahi.cpp.o -MF CMakeFiles/SoapySDRRemoteCommon.dir/SoapyMDNSEndpointAvahi.cpp.o.d -o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyMDNSEndpointAvahi.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common/SoapyMDNSEndpointAvahi.cpp
+[   29s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] [ 44%] Linking CXX static library libSoapySDRRemoteCommon.a
+[   29s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/cmake -P CMakeFiles/SoapySDRRemoteCommon.dir/cmake_clean_target.cmake
+[   29s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common && /usr/bin/cmake -E cmake_link_script CMakeFiles/SoapySDRRemoteCommon.dir/link.txt --verbose=1
+[   29s] /usr/bin/ar qc libSoapySDRRemoteCommon.a CMakeFiles/SoapySDRRemoteCommon.dir/SoapyURLUtils.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCSocket.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCPacker.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyRPCUnpacker.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyStreamEndpoint.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyHTTPUtils.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapySSDPEndpoint.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrs.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyIfAddrsUnix.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyInfoUtils.cpp.o CMakeFiles/SoapySDRRemoteCommon.dir/SoapyMDNSEndpointAvahi.cpp.o
+[   29s] /usr/bin/ranlib libSoapySDRRemoteCommon.a
+[   29s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] [ 44%] Built target SoapySDRRemoteCommon
+[   29s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] /usr/bin/make  -f client/CMakeFiles/remoteSupport.dir/build.make client/CMakeFiles/remoteSupport.dir/depend
+[   29s] /usr/bin/make  -f server/CMakeFiles/SoapySDRServer.dir/build.make server/CMakeFiles/SoapySDRServer.dir/depend
+[   29s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client/CMakeFiles/remoteSupport.dir/DependInfo.cmake remoteSupport
+[   29s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server/CMakeFiles/SoapySDRServer.dir/DependInfo.cmake SoapySDRServer
+[   29s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   29s] /usr/bin/make  -f client/CMakeFiles/remoteSupport.dir/build.make client/CMakeFiles/remoteSupport.dir/build
+[   29s] /usr/bin/make  -f server/CMakeFiles/SoapySDRServer.dir/build.make server/CMakeFiles/SoapySDRServer.dir/build
+[   30s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   30s] [ 55%] Building CXX object server/CMakeFiles/SoapySDRServer.dir/SoapyServer.cpp.o
+[   30s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -Wall -Wextra -Wnon-virtual-dtor -MD -MT server/CMakeFiles/SoapySDRServer.dir/SoapyServer.cpp.o -MF CMakeFiles/SoapySDRServer.dir/SoapyServer.cpp.o.d -o CMakeFiles/SoapySDRServer.dir/SoapyServer.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server/SoapyServer.cpp
+[   30s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   30s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   30s] [ 51%] Building CXX object server/CMakeFiles/SoapySDRServer.dir/ServerListener.cpp.o
+[   30s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -Wall -Wextra -Wnon-virtual-dtor -MD -MT server/CMakeFiles/SoapySDRServer.dir/ServerListener.cpp.o -MF CMakeFiles/SoapySDRServer.dir/ServerListener.cpp.o.d -o CMakeFiles/SoapySDRServer.dir/ServerListener.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server/ServerListener.cpp
+[   30s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   30s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   30s] [ 51%] Building CXX object client/CMakeFiles/remoteSupport.dir/Settings.cpp.o
+[   30s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/Settings.cpp.o -MF CMakeFiles/remoteSupport.dir/Settings.cpp.o.d -o CMakeFiles/remoteSupport.dir/Settings.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client/Settings.cpp
+[   30s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   31s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   31s] [ 59%] Building CXX object client/CMakeFiles/remoteSupport.dir/Registration.cpp.o
+[   31s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/Registration.cpp.o -MF CMakeFiles/remoteSupport.dir/Registration.cpp.o.d -o CMakeFiles/remoteSupport.dir/Registration.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client/Registration.cpp
+[   31s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   31s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   31s] [ 66%] Building CXX object server/CMakeFiles/SoapySDRServer.dir/LogForwarding.cpp.o
+[   31s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -Wall -Wextra -Wnon-virtual-dtor -MD -MT server/CMakeFiles/SoapySDRServer.dir/LogForwarding.cpp.o -MF CMakeFiles/SoapySDRServer.dir/LogForwarding.cpp.o.d -o CMakeFiles/SoapySDRServer.dir/LogForwarding.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server/LogForwarding.cpp
+[   31s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 70%] Building CXX object client/CMakeFiles/remoteSupport.dir/Streaming.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/Streaming.cpp.o -MF CMakeFiles/remoteSupport.dir/Streaming.cpp.o.d -o CMakeFiles/remoteSupport.dir/Streaming.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client/Streaming.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 62%] Building CXX object server/CMakeFiles/SoapySDRServer.dir/ClientHandler.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -Wall -Wextra -Wnon-virtual-dtor -MD -MT server/CMakeFiles/SoapySDRServer.dir/ClientHandler.cpp.o -MF CMakeFiles/SoapySDRServer.dir/ClientHandler.cpp.o.d -o CMakeFiles/SoapySDRServer.dir/ClientHandler.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server/ClientHandler.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 77%] Building CXX object server/CMakeFiles/SoapySDRServer.dir/ServerStreamData.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -Wall -Wextra -Wnon-virtual-dtor -MD -MT server/CMakeFiles/SoapySDRServer.dir/ServerStreamData.cpp.o -MF CMakeFiles/SoapySDRServer.dir/ServerStreamData.cpp.o.d -o CMakeFiles/SoapySDRServer.dir/ServerStreamData.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server/ServerStreamData.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 74%] Building CXX object client/CMakeFiles/remoteSupport.dir/LogAcceptor.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/LogAcceptor.cpp.o -MF CMakeFiles/remoteSupport.dir/LogAcceptor.cpp.o.d -o CMakeFiles/remoteSupport.dir/LogAcceptor.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client/LogAcceptor.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 85%] Building CXX object server/CMakeFiles/SoapySDRServer.dir/ThreadPrioUnix.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/c++  -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -Wall -Wextra -Wnon-virtual-dtor -MD -MT server/CMakeFiles/SoapySDRServer.dir/ThreadPrioUnix.cpp.o -MF CMakeFiles/SoapySDRServer.dir/ThreadPrioUnix.cpp.o.d -o CMakeFiles/SoapySDRServer.dir/ThreadPrioUnix.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server/ThreadPrioUnix.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 81%] Building CXX object client/CMakeFiles/remoteSupport.dir/ClientStreamData.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/ClientStreamData.cpp.o -MF CMakeFiles/remoteSupport.dir/ClientStreamData.cpp.o.d -o CMakeFiles/remoteSupport.dir/ClientStreamData.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client/ClientStreamData.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   32s] [ 92%] Building CXX object client/CMakeFiles/remoteSupport.dir/Version.cpp.o
+[   32s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/Version.cpp.o -MF CMakeFiles/remoteSupport.dir/Version.cpp.o.d -o CMakeFiles/remoteSupport.dir/Version.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client/Version.cpp
+[   32s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   34s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   34s] [ 88%] Building CXX object client/CMakeFiles/remoteSupport.dir/DiscoverServers.cpp.o
+[   34s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/c++ -DremoteSupport_EXPORTS -I/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -std=gnu++11 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wnon-virtual-dtor -MD -MT client/CMakeFiles/remoteSupport.dir/DiscoverServers.cpp.o -MF CMakeFiles/remoteSupport.dir/DiscoverServers.cpp.o.d -o CMakeFiles/remoteSupport.dir/DiscoverServers.cpp.o -c /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client/DiscoverServers.cpp
+[   34s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   38s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   38s] [ 96%] Linking CXX executable SoapySDRServer
+[   38s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server && /usr/bin/cmake -E cmake_link_script CMakeFiles/SoapySDRServer.dir/link.txt --verbose=1
+[   38s] /usr/bin/c++ -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed -Wl,--no-undefined -Wl,-z,now -Wl,--dependency-file=CMakeFiles/SoapySDRServer.dir/link.d CMakeFiles/SoapySDRServer.dir/SoapyServer.cpp.o CMakeFiles/SoapySDRServer.dir/ServerListener.cpp.o CMakeFiles/SoapySDRServer.dir/ClientHandler.cpp.o CMakeFiles/SoapySDRServer.dir/LogForwarding.cpp.o CMakeFiles/SoapySDRServer.dir/ServerStreamData.cpp.o CMakeFiles/SoapySDRServer.dir/ThreadPrioUnix.cpp.o -o SoapySDRServer  ../common/libSoapySDRRemoteCommon.a /usr/lib64/librt.a /usr/lib64/libSoapySDR.so.0.8.1 -pthread /usr/lib64/libavahi-common.so /usr/lib64/libavahi-client.so
+[   38s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   38s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   38s] [100%] Built target SoapySDRServer
+[   38s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] [100%] Linking CXX shared module libremoteSupport.so
+[   41s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client && /usr/bin/cmake -E cmake_link_script CMakeFiles/remoteSupport.dir/link.txt --verbose=1
+[   41s] /usr/bin/c++ -fPIC -mbranch-protection=standard -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -flto=auto -g -O2 -g -DNDEBUG -shared -Wl,-z,gcs-report-dynamic=none -flto=auto -Wl,--as-needed -Wl,--dependency-file=CMakeFiles/remoteSupport.dir/link.d  -o libremoteSupport.so CMakeFiles/remoteSupport.dir/Registration.cpp.o CMakeFiles/remoteSupport.dir/Settings.cpp.o CMakeFiles/remoteSupport.dir/Streaming.cpp.o CMakeFiles/remoteSupport.dir/LogAcceptor.cpp.o CMakeFiles/remoteSupport.dir/ClientStreamData.cpp.o CMakeFiles/remoteSupport.dir/DiscoverServers.cpp.o CMakeFiles/remoteSupport.dir/Version.cpp.o  ../common/libSoapySDRRemoteCommon.a /usr/lib64/libSoapySDR.so.0.8.1 -Wl,--no-undefined -pthread /usr/lib64/libavahi-common.so /usr/lib64/libavahi-client.so
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] [100%] Built target remoteSupport
+[   41s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/CMakeFiles 0
+[   41s] + RPM_EC=0
+[   41s] ++ jobs -p
+[   41s] + exit 0
+[   41s] Executing(%install): /usr/bin/bash -e /var/tmp/rpm-tmp.SZPq8P
+[   41s] + umask 022
+[   41s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   41s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   41s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   41s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   41s] + cd SoapyRemote-soapy-remote-0.5.3
+[   41s] + DESTDIR=/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   41s] + /usr/bin/make install -C build
+[   41s] make: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/cmake -S/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 -B/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build --check-build-system CMakeFiles/Makefile.cmake 0
+[   41s] /usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/CMakeFiles /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build//CMakeFiles/progress.marks
+[   41s] /usr/bin/make  -f CMakeFiles/Makefile2 all
+[   41s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/make  -f common/CMakeFiles/SoapySDRRemoteCommon.dir/build.make common/CMakeFiles/SoapySDRRemoteCommon.dir/depend
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/common /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/common/CMakeFiles/SoapySDRRemoteCommon.dir/DependInfo.cmake SoapySDRRemoteCommon
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/make  -f common/CMakeFiles/SoapySDRRemoteCommon.dir/build.make common/CMakeFiles/SoapySDRRemoteCommon.dir/build
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] make[2]: Nothing to be done for 'common/CMakeFiles/SoapySDRRemoteCommon.dir/build'.
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] [ 44%] Built target SoapySDRRemoteCommon
+[   41s] /usr/bin/make  -f client/CMakeFiles/remoteSupport.dir/build.make client/CMakeFiles/remoteSupport.dir/depend
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/client /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/client/CMakeFiles/remoteSupport.dir/DependInfo.cmake remoteSupport
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/make  -f client/CMakeFiles/remoteSupport.dir/build.make client/CMakeFiles/remoteSupport.dir/build
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] make[2]: Nothing to be done for 'client/CMakeFiles/remoteSupport.dir/build'.
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] [ 74%] Built target remoteSupport
+[   41s] /usr/bin/make  -f server/CMakeFiles/SoapySDRServer.dir/build.make server/CMakeFiles/SoapySDRServer.dir/depend
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3 /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/server /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/server/CMakeFiles/SoapySDRServer.dir/DependInfo.cmake SoapySDRServer
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/make  -f server/CMakeFiles/SoapySDRServer.dir/build.make server/CMakeFiles/SoapySDRServer.dir/build
+[   41s] make[2]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] make[2]: Nothing to be done for 'server/CMakeFiles/SoapySDRServer.dir/build'.
+[   41s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] [100%] Built target SoapySDRServer
+[   41s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] /usr/bin/cmake -E cmake_progress_start /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build/CMakeFiles 0
+[   41s] /usr/bin/make  -f CMakeFiles/Makefile2 preinstall
+[   41s] make[1]: Entering directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] make[1]: Nothing to be done for 'preinstall'.
+[   41s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] Install the project...
+[   41s] /usr/bin/cmake -P cmake_install.cmake
+[   41s] -- Install configuration: "RelWithDebInfo"
+[   41s] -- Installing: /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/lib64/SoapySDR/modules0.8-3/libremoteSupport.so
+[   41s] -- Installing: /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/bin/SoapySDRServer
+[   41s] -- Installing: /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/man/man1/SoapySDRServer.1
+[   41s] -- Installing: /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/lib/systemd/system/SoapySDRServer.service
+[   41s] -- Installing: /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/lib/sysctl.d/10-SoapySDRServer.conf
+[   41s] make: Leaving directory '/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build'
+[   41s] + mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/sbin
+[   41s] + ln -s /usr/sbin/service /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/sbin/rcSoapySDRServer
+[   41s] + /usr/lib/rpm/find-debuginfo -j4 -n --run-dwz --dwz-low-mem-die-limit 10000000 --dwz-max-die-limit 50000000 -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3
+[   41s] find-debuginfo: starting
+[   42s] Extracting debug info from 2 files
+[   42s] DWARF-compressing 2 files
+[   43s] sepdebugcrcfix: Updated 2 CRC32s, 0 CRC32s did match.
+[   43s] Copying sources found by 'debugedit -l' to /usr/src/debug
+[   43s] find-debuginfo: done
+[   43s] + /usr/lib/rpm/brp-compress
+[   43s] + /usr/lib/rpm/brp-suse
+[   43s] calling /usr/lib/rpm/brp-suse.d/brp-05-permissions
+[   43s] calling /usr/lib/rpm/brp-suse.d/brp-15-strip-debug
+[   43s] calling /usr/lib/rpm/brp-suse.d/brp-25-symlink
+[   43s] INFO: relinking /usr/sbin/rcSoapySDRServer -> service (was /usr/sbin/service)
+[   43s] calling /usr/lib/rpm/brp-suse.d/brp-50-generate-fips-hmac
+[   43s] calling /usr/lib/rpm/brp-suse.d/brp-75-ar
+[   43s] Executing(%check): /usr/bin/bash -e /var/tmp/rpm-tmp.RXb8Zp
+[   43s] + umask 022
+[   43s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   43s] + cd SoapyRemote-soapy-remote-0.5.3
+[   43s] + cd build
+[   43s] + /usr/bin/ctest --output-on-failure --force-new-ctest-process -j4
+[   43s] Test project /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/build
+[   43s] No tests were found!!!
+[   43s] + cd ..
+[   43s] + RPM_EC=0
+[   43s] ++ jobs -p
+[   43s] + exit 0
+[   43s] Processing files: soapy-remote-debugsource-0.5.3-1.1.aarch64
+[   43s] Provides: soapy-remote-debugsource = 0.5.3-1.1 soapy-remote-debugsource(aarch-64) = 0.5.3-1.1
+[   43s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   43s] Processing files: soapysdr0.8-3-module-remote-0.5.3-1.1.aarch64
+[   43s] Executing(%doc): /usr/bin/bash -e /var/tmp/rpm-tmp.IJAhB0
+[   43s] + umask 022
+[   43s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   43s] + cd SoapyRemote-soapy-remote-0.5.3
+[   43s] + DOCDIR=/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapysdr0.8-3-module-remote
+[   43s] + export LC_ALL=C.UTF-8
+[   43s] + LC_ALL=C.UTF-8
+[   43s] + export DOCDIR
+[   43s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapysdr0.8-3-module-remote
+[   43s] + cp -pr /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/Changelog.txt /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapysdr0.8-3-module-remote
+[   43s] + cp -pr /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/README.md /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapysdr0.8-3-module-remote
+[   43s] + RPM_EC=0
+[   43s] ++ jobs -p
+[   43s] + exit 0
+[   43s] Executing(%license): /usr/bin/bash -e /var/tmp/rpm-tmp.fwP1wU
+[   43s] + umask 022
+[   43s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   43s] + cd SoapyRemote-soapy-remote-0.5.3
+[   43s] + LICENSEDIR=/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/licenses/soapysdr0.8-3-module-remote
+[   43s] + export LC_ALL=C.UTF-8
+[   43s] + LC_ALL=C.UTF-8
+[   43s] + export LICENSEDIR
+[   43s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/licenses/soapysdr0.8-3-module-remote
+[   43s] + cp -pr /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/LICENSE_1_0.txt /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/licenses/soapysdr0.8-3-module-remote
+[   43s] + RPM_EC=0
+[   43s] ++ jobs -p
+[   43s] + exit 0
+[   43s] Provides: libremoteSupport.so()(64bit) soapy-remote-module = 0.8-3 soapysdr0.8-3-module-remote = 0.5.3-1.1 soapysdr0.8-3-module-remote(aarch-64) = 0.5.3-1.1
+[   43s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   43s] Requires: ld-linux-aarch64.so.1()(64bit) ld-linux-aarch64.so.1(GLIBC_2.17)(64bit) libSoapySDR.so.0.8-3()(64bit) libavahi-client.so.3()(64bit) libavahi-common.so.3()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.32)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.38)(64bit) libgcc_s.so.1()(64bit) libgcc_s.so.1(GCC_3.0)(64bit) libgcc_s.so.1(GCC_3.3.1)(64bit) libm.so.6()(64bit) libm.so.6(GLIBC_2.17)(64bit) libstdc++.so.6()(64bit) libstdc++.so.6(CXXABI_1.3)(64bit) libstdc++.so.6(CXXABI_1.3.11)(64bit) libstdc++.so.6(CXXABI_1.3.13)(64bit) libstdc++.so.6(CXXABI_1.3.15)(64bit) libstdc++.so.6(CXXABI_1.3.2)(64bit) libstdc++.so.6(CXXABI_1.3.3)(64bit) libstdc++.so.6(GLIBCXX_3.4)(64bit) libstdc++.so.6(GLIBCXX_3.4.11)(64bit) libstdc++.so.6(GLIBCXX_3.4.14)(64bit) libstdc++.so.6(GLIBCXX_3.4.15)(64bit) libstdc++.so.6(GLIBCXX_3.4.19)(64bit) libstdc++.so.6(GLIBCXX_3.4.20)(64bit) libstdc++.so.6(GLIBCXX_3.4.21)(64bit) libstdc++.so.6(GLIBCXX_3.4.22)(64bit)
+[   43s] Conflicts: soapysdr0.7-module-remote
+[   43s] Obsoletes: soapy-remote-module < 0.8-3
+[   43s] Recommends: avahi
+[   43s] Processing files: soapy-remote-server-0.5.3-1.1.aarch64
+[   43s] Executing(%doc): /usr/bin/bash -e /var/tmp/rpm-tmp.tCSyjy
+[   43s] + umask 022
+[   43s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   43s] + cd SoapyRemote-soapy-remote-0.5.3
+[   43s] + DOCDIR=/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapy-remote-server
+[   43s] + export LC_ALL=C.UTF-8
+[   43s] + LC_ALL=C.UTF-8
+[   43s] + export DOCDIR
+[   43s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapy-remote-server
+[   43s] + cp -pr /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/Changelog.txt /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapy-remote-server
+[   43s] + cp -pr /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/README.md /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/doc/packages/soapy-remote-server
+[   43s] + RPM_EC=0
+[   43s] ++ jobs -p
+[   43s] + exit 0
+[   43s] Executing(%license): /usr/bin/bash -e /var/tmp/rpm-tmp.ZkAfOZ
+[   43s] + umask 022
+[   43s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   43s] + cd SoapyRemote-soapy-remote-0.5.3
+[   43s] + LICENSEDIR=/home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/licenses/soapy-remote-server
+[   43s] + export LC_ALL=C.UTF-8
+[   43s] + LC_ALL=C.UTF-8
+[   43s] + export LICENSEDIR
+[   43s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/licenses/soapy-remote-server
+[   43s] + cp -pr /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/SoapyRemote-soapy-remote-0.5.3/LICENSE_1_0.txt /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT/usr/share/licenses/soapy-remote-server
+[   43s] + RPM_EC=0
+[   43s] ++ jobs -p
+[   43s] + exit 0
+[   44s] Provides: soapy-remote-server = 0.5.3-1.1 soapy-remote-server(aarch-64) = 0.5.3-1.1
+[   44s] Requires(interp): /bin/sh /bin/sh /bin/sh /bin/sh
+[   44s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   44s] Requires(pre): /bin/sh
+[   44s] Requires(post): /bin/sh
+[   44s] Requires(preun): /bin/sh
+[   44s] Requires(postun): /bin/sh
+[   44s] Requires: ld-linux-aarch64.so.1()(64bit) ld-linux-aarch64.so.1(GLIBC_2.17)(64bit) libSoapySDR.so.0.8-3()(64bit) libavahi-client.so.3()(64bit) libavahi-common.so.3()(64bit) libc.so.6()(64bit) libc.so.6(GLIBC_2.17)(64bit) libc.so.6(GLIBC_2.32)(64bit) libc.so.6(GLIBC_2.34)(64bit) libc.so.6(GLIBC_2.38)(64bit) libgcc_s.so.1()(64bit) libgcc_s.so.1(GCC_3.0)(64bit) libgcc_s.so.1(GCC_3.3.1)(64bit) libm.so.6()(64bit) libm.so.6(GLIBC_2.17)(64bit) libstdc++.so.6()(64bit) libstdc++.so.6(CXXABI_1.3)(64bit) libstdc++.so.6(CXXABI_1.3.11)(64bit) libstdc++.so.6(CXXABI_1.3.13)(64bit) libstdc++.so.6(CXXABI_1.3.2)(64bit) libstdc++.so.6(CXXABI_1.3.3)(64bit) libstdc++.so.6(GLIBCXX_3.4)(64bit) libstdc++.so.6(GLIBCXX_3.4.11)(64bit) libstdc++.so.6(GLIBCXX_3.4.14)(64bit) libstdc++.so.6(GLIBCXX_3.4.15)(64bit) libstdc++.so.6(GLIBCXX_3.4.19)(64bit) libstdc++.so.6(GLIBCXX_3.4.20)(64bit) libstdc++.so.6(GLIBCXX_3.4.21)(64bit) libstdc++.so.6(GLIBCXX_3.4.22)(64bit) libstdc++.so.6(GLIBCXX_3.4.32)(64bit) libstdc++.so.6(GLIBCXX_3.4.9)(64bit)
+[   44s] Conflicts: soapysdr0.7-module-remote
+[   44s] Recommends: avahi
+[   44s] Processing files: soapy-remote-debuginfo-0.5.3-1.1.aarch64
+[   44s] Provides: soapy-remote-debuginfo = 0.5.3-1.1 soapy-remote-debuginfo(aarch-64) = 0.5.3-1.1
+[   44s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   44s] Recommends: soapy-remote-debugsource(aarch-64) = 0.5.3-1.1
+[   44s] Processing files: soapysdr0.8-3-module-remote-debuginfo-0.5.3-1.1.aarch64
+[   44s] Provides: debuginfo(build-id) = af143c23d9af3d49c60f8c5333f9c782af339970 soapysdr0.8-3-module-remote-debuginfo = 0.5.3-1.1 soapysdr0.8-3-module-remote-debuginfo(aarch-64) = 0.5.3-1.1
+[   44s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   44s] Recommends: soapy-remote-debugsource(aarch-64) = 0.5.3-1.1
+[   44s] Processing files: soapy-remote-server-debuginfo-0.5.3-1.1.aarch64
+[   44s] Provides: debuginfo(build-id) = 3bcadec45d0b8bb168426ced8b74bdbda5f90afd soapy-remote-server-debuginfo = 0.5.3-1.1 soapy-remote-server-debuginfo(aarch-64) = 0.5.3-1.1
+[   44s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   44s] Recommends: soapy-remote-debugsource(aarch-64) = 0.5.3-1.1
+[   44s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build/BUILDROOT
+[   44s] Wrote: /home/abuild/rpmbuild/SRPMS/soapy-remote-0.5.3-1.1.src.rpm
+[   44s] Wrote: /home/abuild/rpmbuild/RPMS/aarch64/soapysdr0.8-3-module-remote-0.5.3-1.1.aarch64.rpm
+[   44s] Wrote: /home/abuild/rpmbuild/RPMS/aarch64/soapy-remote-debugsource-0.5.3-1.1.aarch64.rpm
+[   44s] Wrote: /home/abuild/rpmbuild/RPMS/aarch64/soapy-remote-server-0.5.3-1.1.aarch64.rpm
+[   44s] Wrote: /home/abuild/rpmbuild/RPMS/aarch64/soapy-remote-debuginfo-0.5.3-1.1.aarch64.rpm
+[   45s] Wrote: /home/abuild/rpmbuild/RPMS/aarch64/soapy-remote-server-debuginfo-0.5.3-1.1.aarch64.rpm
+[   45s] Wrote: /home/abuild/rpmbuild/RPMS/aarch64/soapysdr0.8-3-module-remote-debuginfo-0.5.3-1.1.aarch64.rpm
+[   45s] Executing(rmbuild): /usr/bin/bash -e /var/tmp/rpm-tmp.O2I2DV
+[   45s] + umask 022
+[   45s] + cd /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   45s] + test -d /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   45s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   45s] + rm -rf /home/abuild/rpmbuild/BUILD/soapy-remote-0.5.3-build
+[   45s] + RPM_EC=0
+[   45s] ++ jobs -p
+[   45s] + exit 0
+[   46s] ... checking for files with abuild user/group
+[   46s] ... running 00-check-install-rpms
+[   46s] ... installing all built rpms
+[   46s] Verifying packages...
+[   46s] Preparing packages...
+[   46s] soapy-remote-debuginfo-0.5.3-1.1.aarch64
+[   46s] soapy-remote-server-debuginfo-0.5.3-1.1.aarch64
+[   46s] soapysdr0.8-3-module-remote-debuginfo-0.5.3-1.1.aarch64
+[   46s] soapysdr0.8-3-module-remote-0.5.3-1.1.aarch64
+[   46s] soapy-remote-server-0.5.3-1.1.aarch64
+[   46s] soapy-remote-debugsource-0.5.3-1.1.aarch64
+[   46s] ... running 50-check-binary-kernel-log
+[   46s] ... running 50-check-core-files
+[   46s] ... checking for core files
+[   46s] ... running 50-check-debuginfo
+[   46s] ... testing for empty debuginfo packages
+[   46s] ... running 50-check-filelist
+[   46s] ... checking filelist
+[   46s] ... running 50-check-gconf-scriptlets
+[   46s] ... testing GConf scriptlet presence
+[   46s] ... running 50-check-installtest
+[   46s] ... testing for pre/postinstall scripts that are not idempotent
+[   46s] ... running 50-check-invalid-provides
+[   46s] ... running 50-check-invalid-requires
+[   46s] dependency check for soapy-remote-debuginfo-0.5.3-1.1.aarch64.rpm:
+[   46s] dependency check for soapy-remote-debugsource-0.5.3-1.1.aarch64.rpm:
+[   47s] dependency check for soapy-remote-server-debuginfo-0.5.3-1.1.aarch64.rpm:
+[   47s] soapy-remote-debuginfo-0.5.3-1.1.aarch64
+[   47s] dependency check for soapysdr0.8-3-module-remote-debuginfo-0.5.3-1.1.aarch64.rpm:
+[   47s] soapy-remote-debuginfo-0.5.3-1.1.aarch64
+[   47s] ... running 50-check-kernel-build-id
+[   47s] ... running 50-check-lanana
+[   47s] ... running 50-check-libtool-deps
+[   47s] ... testing devel dependencies required by libtool .la files
+[   47s]     (can be skipped by "skip-check-libtool-deps" anywhere in spec)
+[   47s] ... running 50-check-packaged-twice
+[   47s] ... running 50-check-permissions
+[   47s] ... testing for modified permissions
+[   49s] ... running 98-revert-uname-hack
+[   49s] ... running 99-check-remove-rpms
+[   49s] ... removing all built rpms
+[   49s]     (order: reverse soapy-remote-debuginfo soapy-remote-debugsource soapy-remote-server soapy-remote-server-debuginfo soapysdr0.8-3-module-remote soapysdr0.8-3-module-remote-debuginfo)
+[   49s] 
+[   49s] RPMLINT report:
+[   49s] ===============
+[   50s] ============================ rpmlint session starts ============================
+[   50s] rpmlint: 2.10.0
+[   50s] configuration:
+[   50s]     /opt/testing/lib64/python3.13/rpmlint/configdefaults.toml
+[   50s]     /opt/testing/share/rpmlint/cron-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/dbus-services.toml
+[   50s]     /opt/testing/share/rpmlint/device-files-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/licenses.toml
+[   50s]     /opt/testing/share/rpmlint/opensuse.toml
+[   50s]     /opt/testing/share/rpmlint/pam-modules.toml
+[   50s]     /opt/testing/share/rpmlint/permissions-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/pie-executables.toml
+[   50s]     /opt/testing/share/rpmlint/polkit-rules-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/scoring.toml
+[   50s]     /opt/testing/share/rpmlint/security.toml
+[   50s]     /opt/testing/share/rpmlint/sudoers-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/sysctl-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/systemd-tmpfiles.toml
+[   50s]     /opt/testing/share/rpmlint/users-groups.toml
+[   50s]     /opt/testing/share/rpmlint/varlink-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/world-writable-whitelist.toml
+[   50s]     /opt/testing/share/rpmlint/zypper-plugins.toml
+[   50s]     /etc/xdg/rpmlint/scoring-strict.override.toml
+[   50s] checks: 43, packages: 3
+[   50s] 
+[   50s] soapy-remote-server.aarch64: W: sysctl-whitelisted-file-missing /usr/lib/sysctl.d/SoapySDRServer.conf path present in whitelist but not in package
+[   50s] soapy-remote-server.aarch64: E: sysctl-file-unauthorized (Badness: 10000) /usr/lib/sysctl.d/10-SoapySDRServer.conf (sha256 file digest default filter:54fe263528faebf696faeff3529e63602247613ae195c4ec6a8d0565599b0f22 shell filter:7ec5f6a48c24802a58ebe31c962c0fb63d5215f4562bb200111c6ef9df380a6a xml filter:<failed-to-calculate>)
+[   50s] Packaging sysctl.d drop-in configuration files requires a review and
+[   50s] whitelisting by the SUSE security team. If the package is intended for
+[   50s] inclusion in any SUSE product please open a bug report to request review of
+[   50s] the package by the security team. Please refer to
+[   50s] https://en.opensuse.org/openSUSE:Package_security_guidelines#audit_bugs for
+[   50s] more information.
+[   50s] 
+[   50s] ---------------- Badness 10000 exceeds threshold 999, aborting. ----------------
+[   50s] Check time report (>1% & >0.1s):
+[   50s]     Check                            Duration (in s)   Fraction (in %)  Checked files
+[   50s]     ExtractRpm                                   0.1              39.0               
+[   50s]     TOTAL                                        0.3             100.0               
+[   50s] 
+[   50s]  3 packages and 0 specfiles checked; 1 errors, 1 warnings, 9 filtered, 10000 badness; has taken 0.3 s 
+[   51s] 
+[   51s] ### VM INTERACTION START ###
+[   51s] Powering off.
+[   51s] ### VM INTERACTION END ###
+[   51s] 
+[   51s] i03-armsrv2 failed "build soapy-remote.spec" at Thu Oct 15 10:25:17 UTC 2026.
+[   51s] 

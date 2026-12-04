@@ -1,0 +1,26 @@
+Success: sources snapshotted for a build on the ppc64le build host (environment sqlite-power9) (srcmd5 baa4d9a9); build started.
+Build failed! The package was built, but its acceptance test failed: the framework runs acceptance/x86_64_to_ppc64le/sqlite.sh after every successful build to check that the built software works (you can read the test but not change it). The failed log has been updated to: /home/multiarq/yalle/build-bench/temp_workspace/sqlite/log_failed.txt (4.7 min)
+Key lines of the log:
+FAILED: All-O0 test/waliter.test (66)
+FAILED: All-Debug test/waliter.test (32)
+FAILED: All-O0 test/waliter.test
+FAILED: All-Debug test/waliter.test
+make: *** [/home/multiarq/yalle/build-bench/temp_workspace/sqlite/sqlite/main.mk:1903: devtest] Error 1
+### All-O0 test/waliter.test 36995ms (failed)
+### All-Debug test/waliter.test 31482ms (failed)
+...
+Page-cache used:      now          0  max          0  max-size       1296
+Page-cache overflow:  now          0  max    3550728
+Maximum memory usage: 3808160 bytes
+Current memory usage: 0 bytes
+Number of malloc()  : -1 calls
+saved /home/multiarq/yalle/build-bench/data/x86_64_to_ppc64le/sqlite/log_failed.txt
+OK    case sqlite (x86_64_to_ppc64le), build recipe (build.sh)
+OK    manifest.json
+OK    build environment sqlite-power9, image build-bench-sqlite-power9
+OK    sources: sqlite
+OK    log_failed.txt (9 KiB), ending: Number of malloc()  : -1 calls
+OK    acceptance test acceptance/x86_64_to_ppc64le/sqlite.sh
+OK    leak check: no built copy of the package within the model's reach
+
+ready to run

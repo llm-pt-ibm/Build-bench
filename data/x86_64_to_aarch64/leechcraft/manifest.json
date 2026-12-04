@@ -1,0 +1,56 @@
+{
+  "task": {
+    "package": "leechcraft",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "20dfbaf9014c415638b83da6ec8b56dc"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "_constraints",
+      "size": "205"
+    },
+    {
+      "name": "_multibuild",
+      "size": "64"
+    },
+    {
+      "name": "_service",
+      "size": "274"
+    },
+    {
+      "name": "leechcraft-0.6.70-19424-g027e980fd1.tar.xz",
+      "size": "2979708"
+    },
+    {
+      "name": "leechcraft-doc.spec",
+      "size": "3861"
+    },
+    {
+      "name": "leechcraft-rpmlintrc",
+      "size": "154"
+    },
+    {
+      "name": "leechcraft-session.1",
+      "size": "812"
+    },
+    {
+      "name": "leechcraft.changes",
+      "size": "47019"
+    },
+    {
+      "name": "leechcraft.spec",
+      "size": "96595"
+    }
+  ],
+  "created_at": 1794232062,
+  "version": 1
+}

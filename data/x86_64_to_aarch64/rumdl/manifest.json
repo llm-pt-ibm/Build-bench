@@ -1,0 +1,52 @@
+{
+  "task": {
+    "package": "rumdl",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "cadd59650ea5bfc295210f3f9418292d"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "_constraints",
+      "size": "233"
+    },
+    {
+      "name": "_service",
+      "size": "858"
+    },
+    {
+      "name": "_servicedata",
+      "size": "232"
+    },
+    {
+      "name": "rumdl-0.3.2.obscpio",
+      "size": "26234893"
+    },
+    {
+      "name": "rumdl.changes",
+      "size": "324085"
+    },
+    {
+      "name": "rumdl.obsinfo",
+      "size": "94"
+    },
+    {
+      "name": "rumdl.spec",
+      "size": "2550"
+    },
+    {
+      "name": "vendor.tar.zst",
+      "size": "39728728"
+    }
+  ],
+  "created_at": 1794232174,
+  "version": 1
+}

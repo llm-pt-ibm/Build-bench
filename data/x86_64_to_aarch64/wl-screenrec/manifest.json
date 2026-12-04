@@ -1,0 +1,40 @@
+{
+  "task": {
+    "package": "wl-screenrec",
+    "direction": "x86_64_to_aarch64",
+    "source": {
+      "project": "openSUSE:Factory",
+      "arch": "x86_64",
+      "srcmd5": "daaae22e6ee02753bc85e6bdd7558e65"
+    },
+    "target": {
+      "project": "openSUSE:Factory:ARM",
+      "repository": "standard",
+      "arch": "aarch64"
+    }
+  },
+  "files": [
+    {
+      "name": "_service",
+      "size": "729"
+    },
+    {
+      "name": "vendor.tar.zst",
+      "size": "7523010"
+    },
+    {
+      "name": "wl-screenrec-0.3.2+git.20260810T091406.73b5890.tar.gz",
+      "size": "52819"
+    },
+    {
+      "name": "wl-screenrec.changes",
+      "size": "3168"
+    },
+    {
+      "name": "wl-screenrec.spec",
+      "size": "3649"
+    }
+  ],
+  "created_at": 1794492338,
+  "version": 1
+}

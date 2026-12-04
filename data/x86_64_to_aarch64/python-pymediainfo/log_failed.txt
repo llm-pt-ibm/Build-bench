@@ -1,0 +1,783 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_11/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_11/root
+[    0s] 
+[    0s] 
+[    0s] i03-armsrv2 started "build python-pymediainfo.spec" at Tue Oct 13 12:45:26 UTC 2026.
+[    0s] 
+[    0s] Building python-pymediainfo for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 '794a7fbfa82416a929cdd75f1a12093a'
+[    0s] 
+[    0s] processing recipe /var/cache/obs/worker/root_11/.build-srcdir/python-pymediainfo.spec ...
+[    1s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_11/.build-srcdir/python-pymediainfo.spec
+[    1s] init_buildsystem --configdir /var/run/obs/worker/11/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_11/.build.rpmlist /var/cache/obs/worker/root_11/.build-srcdir/python-pymediainfo.spec build ...
+[    1s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-python [17e862172707814fa44bd37cb4dfbafb]
+[    4s] 
+[    4s] copying packages...
+[    4s] reordering...cycle: openssl -> openssl-3
+[    4s]   breaking dependency openssl-3 -> openssl
+[    4s] done
+[    5s] Detected virtio-serial support
+[    9s] booting kvm...
+[    9s] ### VM INTERACTION START ###
+[    9s] Using virtio-serial support
+[    9s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_11/.mount/boot/kernel -initrd /var/cache/obs/worker/root_11/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 10240 -drive file=/var/cache/obs/worker/root_11/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_11/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_11/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[   15s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=783408ebfac94467a753c08613cf7d4a;user=root;hostname=localhost;machineid=8708858e5785471c8f2c1896f64fc143;bootid=65481352518b496e9a8425337632c8e5;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   15s] 2nd stage started in virtual machine
+[   16s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   16s] Linux version: 7.2.9-1-default #1 SMP PREEMPT_DYNAMIC Sun Oct  4 08:22:02 UTC 2026 (584f686)
+[   16s] Time: Tue Oct 13 12:45:42 UTC 2026
+[   16s] Increasing log level from now on...
+[   16s] [    5.374718][  T425] sysrq: Changing Loglevel
+[   16s] [    5.374785][  T425] sysrq: Loglevel set to 4
+[   16s] Enable sysrq operations
+[   16s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   16s] no label, UUID=38cfc81b-fabb-4117-ae39-0622704ca969
+[   16s] logging output to //.build.log...
+[   16s] processing recipe //.build-srcdir/python-pymediainfo.spec ...
+[   16s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/python-pymediainfo.spec build ...
+[   16s] initializing rpm db...
+[   16s] querying package ids...
+[   18s] [1/257] preinstalled aaa_base-84.87+git20260924.144354a1-1.1
+[   18s] [2/257] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-1.1
+[   18s] [3/257] preinstalled alts-2.0+0.4f22c01-1.1
+[   18s] [4/257] preinstalled bash-5.3.20-9.1
+[   18s] [5/257] preinstalled bash-sh-5.3.20-9.1
+[   18s] [6/257] preinstalled binutils-2.47-1.1
+[   18s] [7/257] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   18s] [8/257] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   18s] [9/257] preinstalled build-mkbaselibs-20260505-1.3
+[   18s] [10/257] preinstalled bzip2-1.0.8-6.1
+[   18s] [11/257] preinstalled compat-usrmerge-build-84.87-5.29
+[   18s] [12/257] preinstalled compat-usrmerge-tools-84.87-5.29
+[   18s] [13/257] preinstalled coreutils-9.12-1.1
+[   18s] [14/257] preinstalled cpio-2.15-9.1
+[   18s] [15/257] preinstalled cpp-16-1.1
+[   18s] [16/257] preinstalled cpp16-16.2.1+git9713-1.1
+[   18s] [17/257] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   18s] [18/257] preinstalled debugedit-5.1-1.9
+[   18s] [19/257] preinstalled diffutils-3.12-1.6
+[   18s] [20/257] preinstalled dwz-0.17-1.1
+[   18s] [21/257] preinstalled elfutils-0.196-2.1
+[   18s] [22/257] preinstalled envsubst-mini-1.0-4.1
+[   18s] [23/257] cumulate fdupes-2.4.0-1.5
+[   18s] [24/257] preinstalled file-5.48-2.2
+[   18s] [25/257] preinstalled file-magic-5.48-2.2
+[   18s] [26/257] preinstalled filesystem-84.87-21.2
+[   18s] [27/257] preinstalled fillup-1.42-281.9
+[   18s] [28/257] preinstalled findutils-4.11.0-1.2
+[   18s] [29/257] preinstalled gawk-5.4.1-1.2
+[   18s] [30/257] preinstalled gcc-16-1.1
+[   18s] [31/257] preinstalled gcc-PIE-16-1.1
+[   18s] [32/257] preinstalled gcc16-16.2.1+git9713-1.1
+[   18s] [33/257] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   18s] [34/257] preinstalled gettext-runtime-mini-1.0-4.1
+[   18s] [35/257] preinstalled gettext-tools-mini-1.0-4.1
+[   18s] [36/257] preinstalled glibc-2.44-3.1
+[   18s] [37/257] preinstalled glibc-devel-2.44-3.1
+[   18s] [38/257] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   18s] [39/257] preinstalled glibc-locale-base-2.44-3.1
+[   18s] [40/257] preinstalled grep-3.12-1.5
+[   18s] [41/257] preinstalled gzip-1.15-1.1
+[   18s] [42/257] preinstalled kernel-obs-build-7.2.9-1.1
+[   18s] [43/257] preinstalled libacl1-2.4.0-1.2
+[   18s] [44/257] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   18s] [45/257] preinstalled libarchive13-3.8.9-1.1
+[   18s] [46/257] preinstalled libasan8-16.2.1+git9713-1.1
+[   18s] [47/257] preinstalled libasm1-0.196-2.1
+[   18s] [48/257] preinstalled libatomic1-16.2.1+git9713-1.1
+[   18s] [49/257] preinstalled libattr1-2.6.0-1.2
+[   18s] [50/257] preinstalled libaudit1-4.0.2-3.4
+[   18s] [51/257] preinstalled libblkid1-2.42.4-1.1
+[   18s] [52/257] cumulate libbrotlicommon1-1.2.0-2.3
+[   18s] [53/257] preinstalled libbz2-1-1.0.8-6.1
+[   18s] [54/257] preinstalled libcap-ng0-0.8.5-1.10
+[   18s] [55/257] preinstalled libcap2-2.78-1.4
+[   18s] [56/257] cumulate libcom_err2-1.47.3-2.2
+[   18s] [57/257] preinstalled libcrypt1-4.5.2-2.4
+[   18s] [58/257] preinstalled libctf-nobfd0-2.47-1.1
+[   18s] [59/257] preinstalled libctf0-2.47-1.1
+[   18s] [60/257] preinstalled libdw1-0.196-2.1
+[   18s] [61/257] preinstalled libeconf0-0.8.5-1.1
+[   18s] [62/257] preinstalled libelf1-0.196-2.1
+[   18s] [63/257] preinstalled libexpat1-2.9.0-1.1
+[   18s] [64/257] preinstalled libfdisk1-2.42.4-1.1
+[   18s] [65/257] preinstalled libffi8-3.5.2-2.4
+[   18s] [66/257] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   18s] [67/257] preinstalled libgcrypt20-1.12.4-1.1
+[   18s] [68/257] preinstalled libgdbm6-1.26-1.6
+[   18s] [69/257] preinstalled libgdbm_compat4-1.26-1.6
+[   18s] [70/257] preinstalled libgmp10-6.3.0-5.6
+[   18s] [71/257] preinstalled libgomp1-16.2.1+git9713-1.1
+[   18s] [72/257] preinstalled libgpg-error0-1.61-2.1
+[   18s] [73/257] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   18s] [74/257] preinstalled libisl23-0.27-1.8
+[   18s] [75/257] preinstalled libitm1-16.2.1+git9713-1.1
+[   18s] [76/257] preinstalled libjitterentropy3-3.6.3-2.1
+[   18s] [77/257] preinstalled liblsan0-16.2.1+git9713-1.1
+[   18s] [78/257] preinstalled liblua5_4-5-5.4.8-4.7
+[   18s] [79/257] preinstalled liblz1-1.16-2.1
+[   18s] [80/257] preinstalled liblz4-1-1.10.0-2.10
+[   18s] [81/257] preinstalled liblzma5-5.8.4-1.1
+[   18s] [82/257] preinstalled libmagic1-5.48-2.2
+[   18s] [83/257] cumulate libmms0-0.6.4-6.9
+[   18s] [84/257] preinstalled libmount1-2.42.4-1.1
+[   18s] [85/257] preinstalled libmpc3-1.4.1-1.3
+[   18s] [86/257] preinstalled libmpdec4-4.0.1-2.6
+[   18s] [87/257] preinstalled libmpfr6-4.2.2-1.5
+[   18s] [88/257] preinstalled libncurses6-6.6.20260926-115.1
+[   18s] [89/257] cumulate libnghttp2-14-1.70.0-1.1
+[   18s] [90/257] cumulate libnghttp3-9-1.18.0-2.1
+[   18s] [91/257] cumulate libngtcp2-16-1.25.0-2.1
+[   18s] [92/257] preinstalled libopenssl3-3.5.3-8.3
+[   18s] [93/257] cumulate libp11-kit0-0.26.5-1.1
+[   18s] [94/257] preinstalled libpcre2-8-0-10.49-1.1
+[   18s] [95/257] preinstalled libpkgconf7-2.5.1-1.5
+[   18s] [96/257] preinstalled libpopt0-1.19-2.3
+[   18s] [97/257] preinstalled libpython3_13-1_0-3.13.15-2.1
+[   18s] [98/257] preinstalled libpython3_14-1_0-3.14.7-2.1
+[   18s] [99/257] preinstalled libreadline8-8.3.6-3.1
+[   18s] [100/257] preinstalled librpmbuild10-4.20.1-11.1
+[   18s] [101/257] cumulate libsasl2-3-2.1.28-13.1
+[   18s] [102/257] preinstalled libseccomp2-2.6.1-3.1
+[   18s] [103/257] preinstalled libselinux1-3.11-2.1
+[   18s] [104/257] preinstalled libsframe3-2.47-1.1
+[   18s] [105/257] preinstalled libsmartcols1-2.42.4-1.1
+[   18s] [106/257] cumulate libsqlite3-0-3.53.2-3.2
+[   18s] [107/257] cumulate libssh-config-0.11.5-3.1
+[   18s] [108/257] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   18s] [109/257] cumulate libtasn1-6-4.21.0-2.1
+[   18s] [110/257] preinstalled libtsan2-16.2.1+git9713-1.1
+[   18s] [111/257] preinstalled libubsan1-16.2.1+git9713-1.1
+[   18s] [112/257] cumulate libunistring5-1.4.2-1.3
+[   18s] [113/257] preinstalled libuuid1-2.42.4-1.1
+[   18s] [114/257] cumulate libverto1-0.3.2-3.11
+[   18s] [115/257] preinstalled libxcrypt-devel-4.5.2-2.4
+[   18s] [116/257] preinstalled libxml2-16-2.15.4-1.1
+[   18s] [117/257] preinstalled libz1-1.3.1-3.3
+[   18s] [118/257] cumulate libzen0-0.4.41-1.11
+[   18s] [119/257] preinstalled libzstd1-1.5.7-6.1
+[   18s] [120/257] preinstalled linux-glibc-devel-7.2-2.1
+[   18s] [121/257] preinstalled lua-interpreter-5-3.4
+[   18s] [122/257] preinstalled lua54-5.4.8-4.7
+[   18s] [123/257] preinstalled make-4.4.1-3.10
+[   18s] [124/257] preinstalled ncurses-utils-6.6.20260926-115.1
+[   18s] [125/257] preinstalled pam-1.7.3-1.1
+[   18s] [126/257] preinstalled patch-2.8-3.2
+[   18s] [127/257] preinstalled perl-5.44.0-1.2
+[   18s] [128/257] preinstalled perl-base-5.44.0-1.2
+[   18s] [129/257] preinstalled perl-rpm-packaging-1.3-1.3
+[   18s] [130/257] preinstalled permctl-1699_20260917-1.1
+[   18s] [131/257] preinstalled permissions-1699_20260917-1.1
+[   18s] [132/257] preinstalled permissions-config-1699_20260917-1.1
+[   18s] [133/257] preinstalled pkgconf-2.5.1-1.5
+[   18s] [134/257] preinstalled pkgconf-m4-2.5.1-1.5
+[   18s] [135/257] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   18s] [136/257] preinstalled polkit-default-privs-1550+20261009.03465cb-1.1
+[   18s] [137/257] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   18s] [138/257] preinstalled python-rpm-macros-20260909.65d2791-1.1
+[   18s] [139/257] preinstalled python-rpm-packaging-20210526+a18ca48-2.1
+[   18s] [140/257] cumulate python313-Pygments-2.21.0-1.1
+[   18s] [141/257] preinstalled python313-base-3.13.15-2.1
+[   18s] [142/257] cumulate python313-blinker-1.9.0-1.9
+[   18s] [143/257] cumulate python313-click-8.5.0-1.1
+[   18s] [144/257] cumulate python313-dep-logic-0.7.1-1.1
+[   18s] [145/257] cumulate python313-distlib-0.4.3-1.1
+[   18s] [146/257] cumulate python313-h11-0.16.0-1.5
+[   18s] [147/257] cumulate python313-idna-3.20-1.1
+[   18s] [148/257] cumulate python313-iniconfig-2.3.0-1.5
+[   18s] [149/257] cumulate python313-installer-1.0.1-2.1
+[   18s] [150/257] cumulate python313-mdurl-0.1.2-2.14
+[   18s] [151/257] cumulate python313-msgpack-1.2.3-1.1
+[   18s] [152/257] preinstalled python313-packaging-26.3-1.1
+[   18s] [153/257] cumulate python313-pdm-backend-2.4.9-1.2
+[   18s] [154/257] cumulate python313-platformdirs-4.11.7-1.1
+[   18s] [155/257] cumulate python313-pluggy-1.6.0-2.7
+[   18s] [156/257] cumulate python313-pyproject-hooks-1.2.0-2.1
+[   18s] [157/257] cumulate python313-resolvelib-1.2.1-1.4
+[   18s] [158/257] preinstalled python313-setuptools-84.0.0-1.1
+[   18s] [159/257] cumulate python313-shellingham-1.5.4-2.5
+[   18s] [160/257] cumulate python313-sniffio-1.3.1-1.10
+[   18s] [161/257] cumulate python313-tomlkit-0.15.1-2.1
+[   18s] [162/257] cumulate python313-truststore-0.10.4-1.4
+[   18s] [163/257] cumulate python313-typing_extensions-4.16.0-2.1
+[   18s] [164/257] cumulate python314-Pygments-2.21.0-1.1
+[   18s] [165/257] preinstalled python314-base-3.14.7-2.1
+[   18s] [166/257] cumulate python314-blinker-1.9.0-1.9
+[   18s] [167/257] cumulate python314-click-8.5.0-1.1
+[   18s] [168/257] cumulate python314-distlib-0.4.3-1.1
+[   18s] [169/257] cumulate python314-h11-0.16.0-1.5
+[   18s] [170/257] cumulate python314-idna-3.20-1.1
+[   18s] [171/257] cumulate python314-iniconfig-2.3.0-1.5
+[   18s] [172/257] cumulate python314-installer-1.0.1-2.1
+[   18s] [173/257] cumulate python314-mdurl-0.1.2-2.14
+[   18s] [174/257] cumulate python314-msgpack-1.2.3-1.1
+[   18s] [175/257] cumulate python314-packaging-26.3-1.1
+[   18s] [176/257] cumulate python314-pdm-backend-2.4.9-1.2
+[   18s] [177/257] cumulate python314-platformdirs-4.11.7-1.1
+[   18s] [178/257] cumulate python314-pluggy-1.6.0-2.7
+[   18s] [179/257] cumulate python314-pyproject-hooks-1.2.0-2.1
+[   18s] [180/257] cumulate python314-resolvelib-1.2.1-1.4
+[   18s] [181/257] preinstalled python314-setuptools-84.0.0-1.1
+[   18s] [182/257] cumulate python314-shellingham-1.5.4-2.5
+[   18s] [183/257] cumulate python314-sniffio-1.3.1-1.10
+[   18s] [184/257] cumulate python314-tomlkit-0.15.1-2.1
+[   18s] [185/257] cumulate python314-truststore-0.10.4-1.4
+[   18s] [186/257] cumulate python314-typing_extensions-4.16.0-2.1
+[   18s] [187/257] preinstalled rpm-4.20.1-11.1
+[   18s] [188/257] preinstalled rpm-build-4.20.1-11.1
+[   18s] [189/257] preinstalled rpm-config-SUSE-20250904-1.4
+[   18s] [190/257] preinstalled rpmlint-mini-2.10.0+git20261009.041119a7-21.49
+[   18s] [191/257] preinstalled rpmlint-strict-2.10.0+git20261009.041119a7-1.1
+[   18s] [192/257] preinstalled sed-4.10-1.4
+[   18s] [193/257] preinstalled suse-reproducible-builds-1.0-1.2
+[   18s] [194/257] preinstalled system-user-root-20190513-2.23
+[   18s] [195/257] preinstalled systemd-rpm-macros-26-1.4
+[   18s] [196/257] preinstalled tar-1.35-10.1
+[   18s] [197/257] preinstalled terminfo-base-6.6.20260926-115.1
+[   18s] [198/257] cumulate update-alternatives-1.22.22-1.3
+[   18s] [199/257] preinstalled util-linux-2.42.4-1.1
+[   18s] [200/257] preinstalled which-2.25-1.3
+[   18s] [201/257] preinstalled xz-5.8.4-1.1
+[   18s] [202/257] cumulate libbrotlidec1-1.2.0-2.3
+[   18s] [203/257] cumulate libidn2-0-2.3.8-1.5
+[   18s] [204/257] cumulate libldap2-2.6.13-1.6
+[   18s] [205/257] cumulate libngtcp2_crypto_ossl0-1.25.0-2.1
+[   18s] [206/257] cumulate python313-3.13.15-2.1
+[   18s] [207/257] cumulate python313-anyio-4.14.2-1.1
+[   18s] [208/257] cumulate python313-markdown-it-py-4.2.0-1.2
+[   18s] [209/257] cumulate python313-pbs-installer-2026.8.14-1.1
+[   18s] [210/257] cumulate python313-python-dotenv-1.2.2-1.3
+[   18s] [211/257] cumulate python314-3.14.7-2.1
+[   18s] [212/257] cumulate python314-anyio-4.14.2-1.1
+[   18s] [213/257] cumulate python314-dep-logic-0.7.1-1.1
+[   18s] [214/257] cumulate python314-markdown-it-py-4.2.0-1.2
+[   18s] [215/257] cumulate python314-pbs-installer-2026.8.14-1.1
+[   18s] [216/257] cumulate python314-python-dotenv-1.2.2-1.3
+[   18s] [217/257] cumulate krb5-mini-1.22.2-4.2
+[   18s] [218/257] cumulate p11-kit-0.26.5-1.1
+[   18s] [219/257] cumulate p11-kit-tools-0.26.5-1.1
+[   18s] [220/257] cumulate python313-findpython-0.8.0-1.2
+[   18s] [221/257] cumulate python313-hishel-1.3.1-1.1
+[   18s] [222/257] cumulate python314-hishel-1.3.1-1.1
+[   18s] [223/257] cumulate python313-pytest-9.0.3-1.2
+[   18s] [224/257] cumulate python314-findpython-0.8.0-1.2
+[   18s] [225/257] cumulate python314-pytest-9.0.3-1.2
+[   18s] [226/257] cumulate python313-filelock-3.29.7-1.1
+[   18s] [227/257] cumulate python314-filelock-3.29.7-1.1
+[   18s] [228/257] cumulate ca-certificates-2+git20260727.241e0ff-1.1
+[   18s] [229/257] cumulate libpsl5-0.23.3-1.1
+[   18s] [230/257] cumulate libssh4-0.11.5-3.1
+[   18s] [231/257] cumulate python313-rich-15.0.0-3.1
+[   18s] [232/257] cumulate python314-rich-15.0.0-3.1
+[   18s] [233/257] cumulate ca-certificates-mozilla-2.90-1.1
+[   18s] [234/257] cumulate python313-pip-26.2.1-2.1
+[   18s] [235/257] cumulate python314-pip-26.2.1-2.1
+[   18s] [236/257] cumulate python313-python-discovery-1.6.1-1.1
+[   18s] [237/257] cumulate python314-python-discovery-1.6.1-1.1
+[   18s] [238/257] cumulate libcurl4-8.22.0-1.1
+[   18s] [239/257] cumulate python313-urllib3-2.8.0-1.1
+[   18s] [240/257] cumulate python313-virtualenv-21.14.2-1.1
+[   18s] [241/257] cumulate python314-urllib3-2.8.0-1.1
+[   18s] [242/257] cumulate python314-virtualenv-21.14.2-1.1
+[   18s] [243/257] cumulate libmediainfo0-26.10-1.1
+[   18s] [244/257] cumulate python313-id-1.6.1-1.3
+[   18s] [245/257] cumulate python314-id-1.6.1-1.3
+[   18s] [246/257] cumulate openssl-3-3.5.3-8.3
+[   18s] [247/257] cumulate openssl-3.5.3-1.3
+[   18s] [248/257] cumulate python313-certifi-2026.7.22-1.1
+[   18s] [249/257] cumulate python314-certifi-2026.7.22-1.1
+[   18s] [250/257] cumulate python313-httpcore-1.0.9-1.6
+[   18s] [251/257] cumulate python314-httpcore-1.0.9-1.6
+[   18s] [252/257] cumulate python313-httpx-0.28.1-5.1
+[   18s] [253/257] cumulate python314-httpx-0.28.1-5.1
+[   18s] [254/257] cumulate python313-unearth-0.18.3-1.1
+[   18s] [255/257] cumulate python314-unearth-0.18.3-1.1
+[   18s] [256/257] cumulate python313-pdm-2.28.0-1.2
+[   18s] [257/257] cumulate python314-pdm-2.28.0-1.2
+[   18s] now installing cumulated packages
+[   18s] Preparing...                          ########################################
+[   18s] Updating / installing...
+[   18s] update-alternatives-1.22.22-1.3       ########################################
+[   18s] python314-packaging-26.3-1.1          ########################################
+[   18s] python314-platformdirs-4.11.7-1.1     ########################################
+[   18s] python313-platformdirs-4.11.7-1.1     ########################################
+[   18s] python314-typing_extensions-4.16.0-2.1########################################
+[   18s] python314-idna-3.20-1.1               ########################################
+[   18s] python314-anyio-4.14.2-1.1            ########################################
+[   18s] python314-Pygments-2.21.0-1.1         ########################################
+[   18s] python313-typing_extensions-4.16.0-2.1########################################
+[   18s] python313-idna-3.20-1.1               ########################################
+[   18s] python313-anyio-4.14.2-1.1            ########################################
+[   18s] python313-Pygments-2.21.0-1.1         ########################################
+[   19s] libunistring5-1.4.2-1.3               ########################################
+[   19s] libidn2-0-2.3.8-1.5                   ########################################
+[   19s] libtasn1-6-4.21.0-2.1                 ########################################
+[   19s] libsqlite3-0-3.53.2-3.2               ########################################
+[   19s] libp11-kit0-0.26.5-1.1                ########################################
+[   19s] libngtcp2-16-1.25.0-2.1               ########################################
+[   19s] libngtcp2_crypto_ossl0-1.25.0-2.1     ########################################
+[   19s] p11-kit-0.26.5-1.1                    ########################################
+[   19s] p11-kit-tools-0.26.5-1.1              ########################################
+[   19s] ca-certificates-2+git20260727.241e0ff-########################################
+[   19s] ca-certificates-mozilla-2.90-1.1      ########################################
+[   19s] '//etc/ssl/certs' -> '../../var/lib/ca-certificates/pem'
+[   19s] python313-urllib3-2.8.0-1.1           ########################################
+[   19s] python313-id-1.6.1-1.3                ########################################
+[   19s] python314-urllib3-2.8.0-1.1           ########################################
+[   19s] python314-id-1.6.1-1.3                ########################################
+[   19s] python313-3.13.15-2.1                 ########################################
+[   19s] python313-filelock-3.29.7-1.1         ########################################
+[   19s] python313-python-discovery-1.6.1-1.1  ########################################
+[   20s] python314-3.14.7-2.1                  ########################################
+[   20s] python314-filelock-3.29.7-1.1         ########################################
+[   20s] python314-python-discovery-1.6.1-1.1  ########################################
+[   20s] libpsl5-0.23.3-1.1                    ########################################
+[   20s] python313-findpython-0.8.0-1.2        ########################################
+[   20s] python314-findpython-0.8.0-1.2        ########################################
+[   20s] python314-dep-logic-0.7.1-1.1         ########################################
+[   20s] python313-pbs-installer-2026.8.14-1.1 ########################################
+[   20s] python314-pbs-installer-2026.8.14-1.1 ########################################
+[   20s] openssl-3.5.3-1.3                     ########################################
+[   20s] openssl-3-3.5.3-8.3                   ########################################
+[   20s] python313-certifi-2026.7.22-1.1       ########################################
+[   20s] python314-certifi-2026.7.22-1.1       ########################################
+[   20s] python314-truststore-0.10.4-1.4       ########################################
+[   20s] python314-tomlkit-0.15.1-2.1          ########################################
+[   20s] python314-sniffio-1.3.1-1.10          ########################################
+[   20s] python314-shellingham-1.5.4-2.5       ########################################
+[   20s] python314-resolvelib-1.2.1-1.4        ########################################
+[   20s] python314-pyproject-hooks-1.2.0-2.1   ########################################
+[   20s] python314-pluggy-1.6.0-2.7            ########################################
+[   20s] python314-msgpack-1.2.3-1.1           ########################################
+[   20s] python314-hishel-1.3.1-1.1            ########################################
+[   20s] python314-mdurl-0.1.2-2.14            ########################################
+[   20s] python314-markdown-it-py-4.2.0-1.2    ########################################
+[   20s] python314-rich-15.0.0-3.1             ########################################
+[   20s] python314-installer-1.0.1-2.1         ########################################
+[   20s] python314-iniconfig-2.3.0-1.5         ########################################
+[   20s] python314-h11-0.16.0-1.5              ########################################
+[   20s] python314-httpcore-1.0.9-1.6          ########################################
+[   20s] python314-httpx-0.28.1-5.1            ########################################
+[   20s] python314-unearth-0.18.3-1.1          ########################################
+[   20s] python314-distlib-0.4.3-1.1           ########################################
+[   20s] python314-virtualenv-21.14.2-1.1      ########################################
+[   20s] python314-click-8.5.0-1.1             ########################################
+[   20s] python314-python-dotenv-1.2.2-1.3     ########################################
+[   20s] python314-blinker-1.9.0-1.9           ########################################
+[   20s] python313-truststore-0.10.4-1.4       ########################################
+[   20s] python313-tomlkit-0.15.1-2.1          ########################################
+[   20s] python313-sniffio-1.3.1-1.10          ########################################
+[   20s] python313-shellingham-1.5.4-2.5       ########################################
+[   20s] python313-resolvelib-1.2.1-1.4        ########################################
+[   20s] python313-pyproject-hooks-1.2.0-2.1   ########################################
+[   20s] python313-pluggy-1.6.0-2.7            ########################################
+[   20s] python313-msgpack-1.2.3-1.1           ########################################
+[   21s] python313-hishel-1.3.1-1.1            ########################################
+[   21s] python313-mdurl-0.1.2-2.14            ########################################
+[   21s] python313-markdown-it-py-4.2.0-1.2    ########################################
+[   21s] python313-rich-15.0.0-3.1             ########################################
+[   21s] python313-installer-1.0.1-2.1         ########################################
+[   21s] python313-iniconfig-2.3.0-1.5         ########################################
+[   21s] python313-h11-0.16.0-1.5              ########################################
+[   21s] python313-httpcore-1.0.9-1.6          ########################################
+[   21s] python313-httpx-0.28.1-5.1            ########################################
+[   21s] python313-unearth-0.18.3-1.1          ########################################
+[   21s] python313-distlib-0.4.3-1.1           ########################################
+[   21s] python313-virtualenv-21.14.2-1.1      ########################################
+[   21s] python313-dep-logic-0.7.1-1.1         ########################################
+[   21s] python313-click-8.5.0-1.1             ########################################
+[   21s] python313-python-dotenv-1.2.2-1.3     ########################################
+[   21s] python313-blinker-1.9.0-1.9           ########################################
+[   21s] libzen0-0.4.41-1.11                   ########################################
+[   21s] libverto1-0.3.2-3.11                  ########################################
+[   21s] libssh-config-0.11.5-3.1              ########################################
+[   21s] libsasl2-3-2.1.28-13.1                ########################################
+[   21s] libldap2-2.6.13-1.6                   ########################################
+[   21s] libnghttp3-9-1.18.0-2.1               ########################################
+[   21s] libnghttp2-14-1.70.0-1.1              ########################################
+[   21s] libmms0-0.6.4-6.9                     ########################################
+[   21s] libcom_err2-1.47.3-2.2                ########################################
+[   21s] krb5-mini-1.22.2-4.2                  ########################################
+[   21s] Updating /etc/sysconfig/kadmind ...
+[   21s] Updating /etc/sysconfig/krb5kdc ...
+[   21s] libssh4-0.11.5-3.1                    ########################################
+[   21s] libbrotlicommon1-1.2.0-2.3            ########################################
+[   21s] libbrotlidec1-1.2.0-2.3               ########################################
+[   21s] libcurl4-8.22.0-1.1                   ########################################
+[   21s] libmediainfo0-26.10-1.1               ########################################
+[   21s] python313-pdm-2.28.0-1.2              ########################################
+[   22s] python313-pytest-9.0.3-1.2            ########################################
+[   22s] python314-pdm-2.28.0-1.2              ########################################
+[   22s] python314-pytest-9.0.3-1.2            ########################################
+[   22s] python313-pip-26.2.1-2.1              ########################################
+[   22s] python314-pip-26.2.1-2.1              ########################################
+[   22s] python314-pdm-backend-2.4.9-1.2       ########################################
+[   22s] python313-pdm-backend-2.4.9-1.2       ########################################
+[   22s] fdupes-2.4.0-1.5                      ########################################
+[   24s] now finalizing build dir...
+[   24s] ... running 01-add_abuild_user_to_trusted_group
+[   24s] ... running 02-set_timezone_to_utc
+[   24s] ... running 03-set-permissions-secure
+[   24s] ... running 11-hack_uname_version_to_kernel_version
+[   24s] setting SOURCE_DATE_EPOCH_MTIME to 1739424431
+[   25s] -----------------------------------------------------------------
+[   25s] I have the following modifications for python-pymediainfo.spec:
+[   25s] 22c22
+[   25s] < Release:        0
+[   25s] ---
+[   25s] > Release:        1.8
+[   26s] -----------------------------------------------------------------
+[   26s] ----- building python-pymediainfo.spec (user abuild)
+[   26s] -----------------------------------------------------------------
+[   26s] -----------------------------------------------------------------
+[   26s] setting SOURCE_DATE_EPOCH_MTIME to 1739424431
+[   26s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/794a7fbfa82416a929cdd75f1a12093a-python-pymediainfo' /home/abuild/rpmbuild/SOURCES/python-pymediainfo.spec
+[   29s] Building target platforms: noarch
+[   29s] Building for target noarch
+[   30s] using SOURCE_DATE_EPOCH with value 1739424423 as build time
+[   30s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.OemE3L
+[   30s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.71Mbmf
+[   30s] + umask 022
+[   30s] + cd /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   30s] + cd /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   30s] + rm -rf pymediainfo-7.0.1
+[   30s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/pymediainfo-7.0.1.tar.gz
+[   30s] + STATUS=0
+[   30s] + '[' 0 -ne 0 ']'
+[   30s] + cd pymediainfo-7.0.1
+[   30s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   30s] + RPM_EC=0
+[   30s] ++ jobs -p
+[   30s] + exit 0
+[   30s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.oadjca
+[   30s] + umask 022
+[   30s] + cd /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   30s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT
+[   30s] ++ dirname /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT
+[   30s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   30s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT
+[   30s] + cd pymediainfo-7.0.1
+[   30s] + ref=/usr/lib/rpm
+[   30s] + mints=0
+[   30s] + case $(uname -m) in
+[   30s] ++ uname -m
+[   30s] + mints=20120610
+[   30s] + for s in guess sub
+[   30s] ++ find -maxdepth 8 -name config.guess
+[   30s] + for s in guess sub
+[   30s] ++ find -maxdepth 8 -name config.sub
+[   30s] ++ '[' -f _current_flavor ']'
+[   30s] ++ true
+[   30s] + last_flavor=
+[   30s] + '[' -z '' ']'
+[   30s] + last_flavor=tmp
+[   30s] + '[' tmp '!=' python314 ']'
+[   30s] + '[' -d build ']'
+[   30s] + '[' -d _build.python314 ']'
+[   30s] + echo python314
+[   30s] + python_flavor=python314
+[   30s] + myargs=
+[   30s] + '[' -f './dist/*-none-any.whl' ']'
+[   30s] + /usr/bin/python3.14 -mpip wheel --verbose --progress-bar off --disable-pip-version-check --use-pep517 --no-build-isolation --no-deps --wheel-dir ./build .
+[   31s] Processing ./.
+[   31s]   Preparing metadata (pyproject.toml): started
+[   31s]   Running command Preparing metadata (pyproject.toml)
+[   32s]   Preparing metadata (pyproject.toml): finished with status 'done'
+[   32s] Building wheels for collected packages: pymediainfo
+[   32s]   Building wheel for pymediainfo (pyproject.toml): started
+[   32s]   Running command Building wheel for pymediainfo (pyproject.toml)
+[   32s]    - Adding /tmp/pip-modern-metadata-hi8ozh3b/pymediainfo-7.0.1.dist-info/METADATA -> pymediainfo-7.0.1.dist-info/METADATA
+[   32s]    - Adding /tmp/pip-modern-metadata-hi8ozh3b/pymediainfo-7.0.1.dist-info/WHEEL -> pymediainfo-7.0.1.dist-info/WHEEL
+[   32s]    - Adding /tmp/pip-modern-metadata-hi8ozh3b/pymediainfo-7.0.1.dist-info/entry_points.txt -> pymediainfo-7.0.1.dist-info/entry_points.txt
+[   32s]    - Adding /tmp/pip-modern-metadata-hi8ozh3b/pymediainfo-7.0.1.dist-info/licenses/LICENSE -> pymediainfo-7.0.1.dist-info/licenses/LICENSE
+[   32s]    - Adding src/pymediainfo/__init__.py -> pymediainfo/__init__.py
+[   32s]    - Adding src/pymediainfo/py.typed -> pymediainfo/py.typed
+[   32s]    - Adding pymediainfo-7.0.1.dist-info/RECORD -> pymediainfo-7.0.1.dist-info/RECORD
+[   32s]   Building wheel for pymediainfo (pyproject.toml): finished with status 'done'
+[   32s]   Created wheel for pymediainfo: filename=pymediainfo-7.0.1-py3-none-any.whl size=11513 sha256=8fef14b148c44de1fff402f53ed1b8841b3cec08d2ad0bf2d5f770fa92dfba27
+[   32s]   Stored in directory: /tmp/pip-ephem-wheel-cache-esics1if/wheels/1e/75/0c/4bf40cfc36339b4b7a6215617ddf6953920dc84eda5f00e3e6
+[   32s] Successfully built pymediainfo
+[   32s] + '[' -f ./build/pymediainfo-7.0.1-py3-none-any.whl ']'
+[   32s] + mkdir -p ./dist
+[   32s] + cp ./build/pymediainfo-7.0.1-py3-none-any.whl ./dist/
+[   32s] ++ '[' -f _current_flavor ']'
+[   32s] ++ cat _current_flavor
+[   32s] + last_flavor=python314
+[   32s] + '[' -z python314 ']'
+[   32s] + '[' python314 '!=' python313 ']'
+[   32s] + '[' -d build ']'
+[   32s] + mv build _build.python314
+[   32s] + '[' -d _build.python313 ']'
+[   32s] + echo python313
+[   32s] + python_flavor=python313
+[   32s] + myargs=
+[   32s] + '[' -f ./dist/pymediainfo-7.0.1-py3-none-any.whl ']'
+[   32s] + echo 'Already found a compatible wheel in ./dist'
+[   32s] Already found a compatible wheel in ./dist
+[   32s] + mkdir -p ./build
+[   32s] + cp ./dist/pymediainfo-7.0.1-py3-none-any.whl ./build/
+[   32s] + RPM_EC=0
+[   32s] ++ jobs -p
+[   32s] + exit 0
+[   32s] Executing(%install): /usr/bin/bash -e /var/tmp/rpm-tmp.mxX1BS
+[   32s] + umask 022
+[   32s] + cd /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   32s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT
+[   32s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   32s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT
+[   32s] + cd pymediainfo-7.0.1
+[   32s] ++ '[' -f _current_flavor ']'
+[   32s] ++ cat _current_flavor
+[   32s] + last_flavor=python313
+[   32s] + '[' -z python313 ']'
+[   32s] + '[' python313 '!=' python314 ']'
+[   32s] + '[' -d build ']'
+[   32s] + mv build _build.python313
+[   32s] + '[' -d _build.python314 ']'
+[   32s] + mv _build.python314 build
+[   32s] + echo python314
+[   32s] + python_flavor=python314
+[   32s] + myargs=
+[   32s] + havereq=0
+[   32s] + '[' -n '' ']'
+[   32s] + '[' 0 -eq 0 ']'
+[   32s] + ls ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   32s] ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   32s] + for w in ./build/*.whl
+[   32s] ++ sed -E 's/([^-]+)-([^-]+)-.+\.whl/\1==\2/'
+[   32s] +++ basename ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   32s] ++ echo pymediainfo-7.0.1-py3-none-any.whl
+[   32s] + myargs=' pymediainfo==7.0.1'
+[   32s] + /usr/bin/python3.14 -mpip install --verbose --progress-bar off --disable-pip-version-check --root /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT --no-compile --ignore-installed --no-deps --no-index --find-links ./build pymediainfo==7.0.1
+[   33s] Using pip 26.2.1 from /usr/lib/python3.14/site-packages/pip (python 3.14)
+[   33s] Looking in links: ./build
+[   33s] Processing ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   33s] Installing collected packages: pymediainfo
+[   33s] Successfully installed pymediainfo-7.0.1
+[   34s] + for d in /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib64/python3.14/site-packages
+[   34s] + '[' -d /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages ']'
+[   34s] + find /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages -iname '*.pyc' -delete
+[   34s] + find /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages -iname '*.py' -print0
+[   34s] + xargs -0 /usr/bin/python3.14 -c $' \nimport sys, py_compile \nfor f in sys.argv[1:]: \n  fp=f[len("/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT"):] \n  print("Generating cached byte-code for " + str(fp)) \n  if sys.version[0] == "2": \n    py_compile.compile(f, dfile=fp) \n  else: \n    for o in [0, 1]: \n      py_compile.compile(f, dfile=fp, optimize=o) \n'
+[   34s] Generating cached byte-code for /usr/lib/python3.14/site-packages/pymediainfo/__init__.py
+[   34s] + for d in /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib64/python3.14/site-packages
+[   34s] + '[' -d /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib64/python3.14/site-packages ']'
+[   34s] + myargs='/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/* /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*'
+[   34s] + _pyexec=/usr/bin/python3.14
+[   34s] + for f in ${myargs}
+[   34s] + '[' -f '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/*' -a -x '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/*' -a -w '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/*' ']'
+[   34s] + for f in ${myargs}
+[   34s] + '[' -f '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*' -a -x '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*' -a -w '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*' ']'
+[   34s] ++ '[' -f _current_flavor ']'
+[   34s] ++ cat _current_flavor
+[   34s] + last_flavor=python314
+[   34s] + '[' -z python314 ']'
+[   34s] + '[' python314 '!=' python313 ']'
+[   34s] + '[' -d build ']'
+[   34s] + mv build _build.python314
+[   34s] + '[' -d _build.python313 ']'
+[   34s] + mv _build.python313 build
+[   34s] + echo python313
+[   34s] + python_flavor=python313
+[   34s] + myargs=
+[   34s] + havereq=0
+[   34s] + '[' -n '' ']'
+[   34s] + '[' 0 -eq 0 ']'
+[   34s] + ls ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   34s] ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   34s] + for w in ./build/*.whl
+[   34s] ++ sed -E 's/([^-]+)-([^-]+)-.+\.whl/\1==\2/'
+[   34s] +++ basename ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   34s] ++ echo pymediainfo-7.0.1-py3-none-any.whl
+[   34s] + myargs=' pymediainfo==7.0.1'
+[   34s] + /usr/bin/python3.13 -mpip install --verbose --progress-bar off --disable-pip-version-check --root /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT --no-compile --ignore-installed --no-deps --no-index --find-links ./build pymediainfo==7.0.1
+[   35s] Using pip 26.2.1 from /usr/lib/python3.13/site-packages/pip (python 3.13)
+[   35s] Looking in links: ./build
+[   35s] Processing ./build/pymediainfo-7.0.1-py3-none-any.whl
+[   35s] Installing collected packages: pymediainfo
+[   35s] Successfully installed pymediainfo-7.0.1
+[   35s] + for d in /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib64/python3.13/site-packages
+[   35s] + '[' -d /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages ']'
+[   35s] + find /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages -iname '*.pyc' -delete
+[   35s] + find /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages -iname '*.py' -print0
+[   35s] + xargs -0 /usr/bin/python3.13 -c $' \nimport sys, py_compile \nfor f in sys.argv[1:]: \n  fp=f[len("/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT"):] \n  print("Generating cached byte-code for " + str(fp)) \n  if sys.version[0] == "2": \n    py_compile.compile(f, dfile=fp) \n  else: \n    for o in [0, 1]: \n      py_compile.compile(f, dfile=fp, optimize=o) \n'
+[   36s] Generating cached byte-code for /usr/lib/python3.13/site-packages/pymediainfo/__init__.py
+[   36s] + for d in /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib64/python3.13/site-packages
+[   36s] + '[' -d /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib64/python3.13/site-packages ']'
+[   36s] + myargs='/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/* /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*'
+[   36s] + _pyexec=/usr/bin/python3.13
+[   36s] + for f in ${myargs}
+[   36s] + '[' -f '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/*' -a -x '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/*' -a -w '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/bin/*' ']'
+[   36s] + for f in ${myargs}
+[   36s] + '[' -f '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*' -a -x '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*' -a -w '/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/sbin/*' ']'
+[   36s] ++ '[' -f _current_flavor ']'
+[   36s] ++ cat _current_flavor
+[   36s] + last_flavor=python313
+[   36s] + '[' -z python313 ']'
+[   36s] + '[' python313 '!=' python314 ']'
+[   36s] + '[' -d build ']'
+[   36s] + mv build _build.python313
+[   36s] + '[' -d _build.python314 ']'
+[   36s] + mv _build.python314 build
+[   36s] + echo python314
+[   36s] + python_flavor=python314
+[   36s] + /usr/lib/rpm/fdupes_wrapper /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages
+[   36s] Linking /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages/pymediainfo/__pycache__/__init__.cpython-314.opt-1.pyc -> /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages/pymediainfo/__pycache__/__init__.cpython-314.pyc
+[   36s] ++ '[' -f _current_flavor ']'
+[   36s] ++ cat _current_flavor
+[   36s] + last_flavor=python314
+[   36s] + '[' -z python314 ']'
+[   36s] + '[' python314 '!=' python313 ']'
+[   36s] + '[' -d build ']'
+[   36s] + mv build _build.python314
+[   36s] + '[' -d _build.python313 ']'
+[   36s] + mv _build.python313 build
+[   36s] + echo python313
+[   36s] + python_flavor=python313
+[   36s] + /usr/lib/rpm/fdupes_wrapper /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages
+[   36s] Linking /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages/pymediainfo/__pycache__/__init__.cpython-313.opt-1.pyc -> /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.13/site-packages/pymediainfo/__pycache__/__init__.cpython-313.pyc
+[   36s] + /usr/lib/rpm/find-debuginfo -j4 -n --run-dwz --dwz-low-mem-die-limit 10000000 --dwz-max-die-limit 50000000 -S debugsourcefiles.list /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/pymediainfo-7.0.1
+[   36s] find-debuginfo: starting
+[   36s] Extracting debug info from 0 files
+[   36s] find-debuginfo: done
+[   36s] + /usr/lib/rpm/brp-compress
+[   36s] + /usr/lib/rpm/brp-suse
+[   36s] calling /usr/lib/rpm/brp-suse.d/brp-05-permissions
+[   36s] calling /usr/lib/rpm/brp-suse.d/brp-15-strip-debug
+[   36s] calling /usr/lib/rpm/brp-suse.d/brp-25-symlink
+[   36s] calling /usr/lib/rpm/brp-suse.d/brp-50-generate-fips-hmac
+[   36s] calling /usr/lib/rpm/brp-suse.d/brp-75-ar
+[   36s] Executing(%check): /usr/bin/bash -e /var/tmp/rpm-tmp.uoobJc
+[   36s] + umask 022
+[   36s] + cd /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build
+[   36s] + cd pymediainfo-7.0.1
+[   36s] + set +x
+[   36s] Using libalternatives variant 314 for dotenv in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for httpx in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for idna in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for markdown-it in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for pip in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for pip3 in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for py.test in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for pygmentize in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for pytest in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using libalternatives variant 314 for virtualenv in XDG_CONFIG_HOME during Python 3.14 expansions.
+[   36s] Using alternative findpython-3.14 for findpython in ./build/flavorbin during Python 3.14 expansions.
+[   36s] Using alternative pbs-install-3.14 for pbs-install in ./build/flavorbin during Python 3.14 expansions.
+[   36s] Using alternative pdm-3.14 for pdm in ./build/flavorbin during Python 3.14 expansions.
+[   36s] Using alternative unearth-3.14 for unearth in ./build/flavorbin during Python 3.14 expansions.
+[   36s] Using alternative findpython-3.13 for findpython in ./build/flavorbin during Python 3.13 expansions.
+[   36s] Using alternative pbs-install-3.13 for pbs-install in ./build/flavorbin during Python 3.13 expansions.
+[   36s] Using alternative pdm-3.13 for pdm in ./build/flavorbin during Python 3.13 expansions.
+[   36s] Using alternative unearth-3.13 for unearth in ./build/flavorbin during Python 3.13 expansions.
+[   36s] + export PATH=/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/pymediainfo-7.0.1/build/flavorbin:/usr/local/bin:/usr/bin:/bin
+[   36s] + PATH=/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/pymediainfo-7.0.1/build/flavorbin:/usr/local/bin:/usr/bin:/bin
+[   36s] ++ '[' -f _current_flavor ']'
+[   36s] ++ cat _current_flavor
+[   36s] + last_flavor=python313
+[   36s] + '[' -z python313 ']'
+[   36s] + '[' python313 '!=' python314 ']'
+[   36s] + '[' -d build ']'
+[   36s] + mv build _build.python313
+[   36s] + '[' -d _build.python314 ']'
+[   36s] + mv _build.python314 build
+[   36s] + echo python314
+[   36s] + python_flavor=python314
+[   36s] + PYTHONPATH=/home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/BUILDROOT/usr/lib/python3.14/site-packages
+[   36s] + PYTHONDONTWRITEBYTECODE=1
+[   36s] + pytest-3.14 --ignore=_build.python314 --ignore=_build.python313 -v
+[   37s] ============================= test session starts ==============================
+[   37s] platform linux -- Python 3.14.7, pytest-9.0.3, pluggy-1.6.0 -- /usr/bin/python3.14
+[   37s] cachedir: .pytest_cache
+[   37s] rootdir: /home/abuild/rpmbuild/BUILD/python-pymediainfo-7.0.1-build/pymediainfo-7.0.1
+[   37s] configfile: pyproject.toml
+[   37s] plugins: anyio-4.14.2
+[   38s] collecting ... collected 59 items
+[   38s] 
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_getting_attribute_that_doesnot_exist PASSED [  1%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_load_mediainfo_from_string PASSED [  3%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_populate_tracks PASSED    [  5%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_track_existing_other_attributes PASSED [  6%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_track_integer_attributes PASSED [  8%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_track_other_attributes PASSED [ 10%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTest::test_valid_video_track PASSED  [ 11%]
+[   38s] tests/test_pymediainfo.py::MediaInfoInvalidXMLTest::test_parse_invalid_xml PASSED [ 13%]
+[   38s] tests/test_pymediainfo.py::MediaInfoLibraryTest::test_can_parse_true PASSED [ 15%]
+[   38s] tests/test_pymediainfo.py::MediaInfoLibraryTest::test_full_option PASSED [ 16%]
+[   38s] tests/test_pymediainfo.py::MediaInfoLibraryTest::test_raises_on_nonexistent_library PASSED [ 18%]
+[   38s] tests/test_pymediainfo.py::MediaInfoLibraryTest::test_track_count PASSED [ 20%]
+[   38s] tests/test_pymediainfo.py::MediaInfoLibraryTest::test_track_details PASSED [ 22%]
+[   38s] tests/test_pymediainfo.py::MediaInfoLibraryTest::test_track_types PASSED [ 23%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFileLikeTest::test_can_parse PASSED  [ 25%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFileLikeTest::test_raises_on_text_mode PASSED [ 27%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFileLikeTest::test_raises_on_text_mode_even_with_text PASSED [ 28%]
+[   38s] tests/test_pymediainfo.py::MediaInfoUnicodeXMLTest::test_parse_file_with_unicode_tags PASSED [ 30%]
+[   38s] tests/test_pymediainfo.py::MediaInfoUnicodeFileNameTest::test_parse_unicode_file PASSED [ 32%]
+[   38s] tests/test_pymediainfo.py::MediaInfoURLTest::test_parse_url PASSED       [ 33%]
+[   38s] tests/test_pymediainfo.py::MediaInfoPathlibTest::test_parse_non_existent_path_pathlib PASSED [ 35%]
+[   38s] tests/test_pymediainfo.py::MediaInfoPathlibTest::test_parse_pathlib_path PASSED [ 37%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFilenameTypesTest::test_normalize_filename_pathlib PASSED [ 38%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFilenameTypesTest::test_normalize_filename_pathlike PASSED [ 40%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFilenameTypesTest::test_normalize_filename_str PASSED [ 42%]
+[   38s] tests/test_pymediainfo.py::MediaInfoFilenameTypesTest::test_normalize_filename_url PASSED [ 44%]
+[   38s] tests/test_pymediainfo.py::MediaInfoTestParseNonExistentFile::test_parse_non_existent_path PASSED [ 45%]
+[   39s] tests/test_pymediainfo.py::MediaInfoCoverDataTest::test_parse_cover_data FAILED [ 47%]
+[   39s] tests/test_pymediainfo.py::MediaInfoCoverDataTest::test_parse_no_cover_data PASSED [ 49%]
+[   39s] tests/test_pymediainfo.py::MediaInfoTrackParsingTest::test_track_parsing PASSED [ 50%]
+[   39s] tests/test_pymediainfo.py::MediaInfoRuntimeErrorTest::test_parse_invalid_url PASSED [ 52%]
+[   39s] tests/test_pymediainfo.py::MediaInfoSlowParseTest::test_slow_parse_speed PASSED [ 54%]
+[   39s] tests/test_pymediainfo.py::MediaInfoEqTest::test_eq PASSED               [ 55%]
+[   39s] tests/test_pymediainfo.py::MediaInfoEqTest::test_pickle_unpickle PASSED  [ 57%]
+[   39s] tests/test_pymediainfo.py::MediaInfoLegacyStreamDisplayTest::test_legacy_stream_display PASSED [ 59%]
+[   39s] tests/test_pymediainfo.py::MediaInfoOptionsTest::test_mediainfo_options PASSED [ 61%]
+[   39s] tests/test_pymediainfo.py::test_thread_safety[sample.mkv] PASSED         [ 62%]
+[   40s] tests/test_pymediainfo.py::test_thread_safety[sample.mp4] PASSED         [ 64%]
+[   42s] tests/test_pymediainfo.py::test_thread_safety[sample_with_cover.mp3] PASSED [ 66%]
+[   42s] tests/test_pymediainfo.py::test_thread_safety[mpeg4.mp4] PASSED          [ 67%]
+[   43s] tests/test_pymediainfo.py::test_thread_safety[mp3.mp3] PASSED            [ 69%]
+[   43s] tests/test_pymediainfo.py::test_thread_safety[mp4-with-audio.mp4] PASSED [ 71%]
+[   43s] tests/test_pymediainfo.py::test_filelike_returns_the_same[sample.mkv] PASSED [ 72%]
+[   43s] tests/test_pymediainfo.py::test_filelike_returns_the_same[sample.mp4] PASSED [ 74%]
+[   43s] tests/test_pymediainfo.py::test_filelike_returns_the_same[sample_with_cover.mp3] PASSED [ 76%]
+[   43s] tests/test_pymediainfo.py::test_filelike_returns_the_same[mpeg4.mp4] PASSED [ 77%]
+[   43s] tests/test_pymediainfo.py::test_filelike_returns_the_same[mp3.mp3] PASSED [ 79%]
+[   43s] tests/test_pymediainfo.py::test_filelike_returns_the_same[mp4-with-audio.mp4] PASSED [ 81%]
+[   43s] tests/test_pymediainfo.py::MediaInfoOutputTest::test_json_output PASSED  [ 83%]
+[   43s] tests/test_pymediainfo.py::MediaInfoOutputTest::test_parameter_output PASSED [ 84%]
+[   43s] tests/test_pymediainfo.py::MediaInfoOutputTest::test_text_output PASSED  [ 86%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_audio_tracks PASSED [ 88%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_empty_list PASSED [ 89%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_general_tracks PASSED [ 91%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_image_tracks PASSED [ 93%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_menu_tracks PASSED [ 94%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_other_tracks PASSED [ 96%]
+[   43s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_text_tracks PASSED [ 98%]
+[   44s] tests/test_pymediainfo.py::MediaInfoTrackShortcutsTests::test_video_tracks PASSED [100%]
+[   44s] 
+[   44s] =================================== FAILURES ===================================
+[   44s] _________________ MediaInfoCoverDataTest.test_parse_cover_data _________________
+[   44s] 
+[   44s] self = <test_pymediainfo.MediaInfoCoverDataTest testMethod=test_parse_cover_data>
+[   44s] 
+[   44s]     def test_parse_cover_data(self) -> None:
+[   44s] >       self.assertEqual(
+[   44s]             self.cover_mi.tracks[0].cover_data,
+[   44s]             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACXBIWXMAAAAAAA"
+[   44s]             "AAAQCEeRdzAAAADUlEQVR4nGP4x8DwHwAE/AH+QSRCQgAAAABJRU5ErkJggg==",
+[   44s]         )
+[   44s] E       AssertionError: None != 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf[80 chars]gg=='
+[   44s] 
+[   44s] tests/test_pymediainfo.py:241: AssertionError
+[   44s] =========================== short test summary info ============================
+[   44s] FAILED tests/test_pymediainfo.py::MediaInfoCoverDataTest::test_parse_cover_data - AssertionError: None != 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAf[80 chars]gg=='
+[   44s] ========================= 1 failed, 58 passed in 5.99s =========================
+[   44s] error: Bad exit status from /var/tmp/rpm-tmp.uoobJc (%check)
+[   44s] 
+[   44s] RPM build errors:
+[   44s]     Bad exit status from /var/tmp/rpm-tmp.uoobJc (%check)
+[   44s] ### VM INTERACTION START ###
+[   44s] [   33.815905][    T1] sysrq: Power Off
+[   44s] ### VM INTERACTION END ###
+[   44s] 
+[   44s] i03-armsrv2 failed "build python-pymediainfo.spec" at Tue Oct 13 12:46:10 UTC 2026.
+[   44s] 

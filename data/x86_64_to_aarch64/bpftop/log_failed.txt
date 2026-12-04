@@ -1,0 +1,1331 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_2/.mount
+[    0s] Using BUILD_ARCH=aarch64:aarch64_ilp32:armv8l
+[    0s] Doing kvm build in /var/cache/obs/worker/root_2/root
+[    0s] 
+[    1s] 
+[    1s] i01-armsrv3 started "build bpftop.spec" at Fri Nov  6 19:21:06 UTC 2026.
+[    1s] 
+[    1s] Building bpftop for project 'openSUSE:Factory:ARM' repository 'standard' arch 'aarch64' srcmd5 'ce6a167e45f54d7a516a0e58509d3bf7'
+[    1s] 
+[    1s] processing recipe /var/cache/obs/worker/root_2/.build-srcdir/bpftop.spec ...
+[    1s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_2/.build-srcdir/bpftop.spec
+[    1s] init_buildsystem --configdir /var/run/obs/worker/2/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_2/.build.rpmlist /var/cache/obs/worker/root_2/.build-srcdir/bpftop.spec build ...
+[    1s] unpacking preinstall image openSUSE:Factory:ARM/standard/preinstallimage-base [c45239e4fa4d2e98bff4cd9080f758a7]
+[    4s] 
+[    4s] copying packages...
+[    5s] reordering...done
+[    5s] Detected virtio-serial support
+[    7s] booting kvm...
+[    7s] ### VM INTERACTION START ###
+[    7s] Using virtio-serial support
+[    7s] /usr/bin/qemu-system-aarch64 -nodefaults -no-reboot -nographic -vga none -cpu host -enable-kvm -M virt,accel=kvm,usb=off,gic-version=host -sandbox on -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-device,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_2/.mount/boot/kernel -initrd /var/cache/obs/worker/root_2/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 32768 -drive file=/var/cache/obs/worker/root_2/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_2/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-device,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,id=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_2/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 8
+[   13s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=1d2a6a54468e444d8e9eeb00ef08ce4a;user=root;hostname=localhost;machineid=430bf7a75a00464b9a012e32c23d88bc;bootid=ccb56eed1c0641f88f73336cd6fe2179;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[   13s] 2nd stage started in virtual machine
+[   13s] ^[[24;80R^[[24;80Rmachine type: aarch64
+[   13s] Linux version: 7.3.1-1-default #1 SMP PREEMPT_DYNAMIC Sat Oct 31 11:17:21 UTC 2026 (8815021)
+[   14s] Time: Fri Nov  6 19:21:18 UTC 2026
+[   14s] Increasing log level from now on...
+[   14s] [    5.680551][  T465] sysrq: Changing Loglevel
+[   14s] [    5.680613][  T465] sysrq: Loglevel set to 4
+[   14s] Enable sysrq operations
+[   14s] Setting up swapspace version 1, size = 2 GiB (2147479552 bytes)
+[   14s] no label, UUID=36f43948-40c0-44ca-b880-026c21d6ca80
+[   14s] logging output to //.build.log...
+[   14s] processing recipe //.build-srcdir/bpftop.spec ...
+[   14s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/bpftop.spec build ...
+[   14s] initializing rpm db...
+[   14s] querying package ids...
+[   15s] [1/182] preinstalled aaa_base-84.87+git20260924.144354a1-2.1
+[   15s] [2/182] preinstalled aaa_base-malloccheck-84.87+git20260924.144354a1-2.1
+[   15s] [3/182] preinstalled alts-2.0+0.4f22c01-1.1
+[   15s] [4/182] preinstalled bash-5.3.20-10.1
+[   15s] [5/182] preinstalled bash-sh-5.3.20-10.1
+[   15s] [6/182] preinstalled binutils-2.47-2.1
+[   15s] [7/182] preinstalled brp-check-suse-84.87+git20260317.a0eb4ba-1.3
+[   15s] [8/182] preinstalled build-compare-20261001T080039.deb96f7-1.1
+[   15s] [9/182] preinstalled build-mkbaselibs-20260901-1.1
+[   15s] [10/182] preinstalled bzip2-1.0.8-7.1
+[   15s] [11/182] preinstalled compat-usrmerge-build-84.87-5.29
+[   15s] [12/182] preinstalled compat-usrmerge-tools-84.87-5.29
+[   15s] [13/182] preinstalled coreutils-9.12-1.1
+[   15s] [14/182] preinstalled cpio-2.15-10.1
+[   15s] [15/182] preinstalled cpp-16-1.1
+[   15s] [16/182] preinstalled cpp16-16.2.1+git9713-1.1
+[   15s] [17/182] preinstalled crypto-policies-20250714.cd6043a-6.1
+[   15s] [18/182] preinstalled debugedit-5.1-1.9
+[   15s] [19/182] preinstalled diffutils-3.12-1.6
+[   15s] [20/182] preinstalled dwz-0.17-1.1
+[   15s] [21/182] preinstalled elfutils-0.196-2.1
+[   15s] [22/182] preinstalled envsubst-mini-1.0-5.1
+[   15s] [23/182] preinstalled file-5.48-2.2
+[   15s] [24/182] preinstalled file-magic-5.48-2.2
+[   15s] [25/182] preinstalled filesystem-84.87-21.2
+[   15s] [26/182] preinstalled fillup-1.42-281.9
+[   15s] [27/182] preinstalled findutils-4.11.0-1.2
+[   15s] [28/182] preinstalled gawk-5.4.1-1.2
+[   15s] [29/182] preinstalled gcc-16-1.1
+[   15s] [30/182] preinstalled gcc-PIE-16-1.1
+[   15s] [31/182] preinstalled gcc16-16.2.1+git9713-1.1
+[   15s] [32/182] preinstalled gcc16-PIE-16.2.1+git9713-1.1
+[   15s] [33/182] preinstalled gettext-runtime-mini-1.0-5.1
+[   15s] [34/182] preinstalled gettext-tools-mini-1.0-5.1
+[   15s] [35/182] preinstalled glibc-2.44-3.1
+[   15s] [36/182] preinstalled glibc-devel-2.44-3.1
+[   15s] [37/182] preinstalled glibc-gconv-modules-extra-2.44-3.1
+[   15s] [38/182] preinstalled glibc-locale-base-2.44-3.1
+[   15s] [39/182] preinstalled grep-3.12-1.5
+[   15s] [40/182] preinstalled gzip-1.15-1.1
+[   15s] [41/182] preinstalled kernel-obs-build-7.3.1-1.1
+[   15s] [42/182] preinstalled libacl1-2.4.0-1.2
+[   15s] [43/182] preinstalled libalternatives1-2.0+0.4f22c01-1.1
+[   15s] [44/182] preinstalled libarchive13-3.8.10-1.1
+[   15s] [45/182] preinstalled libasan8-16.2.1+git9713-1.1
+[   15s] [46/182] preinstalled libasm1-0.196-2.1
+[   15s] [47/182] preinstalled libatomic1-16.2.1+git9713-1.1
+[   15s] [48/182] preinstalled libattr1-2.6.0-1.2
+[   15s] [49/182] preinstalled libaudit1-4.0.2-3.4
+[   15s] [50/182] preinstalled libblkid1-2.42.4-2.1
+[   15s] [51/182] cumulate libbrotlicommon1-1.2.1-1.1
+[   15s] [52/182] preinstalled libbz2-1-1.0.8-7.1
+[   15s] [53/182] preinstalled libcap-ng0-0.8.5-1.10
+[   15s] [54/182] preinstalled libcap2-2.78-1.4
+[   15s] [55/182] cumulate libclang_rt23-23.1.4-1.2
+[   15s] [56/182] cumulate libcom_err2-1.47.4-1.1
+[   15s] [57/182] preinstalled libcrypt1-4.5.2-2.4
+[   15s] [58/182] preinstalled libctf-nobfd0-2.47-2.1
+[   15s] [59/182] preinstalled libctf0-2.47-2.1
+[   15s] [60/182] preinstalled libdw1-0.196-2.1
+[   15s] [61/182] preinstalled libeconf0-0.8.6-1.1
+[   15s] [62/182] cumulate libedit0-20250104.3.1-1.5
+[   15s] [63/182] preinstalled libelf1-0.196-2.1
+[   15s] [64/182] preinstalled libexpat1-2.10.0-1.1
+[   15s] [65/182] preinstalled libfdisk1-2.42.4-2.1
+[   15s] [66/182] preinstalled libffi8-3.5.2-2.4
+[   15s] [67/182] preinstalled libgcc_s1-16.2.1+git9713-1.1
+[   15s] [68/182] preinstalled libgcrypt20-1.12.4-1.1
+[   15s] [69/182] preinstalled libgdbm6-1.26-1.6
+[   15s] [70/182] preinstalled libgdbm_compat4-1.26-1.6
+[   15s] [71/182] preinstalled libgmp10-6.3.0-5.6
+[   15s] [72/182] preinstalled libgomp1-16.2.1+git9713-1.1
+[   15s] [73/182] preinstalled libgpg-error0-1.61-2.1
+[   15s] [74/182] preinstalled libhwasan0-16.2.1+git9713-1.1
+[   15s] [75/182] preinstalled libisl23-0.27-1.8
+[   15s] [76/182] preinstalled libitm1-16.2.1+git9713-1.1
+[   15s] [77/182] preinstalled libjitterentropy3-3.6.3-2.1
+[   15s] [78/182] preinstalled liblsan0-16.2.1+git9713-1.1
+[   15s] [79/182] preinstalled liblua5_4-5-5.4.8-4.7
+[   15s] [80/182] preinstalled liblz1-1.16-2.1
+[   15s] [81/182] preinstalled liblz4-1-1.10.0-2.10
+[   15s] [82/182] preinstalled liblzma5-5.8.4-1.1
+[   15s] [83/182] preinstalled libmagic1-5.48-2.2
+[   16s] [84/182] preinstalled libmount1-2.42.4-2.1
+[   16s] [85/182] preinstalled libmpc3-1.4.1-1.3
+[   16s] [86/182] preinstalled libmpdec4-4.0.1-2.6
+[   16s] [87/182] preinstalled libmpfr6-4.2.2-1.5
+[   16s] [88/182] preinstalled libncurses6-6.6.20261017-116.1
+[   16s] [89/182] cumulate libnghttp2-14-1.71.0-1.1
+[   16s] [90/182] cumulate libnghttp3-9-1.19.0-1.1
+[   16s] [91/182] cumulate libngtcp2-16-1.26.0-1.1
+[   16s] [92/182] preinstalled libopenssl3-3.5.3-9.1
+[   16s] [93/182] preinstalled libpcre2-8-0-10.49-2.1
+[   16s] [94/182] preinstalled libpkgconf7-2.5.1-1.5
+[   16s] [95/182] preinstalled libpopt0-1.19-2.3
+[   16s] [96/182] preinstalled libpython3_13-1_0-3.13.16-2.1
+[   16s] [97/182] preinstalled libreadline8-8.3.6-3.1
+[   16s] [98/182] preinstalled librpmbuild10-4.20.1-11.1
+[   16s] [99/182] cumulate libsasl2-3-2.1.28-13.1
+[   16s] [100/182] preinstalled libseccomp2-2.6.1-3.1
+[   16s] [101/182] preinstalled libselinux1-3.11-2.1
+[   16s] [102/182] preinstalled libsframe3-2.47-2.1
+[   16s] [103/182] preinstalled libsmartcols1-2.42.4-2.1
+[   16s] [104/182] cumulate libssh-config-0.11.5-3.1
+[   16s] [105/182] preinstalled libstdc++6-16.2.1+git9713-1.1
+[   16s] [106/182] preinstalled libtsan2-16.2.1+git9713-1.1
+[   16s] [107/182] preinstalled libubsan1-16.2.1+git9713-1.1
+[   16s] [108/182] cumulate libunistring5-1.5-1.1
+[   16s] [109/182] preinstalled libuuid1-2.42.4-2.1
+[   16s] [110/182] cumulate libverto1-0.3.2-3.11
+[   16s] [111/182] preinstalled libxcrypt-devel-4.5.2-2.4
+[   16s] [112/182] preinstalled libxml2-16-2.15.4-1.1
+[   16s] [113/182] cumulate libyaml-0-2-0.2.5-2.14
+[   16s] [114/182] preinstalled libz1-1.3.1-3.3
+[   16s] [115/182] cumulate libzstd-devel-1.5.7-6.1
+[   16s] [116/182] preinstalled libzstd1-1.5.7-6.1
+[   16s] [117/182] preinstalled linux-glibc-devel-7.3-1.1
+[   16s] [118/182] cumulate logrotate-3.22.0-2.8
+[   16s] [119/182] preinstalled lua-interpreter-5-3.4
+[   16s] [120/182] preinstalled lua54-5.4.8-4.7
+[   16s] [121/182] preinstalled make-4.4.1-3.10
+[   16s] [122/182] preinstalled ncurses-utils-6.6.20261017-116.1
+[   16s] [123/182] preinstalled pam-1.7.3-1.1
+[   16s] [124/182] preinstalled patch-2.8.1-2.1
+[   16s] [125/182] preinstalled perl-5.44.0-1.2
+[   16s] [126/182] preinstalled perl-base-5.44.0-1.2
+[   16s] [127/182] preinstalled perl-rpm-packaging-1.3-1.3
+[   16s] [128/182] preinstalled permctl-1699_20260917-2.1
+[   16s] [129/182] preinstalled permissions-1699_20260917-2.1
+[   16s] [130/182] preinstalled permissions-config-1699_20260917-2.1
+[   16s] [131/182] preinstalled pkgconf-2.5.1-1.5
+[   16s] [132/182] preinstalled pkgconf-m4-2.5.1-1.5
+[   16s] [133/182] preinstalled pkgconf-pkg-config-2.5.1-1.5
+[   16s] [134/182] preinstalled polkit-default-privs-1550+20261016.b8e1631-1.1
+[   16s] [135/182] preinstalled post-build-checks-84.87+git20260421.8ed5e73-1.1
+[   16s] [136/182] preinstalled python-rpm-macros-20260912.881b918-1.1
+[   16s] [137/182] preinstalled python-rpm-packaging-20210526+a18ca48-2.1
+[   16s] [138/182] preinstalled python313-base-3.13.16-2.1
+[   16s] [139/182] preinstalled python313-packaging-26.3-1.1
+[   16s] [140/182] cumulate python313-python-dateutil-2.9.0.post0-2.9
+[   16s] [141/182] preinstalled rpm-4.20.1-11.1
+[   16s] [142/182] preinstalled rpm-build-4.20.1-11.1
+[   16s] [143/182] preinstalled rpm-config-SUSE-20250904-1.4
+[   16s] [144/182] preinstalled rpmlint-mini-2.10.0+git20261020.513f17e8-21.57
+[   16s] [145/182] preinstalled rpmlint-strict-2.10.0+git20261020.513f17e8-1.1
+[   16s] [146/182] preinstalled sed-4.10-1.4
+[   16s] [147/182] preinstalled suse-reproducible-builds-1.0-1.2
+[   16s] [148/182] preinstalled system-user-root-20190513-2.23
+[   16s] [149/182] preinstalled systemd-rpm-macros-26-1.4
+[   16s] [150/182] preinstalled tar-1.35-10.1
+[   16s] [151/182] preinstalled terminfo-base-6.6.20261017-116.1
+[   16s] [152/182] preinstalled util-linux-2.42.4-2.1
+[   16s] [153/182] preinstalled which-2.25-1.3
+[   16s] [154/182] preinstalled xz-5.8.4-1.1
+[   16s] [155/182] cumulate zlib-devel-1.3.1-3.3
+[   16s] [156/182] cumulate zstd-1.5.7-6.1
+[   16s] [157/182] cumulate libLLVM23-23.1.4-1.2
+[   16s] [158/182] cumulate libbrotlidec1-1.2.1-1.1
+[   16s] [159/182] cumulate libidn2-0-2.3.8-1.5
+[   16s] [160/182] cumulate libldap2-2.6.13-1.6
+[   16s] [161/182] cumulate libngtcp2_crypto_ossl0-1.26.0-1.1
+[   16s] [162/182] cumulate obs-service-recompress-0.5.2-3.3
+[   16s] [163/182] cumulate python313-PyYAML-6.0.3-1.7
+[   16s] [164/182] cumulate libelf-devel-0.196-2.1
+[   16s] [165/182] cumulate krb5-mini-1.22.2-6.1
+[   16s] [166/182] cumulate libclang-cpp23-23.1.4-1.2
+[   16s] [167/182] cumulate lld23-23.1.4-1.2
+[   16s] [168/182] cumulate libpsl5-0.23.3-1.1
+[   16s] [169/182] cumulate libssh4-0.11.5-3.1
+[   16s] [170/182] cumulate obs-service-obs_scm-common-0.12.4-1.1
+[   16s] [171/182] cumulate lld-23-1.1
+[   16s] [172/182] cumulate obs-service-tar-0.12.4-1.1
+[   16s] [173/182] cumulate libclang13-23.1.4-1.2
+[   16s] [174/182] cumulate libcurl4-8.23.0-3.1
+[   16s] [175/182] cumulate clang23-23.1.4-1.2
+[   16s] [176/182] cumulate clang-23-1.1
+[   16s] [177/182] cumulate rust1.99-1.99.0-1.1
+[   16s] [178/182] cumulate rust-1.99.0-1.1
+[   16s] [179/182] cumulate cargo1.99-1.99.0-1.1
+[   16s] [180/182] cumulate cargo-1.99.0-1.1
+[   16s] [181/182] cumulate cargo-auditable-0.7.7~0-1.1
+[   16s] [182/182] cumulate cargo-packaging-1.5.0+0-1.4
+[   16s] now installing cumulated packages
+[   16s] Preparing...                          ########################################
+[   16s] Updating / installing...
+[   16s] zstd-1.5.7-6.1                        ########################################
+[   16s] libunistring5-1.5-1.1                 ########################################
+[   16s] libidn2-0-2.3.8-1.5                   ########################################
+[   16s] libngtcp2-16-1.26.0-1.1               ########################################
+[   16s] libngtcp2_crypto_ossl0-1.26.0-1.1     ########################################
+[   16s] libpsl5-0.23.3-1.1                    ########################################
+[   16s] zlib-devel-1.3.1-3.3                  ########################################
+[   16s] python313-python-dateutil-2.9.0.post0-########################################
+[   16s] logrotate-3.22.0-2.8                  ########################################
+[   16s] libzstd-devel-1.5.7-6.1               ########################################
+[   16s] libyaml-0-2-0.2.5-2.14                ########################################
+[   16s] python313-PyYAML-6.0.3-1.7            ########################################
+[   16s] obs-service-obs_scm-common-0.12.4-1.1 ########################################
+[   16s] libverto1-0.3.2-3.11                  ########################################
+[   16s] libssh-config-0.11.5-3.1              ########################################
+[   16s] libsasl2-3-2.1.28-13.1                ########################################
+[   16s] libldap2-2.6.13-1.6                   ########################################
+[   16s] libnghttp3-9-1.19.0-1.1               ########################################
+[   16s] libnghttp2-14-1.71.0-1.1              ########################################
+[   16s] libedit0-20250104.3.1-1.5             ########################################
+[   17s] libLLVM23-23.1.4-1.2                  ########################################
+[   17s] libclang-cpp23-23.1.4-1.2             ########################################
+[   17s] libclang13-23.1.4-1.2                 ########################################
+[   17s] lld23-23.1.4-1.2                      ########################################
+[   17s] lld-23-1.1                            ########################################
+[   17s] libcom_err2-1.47.4-1.1                ########################################
+[   17s] krb5-mini-1.22.2-6.1                  ########################################
+[   17s] Updating /etc/sysconfig/kadmind ...
+[   17s] Updating /etc/sysconfig/krb5kdc ...
+[   17s] libssh4-0.11.5-3.1                    ########################################
+[   17s] libclang_rt23-23.1.4-1.2              ########################################
+[   18s] clang23-23.1.4-1.2                    ########################################
+[   18s] clang-23-1.1                          ########################################
+[   21s] rust1.99-1.99.0-1.1                   ########################################
+[   21s] rust-1.99.0-1.1                       ########################################
+[   21s] libbrotlicommon1-1.2.1-1.1            ########################################
+[   22s] libbrotlidec1-1.2.1-1.1               ########################################
+[   22s] libcurl4-8.23.0-3.1                   ########################################
+[   22s] cargo1.99-1.99.0-1.1                  ########################################
+[   22s] cargo-1.99.0-1.1                      ########################################
+[   22s] cargo-auditable-0.7.7~0-1.1           ########################################
+[   22s] cargo-packaging-1.5.0+0-1.4           ########################################
+[   22s] obs-service-tar-0.12.4-1.1            ########################################
+[   22s] libelf-devel-0.196-2.1                ########################################
+[   22s] obs-service-recompress-0.5.2-3.3      ########################################
+[   23s] now finalizing build dir...
+[   23s] ... running 01-add_abuild_user_to_trusted_group
+[   23s] ... running 02-set_timezone_to_utc
+[   23s] ... running 03-set-permissions-secure
+[   23s] ... running 11-hack_uname_version_to_kernel_version
+[   23s] setting SOURCE_DATE_EPOCH_MTIME to 1793903441
+[   23s] Unpacking bpftop-0.9.1.obscpio ...
+[   23s] setting SOURCE_DATE_EPOCH_MTIME to 1793903441
+[   23s] 6921 blocks
+[   24s] Running build time source services...
+[   26s] Compressed bpftop-0.9.1.tar to bpftop-0.9.1.tar.zst
+[   26s] -----------------------------------------------------------------
+[   26s] I have the following modifications for bpftop.spec:
+[   26s] 21c21
+[   26s] < Release:        0
+[   26s] ---
+[   26s] > Release:        1.1
+[   26s] -----------------------------------------------------------------
+[   26s] ----- building bpftop.spec (user abuild)
+[   26s] -----------------------------------------------------------------
+[   26s] -----------------------------------------------------------------
+[   27s] setting SOURCE_DATE_EPOCH_MTIME to 1793903441
+[   27s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --define '_build_create_debug 1' --define 'disturl obs://build.opensuse.org/openSUSE:Factory:ARM/standard/ce6a167e45f54d7a516a0e58509d3bf7-bpftop' /home/abuild/rpmbuild/SOURCES/bpftop.spec
+[   27s] using SOURCE_DATE_EPOCH with value 1793903440 as build time
+[   27s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.SSxXGO
+[   27s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.Z27PZR
+[   27s] + umask 022
+[   27s] + cd /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build
+[   27s] + cd /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build
+[   27s] + rm -rf bpftop-0.9.1
+[   27s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/bpftop-0.9.1.tar.zst
+[   27s] + STATUS=0
+[   27s] + '[' 0 -ne 0 ']'
+[   27s] + cd bpftop-0.9.1
+[   27s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/vendor.tar.zst
+[   29s] + STATUS=0
+[   29s] + '[' 0 -ne 0 ']'
+[   29s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   29s] + RPM_EC=0
+[   29s] ++ jobs -p
+[   29s] + exit 0
+[   29s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.oYVyOJ
+[   29s] + umask 022
+[   29s] + cd /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build
+[   29s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/BUILDROOT
+[   29s] ++ dirname /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/BUILDROOT
+[   29s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build
+[   29s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/BUILDROOT
+[   29s] + cd bpftop-0.9.1
+[   29s] + ref=/usr/lib/rpm
+[   29s] + mints=0
+[   29s] + case $(uname -m) in
+[   29s] ++ uname -m
+[   29s] + mints=20120610
+[   29s] + for s in guess sub
+[   29s] ++ find -maxdepth 8 -name config.guess
+[   29s] + for s in guess sub
+[   29s] ++ find -maxdepth 8 -name config.sub
+[   29s] + unset LIBSSH2_SYS_USE_PKG_CONFIG
+[   29s] + '[' -z '' ']'
+[   29s] + CARGO_AUDITABLE=auditable
+[   29s] + CARGO_INCREMENTAL=0
+[   29s] + CARGO_FEATURE_VENDORED=1
+[   29s] + RUSTFLAGS=' -Clink-arg=-Wl,-z,relro,-z,now -C debuginfo=2 -C strip=none'
+[   29s] + CARGO_TARGET_DIR=/home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/
+[   29s] + /usr/bin/cargo auditable build -j8 --offline --release
+[   30s]    Compiling libc v0.2.191
+[   30s]    Compiling proc-macro2 v1.0.107
+[   30s]    Compiling unicode-ident v1.0.27
+[   30s]    Compiling quote v1.0.47
+[   30s]    Compiling shlex v2.0.1
+[   30s]    Compiling find-msvc-tools v0.1.15
+[   30s]    Compiling cfg_aliases v0.2.2
+[   30s]    Compiling cfg-if v1.0.5
+[   30s]    Compiling strsim v0.11.1
+[   30s]    Compiling bitflags v2.13.2
+[   31s]    Compiling heck v0.5.0
+[   31s]    Compiling nix v0.31.3
+[   31s]    Compiling cc v1.11.0
+[   31s]    Compiling pkg-config v0.3.34
+[   31s]    Compiling serde_core v1.0.229
+[   32s]    Compiling rustversion v1.0.23
+[   33s]    Compiling ident_case v1.0.1
+[   33s]    Compiling log v0.4.35
+[   33s]    Compiling foldhash v0.2.0
+[   33s]    Compiling syn v3.0.9
+[   33s]    Compiling syn v2.0.119
+[   33s]    Compiling equivalent v1.0.3
+[   33s]    Compiling thiserror v2.0.21
+[   33s]    Compiling allocator-api2 v0.2.21
+[   34s]    Compiling hashbrown v0.17.1
+[   35s]    Compiling smallvec v1.16.4
+[   35s]    Compiling either v1.19.0
+[   35s]    Compiling errno v0.3.14
+[   35s]    Compiling vsprintf v2.0.0
+[   35s]    Compiling castaway v0.2.4
+[   35s]    Compiling itertools v0.14.0
+[   36s]    Compiling serde v1.0.229
+[   36s]    Compiling utf8parse v0.2.2
+[   36s]    Compiling parking_lot_core v0.9.12
+[   36s]    Compiling unicode-width v0.2.3
+[   36s]    Compiling unicode-segmentation v1.13.3
+[   36s]    Compiling itoa v1.0.18
+[   36s]    Compiling signal-hook v0.3.18
+[   37s]    Compiling zmij v1.0.23
+[   37s]    Compiling static_assertions v1.1.0
+[   37s]    Compiling anyhow v1.0.104
+[   37s]    Compiling ryu v1.0.23
+[   37s]    Compiling compact_str v0.9.1
+[   37s]    Compiling convert_case v0.10.0
+[   37s]    Compiling anstyle-parse v1.0.0
+[   37s]    Compiling signal-hook-registry v1.4.8
+[   37s]    Compiling libbpf-sys v1.7.0+v1.7.0
+[   38s]    Compiling lru v0.18.5
+[   38s]    Compiling is_terminal_polyfill v1.70.2
+[   38s]    Compiling scopeguard v1.2.0
+[   38s]    Compiling rustix v1.1.6
+[   38s]    Compiling anstyle v1.0.14
+[   38s]    Compiling colorchoice v1.0.5
+[   38s]    Compiling critical-section v1.2.0
+[   38s]    Compiling serde_json v1.0.154
+[   38s]    Compiling thiserror v1.0.69
+[   39s]    Compiling camino v1.2.6
+[   39s]    Compiling indoc v2.0.8
+[   39s]    Compiling getrandom v0.4.3
+[   39s]    Compiling darling_core v0.24.1
+[   39s]    Compiling anstyle-query v1.1.5
+[   39s]    Compiling anstream v1.0.0
+[   40s]    Compiling unicode-truncate v2.0.1
+[   40s]    Compiling lock_api v0.4.14
+[   41s]    Compiling mio v1.2.4
+[   41s]    Compiling powerfmt v0.2.1
+[   41s] error: failed to run custom build command for `libbpf-sys v1.7.0+v1.7.0`
+[   41s] 
+[   41s] Caused by:
+[   41s]   process didn't exit successfully: `/home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-98e4af1a842171f4/build-script-build` (exit status: 101)
+[   41s]   --- stdout
+[   41s]   Using feature vendored-libbpf=true
+[   41s]   Using feature vendored-libelf=false
+[   41s]   Using feature vendored-zlib=false
+[   41s]   Using feature static-libbpf=true
+[   41s]   Using feature static-libelf=false
+[   41s]   Using feature static-zlib=false
+[   41s]   cargo:rerun-if-env-changed=CC_aarch64-unknown-linux-gnu
+[   41s]   CC_aarch64-unknown-linux-gnu = None
+[   41s]   cargo:rerun-if-env-changed=CC_aarch64_unknown_linux_gnu
+[   41s]   CC_aarch64_unknown_linux_gnu = None
+[   41s]   cargo:rerun-if-env-changed=HOST_CC
+[   41s]   HOST_CC = None
+[   41s]   cargo:rerun-if-env-changed=CC
+[   41s]   CC = None
+[   41s]   cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+[   41s]   cargo:rerun-if-env-changed=CPATH
+[   41s]   cargo:rerun-if-env-changed=C_INCLUDE_PATH
+[   41s]   cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+[   41s]   cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+[   41s]   cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+[   41s]   cargo:rerun-if-env-changed=COMPILER_PATH
+[   41s]   cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+[   41s]   cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+[   41s]   cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+[   41s]   CRATE_CC_NO_DEFAULTS = None
+[   41s]   cargo:rerun-if-env-changed=CFLAGS
+[   41s]   CFLAGS = None
+[   41s]   cargo:rerun-if-env-changed=HOST_CFLAGS
+[   41s]   HOST_CFLAGS = None
+[   41s]   cargo:rerun-if-env-changed=CFLAGS_aarch64_unknown_linux_gnu
+[   41s]   CFLAGS_aarch64_unknown_linux_gnu = None
+[   41s]   cargo:rerun-if-env-changed=CFLAGS_aarch64-unknown-linux-gnu
+[   41s]   CFLAGS_aarch64-unknown-linux-gnu = None
+[   41s]   cargo:rerun-if-env-changed=LIBBPF_SYS_EXTRA_CFLAGS
+[   41s]     MKDIR    /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs
+[   41s]     INSTALL  bpf.h libbpf.h btf.h libbpf_common.h libbpf_legacy.h bpf_helpers.h bpf_helper_defs.h bpf_tracing.h bpf_endian.h bpf_core_read.h skel_internal.h libbpf_version.h usdt.bpf.h
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/bpf.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/btf.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/libbpf_utils.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/nlattr.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/netlink.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/libbpf_probes.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/bpf_prog_linfo.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/libbpf.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/btf_dump.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/hashmap.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/ringbuf.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/strset.o
+[   41s]     CC       /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/linker.o
+[   41s] 
+[   41s]   --- stderr
+[   41s]   In file included from /usr/include/bits/sigcontext.h:30,
+[   41s]                    from /usr/include/signal.h:301,
+[   41s]                    from /usr/include/sys/param.h:28,
+[   41s]                    from btf.c:13:
+[   41s]   /usr/include/asm/sigcontext.h:81:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]      81 |         __u128 vregs[32];
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   In file included from /usr/include/asm/bpf_perf_event.h:5,
+[   41s]                    from /usr/include/linux/bpf_perf_event.h:11,
+[   41s]                    from libbpf.c:36:
+[   41s]   /usr/include/asm/ptrace.h:96:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]      96 |         __u128          vregs[32];
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   /usr/include/asm/ptrace.h:261:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]     261 |         __u128  apiakey;
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   /usr/include/asm/ptrace.h:262:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]     262 |         __u128  apibkey;
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   /usr/include/asm/ptrace.h:263:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]     263 |         __u128  apdakey;
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   libbpf_utils.c: In function ‘libbpf_strerror’:
+[   41s]   libbpf_utils.c:72:25: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]      72 |                 if (ret >= size)
+[   41s]         |                         ^~
+[   41s]   libbpf_utils.c:79:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]      79 |         if (ret >= size)
+[   41s]         |                 ^~
+[   41s]   /usr/include/asm/ptrace.h:264:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]     264 |         __u128  apdbkey;
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   libbpf_utils.c: In function ‘sha256_blocks’:
+[   41s]   libbpf_utils.c:211:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]     211 |                 for (; i < ARRAY_SIZE(w); i++)
+[   41s]         |                          ^
+[   41s]   libbpf_utils.c:214:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]     214 |                 for (i = 0; i < ARRAY_SIZE(w); i += 8) {
+[   41s]         |                               ^
+[   41s]   /usr/include/asm/ptrace.h:268:9: error: unknown type name ‘__u128’; did you mean ‘__u32’?
+[   41s]     268 |         __u128  apgakey;
+[   41s]         |         ^~~~~~
+[   41s]         |         __u32
+[   41s]   libbpf_utils.c: In function ‘libbpf_sha256’:
+[   41s]   libbpf_utils.c:254:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]     254 |         for (i = 0; i < ARRAY_SIZE(state); i++)
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_type_by_id’:
+[   41s]   btf.c:634:21: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]     634 |         if (type_id < btf->start_id)
+[   41s]         |                     ^
+[   41s]   btf.c: In function ‘determine_ptr_size’:
+[   41s]   btf.c:681:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]     681 |                 for (j = 0; j < ARRAY_SIZE(long_aliases); j++) {
+[   41s]         |                               ^
+[   41s]   btf.c: In function ‘btf_ptr_sz’:
+[   41s]   btf.c:694:51: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘long unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+[   41s]     694 |         return btf->ptr_sz < 0 ? sizeof(void *) : btf->ptr_sz;
+[   41s]         |                                                   ^~~~~~~~~~~
+[   41s]   nlattr.c: In function ‘validate_nla’:
+[   41s]   nlattr.c:65:33: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]      65 |         if (libbpf_nla_len(nla) < minlen)
+[   41s]         |                                 ^
+[   41s]   btf.c: In function ‘btf_find_by_name_kind’:
+[   41s]   btf.c:973:27: warning: comparison of integer expressions of different signedness: ‘__s32’ {aka ‘int’} and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     973 |                 for (; id < nr_types; id++) {
+[   41s]         |                           ^
+[   41s]   btf.c:982:40: warning: comparison of integer expressions of different signedness: ‘__s32’ {aka ‘int’} and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     982 |                 for (id = start_id; id < nr_types; id++) {
+[   41s]         |                                        ^
+[   41s]   btf.c: In function ‘btf_parse_raw’:
+[   41s]   btf.c:1416:35: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘long int’ [-Wsign-compare]
+[   41s]    1416 |         if (fread(data, 1, sz, f) < sz) {
+[   41s]         |                                   ^
+[   41s]   btf.c: In function ‘btf_get_raw_data’:
+[   41s]   btf.c:1629:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    1629 |                 for (i = 0; i < btf->nr_types; i++) {
+[   41s]         |                               ^
+[   41s]   btf.c: In function ‘btf__str_by_offset’:
+[   41s]   btf.c:1676:20: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    1676 |         if (offset < btf->start_str_off)
+[   41s]         |                    ^
+[   41s]   btf.c: In function ‘btf__add_btf’:
+[   41s]   bpf.c: In function ‘alloc_zero_tailing_info’:
+[   41s]   bpf.c:227:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     227 |         for (i = 0; i < cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘libbpf_set_strict_mode’:
+[   41s]   btf.c:2070:38: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    2070 |                         if (*str_off < src_btf->start_str_off)
+[   41s]         |                                      ^
+[   41s]   btf.c: In function ‘validate_type_id’:
+[   41s]   btf.c:2227:26: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]    2227 |         if (id < 0 || id > BTF_MAX_NR_TYPES)
+[   41s]         |                          ^
+[   41s]   libbpf.c:341:52: warning: unused parameter ‘mode’ [-Wunused-parameter]
+[   41s]     341 | int libbpf_set_strict_mode(enum libbpf_strict_mode mode)
+[   41s]         |                            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+[   41s]   netlink.c: In function ‘libbpf_netlink_recv’:
+[   41s]   netlink.c:159:25: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     159 |                 if (len > iov.iov_len) {
+[   41s]         |                         ^
+[   41s]   netlink.c:180:43: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]     180 |                         if (nh->nlmsg_seq != seq) {
+[   41s]         |                                           ^~
+[   41s]   libbpf.c: In function ‘bpf_object__add_programs’:
+[   41s]   libbpf.c:915:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     915 |         for (i = 0; i < nr_syms; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_clear_hypot_map’:
+[   41s]   libbpf.c: In function ‘bpf_object_bswap_progs’:
+[   41s]   netlink.c: In function ‘parse_genl_family_id’:
+[   41s]   netlink.c:251:74: warning: unused parameter ‘fn’ [-Wunused-parameter]
+[   41s]     251 | static int parse_genl_family_id(struct nlmsghdr *nh, libbpf_dump_nlmsg_t fn,
+[   41s]         |                                                      ~~~~~~~~~~~~~~~~~~~~^~
+[   41s]   netlink.c: In function ‘parse_xdp_features’:
+[   41s]   netlink.c:423:21: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]     423 |         if (ifindex != md->ifindex)
+[   41s]         |                     ^~
+[   41s]   netlink.c:407:72: warning: unused parameter ‘fn’ [-Wunused-parameter]
+[   41s]     407 | static int parse_xdp_features(struct nlmsghdr *nh, libbpf_dump_nlmsg_t fn,
+[   41s]         |                                                    ~~~~~~~~~~~~~~~~~~~~^~
+[   41s]   libbpf.c:992:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     992 |         for (p = 0; p < obj->nr_programs; p++, prog++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:994:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     994 |                 for (i = 0; i < prog->insns_cnt; i++, insn++)
+[   41s]         |                               ^
+[   41s]   libbpf.c: In function ‘find_struct_ops_kern_types’:
+[   41s]   libbpf.c:1083:44: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘__s32’ {aka ‘int’} [-Wsign-compare]
+[   41s]    1083 |                 if (kern_data_member->type == kern_type_id)
+[   41s]         |                                            ^~
+[   41s]   libbpf.c: In function ‘is_valid_st_ops_program’:
+[   41s]   libbpf.c:1111:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    1111 |         for (i = 0; i < obj->nr_programs; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object_adjust_struct_ops_autoload’:
+[   41s]   libbpf.c:1130:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    1130 |         for (i = 0; i < obj->nr_programs; ++i) {
+[   41s]         |                       ^
+[   41s]   netlink.c: In function ‘clsact_config’:
+[   41s]   netlink.c:536:80: warning: unused parameter ‘hook’ [-Wunused-parameter]
+[   41s]     536 | static int clsact_config(struct libbpf_nla_req *req, const struct bpf_tc_hook *hook)
+[   41s]         |                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+[   41s]   libbpf.c:1138:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    1138 |                 for (j = 0; j < obj->nr_maps; ++j) {
+[   41s]         |                               ^
+[   41s]   btf.c:3766:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    3766 |         for (i = 0; i < d->hypot_cnt; i++)
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_identity_hash_fn’:
+[   41s]   btf.c:3789:58: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]    3789 | static size_t btf_dedup_identity_hash_fn(long key, void *ctx)
+[   41s]         |                                                    ~~~~~~^~~
+[   41s]   btf.c: In function ‘btf_dedup_collision_hash_fn’:
+[   41s]   btf.c:3794:48: warning: unused parameter ‘key’ [-Wunused-parameter]
+[   41s]    3794 | static size_t btf_dedup_collision_hash_fn(long key, void *ctx)
+[   41s]         |                                           ~~~~~^~~
+[   41s]   btf.c:3794:59: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]    3794 | static size_t btf_dedup_collision_hash_fn(long key, void *ctx)
+[   41s]         |                                                     ~~~~~~^~~
+[   41s]   btf.c: In function ‘btf_dedup_equal_fn’:
+[   41s]   btf.c:3799:56: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]    3799 | static bool btf_dedup_equal_fn(long k1, long k2, void *ctx)
+[   41s]         |                                                  ~~~~~~^~~
+[   41s]   btf.c: In function ‘btf_for_each_str_off’:
+[   41s]   btf.c:3869:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    3869 |         for (i = 0; i < d->btf->nr_types; i++) {
+[   41s]         |                       ^
+[   41s]   netlink.c: In function ‘get_tc_info’:
+[   41s]   netlink.c:697:65: warning: unused parameter ‘fn’ [-Wunused-parameter]
+[   41s]     697 | static int get_tc_info(struct nlmsghdr *nh, libbpf_dump_nlmsg_t fn,
+[   41s]         |                                             ~~~~~~~~~~~~~~~~~~~~^~
+[   41s]   btf.c: In function ‘strs_dedup_remap_str_off’:
+[   41s]   btf.c:3903:37: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    3903 |         if (str_off == 0 || str_off < d->btf->start_str_off)
+[   41s]         |                                     ^
+[   41s]   netlink.c: In function ‘tc_add_fd_and_name’:
+[   41s]   netlink.c:729:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]     729 |         if (len >= sizeof(name))
+[   41s]         |                 ^~
+[   41s]   libbpf.c: In function ‘bpf_object_init_struct_ops’:
+[   41s]   libbpf.c:1496:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    1496 |         for (sec_idx = 0; sec_idx < obj->efile.sec_cnt; ++sec_idx) {
+[   41s]         |                                   ^
+[   41s]   btf.c: In function ‘btf_hash_struct’:
+[   41s]   btf.c:4130:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    4130 |         for (i = 0; i < vlen; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_prim_types’:
+[   41s]   btf.c:4449:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    4449 |         for (i = 0; i < d->btf->nr_types; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_is_equiv’:
+[   41s]   btf.c:4770:63: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4770 |                         if (fwd_kind == real_kind && canon_id < d->btf->start_id)
+[   41s]         |                                                               ^
+[   41s]   btf.c: In function ‘btf_dedup_merge_hypot_map’:
+[   41s]   btf.c:4905:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    4905 |         for (i = 0; i < d->hypot_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_struct_types’:
+[   41s]   btf.c:5064:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    5064 |         for (i = 0; i < d->btf->nr_types; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_ref_types’:
+[   41s]   btf.c:5225:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    5225 |         for (i = 0; i < d->btf->nr_types; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘internal_map_name’:
+[   41s]   libbpf.c:1902:21: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]    1902 |         if (sfx_len >= BPF_OBJ_NAME_LEN)
+[   41s]         |                     ^~
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   btf.c: In function ‘btf_dedup_resolve_fwds’:
+[   41s]   btf.c:5353:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    5353 |         for (i = 0; i < d->btf->nr_types; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_dedup_compact_types’:
+[   41s]   libbpf.c: In function ‘bpf_object__init_global_data_maps’:
+[   41s]   libbpf.c:2025:35: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    2025 |         for (sec_idx = 1; sec_idx < obj->efile.sec_cnt; sec_idx++) {
+[   41s]         |                                   ^
+[   41s]   btf.c:5388:46: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    5388 |         for (i = 0, id = d->btf->start_id; i < d->btf->nr_types; i++, id++)
+[   41s]         |                                              ^
+[   41s]   btf.c:5393:46: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    5393 |         for (i = 0, id = d->btf->start_id; i < d->btf->nr_types; i++, id++) {
+[   41s]         |                                              ^
+[   41s]   btf.c:5394:32: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    5394 |                 if (d->map[id] != id)
+[   41s]         |                                ^~
+[   41s]   btf.c: In function ‘btf_dedup_remap_types’:
+[   41s]   btf.c:5457:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    5457 |         for (i = 0; i < d->btf->nr_types; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf__load_vmlinux_btf’:
+[   41s]   btf.c:5531:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]    5531 |         for (i = 0; i < ARRAY_SIZE(locations); i++) {
+[   41s]         |                       ^
+[   41s]   In file included from btf.c:23:
+[   41s]   btf.c: In function ‘btf_ext_visit_type_ids’:
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   btf.c:5570:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    5570 |                 for_each_btf_ext_rec(seg, sec, i, rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   btf.c:5581:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    5581 |                 for_each_btf_ext_rec(seg, sec, i, rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   btf.c: In function ‘btf_ext_visit_str_offs’:
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   btf.c:5612:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    5612 |                 for_each_btf_ext_rec(seg, sec, i, rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   libbpf.c: In function ‘find_extern_by_name_with_len’:
+[   41s]   libbpf.c:2086:38: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    2086 |                 if (strlen(ext_name) == len && strncmp(ext_name, name, len) == 0)
+[   41s]         |                                      ^~
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   btf.c:5630:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    5630 |                 for_each_btf_ext_rec(seg, sec, i, rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   btf.c: In function ‘btf_add_distilled_types’:
+[   41s]   btf.c:5724:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]    5724 |         for (i = 1; i < dist->split_start_id; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘set_kcfg_value_str’:
+[   41s]   libbpf.c:2147:17: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    2147 |         if (len >= ext->kcfg.sz) {
+[   41s]         |                 ^~
+[   41s]   btf.c: In function ‘btf__distill_base’:
+[   41s]   libbpf.c: In function ‘pathname_concat’:
+[   41s]   libbpf.c:2545:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    2545 |         if (len >= buf_sz)
+[   41s]         |                 ^~
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   btf.c:5883:39: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]    5883 |         for (i = src_btf->start_id; i < n; i++) {
+[   41s]         |                                       ^
+[   41s]   btf.c:5907:39: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]    5907 |         for (i = src_btf->start_id; i < n; i++) {
+[   41s]         |                                       ^
+[   41s]   btf.c:5925:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+[   41s]    5925 |         for (i = 1; i < n; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c: In function ‘btf_permute_remap_type_id’:
+[   41s]   btf.c:5978:20: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    5978 |         if (new_id < p->btf->start_id)
+[   41s]         |                    ^
+[   41s]   btf.c: In function ‘btf__permute’:
+[   41s]   libbpf.c: In function ‘init_arena_map_data’:
+[   41s]   libbpf.c:2992:58: warning: unused parameter ‘sec_idx’ [-Wunused-parameter]
+[   41s]    2992 |                                const char *sec_name, int sec_idx,
+[   41s]         |                                                      ~~~~^~~~~~~
+[   41s]   libbpf.c: In function ‘bpf_object__init_user_btf_maps’:
+[   41s]   libbpf.c:3067:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    3067 |         for (i = 0; i < obj->nr_maps; i++) {
+[   41s]         |                       ^
+[   41s]   btf.c:6031:32: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    6031 |         for (i = start_offs; i < id_map_cnt; i++) {
+[   41s]         |                                ^
+[   41s]   btf.c:6033:24: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    6033 |                 if (id < btf->start_id || id >= btf__type_cnt(btf)) {
+[   41s]         |                        ^
+[   41s]   btf.c:6050:32: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    6050 |         for (i = start_offs; i < id_map_cnt; i++) {
+[   41s]         |                                ^
+[   41s]   btf.c:6082:39: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    6082 |         for (nt = new_types, i = 0; i < id_map_cnt - start_offs; i++) {
+[   41s]         |                                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__sanitize_btf’:
+[   41s]   libbpf.c:3160:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    3160 |         for (i = 1; i < btf__type_cnt(btf); i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__init_btf’:
+[   41s]   libbpf.c:3306:43: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]    3306 |                 for (seg_num = 0; seg_num < ARRAY_SIZE(ext_segs); seg_num++) {
+[   41s]         |                                           ^
+[   41s]   libbpf.c: In function ‘bpf_object__sanitize_and_load_btf’:
+[   41s]   libbpf.c:3577:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    3577 |         for (i = 0; i < obj->nr_programs; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__elf_collect’:
+[   41s]   libbpf.c:3994:42: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    3994 |                             targ_sec_idx >= obj->efile.sec_cnt)
+[   41s]         |                                          ^~
+[   41s]   libbpf.c:4024:59: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4024 |         if (!obj->efile.strtabidx || obj->efile.strtabidx > idx) {
+[   41s]         |                                                           ^
+[   41s]   libbpf.c: In function ‘find_extern_sec_btf_id’:
+[   41s]   libbpf.c:4118:38: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4118 |                         if (vs->type == ext_btf_id)
+[   41s]         |                                      ^~
+[   41s]   libbpf.c: In function ‘prog_is_subprog’:
+[   41s]   libbpf.c:4471:30: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4471 |         return prog->sec_idx == obj->efile.text_shndx;
+[   41s]         |                              ^~
+[   41s]   libbpf.c: In function ‘bpf_prog_compute_hash’:
+[   41s]   libbpf.c:4538:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    4538 |         for (i = 0; i < prog->insns_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:4545:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    4545 |                         if (i >= prog->insns_cnt ||
+[   41s]         |                               ^~
+[   41s]   libbpf.c: In function ‘bpf_program__record_reloc’:
+[   41s]   libbpf.c:4616:43: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4616 |                 if (!shdr_idx || shdr_idx != obj->efile.text_shndx) {
+[   41s]         |                                           ^~
+[   41s]   libbpf.c:4660:22: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4660 |         if (shdr_idx == obj->efile.arena_data_shndx) {
+[   41s]         |                      ^~
+[   41s]   libbpf.c:4679:22: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    4679 |         if (shdr_idx == obj->efile.jumptables_data_shndx) {
+[   41s]         |                      ^~
+[   41s]   libbpf.c: In function ‘init_map_in_map_slots’:
+[   41s]   libbpf.c:5449:23: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+[   41s]    5449 |         for (i = 0; i < map->init_slots_sz; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘init_prog_array_slots’:
+[   41s]   libbpf.c:5488:23: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+[   41s]    5488 |         for (i = 0; i < map->init_slots_sz; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object_init_prog_arrays’:
+[   41s]   libbpf.c:5517:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    5517 |         for (i = 0; i < obj->nr_maps; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_core_find_cands’:
+[   41s]   libbpf.c:5892:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    5892 |         for (i = 0; i < obj->btf_module_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_core_hash_fn’:
+[   41s]   libbpf.c:5939:54: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]    5939 | static size_t bpf_core_hash_fn(const long key, void *ctx)
+[   41s]         |                                                ~~~~~~^~~
+[   41s]   libbpf.c: In function ‘bpf_core_equal_fn’:
+[   41s]   libbpf.c:5944:67: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]    5944 | static bool bpf_core_equal_fn(const long k1, const long k2, void *ctx)
+[   41s]         |                                                             ~~~~~~^~~
+[   41s]   In file included from libbpf.c:53:
+[   41s]   libbpf.c: In function ‘bpf_object__relocate_core’:
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   libbpf.c:6072:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    6072 |                 for_each_btf_ext_rec(seg, sec, i, rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   libbpf.c:6101:38: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    6101 |                         if (insn_idx >= prog->insns_cnt)
+[   41s]         |                                      ^~
+[   41s]   In file included from libbpf.c:54:
+[   41s]   hashmap.h:169:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     169 |         for (bkt = 0; bkt < (map)->cap; bkt++)                              \
+[   41s]         |                           ^
+[   41s]   libbpf.c:6137:17: note: in expansion of macro ‘hashmap__for_each_entry’
+[   41s]    6137 |                 hashmap__for_each_entry(cand_cache, entry, i) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~~~~
+[   41s]   libbpf.c: In function ‘find_subprog_idx’:
+[   41s]   libbpf.c:6241:30: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    6241 |                 if (insn_idx >= prog->subprogs[i].sub_insn_off)
+[   41s]         |                              ^~
+[   41s]   libbpf.c: In function ‘create_jt_map’:
+[   41s]   libbpf.c:6296:50: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    6296 |         if (relo->insn_idx < 0 || relo->insn_idx >= prog->insns_cnt) {
+[   41s]         |                                                  ^~
+[   41s]   libbpf.c: In function ‘adjust_prog_btf_ext_info’:
+[   41s]   libbpf.c:6485:35: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    6485 |                 if (prog->sec_idx != sec_idx)
+[   41s]         |                                   ^~
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   libbpf.c:6488:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    6488 |                 for_each_btf_ext_rec(ext_info, sec, i, rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   libbpf.c:6469:62: warning: unused parameter ‘obj’ [-Wunused-parameter]
+[   41s]    6469 | static int adjust_prog_btf_ext_info(const struct bpf_object *obj,
+[   41s]         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~^~~
+[   41s]   libbpf.c: In function ‘cmp_relo_by_insn_idx’:
+[   41s]   libbpf.c:6614:22: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    6614 |         if (insn_idx == relo->insn_idx)
+[   41s]         |                      ^~
+[   41s]   libbpf.c:6616:25: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    6616 |         return insn_idx < relo->insn_idx ? -1 : 1;
+[   41s]         |                         ^
+[   41s]   libbpf.c: In function ‘bpf_object__append_subprog_code’:
+[   41s]   libbpf.c:6675:52: warning: unused parameter ‘obj’ [-Wunused-parameter]
+[   41s]    6675 | bpf_object__append_subprog_code(struct bpf_object *obj, struct bpf_program *main_prog,
+[   41s]         |                                 ~~~~~~~~~~~~~~~~~~~^~~
+[   41s]   libbpf.c: In function ‘bpf_object__relocate_calls’:
+[   41s]   libbpf.c:6913:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    6913 |         for (i = 0; i < obj->nr_programs; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__free_relocs’:
+[   41s]   libbpf.c:6935:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    6935 |         for (i = 0; i < obj->nr_programs; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__sort_relos’:
+[   41s]   libbpf.c:6961:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    6961 |         for (i = 0; i < obj->nr_programs; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_prog_assign_exc_cb’:
+[   41s]   libbpf.c:7017:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7017 |                 for (j = 0; j < obj->nr_programs; j++) {
+[   41s]         |                               ^
+[   41s]   libbpf.c: In function ‘bpf_program_fixup_func_info’:
+[   41s]   libbpf.c:7256:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]    7256 |         for (i = 0; i < ARRAY_SIZE(global_ctx_map); i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:7269:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    7269 |         for (i = 0; i < prog->func_info_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:7299:43: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    7299 |                 for (rec_idx = 0; rec_idx < prog->func_info_cnt; rec_idx++) {
+[   41s]         |                                           ^
+[   41s]   libbpf.c:7300:47: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    7300 |                         if (orig_ids[rec_idx] == t->type) {
+[   41s]         |                                               ^~
+[   41s]   libbpf.c:7322:39: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    7322 |                 if (func_rec->type_id == orig_fn_id) {
+[   41s]         |                                       ^~
+[   41s]   libbpf.c: In function ‘bpf_object__relocate’:
+[   41s]   libbpf.c:7405:31: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    7405 |                 for (j = 0; j < prog->nr_reloc; j++) {
+[   41s]         |                               ^
+[   41s]   libbpf.c: In function ‘bpf_object__collect_map_relos’:
+[   41s]   libbpf.c:7534:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7534 |                 for (j = 0; j < obj->nr_maps; j++) {
+[   41s]         |                               ^
+[   41s]   libbpf.c:7544:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7544 |                 if (j == obj->nr_maps) {
+[   41s]         |                       ^~
+[   41s]   libbpf.c:7609:26: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+[   41s]    7609 |                 if (moff >= map->init_slots_sz) {
+[   41s]         |                          ^~
+[   41s]   libbpf.c: In function ‘bpf_object__collect_relos’:
+[   41s]   libbpf.c:7632:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7632 |         for (i = 0; i < obj->efile.sec_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:7645:64: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7645 |                 if (shdr->sh_type != SHT_REL || idx < 0 || idx >= obj->efile.sec_cnt) {
+[   41s]         |                                                                ^~
+[   41s]   libbpf.c: In function ‘bpf_object__sanitize_prog’:
+[   41s]   libbpf.c:7686:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7686 |         for (i = 0; i < prog->insns_cnt; i++, insn++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object_load_prog’:
+[   41s]   libbpf.c:7911:39: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    7911 |                         for (i = 0; i < obj->nr_maps; i++) {
+[   41s]         |                                       ^
+[   41s]   libbpf.c: In function ‘fixup_log_failed_core_relo’:
+[   41s]   libbpf.c:8047:47: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]    8047 |                  insn_idx, spec_buf, spec_len >= sizeof(spec_buf) ? "..." : "");
+[   41s]         |                                               ^~
+[   41s]   libbpf.c:8015:59: warning: unused parameter ‘line2’ [-Wunused-parameter]
+[   41s]    8015 |                                        char *line1, char *line2, char *line3)
+[   41s]         |                                                     ~~~~~~^~~~~
+[   41s]   libbpf.c: In function ‘fixup_log_missing_map_load’:
+[   41s]   libbpf.c:8073:36: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    8073 |         if (map_idx < 0 || map_idx >= obj->nr_maps)
+[   41s]         |                                    ^~
+[   41s]   libbpf.c:8054:59: warning: unused parameter ‘line2’ [-Wunused-parameter]
+[   41s]    8054 |                                        char *line1, char *line2, char *line3)
+[   41s]         |                                                     ~~~~~~^~~~~
+[   41s]   libbpf.c: In function ‘fixup_log_missing_kfunc_call’:
+[   41s]   libbpf.c:8087:61: warning: unused parameter ‘line2’ [-Wunused-parameter]
+[   41s]    8087 |                                          char *line1, char *line2, char *line3)
+[   41s]         |                                                       ~~~~~~^~~~~
+[   41s]   libbpf.c: In function ‘fixup_verifier_log’:
+[   41s]   libbpf.c:8132:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    8132 |         for (i = 0; i < max_last_line_cnt; i++, next_line = cur_line) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object_init_progs’:
+[   41s]   libbpf.c:8260:93: warning: unused parameter ‘opts’ [-Wunused-parameter]
+[   41s]    8260 | static int bpf_object_init_progs(struct bpf_object *obj, const struct bpf_object_open_opts *opts)
+[   41s]         |                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+[   41s]   libbpf.c: In function ‘find_ksym_btf_id’:
+[   41s]   libbpf.c:8552:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    8552 |                 for (i = 0; i < obj->btf_module_cnt; i++) {
+[   41s]         |                               ^
+[   41s]   libbpf.c: In function ‘bpf_object_prepare_struct_ops’:
+[   41s]   libbpf.c:8859:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    8859 |         for (i = 0; i < obj->nr_maps; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object_unpin’:
+[   41s]   libbpf.c:8879:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    8879 |         for (i = 0; i < obj->nr_maps; i++)
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object_post_load_cleanup’:
+[   41s]   libbpf.c:8892:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    8892 |         for (i = 0; i < obj->btf_module_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__close’:
+[   41s]   libbpf.c:9462:23: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    9462 |         for (i = 0; i < obj->nr_extern; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘__bpf_program__iter’:
+[   41s]   libbpf.c:9569:17: warning: comparison of integer expressions of different signedness: ‘ssize_t’ {aka ‘long int’} and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    9569 |         if (idx >= obj->nr_programs || idx < 0)
+[   41s]         |                 ^~
+[   41s]   libbpf.c: In function ‘libbpf_unregister_prog_handler’:
+[   41s]   libbpf.c:9999:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    9999 |         for (i = 0; i < custom_sec_def_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:10004:15: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   10004 |         if (i == custom_sec_def_cnt)
+[   41s]         |               ^~
+[   41s]   libbpf.c:10008:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   10008 |         for (i = i + 1; i < custom_sec_def_cnt; i++)
+[   41s]         |                           ^
+[   41s]   libbpf.c: In function ‘libbpf_get_type_names’:
+[   41s]   libbpf.c:10090:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   10090 |         for (i = 0; i < ARRAY_SIZE(section_defs); i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:10101:67: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]   10101 |                 if (strlen(buf) + strlen(section_defs[i].sec) + 2 > len) {
+[   41s]         |                                                                   ^
+[   41s]   libbpf.c: In function ‘find_btf_by_prefix_kind’:
+[   41s]   libbpf.c:10340:28: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   10340 |         if (ret < 0 || ret >= sizeof(btf_type_name))
+[   41s]         |                            ^~
+[   41s]   At top level:
+[   41s]   libbpf.c: In function ‘find_kernel_btf_id’:
+[   41s]   libbpf.c:10443:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   10443 |         for (i = 0; i < obj->btf_module_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘__bpf_map__iter’:
+[   41s]   libbpf.c:10874:17: warning: comparison of integer expressions of different signedness: ‘ssize_t’ {aka ‘long int’} and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   10874 |         if (idx >= obj->nr_maps || idx < 0)
+[   41s]         |                 ^~
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   libbpf.c: In function ‘append_to_file’:
+[   41s]   libbpf.c:11457:24: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   11457 |         if (n < 0 || n >= sizeof(buf))
+[   41s]         |                        ^~
+[   41s]   libbpf.c: In function ‘probe_kern_syscall_wrapper’:
+[   41s]   libbpf.c:11623:36: warning: unused parameter ‘token_fd’ [-Wunused-parameter]
+[   41s]   11623 | int probe_kern_syscall_wrapper(int token_fd)
+[   41s]         |                                ~~~~^~~~~~~~
+[   41s]   btf_dump.c: In function ‘pfx’:
+[   41s]   btf_dump.c:30:20: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]      30 |         return lvl >= PREFIX_CNT ? PREFIXES : &PREFIXES[PREFIX_CNT - lvl];
+[   41s]         |                    ^~
+[   41s]   btf_dump.c: In function ‘str_hash_fn’:
+[   41s]   btf_dump.c:122:43: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]     122 | static size_t str_hash_fn(long key, void *ctx)
+[   41s]         |                                     ~~~~~~^~~
+[   41s]   btf_dump.c: In function ‘str_equal_fn’:
+[   41s]   btf_dump.c:127:48: warning: unused parameter ‘ctx’ [-Wunused-parameter]
+[   41s]     127 | static bool str_equal_fn(long a, long b, void *ctx)
+[   41s]         |                                          ~~~~~~^~~
+[   41s]   libbpf.c: In function ‘avail_kallsyms_cb’:
+[   41s]   btf_dump.c: In function ‘btf_is_struct_packed’:
+[   41s]   libbpf.c:11833:64: warning: unused parameter ‘sym_type’ [-Wunused-parameter]
+[   41s]   11833 | static int avail_kallsyms_cb(unsigned long long sym_addr, char sym_type,
+[   41s]         |                                                           ~~~~~^~~~~~~~
+[   41s]   libbpf.c: In function ‘libbpf_available_kallsyms_parse’:
+[   41s]   libbpf.c:11940:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   11940 |         for (i = 0; i < cnt; i++)
+[   41s]         |                       ^
+[   41s]   make: *** [Makefile:137: /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/btf.o] Error 1
+[   41s]   make: *** Waiting for unfinished jobs....
+[   41s]   btf_dump.c:837:63: warning: unused parameter ‘id’ [-Wunused-parameter]
+[   41s]     837 | static bool btf_is_struct_packed(const struct btf *btf, __u32 id,
+[   41s]         |                                                         ~~~~~~^~
+[   41s]   btf_dump.c: In function ‘btf_dump_emit_bit_padding’:
+[   41s]   btf_dump.c:898:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]     898 |         for (i = 0; i < ARRAY_SIZE(pads); i++) {
+[   41s]         |                       ^
+[   41s]   btf_dump.c: In function ‘btf_dump_emit_missing_aliases’:
+[   41s]   btf_dump.c:1050:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]    1050 |         for (i = 0; i < ARRAY_SIZE(missing_base_types); i++) {
+[   41s]         |                       ^
+[   41s]   btf_dump.c:1045:66: warning: unused parameter ‘t’ [-Wunused-parameter]
+[   41s]    1045 |                                           const struct btf_type *t)
+[   41s]         |                                           ~~~~~~~~~~~~~~~~~~~~~~~^
+[   41s]   btf_dump.c: In function ‘btf_dump_emit_enum_fwd’:
+[   41s]   btf_dump.c:1060:59: warning: unused parameter ‘t’ [-Wunused-parameter]
+[   41s]    1060 |                                    const struct btf_type *t)
+[   41s]         |                                    ~~~~~~~~~~~~~~~~~~~~~~~^
+[   41s]   libbpf.c: In function ‘attach_kprobe’:
+[   41s]   libbpf.c:12118:63: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12118 | static int attach_kprobe(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                          ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘attach_ksyscall’:
+[   41s]   libbpf.c:12155:65: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12155 | static int attach_ksyscall(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                            ~~~~~^~~~~~
+[   41s]   btf_dump.c: In function ‘btf_dump_name_dups’:
+[   41s]   libbpf.c: In function ‘attach_kprobe_multi’:
+[   41s]   libbpf.c:12176:69: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12176 | static int attach_kprobe_multi(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                                ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘attach_kprobe_session’:
+[   41s]   libbpf.c:12207:71: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12207 | static int attach_kprobe_session(const struct bpf_program *prog, long cookie,
+[   41s]         |                                                                  ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘attach_uprobe_multi’:
+[   41s]   libbpf.c:12233:69: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12233 | static int attach_uprobe_multi(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                                ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘resolve_full_path’:
+[   41s]   libbpf.c:12448:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   12448 |         for (i = 0; i < ARRAY_SIZE(search_paths); i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c:12460:47: warning: operand of ‘?:’ changes signedness from ‘long int’ to ‘size_t’ {aka ‘long unsigned int’} due to unsignedness of other operand [-Wsign-compare]
+[   41s]   12460 |                         seg_len = next_path ? next_path - s : strlen(s);
+[   41s]         |                                               ^~~~~~~~~~~~~
+[   41s]   btf_dump.c:1641:51: warning: unused parameter ‘d’ [-Wunused-parameter]
+[   41s]    1641 | static size_t btf_dump_name_dups(struct btf_dump *d, struct hashmap *name_map,
+[   41s]         |                                  ~~~~~~~~~~~~~~~~~^
+[   41s]   btf_dump.c: In function ‘btf_dump_unsupported_data’:
+[   41s]   btf_dump.c:1749:44: warning: unused parameter ‘id’ [-Wunused-parameter]
+[   41s]    1749 |                                      __u32 id)
+[   41s]         |                                      ~~~~~~^~
+[   41s]   btf_dump.c: In function ‘btf_dump_int_data’:
+[   41s]   btf_dump.c:1889:27: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]    1889 |         if (sz == 0 || sz > sizeof(buf)) {
+[   41s]         |                           ^
+[   41s]   btf_dump.c:1882:35: warning: unused parameter ‘bits_offset’ [-Wunused-parameter]
+[   41s]    1882 |                              __u8 bits_offset)
+[   41s]         |                              ~~~~~^~~~~~~~~~~
+[   41s]   btf_dump.c: In function ‘btf_dump_var_data’:
+[   41s]   btf_dump.c:2011:36: warning: unused parameter ‘id’ [-Wunused-parameter]
+[   41s]    2011 |                              __u32 id,
+[   41s]         |                              ~~~~~~^~
+[   41s]   btf_dump.c: In function ‘btf_dump_string_data’:
+[   41s]   btf_dump.c:2045:39: warning: unused parameter ‘id’ [-Wunused-parameter]
+[   41s]    2045 |                                 __u32 id,
+[   41s]         |                                 ~~~~~~^~
+[   41s]   libbpf.c: In function ‘attach_uprobe’:
+[   41s]   libbpf.c:12749:63: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12749 | static int attach_uprobe(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                          ~~~~~^~~~~~
+[   41s]   btf_dump.c: In function ‘btf_dump_struct_data’:
+[   41s]   btf_dump.c:2158:39: warning: unused parameter ‘id’ [-Wunused-parameter]
+[   41s]    2158 |                                 __u32 id,
+[   41s]         |                                 ~~~~~~^~
+[   41s]   btf_dump.c: In function ‘btf_dump_ptr_data’:
+[   41s]   btf_dump.c:2203:54: warning: unused parameter ‘t’ [-Wunused-parameter]
+[   41s]    2203 |                               const struct btf_type *t,
+[   41s]         |                               ~~~~~~~~~~~~~~~~~~~~~~~^
+[   41s]   libbpf.c: In function ‘attach_usdt’:
+[   41s]   btf_dump.c: In function ‘btf_dump_enum_data’:
+[   41s]   btf_dump.c:2288:35: warning: comparison of integer expressions of different signedness: ‘__s64’ {aka ‘long long int’} and ‘__u64’ {aka ‘long long unsigned int’} [-Wsign-compare]
+[   41s]    2288 |                         if (value != btf_enum64_value(e))
+[   41s]         |                                   ^~
+[   41s]   btf_dump.c: In function ‘btf_dump_datasec_data’:
+[   41s]   btf_dump.c:2302:40: warning: unused parameter ‘id’ [-Wunused-parameter]
+[   41s]    2302 |                                  __u32 id,
+[   41s]         |                                  ~~~~~~^~
+[   41s]   btf_dump.c: In function ‘btf_dump_type_data_check_zero’:
+[   41s]   btf_dump.c:2436:31: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    2436 |                 for (i = 0; i < array->nelems; i++) {
+[   41s]         |                               ^
+[   41s]   libbpf.c:12867:61: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12867 | static int attach_usdt(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                        ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘determine_tracepoint_id’:
+[   41s]   libbpf.c:12906:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   12906 |         if (ret >= sizeof(file)) {
+[   41s]         |                 ^~
+[   41s]   libbpf.c: In function ‘attach_tp’:
+[   41s]   libbpf.c:12986:59: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   12986 | static int attach_tp(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                      ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘attach_raw_tp’:
+[   41s]   libbpf.c:13061:63: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   13061 | static int attach_raw_tp(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                          ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘attach_trace’:
+[   41s]   libbpf.c:13154:62: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   13154 | static int attach_trace(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                         ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘attach_lsm’:
+[   41s]   libbpf.c:13160:60: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   13160 | static int attach_lsm(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                       ~~~~~^~~~~~
+[   41s]   strset.c: In function ‘strset__new’:
+[   41s]   libbpf.c: In function ‘attach_iter’:
+[   41s]   strset.c:66:35: warning: comparison of integer expressions of different signedness: ‘long int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]      66 |                 for (off = 0; off < set->strs_data_len; off += strlen(set->strs_data + off) + 1) {
+[   41s]         |                                   ^
+[   41s]   libbpf.c:13397:61: warning: unused parameter ‘cookie’ [-Wunused-parameter]
+[   41s]   13397 | static int attach_iter(const struct bpf_program *prog, long cookie, struct bpf_link **link)
+[   41s]         |                                                        ~~~~~^~~~~~
+[   41s]   libbpf.c: In function ‘__perf_buffer__new’:
+[   41s]   ringbuf.c: In function ‘ringbuf_process_ring’:
+[   41s]   ringbuf.c:272:33: warning: comparison of integer expressions of different signedness: ‘int64_t’ {aka ‘long int’} and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     272 |                         if (cnt >= n)
+[   41s]         |                                 ^~
+[   41s]   ringbuf.c: In function ‘ring_buffer__ring’:
+[   41s]   ringbuf.c:367:17: warning: comparison of integer expressions of different signedness: ‘unsigned int’ and ‘int’ [-Wsign-compare]
+[   41s]     367 |         if (idx >= rb->ring_cnt)
+[   41s]         |                 ^~
+[   41s]   libbpf.c:13892:56: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]   13892 |                 if (map.max_entries && map.max_entries < pb->cpu_cnt)
+[   41s]         |                                                        ^
+[   41s]   libbpf.c: In function ‘perf_buffer__buffer_fd’:
+[   41s]   libbpf.c:14072:21: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]   14072 |         if (buf_idx >= pb->cpu_cnt)
+[   41s]         |                     ^~
+[   41s]   libbpf.c: In function ‘perf_buffer__consume_buffer’:
+[   41s]   libbpf.c:14110:21: warning: comparison of integer expressions of different signedness: ‘size_t’ {aka ‘long unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]   14110 |         if (buf_idx >= pb->cpu_cnt)
+[   41s]         |                     ^~
+[   41s]   libbpf.c: In function ‘parse_cpu_mask_file’:
+[   41s]   libbpf.c:14285:17: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   14285 |         if (len >= sizeof(buf)) {
+[   41s]         |                 ^~
+[   41s]   libbpf.c: In function ‘populate_skeleton_maps’:
+[   41s]   libbpf.c:14326:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   14326 |         for (i = 0; i < map_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘populate_skeleton_progs’:
+[   41s]   libbpf.c:14351:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]   14351 |         for (i = 0; i < prog_cnt; i++) {
+[   41s]         |                       ^
+[   41s]   libbpf.c: In function ‘bpf_object__attach_skeleton’:
+[   41s]   libbpf.c:14544:36: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   14544 |                 if (s->map_skel_sz < offsetofend(struct bpf_map_skeleton, link)) {
+[   41s]         |                                    ^
+[   41s]   libbpf.c: In function ‘bpf_object__detach_skeleton’:
+[   41s]   libbpf.c:14584:28: warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
+[   41s]   14584 |         if (s->map_skel_sz < sizeof(struct bpf_map_skeleton))
+[   41s]         |                            ^
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   linker.c: In function ‘bpf_linker__add_buf’:
+[   41s]   linker.c:583:24: warning: comparison of integer expressions of different signedness: ‘int’ and ‘size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]     583 |         while (written < buf_sz) {
+[   41s]         |                        ^
+[   41s]   linker.c: In function ‘linker_sanity_check_elf_symtab’:
+[   41s]   linker.c:922:55: warning: comparison of integer expressions of different signedness: ‘Elf64_Word’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]     922 |         if (!sec->shdr->sh_link || sec->shdr->sh_link >= obj->sec_cnt) {
+[   41s]         |                                                       ^~
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   linker.c: In function ‘linker_sanity_check_elf_relos’:
+[   41s]   linker.c:1004:55: warning: comparison of integer expressions of different signedness: ‘Elf64_Word’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    1004 |         if (!sec->shdr->sh_info || sec->shdr->sh_info >= obj->sec_cnt) {
+[   41s]         |                                                       ^~
+[   41s]   linker.c: In function ‘linker_sanity_check_btf’:
+[   41s]   linker.c:1105:38: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    1105 |                         if (*type_id >= n)
+[   41s]         |                                      ^~
+[   41s]   linker.c: In function ‘sec_content_is_same’:
+[   41s]   linker.c:1234:29: warning: comparison of integer expressions of different signedness: ‘int’ and ‘Elf64_Xword’ {aka ‘long unsigned int’} [-Wsign-compare]
+[   41s]    1234 |         if (dst_sec->sec_sz != src_sec->shdr->sh_size)
+[   41s]         |                             ^~
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   linker.c: In function ‘glob_map_defs_match’:
+[   41s]   linker.c:1766:65: warning: unused parameter ‘sym’ [-Wunused-parameter]
+[   41s]    1766 |                                 struct src_obj *obj, Elf64_Sym *sym, int btf_id)
+[   41s]         |                                                      ~~~~~~~~~~~^~~
+[   41s]   linker.c: In function ‘glob_syms_match’:
+[   41s]   linker.c:1806:73: warning: unused parameter ‘sym_idx’ [-Wunused-parameter]
+[   41s]    1806 |                             struct src_obj *obj, Elf64_Sym *sym, size_t sym_idx, int btf_id)
+[   41s]         |                                                                  ~~~~~~~^~~~~~~
+[   41s]   linker.c: In function ‘find_glob_sym_btf’:
+[   41s]   linker.c:1887:46: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]    1887 |                         if (btf_id && btf_id != vi->type) {
+[   41s]         |                                              ^~
+[   41s]   linker.c:1842:62: warning: unused parameter ‘sym’ [-Wunused-parameter]
+[   41s]    1842 | static int find_glob_sym_btf(struct src_obj *obj, Elf64_Sym *sym, const char *sym_name,
+[   41s]         |                                                   ~~~~~~~~~~~^~~
+[   41s]   linker.c: In function ‘linker_append_btf_ext’:
+[   41s]   linker.c:2655:47: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    2655 |                 if (dst_sec->func_info.rec_sz != rec_sz) {
+[   41s]         |                                               ^~
+[   41s]   In file included from linker.c:26:
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   linker.c:2660:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    2660 |                 for_each_btf_ext_rec(&obj->btf_ext->func_info, ext_sec, i, src_rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   linker.c:2684:47: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    2684 |                 if (dst_sec->line_info.rec_sz != rec_sz) {
+[   41s]         |                                               ^~
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   linker.c:2689:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    2689 |                 for_each_btf_ext_rec(&obj->btf_ext->line_info, ext_sec, i, src_rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   linker.c:2726:52: warning: comparison of integer expressions of different signedness: ‘__u32’ {aka ‘unsigned int’} and ‘int’ [-Wsign-compare]
+[   41s]    2726 |                 if (dst_sec->core_relo_info.rec_sz != rec_sz) {
+[   41s]         |                                                    ^~
+[   41s]   libbpf_internal.h:459:16: warning: comparison of integer expressions of different signedness: ‘int’ and ‘__u32’ {aka ‘unsigned int’} [-Wsign-compare]
+[   41s]     459 |              i < (sec)->num_info;                                       \
+[   41s]         |                ^
+[   41s]   linker.c:2731:17: note: in expansion of macro ‘for_each_btf_ext_rec’
+[   41s]    2731 |                 for_each_btf_ext_rec(&obj->btf_ext->core_relo_info, ext_sec, i, src_rec) {
+[   41s]         |                 ^~~~~~~~~~~~~~~~~~~~
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   make: *** [Makefile:136: /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/target/release/build/libbpf-sys-6976b66debbf9436/out/obj/staticobjs/libbpf.o] Error 1
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s]   At top level:
+[   41s]   cc1: note: unrecognized command-line option ‘-Wno-unknown-warning-option’ may have been intended to silence earlier diagnostics
+[   41s] 
+[   41s]   thread 'main' (1918) panicked at /home/abuild/rpmbuild/BUILD/bpftop-0.9.1-build/bpftop-0.9.1/vendor/libbpf-sys-1.7.0+v1.7.0/build.rs:434:5:
+[   41s]   make failed
+[   41s]   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+[   41s] warning: build failed, waiting for other jobs to finish...
+[   45s] error: Bad exit status from /var/tmp/rpm-tmp.oYVyOJ (%build)
+[   45s] 
+[   45s] RPM build errors:
+[   45s]     Bad exit status from /var/tmp/rpm-tmp.oYVyOJ (%build)
+[   45s] ### VM INTERACTION START ###
+[   45s] [   37.437854][    T1] sysrq: Power Off
+[   45s] ### VM INTERACTION END ###
+[   45s] 
+[   45s] i01-armsrv3 failed "build bpftop.spec" at Fri Nov  6 19:21:50 UTC 2026.
+[   45s] 

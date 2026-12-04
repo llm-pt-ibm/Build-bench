@@ -1,0 +1,574 @@
+setting up environment prusaslicer-power9 in /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9
+
+=== setup: mkdir -p $BENCH_ENV_DIR/build/lib/bfd-plugins && ln -sf "$(gcc -print-prog-name=liblto_plugin.so)" $BENCH_ENV_DIR/build/lib/bfd-plugins/liblto_plugin.so (17:26:50)
+
+=== setup: t=$(mktemp -d) && cd $t && echo 'int lto_check(void) { return 1; }' > t.c && gcc -O2 -flto -c t.c && ar rcs t.a t.o && nm --print-armap t.a | grep -q 'lto_check in t.o' && rm -rf $t (17:26:50)
+
+=== setup: [ -d PrusaSlicer-version_2.9.6/deps ] || { curl -fsSL --retry 5 --connect-timeout 30 --max-time 600 -o prusaslicer.tar.gz https://github.com/prusa3d/PrusaSlicer/archive/refs/tags/version_2.9.6.tar.gz && tar xzf prusaslicer.tar.gz && rm prusaslicer.tar.gz; } (17:26:50)
+
+=== setup: grep -q BOOST_CONTEXT_ARCHITECTURE:STRING=ppc64 'PrusaSlicer-version_2.9.6/deps/+Boost/Boost.cmake' || sed -i 's/-DBOOST_EXCLUDE_LIBRARIES:STRING=contract|fiber|numpy|stacktrace|wave|test/& -DBOOST_CONTEXT_ARCHITECTURE:STRING=ppc64 -DBOOST_CONTEXT_ABI:STRING=sysv/' 'PrusaSlicer-version_2.9.6/deps/+Boost/Boost.cmake' (17:26:50)
+
+=== setup: CPATH=$BENCH_ENV_DIR/build/include LIBRARY_PATH=$BENCH_ENV_DIR/build/lib CMAKE_PREFIX_PATH=$BENCH_ENV_DIR/build cmake -S PrusaSlicer-version_2.9.6/deps -B prusa-deps-build -G Ninja -DDEP_DEBUG=OFF -DDESTDIR=$BENCH_ENV_DIR/prusa-deps -DDEP_DOWNLOAD_DIR=$BENCH_ENV_DIR/prusa-deps-download -DPrusaSlicer_deps_PACKAGE_EXCLUDES=wxWidgets (17:26:50)
+-- Forcing CMAKE_BUILD_TYPE to Release as it was not specified.
+-- PrusaSlicer_deps_DEP_INSTALL_PREFIX=/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build
+
+=== setup: mkdir -p prusa-deps-download/GMP prusa-deps-download/MPFR (17:26:51)
+
+=== setup: cd prusa-deps-download/GMP && curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 -o gmp-6.2.1.tar.bz2 https://ftp.gnu.org/gnu/gmp/gmp-6.2.1.tar.bz2 (17:26:51)
+
+=== setup: cd prusa-deps-download/MPFR && curl -fsSL --retry 3 --connect-timeout 30 --max-time 600 -o mpfr-4.2.1.tar.bz2 https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.1.tar.bz2 (17:26:53)
+
+=== setup: CPATH=$BENCH_ENV_DIR/build/include LIBRARY_PATH=$BENCH_ENV_DIR/build/lib CMAKE_PREFIX_PATH=$BENCH_ENV_DIR/build cmake --build prusa-deps-build -j 32 (17:26:55)
+[1/16] Creating directories for 'dep_TBB'
+[2/16] Performing download step (download, verify and extract) for 'dep_TBB'
+-- verifying file...
+       file='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-download/TBB/v2021.5.0.zip'
+-- File already exists and hash match (skip download):
+  file='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-download/TBB/v2021.5.0.zip'
+  SHA256='83ea786c964a384dd72534f9854b419716f412f9d43c0be88d41874763e7bb47'
+-- extracting...
+     src='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-download/TBB/v2021.5.0.zip'
+     dst='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_TBB-prefix/src/dep_TBB'
+-- extracting... [tar xfz]
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... done
+[3/16] No update step for 'dep_TBB'
+[4/16] No patch step for 'dep_TBB'
+[5/16] Performing configure step for 'dep_TBB'
+CMake Deprecation Warning at CMakeLists.txt:15 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning at CMakeLists.txt:113 (message):
+  You are building oneTBB as a static library.  This is highly discouraged
+  and such configuration is not supported.  Consider building a dynamic
+  library to avoid unforeseen issues.
+
+
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Checking for one of the modules 'hwloc'
+-- The C compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- HWLOC target HWLOC::hwloc_1_11 doesn't exist. The tbbbind target cannot be created
+-- HWLOC target HWLOC::hwloc_2 doesn't exist. The tbbbind_2_0 target cannot be created
+-- HWLOC target HWLOC::hwloc_2_5 doesn't exist. The tbbbind_2_5 target cannot be created
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    TBB_BUILD_SHARED
+
+
+-- Build files have been written to: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/builds/TBB
+[6/16] Performing build step for 'dep_TBB'
+[1/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/version.cpp.o
+[2/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/rml_tbb.cpp.o
+[3/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/itt_notify.cpp.o
+[4/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/semaphore.cpp.o
+[5/36] Building CXX object src/tbbmalloc/CMakeFiles/tbbmalloc.dir/tbbmalloc.cpp.o
+[6/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/exception.cpp.o
+[7/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/dynamic_link.cpp.o
+[8/36] Building CXX object src/tbbmalloc/CMakeFiles/tbbmalloc.dir/__/tbb/itt_notify.cpp.o
+[9/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/misc_ex.cpp.o
+[10/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/allocator.cpp.o
+[11/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/queuing_rw_mutex.cpp.o
+[12/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/rtm_mutex.cpp.o
+[13/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/rtm_rw_mutex.cpp.o
+[14/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/global_control.cpp.o
+[15/36] Building CXX object src/tbbmalloc/CMakeFiles/tbbmalloc.dir/backref.cpp.o
+[16/36] Building CXX object src/tbbmalloc/CMakeFiles/tbbmalloc.dir/backend.cpp.o
+[17/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/misc.cpp.o
+[18/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/main.cpp.o
+[19/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/parallel_pipeline.cpp.o
+[20/36] Building CXX object src/tbbmalloc/CMakeFiles/tbbmalloc.dir/large_objects.cpp.o
+[21/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/concurrent_bounded_queue.cpp.o
+[22/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/profiling.cpp.o
+[23/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/arena_slot.cpp.o
+[24/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/small_object_pool.cpp.o
+[25/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/address_waiter.cpp.o
+[26/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/task.cpp.o
+[27/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/governor.cpp.o
+[28/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/private_server.cpp.o
+[29/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/market.cpp.o
+[30/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/task_group_context.cpp.o
+[31/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/observer_proxy.cpp.o
+[32/36] Building CXX object src/tbbmalloc/CMakeFiles/tbbmalloc.dir/frontend.cpp.o
+[33/36] Linking C static library gnu_15.2_cxx11_64_release/libtbbmalloc.a
+[34/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/task_dispatcher.cpp.o
+[35/36] Building CXX object src/tbb/CMakeFiles/tbb.dir/arena.cpp.o
+[36/36] Linking CXX static library gnu_15.2_cxx11_64_release/libtbb.a
+[7/16] Performing install step for 'dep_TBB'
+[0/1] Install the project...
+-- Install configuration: "Release"
+-- Up-to-date: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include
+-- Up-to-date: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/scalable_allocator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_scan.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_unordered_map.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_lru_cache.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_set.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/tbb_allocator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/profiling.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_invoke.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/task_group.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/task_scheduler_observer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/combinable.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_for_each.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/collaborative_call_once.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/global_control.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/memory_pool.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/cache_aligned_allocator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/partitioner.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/queuing_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/tbbmalloc_proxy.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/version.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/blocked_range3d.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/tick_count.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/queuing_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/spin_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_unordered_set.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_for.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/blocked_rangeNd.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/info.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/task_arena.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/tbb.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_priority_queue.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/flow_graph_abstractions.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_vector.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_reduce.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/null_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/enumerable_thread_specific.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/null_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_map.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_pipeline.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/task.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/parallel_sort.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_queue.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/blocked_range2d.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/concurrent_hash_map.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/blocked_range.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/flow_graph.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/tbb/spin_mutex.h
+-- Up-to-date: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb.h
+-- Up-to-date: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/scalable_allocator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_scan.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_unordered_map.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_lru_cache.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_set.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/tbb_allocator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/profiling.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_invoke.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/task_group.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/task_scheduler_observer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/combinable.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_for_each.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/collaborative_call_once.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/global_control.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/memory_pool.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/cache_aligned_allocator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/partitioner.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/queuing_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/tbbmalloc_proxy.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/version.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/blocked_range3d.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/tick_count.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/queuing_mutex.h
+-- Up-to-date: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_rtm_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_indexer_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_task_handle.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_task.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_nodes_deduction.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_export.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_aggregator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_scoped_lock.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_body_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_segment_table.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_allocator_traits.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_machine.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_exception.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_waitable_atomic.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_template_helpers.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_mutex_common.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_concurrent_queue_base.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_types_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_assert.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_range_common.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_item_buffer_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_containers_helpers.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_concurrent_unordered_base.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_config.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_aligned_space.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_string_resource.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_node_handle.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_hash_compare.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_namespace_injection.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_join_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_rtm_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_pipeline_filters_deduction.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_utils.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_node_set_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_small_object_pool.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_trace_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_node_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_tagged_buffer_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_concurrent_skip_list.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_pipeline_filters.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_flow_graph_cache_impl.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/detail/_intrusive_list_node.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/spin_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_unordered_set.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_for.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/blocked_rangeNd.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/info.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/task_arena.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_priority_queue.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/flow_graph_abstractions.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_vector.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_reduce.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/null_rw_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/enumerable_thread_specific.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/null_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_map.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_pipeline.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/task.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/parallel_sort.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_queue.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/blocked_range2d.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/concurrent_hash_map.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/blocked_range.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/flow_graph.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/oneapi/tbb/spin_mutex.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/TBB/TBBTargets.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/TBB/TBBTargets-release.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/TBB/TBBConfig.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/TBB/TBBConfigVersion.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/share/doc/TBB/README.md
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/libtbb.a
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/pkgconfig/tbb.pc
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/libtbbmalloc.a
+[8/16] Completed 'dep_TBB'
+[9/16] Creating directories for 'dep_OpenVDB'
+[10/16] Performing download step (download, verify and extract) for 'dep_OpenVDB'
+-- verifying file...
+       file='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-download/OpenVDB/339ee88230da33e3fefb133d8c1a9e16bef09144.zip'
+-- File already exists and hash match (skip download):
+  file='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-download/OpenVDB/339ee88230da33e3fefb133d8c1a9e16bef09144.zip'
+  SHA256='098c67620a3884b7c09775e5819e88ff09e6c69b09c07695a4301f77f9382664'
+-- extracting...
+     src='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-download/OpenVDB/339ee88230da33e3fefb133d8c1a9e16bef09144.zip'
+     dst='/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB'
+-- extracting... [tar xfz]
+-- extracting... [analysis]
+-- extracting... [rename]
+-- extracting... [clean up]
+-- extracting... done
+[11/16] No update step for 'dep_OpenVDB'
+[12/16] No patch step for 'dep_OpenVDB'
+[13/16] Performing configure step for 'dep_OpenVDB'
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- CMake Build Type: Release
+-- Found PkgConfig: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/build/bin/pkg-config (found version "0.29.2") 
+CMake Warning at CMakeLists.txt:615 (message):
+  Unable to find Jemalloc, attempting to fall back to TBB malloc.
+
+          It is recommended to use Jemalloc for optimum performance.
+
+
+-- Configuring for OpenVDB Version 8.2.0
+-- Configuring for OpenVDB ABI Version 8
+-- ----------------------------------------------------
+-- ------------- Configuring OpenVDBCore --------------
+-- ----------------------------------------------------
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Boost: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: iostreams system 
+-- TBB found in /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/TBB
+CMake Deprecation Warning at openvdb/openvdb/CMakeLists.txt:135 (message):
+  Support for TBB versions < 2019.0 is deprecated and will be removed.
+
+
+CMake Warning at openvdb/openvdb/CMakeLists.txt:164 (message):
+  The version of Blosc located is greater than 1.5.0.  There have been
+  reported issues with using later versions of Blosc with OpenVDB.  OpenVDB
+  has been tested fully against Blosc 1.5.0, it is recommended that you use
+  this version where possible.
+
+
+-- Found ZLIB: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib/libz.a (found version "1.3.1")  
+-- ----------------------------------------------------
+-- ----------- Configuring OpenVDBBinaries ------------
+-- ----------------------------------------------------
+-- TBB found in /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/TBB
+-- Configuring done (1.1s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_C_COMPILER
+    CMAKE_C_FLAGS_RELEASE
+    CMAKE_DEBUG_POSTFIX
+    TBB_STATIC
+
+
+-- Build files have been written to: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/builds/OpenVDB
+[14/16] Performing build step for 'dep_OpenVDB'
+[1/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/math/QuantizedUnitVec.cc.o
+[2/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/math/Half.cc.o
+[3/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/util/Formats.cc.o
+[4/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/math/Proximity.cc.o
+[5/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/Metadata.cc.o
+[6/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/DelayedLoadMetadata.cc.o
+[7/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/MetaMap.cc.o
+[8/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/points/StreamCompression.cc.o
+[9/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/points/AttributeGroup.cc.o
+[10/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/Compression.cc.o
+[11/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/points/AttributeArray.cc.o
+[12/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/TempFile.cc.o
+[13/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/points/AttributeArrayString.cc.o
+[14/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/Platform.cc.o
+[15/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/math/Maps.cc.o
+[16/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/util/Util.cc.o
+[17/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/math/Transform.cc.o
+[18/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/GridDescriptor.cc.o
+[19/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/Grid.cc.o
+[20/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/Queue.cc.o
+[21/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/Stream.cc.o
+[22/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/points/AttributeSet.cc.o
+[23/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/File.cc.o
+[24/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/io/Archive.cc.o
+[25/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/points/points.cc.o
+In file included from /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/points/PointDataGrid.h:19,
+                 from /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/points/points.cc:6:
+/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/../openvdb/tools/PointIndexGrid.h: In member function 'void openvdb::v8_2::tools::PointIndexLeafNode<T, Log2Dim>::merge(const openvdb::v8_2::tools::PointIndexLeafNode<T, Log2Dim>&)':
+/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/../openvdb/tools/PointIndexGrid.h:1430:19: warning: expected 'template' keyword before dependent template name [-Wmissing-template-keyword]
+ 1430 |         BaseLeaf::merge<Policy>(rhs);
+      |                   ^~~~~
+      |                   template
+[26/29] Building CXX object openvdb/openvdb/cmd/CMakeFiles/vdb_print.dir/openvdb_print.cc.o
+[27/29] Building CXX object openvdb/openvdb/CMakeFiles/openvdb_static.dir/openvdb.cc.o
+In file included from /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/points/PointDataGrid.h:19,
+                 from /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/openvdb.cc:7:
+/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/../openvdb/tools/PointIndexGrid.h: In member function 'void openvdb::v8_2::tools::PointIndexLeafNode<T, Log2Dim>::merge(const openvdb::v8_2::tools::PointIndexLeafNode<T, Log2Dim>&)':
+/home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps-build/dep_OpenVDB-prefix/src/dep_OpenVDB/openvdb/openvdb/../openvdb/tools/PointIndexGrid.h:1430:19: warning: expected 'template' keyword before dependent template name [-Wmissing-template-keyword]
+ 1430 |         BaseLeaf::merge<Policy>(rhs);
+      |                   ^~~~~
+      |                   template
+[28/29] Linking CXX static library openvdb/openvdb/libopenvdb.a
+[29/29] Linking CXX executable openvdb/openvdb/cmd/vdb_print
+lto-wrapper: warning: using serial compilation of 2 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+[15/16] Performing install step for 'dep_OpenVDB'
+[0/1] Install the project...
+-- Install configuration: "Release"
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/FindJemalloc.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/FindLog4cplus.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/FindOpenVDB.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/FindTBB.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/OpenVDBGLFW3Setup.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/OpenVDBHoudiniSetup.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/OpenVDBMayaSetup.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/cmake/OpenVDB/OpenVDBUtils.cmake
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/lib64/libopenvdb.a
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/Exceptions.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/Grid.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/Metadata.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/MetaMap.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/openvdb.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/Platform.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/PlatformConfig.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/Types.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/TypeList.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/version.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/Archive.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/Compression.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/DelayedLoadMetadata.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/File.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/GridDescriptor.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/io.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/Queue.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/Stream.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/io/TempFile.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/BBox.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/ConjGradient.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Coord.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/DDA.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/FiniteDifference.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Half.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/HalfLimits.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/LegacyFrustum.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Maps.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Mat.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Mat3.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Mat4.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Math.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Operators.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Proximity.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/QuantizedUnitVec.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Quat.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Ray.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Stats.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Stencils.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Transform.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Tuple.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Vec2.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Vec3.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/math/Vec4.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/AttributeArray.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/AttributeArrayString.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/AttributeGroup.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/AttributeSet.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/IndexFilter.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/IndexIterator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointAdvect.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointAttribute.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointConversion.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointCount.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointDataGrid.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointDelete.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointGroup.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointMask.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointMove.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointSample.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/PointScatter.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/points/StreamCompression.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Activate.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/ChangeBackground.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Clip.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Composite.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Count.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Dense.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/DenseSparseTools.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Diagnostics.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/FastSweeping.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Filter.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/FindActiveValues.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/GridOperators.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/GridTransformer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Interpolation.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetAdvect.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetFilter.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetFracture.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetMeasure.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetMorph.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetPlatonic.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetRebuild.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetSphere.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetTracker.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/LevelSetUtil.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Mask.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Merge.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/MeshToVolume.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Morphology.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/MultiResGrid.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/NodeVisitor.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/ParticleAtlas.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/ParticlesToLevelSet.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PointAdvect.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PointIndexGrid.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PointPartitioner.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PointScatter.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PointsToMask.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PoissonSolver.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/PotentialFlow.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Prune.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/RayIntersector.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/RayTracer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/SignedFloodFill.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/Statistics.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/TopologyToLevelSet.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/ValueTransformer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/VectorTransformer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/VelocityFields.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/VolumeAdvect.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/VolumeToMesh.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tools/VolumeToSpheres.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/InternalNode.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/Iterator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/LeafBuffer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/LeafManager.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/LeafNode.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/LeafNodeBool.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/LeafNodeMask.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/NodeManager.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/NodeUnion.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/RootNode.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/Tree.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/TreeIterator.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/tree/ValueAccessor.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/CpuTimer.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/Formats.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/logging.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/MapsUtil.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/Name.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/NodeMasks.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/NullInterrupter.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/PagedArray.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/util/Util.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/include/openvdb/thread/Threading.h
+-- Installing: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9/prusa-deps/usr/local/bin/vdb_print
+[16/16] Completed 'dep_OpenVDB'
+
+=== env.json (17:30:22)
+environment prusaslicer-power9 7646566f6d69: 89 build packages, 89 test packages, 0 wheels
+ready: /home/multiarq/.local/share/build-bench/envs/prusaslicer-power9
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 1.18kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073
+#4 DONE 0.0s
+
+#5 [2/2] RUN dnf install -y --setopt=install_weak_deps=False --nodocs         glibc-devel kernel-headers binutils tar gzip xz bzip2 findutils which diffutils         procps-ng hostname file     && dnf clean all     && ln -s /etc/pki/tls/cert.pem /etc/ssl/cert.pem
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:708f357a2288e1ac4c72d6809c393ba96430eb64fe4bd18e446bce33ed636c2e 0.0s done
+#6 naming to docker.io/library/build-bench-prusaslicer-power9 0.0s done
+#6 DONE 0.0s
+
+=== image build-bench-prusaslicer-power9 (docker)
+image build-bench-prusaslicer-power9 708f357a2288: registry.access.redhat.com/ubi8/ubi:8.9@sha256:83068ea81dd02717b8e39b55cdeb2c1b2c9a3db260f01381b991755d44b15073, 200 packages
