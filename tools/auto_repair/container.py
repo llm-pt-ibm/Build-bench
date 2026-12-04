@@ -3,6 +3,7 @@ run_command_tool's commands always run in Docker, in an image of the case's
 build environment (build-bench-<environment>, made by make setup-env), with
 only what is mounted in, at the same paths as on the host. The settings are
 build.container of bench.yaml."""
+import hashlib
 import os
 import shlex
 import shutil
@@ -31,6 +32,19 @@ def available() -> bool:
 
 def image(env_name: str) -> str:
     return f"build-bench-{env_name}"
+
+
+def name_prefix(cfg: dict, package: str) -> str:
+    """The start of the names of a package's containers: bench-<package>-<stage>-,
+    where <stage> tells the stages apart (a benchmark run's, build_release.py's,
+    another checkout's), so that clearing one never removes another's containers."""
+    stage = os.path.realpath(str((cfg.get("script") or {}).get("stage_root") or ""))
+    return f"bench-{package}-{hashlib.sha1(stage.encode()).hexdigest()[:6]}-"
+
+
+def name(cfg: dict, package: str, role: str) -> str:
+    """A package's container for role (build, test, exp-..., gentest, prepare)."""
+    return name_prefix(cfg, package) + role
 
 
 def runtime_env() -> dict:
@@ -199,7 +213,6 @@ def containerfile(env_name: str, system: list = ()) -> str:
 def build_image(cfg: dict, env_name: str, packages_file: str, system: list = ()) -> dict:
     """Build env_name's image (containerfile()), write the packages it has (rpm
     or dpkg) to packages_file; returns what env.json records of it."""
-    import hashlib
     text = containerfile(env_name, system)
     # the file next to the environment; the context is the base Containerfile's directory
     containerfile_path = os.path.join(os.path.dirname(packages_file), "Containerfile")

@@ -35,12 +35,14 @@ def _dirs(cfg: dict, package_name: str) -> dict:
 
 
 def _same(a: os.stat_result, b: os.stat_result) -> bool:
-    return a.st_size == b.st_size and int(a.st_mtime) == int(b.st_mtime)
+    # nanoseconds: an edit of the same size within the second of the last copy is a change too
+    # (copy2 keeps the source's mtime to the nanosecond)
+    return a.st_size == b.st_size and a.st_mtime_ns == b.st_mtime_ns
 
 
 def sync_tree(src: str, dst: str) -> str:
     """Mirror src into dst, copying only new or changed files (by size and
-    mtime) and removing what src no longer has. At the top level, the
+    mtime, to the nanosecond) and removing what src no longer has. At the top level, the
     benchmark's own files, extracted/ and hidden files are not sources.
     Returns a digest of the mirrored file list."""
     keep, digest = set(), hashlib.md5()
@@ -60,7 +62,7 @@ def sync_tree(src: str, dst: str) -> str:
             relname = os.path.normpath(os.path.join(rel, name))
             keep.add(relname)
             st = os.lstat(s)
-            digest.update(f"{relname}\0{st.st_size}\0{int(st.st_mtime)}\n".encode())
+            digest.update(f"{relname}\0{st.st_size}\0{st.st_mtime_ns}\n".encode())
             if os.path.islink(s):
                 link = os.readlink(s)
                 if not (os.path.islink(d) and os.readlink(d) == link):
@@ -96,7 +98,7 @@ def reset_cache(package_name: str, cfg: dict) -> None:
     everything they started."""
     dirs = _dirs(cfg, package_name)
     _stop(os.path.join(dirs["run"], "state.json"))
-    container.remove_matching(cfg, f"bench-{package_name}-")
+    container.remove_matching(cfg, container.name_prefix(cfg, package_name))
     cache, scratch = dirs["cache"], os.path.join(dirs["base"], "scratch")
     kill_users(cache)
     kill_users(scratch)
@@ -110,7 +112,7 @@ def reset_cache(package_name: str, cfg: dict) -> None:
 def stop_experiments(package_name: str, cfg: dict) -> None:
     """Stop the commands of run_command_tool still running for the package
     (each runs in a container, and a session of its own)."""
-    container.remove_matching(cfg, f"bench-{package_name}-exp")
+    container.remove_matching(cfg, container.name(cfg, package_name, "exp"))
     kill_users(os.path.join(cfg["script"]["stage_root"], package_name, "scratch"))
 
 
@@ -163,7 +165,7 @@ def script_upload(package_name: str, package_dir: str, cfg: dict) -> str:
     dirs = _dirs(cfg, package_name)
     state_path = os.path.join(dirs["run"], "state.json")
     _stop(state_path)
-    name = f"bench-{package_name}-build"
+    name = container.name(cfg, package_name, "build")
     container.remove(cfg, name)
     srcmd5 = sync_tree(package_dir, dirs["src"])
 
@@ -215,7 +217,7 @@ def script_check(temp_dir: str, package_name: str, cfg: dict, _retry: int = 0) -
         time.sleep(min(cfg["check_interval"], 10))
     if not os.path.exists(status_path):
         _stop(state_path)
-        container.remove(cfg, f"bench-{package_name}-build")
+        container.remove(cfg, container.name(cfg, package_name, "build"))
         return (f"Build timeout! The build has not been completed within {cfg['max_wait_seconds']} seconds. "
                 "Default build failed.")
     time.sleep(1)
@@ -235,7 +237,7 @@ def script_check(temp_dir: str, package_name: str, cfg: dict, _retry: int = 0) -
         env_name = case_environment(temp_dir)
         # what the case's prepare script fetched for the test, read-only (test_assets.py)
         asset_mounts, asset_env = test_assets.test_mounts(cfg["direction"], package_name)
-        in_container = {"cfg": cfg, "name": f"bench-{package_name}-test", "env_name": env_name,
+        in_container = {"cfg": cfg, "name": container.name(cfg, package_name, "test"), "env_name": env_name,
                         "mounts": [(dirs["src"], True), (dirs["cache"], True), (acceptance.ACCEPTANCE_DIR, False)]
                                   + asset_mounts + container.framework_mounts(env_name)}
         passed, output = run_acceptance(

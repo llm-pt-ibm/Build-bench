@@ -470,7 +470,7 @@ def stop_builds(config: str, packages: list) -> None:
     cfg = obs_config(config)
     for pkg in packages:
         _stop(os.path.join(cfg["script"]["stage_root"], pkg, "run", "state.json"))
-        container.remove_matching(cfg, f"bench-{pkg}-")
+        container.remove_matching(cfg, container.name_prefix(cfg, pkg))
         _stop(os.path.join(cfg["local"]["worker_root"], "runs", pkg, "state.json"))
         stop_experiments(pkg, cfg)
 

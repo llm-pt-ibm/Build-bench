@@ -132,7 +132,7 @@ def run_prepare(case_dir: str, cfg: dict, script: str, assets: str, run_dir: str
     net = container.build_network(cfg, env_name, run_dir)
     env = {"BENCH_PACKAGE": case, "BENCH_SRC_DIR": case_dir, "BENCH_TEST_ASSETS": assets,
            "BENCH_JOBS": str(cfg["script"]["jobs"]), "BENCH_ENV_DIR": env_dir(env_name) if env_name else ""}
-    name = f"bench-{case}-prepare"
+    name = container.name(cfg, case, "prepare")
     argv = net["wrapper"] + container.command(
         cfg, name, env_name,
         [(case_dir, False), (assets, True), (script, False)] + container.framework_mounts(env_name) + net["mounts"],

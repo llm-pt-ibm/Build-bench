@@ -332,7 +332,7 @@ def run_unbuilt(case: Case, draft: str, cfg: dict, assets=None, timeout: int = D
         return None, problem
     cache = tempfile.mkdtemp(prefix=f"{case.name}-", dir=os.path.dirname(draft))
     try:
-        in_container = {"cfg": cfg, "name": f"bench-{case.name}-gentest", "env_name": case.env,
+        in_container = {"cfg": cfg, "name": container.name(cfg, case.name, "gentest"), "env_name": case.env,
                         "mounts": [(case.dir, False), (cache, True), (draft, False)]
                                   + ([(assets, False)] if assets else []) + container.framework_mounts(case.env)}
         env = {"BENCH_PACKAGE": case.name, "BENCH_SRC_DIR": case.dir, "BENCH_CACHE_DIR": cache,
@@ -372,18 +372,6 @@ def tool_specs() -> list:
         "parameters": {"type": "object", "properties": t["parameters"], "required": t["required"]}}} for t in TOOLS]
 
 
-def with_cache_breakpoints(messages: list) -> list:
-    """The system prompt and the latest input cached (Anthropic models), as
-    client.py does: each request reads the conversation so far from the cache."""
-    out = [dict(m) for m in messages]
-    inputs = [i for i, m in enumerate(out) if m.get("role") in ("user", "tool")]
-    for i in {0} | set(inputs[-1:]):
-        content = out[i].get("content")
-        if isinstance(content, str) and content:
-            out[i]["content"] = [{"type": "text", "text": content, "cache_control": {"type": "ephemeral"}}]
-    return out
-
-
 def cut(text: str) -> str:
     if len(text) <= MAX_RESULT:
         return text
@@ -411,10 +399,12 @@ def main():
     args = parser.parse_args()
 
     from dotenv import load_dotenv
+    import openai
     from openai import OpenAI
     from tools.auto_repair.obs_config import load_obs_config
     from tools.auto_repair.log_excerpt import error_excerpt
     from tools.auto_repair.paths import bench_home
+    from tools.auto_repair.model_api import with_cache_breakpoints
     load_dotenv(".env")
     case = Case(args.case)
     cfg = load_obs_config()
@@ -468,56 +458,72 @@ def main():
     if args.provider:   # pinned, as llm.provider pins the benchmark's model: no fallback to another
         extra_body["provider"] = {"order": [args.provider], "allow_fallbacks": False}
     sampling = {"temperature": args.temperature} if args.temperature is not None else {}
-    usage = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+    usage = {"llm_calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "cached_tokens": 0,
+             "cache_write_tokens": 0, "cost_usd": 0.0}
     summary, started = None, time.time()
     print(f"generating the acceptance test of {case.name} with {args.model}"
           f"{' on ' + args.provider if args.provider else ''}"
           f"{f', temperature {args.temperature}' if args.temperature is not None else ''}"
           f", at most {args.rounds} rounds (draft: {draft})", flush=True)
-    round_ = 0
-    for round_ in range(1, args.rounds + 1):
-        if round_ == args.rounds - 3:
-            messages.append({"role": "user", "content": "Three rounds are left: check the test and finish."})
-        resp = client.chat.completions.create(
-            model=args.model, messages=with_cache_breakpoints(messages) if cache else messages,
-            tools=tool_specs(), extra_body=extra_body, **sampling)
-        usage["llm_calls"] += 1
-        if resp.usage:
-            usage["prompt_tokens"] += resp.usage.prompt_tokens or 0
-            usage["completion_tokens"] += resp.usage.completion_tokens or 0
-            usage["cost_usd"] += float(getattr(resp.usage, "cost", 0) or 0)
-        msg = resp.choices[0].message
-        calls = msg.tool_calls or []
-        messages.append({"role": "assistant", "content": msg.content or "",
-                         **({"tool_calls": [c.model_dump() for c in calls]} if calls else {})})
-        if not calls:
-            messages.append({"role": "user", "content": "Use the tools: write the test, check it, and finish."})
-            continue
-        for call in calls:
-            name = call.function.name
-            try:
-                arguments = json.loads(call.function.arguments or "{}")
-                result = getattr(tools, name)(**arguments) if name in {t["name"] for t in TOOLS} \
-                    else f"Error: no tool {name}"
-            except (TypeError, ValueError) as e:
-                result = f"Error: bad arguments for {name}: {e}"
-            print(f"  round {round_}: {name} -> {str(result).splitlines()[0][:100] if result else ''}", flush=True)
-            if name == "finish" and result == "OK":
-                summary = arguments.get("summary", "")
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": cut(str(result))})
-        if summary is not None:
-            break
+    round_, error = 0, None
+    # the log is written however the generation ends: what it cost so far too
+    try:
+        for round_ in range(1, args.rounds + 1):
+            if round_ == args.rounds - 3:
+                messages.append({"role": "user", "content": "Three rounds are left: check the test and finish."})
+            resp = client.chat.completions.create(
+                model=args.model, messages=with_cache_breakpoints(messages) if cache else messages,
+                tools=tool_specs(), extra_body=extra_body, **sampling)
+            usage["llm_calls"] += 1
+            if resp.usage:
+                usage["prompt_tokens"] += resp.usage.prompt_tokens or 0
+                usage["completion_tokens"] += resp.usage.completion_tokens or 0
+                details = getattr(resp.usage, "prompt_tokens_details", None)
+                if details is not None:
+                    usage["cached_tokens"] += getattr(details, "cached_tokens", 0) or 0
+                    usage["cache_write_tokens"] += (getattr(details, "cache_write_tokens", None)
+                                                    or (details.model_extra or {}).get("cache_write_tokens") or 0)
+                usage["cost_usd"] += float(getattr(resp.usage, "cost", 0) or 0)
+            msg = resp.choices[0].message
+            calls = msg.tool_calls or []
+            messages.append({"role": "assistant", "content": msg.content or "",
+                             **({"tool_calls": [c.model_dump() for c in calls]} if calls else {})})
+            if not calls:
+                messages.append({"role": "user", "content": "Use the tools: write the test, check it, and finish."})
+                continue
+            for call in calls:
+                name = call.function.name
+                try:
+                    arguments = json.loads(call.function.arguments or "{}")
+                    result = getattr(tools, name)(**arguments) if name in {t["name"] for t in TOOLS} \
+                        else f"Error: no tool {name}"
+                except (TypeError, ValueError) as e:
+                    result = f"Error: bad arguments for {name}: {e}"
+                print(f"  round {round_}: {name} -> {str(result).splitlines()[0][:100] if result else ''}", flush=True)
+                if name == "finish" and result == "OK":
+                    summary = arguments.get("summary", "")
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": cut(str(result))})
+            if summary is not None:
+                break
+    except openai.APIError as e:
+        error = f"{type(e).__name__}: {str(e)[:300]}"
+    except KeyboardInterrupt:
+        error = "interrupted"
 
     log_dir = os.path.join(ROOT, "logs", "gen_acceptance")
     os.makedirs(log_dir, exist_ok=True)
     log = os.path.join(log_dir, f"{case.name}-{time.strftime('%Y%m%d-%H%M%S')}.json")
     result = {"case": case.name, "model": args.model, "provider": args.provider, "temperature": args.temperature,
               "max_rounds": args.rounds, "rounds": round_, "minutes": round((time.time() - started) / 60, 1),
-              "written": summary is not None, "summary": summary, "usage": usage, "draft": draft, "messages": messages}
+              "written": summary is not None, "summary": summary, "error": error, "usage": usage, "draft": draft,
+              "messages": messages}
     with open(log, "w") as f:
         json.dump(result, f, indent=1, ensure_ascii=False)
-    print(f"\n{usage['llm_calls']} calls, {usage['prompt_tokens']} prompt and {usage['completion_tokens']} completion "
-          f"tokens, ${usage['cost_usd']:.2f}; conversation in {os.path.relpath(log, ROOT)}")
+    print(f"\n{usage['llm_calls']} calls, {usage['prompt_tokens']} prompt ({usage['cached_tokens']} from the cache, "
+          f"{usage['cache_write_tokens']} written to it) and {usage['completion_tokens']} completion tokens, "
+          f"${usage['cost_usd']:.2f}; conversation in {os.path.relpath(log, ROOT)}")
+    if error:
+        sys.exit(f"no test written: the generation stopped ({error}); draft: {draft}")
     if summary is None:
         sys.exit(f"no test written: the model did not finish with a test that passes the checks (draft: {draft})")
     shutil.copyfile(draft, output)

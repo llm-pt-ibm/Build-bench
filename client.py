@@ -17,7 +17,7 @@ from tools.auto_repair.acceptance import ACCEPTANCE_DIR, acceptance_test
 from tools.auto_repair.case_type import case_environment, case_type
 from tools.auto_repair.leak_check import leak_report
 from tools.auto_repair.log_excerpt import failure_signature, same_failure
-from tools.auto_repair.model_api import api_base, is_local_url
+from tools.auto_repair.model_api import api_base, is_local_url, with_cache_breakpoints
 from tools.auto_repair.script_build import reset_cache
 from tools.auto_repair.resume import workspace_changes
 from tools.auto_repair.text_tool_calls import parse as parse_text_tool_calls
@@ -35,20 +35,13 @@ LLM_TEMPERATURE = float(os.environ["LLM_TEMPERATURE"]) if os.getenv("LLM_TEMPERA
 
 
 class LLMConfig:
-    """
-    Unified config so we can swap providers/models without changing client logic.
-
-    Priority for credentials per provider:
-      - OPENAI_* for native OpenAI (e.g., gpt-5-mini)
-      - DASHSCOPE_* for Qwen (DashScope)
-      - CHATANYWHERE_* for Claude (OpenAI-compatible facade)
-
-    You can also override via explicit arguments when constructing AutoRepairClientUnified.
-    """
+    """The model and the OpenAI-compatible API it is reached through: API_KEY and
+    API_BASE_URL of the environment (.env), OpenRouter or a local server, unless
+    api_key and base_url are given. provider only names the API in messages."""
 
     def __init__(
         self,
-        provider: str,  # "openai", "qwen", or "claude"
+        provider: str,
         model: str,
         api_key: Optional[str] = None,
         base_url: Optional[str] = None,
@@ -84,9 +77,6 @@ def request_timeout(base_url: Optional[str]) -> float:
     default = 1800 if is_local_url(base_url) else 600
     return float(os.getenv("LLM_TIMEOUT") or LLM_CFG.get("request_timeout", default))
 
-
-# no tool result is cached: the files change while the agent works
-CACHEABLE_TOOLS = set()
 
 # the tools of the Build-bench paper, and those llm.extra_tools: true adds
 PAPER_TOOLS = (
@@ -242,28 +232,6 @@ def prompt_cache_on(model: str) -> bool:
         return False
     model = (model or "").lower()
     return model.startswith(("anthropic/", "claude"))
-
-
-def with_cache_breakpoints(messages: List[Dict]) -> List[Dict]:
-    """Mark cache breakpoints (Anthropic allows four): the system prompt, the
-    last user or tool message, and the last one before the latest reply. The
-    next request then reads the conversation up to its previous end from the
-    cache, and writes the new part."""
-    out = [dict(m) for m in messages]
-    last_reply = max((i for i, m in enumerate(out) if m.get("role") == "assistant"), default=-1)
-    inputs = [i for i, m in enumerate(out) if m.get("role") in ("user", "tool")]
-    before_reply = [i for i in inputs if i < last_reply]
-    marks = {i for i, m in enumerate(out[:1]) if m.get("role") == "system"}
-    marks |= set(inputs[-1:]) | set(before_reply[-1:])
-    for i in marks:
-        content = out[i].get("content")
-        if isinstance(content, str) and content:
-            out[i]["content"] = [{"type": "text", "text": content, "cache_control": {"type": "ephemeral"}}]
-        elif isinstance(content, list) and content:
-            parts = [dict(p) for p in content]
-            parts[-1]["cache_control"] = {"type": "ephemeral"}
-            out[i]["content"] = parts
-    return out
 
 
 def message_reasoning(message) -> str:
@@ -467,8 +435,9 @@ class AutoRepairClient:
         kind = case_type(package_path)
         with open(PROMPTS[kind], "r", encoding="utf-8") as f:
             system_prompt_tpl = f.read()
-        readonly_dirs = os.path.join(load_obs_config()["script"]["stage_root"], package_name, "cache")
-        system_prompt_tpl += acceptance_note(load_obs_config(), package_name)
+        build_cfg = load_obs_config()   # once per package
+        readonly_dirs = os.path.join(self.stage_root, package_name, "cache")
+        system_prompt_tpl += acceptance_note(build_cfg, package_name)
         tools = case_tools(kind, tools)
         self.tool_names = [t["function"]["name"] for t in tools]
         if kind == "recipe" and "run_command_tool" in LLM_TOOLS:
@@ -507,7 +476,7 @@ class AutoRepairClient:
         # the code and config this package runs with (not those found when it ends)
         run_info = run_metadata(self.max_build_attempts, self.max_tool_rounds)
         # the answer within the model's reach (scripts/bench.py refuses to start then)
-        leaks = leak_report(load_obs_config(), package_name, os.path.join(self.base_dir, package_name))
+        leaks = leak_report(build_cfg, package_name, os.path.join(self.base_dir, package_name))
         # the build environment of a build-recipe case: name and id (make setup-env
         # writes env.json), and the container its builds run in
         environment = None
@@ -519,7 +488,6 @@ class AutoRepairClient:
             except (OSError, ValueError):
                 env_info = {}
             environment = {"name": name, "id": env_info.get("id"), "dir": env_dir(name)}
-            build_cfg = load_obs_config()
             environment["container"] = {
                 "runtime": container.RUNTIME, "image": container.image(name),
                 "image_id": container.image_id(build_cfg, name),
@@ -853,28 +821,21 @@ class AutoRepairClient:
             return tool_name, (f"{repeat.get('message', 'repeated call blocked')}. "
                                f"Do not call {tool_name} again with the same arguments in this attempt.")
 
-        cache = json.loads((await self.session.call_tool(
-            "check_tool_cache", {"call_key": args_key, "tool_name": tool_name, "package_name": package_name},
-        )).content[0].text)
-        if cache.get("hit"):
-            tool_ret = cache["result"]
-        else:
-            started = time.time()
-            try:
-                res = await asyncio.wait_for(self.session.call_tool(tool_name, tool_args), timeout=TOOL_TIMEOUT)
-                tool_ret = res.content[0].text if res.content else ""
-                self._log(package_name, f"Tool return text: {tool_ret[:1000]}")
-                if tool_name in CACHEABLE_TOOLS and "error" not in tool_ret.lower():
-                    await self.session.call_tool(
-                        "cache_tool_result", {"call_key": args_key, "result": tool_ret, "package_name": package_name})
-            except asyncio.TimeoutError:
-                tool_ret = f"Error: Tool {tool_name} timed out"
-            except Exception as e:
-                tool_ret = f"Error: Tool {tool_name} failed: {e}"
-            bucket = {"upload_file_to_obs_tool": "upload_seconds",
-                      "check_build_result": "build_check_seconds"}.get(tool_name, "other_tool_seconds")
-            self.timing[bucket] += time.time() - started
-            self._track_package_state(tool_name, tool_ret)
+        # no tool result is cached: the files change while the agent works (a cached
+        # listing of get_structure_of_files went stale after an extraction)
+        started = time.time()
+        try:
+            res = await asyncio.wait_for(self.session.call_tool(tool_name, tool_args), timeout=TOOL_TIMEOUT)
+            tool_ret = res.content[0].text if res.content else ""
+            self._log(package_name, f"Tool return text: {tool_ret[:1000]}")
+        except asyncio.TimeoutError:
+            tool_ret = f"Error: Tool {tool_name} timed out"
+        except Exception as e:
+            tool_ret = f"Error: Tool {tool_name} failed: {e}"
+        bucket = {"upload_file_to_obs_tool": "upload_seconds",
+                  "check_build_result": "build_check_seconds"}.get(tool_name, "other_tool_seconds")
+        self.timing[bucket] += time.time() - started
+        self._track_package_state(tool_name, tool_ret)
         await self.session.call_tool("record_tool_call_history", {"call_key": args_key, "package_name": package_name})
 
         if tool_name == "upload_file_to_obs_tool" and tool_ret.startswith("Upload successful"):
@@ -1097,16 +1058,12 @@ class AutoRepairClient:
 
 
 async def main():
-    # Choose provider + model here.
-    provider = str(info.get("LLM_PROVIDER") or "openai").lower()
-    default_model = os.getenv("LLM_MODEL") or {
-        "openai": "gpt-5",
-        "qwen": "qwen3-max",
-        "claude": "claude-sonnet-4-5-20250929",
-        "deepseek": "deepseek-v3",
-    }.get(provider)
-
-    llm_cfg = LLMConfig(provider=provider, model=default_model)
+    # the model: bench.yaml's model, which scripts/bench.py passes as LLM_MODEL
+    # (or LLM_MODEL of .env when client.py runs directly)
+    model = os.getenv("LLM_MODEL")
+    if not model:
+        sys.exit("error: no model: set model in bench.yaml (make run), or LLM_MODEL (python client.py)")
+    llm_cfg = LLMConfig(provider="openai", model=model)
     attempts = int(os.getenv("BENCH_MAX_ATTEMPTS") or LLM_CFG.get("max_build_attempts", 3))
     cli = AutoRepairClient(llm=llm_cfg, max_build_attempts=attempts,
                            max_tool_rounds=int(LLM_CFG.get("max_tool_rounds", 20)))

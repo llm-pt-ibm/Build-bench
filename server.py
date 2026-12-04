@@ -24,7 +24,6 @@ mcp = FastMCP("auto_repair_server")
 server_state = {
     "modification_history": {},  # {package_name: [{file_path, diff, timestamp}, ...]}
     "tool_call_history": {},  # {package_name: [(tool_name, args_key), ...]}
-    "tool_cache": {},  # {package_name: {call_key: result, ...}}
     "extractions": {},  # {package_dir: {"archive": path, "fingerprint": [...]}}
 }
 
@@ -359,65 +358,24 @@ def check_repeat_tool_call(
 
 
 @mcp.tool()
-def check_tool_cache(call_key: str, tool_name: str, package_name: str) -> str:
-    """
-    Check tool call result cache
-    Args:
-        call_key: Call key
-        tool_name: Tool name
-        package_name: Package name
-    Returns:
-        JSON string containing the cache check results
-    """
-    if package_name not in server_state["tool_cache"]:
-        server_state["tool_cache"][package_name] = {}
-
-    if call_key in server_state["tool_cache"][package_name]:
-        return json.dumps(
-            {"hit": True, "result": server_state["tool_cache"][package_name][call_key]}
-        )
-    return json.dumps({"hit": False, "result": ""})
-
-
-@mcp.tool()
-def cache_tool_result(call_key: str, result: str, package_name: str) -> str:
-    """
-    Cache tool call result
-    Args:
-        call_key: Call key
-        result: Result content
-        package_name: Package name
-    Returns:
-        Cache result
-    """
-    if package_name not in server_state["tool_cache"]:
-        server_state["tool_cache"][package_name] = {}
-    server_state["tool_cache"][package_name][call_key] = result
-    return f"Successfully cached result for {call_key}"
-
-
-@mcp.tool()
 def reset_package_cache_tool(package_name: str) -> str:
     """
-    Clear per-package caches for a new attempt.
-    - Clears: tool_cache and tool_call_history
-    - Keeps:  modification_history (so dynamic prompt can use it)
+    Clear the package's tool call history for a new attempt (no tool result is
+    cached: the files change while the agent works).
+    - Keeps: modification_history (so dynamic prompt can use it)
     """
     # initialize keys if missing
-    server_state.setdefault("tool_cache", {})
     server_state.setdefault("tool_call_history", {})
     server_state.setdefault("modification_history", {})
 
-    # clear cache + call history for this package
-    if package_name in server_state["tool_cache"]:
-        server_state["tool_cache"][package_name].clear()
+    # clear the call history for this package
     if package_name in server_state["tool_call_history"]:
         server_state["tool_call_history"][package_name].clear()
 
     return json.dumps(
         {
             "success": True,
-            "message": f"Cleared tool_cache and tool_call_history for package '{package_name}'.",
+            "message": f"Cleared tool_call_history for package '{package_name}'.",
         }
     )
 

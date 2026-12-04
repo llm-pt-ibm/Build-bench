@@ -32,7 +32,9 @@ def _build_log(text: str) -> str:
     return "".join(lines[marks[0]:marks[-1] + 1]) if marks else text
 
 
-def _source_files(package_dir: str) -> list:
+def source_files(package_dir: str) -> list:
+    """The sources of an RPM case: the files at the top of its directory, without
+    the benchmark's own files and hidden ones (the OBS upload sends the same)."""
     return sorted(
         f for f in os.listdir(package_dir)
         if os.path.isfile(os.path.join(package_dir, f)) and f not in NOT_SOURCES and not f.startswith(".")
@@ -58,7 +60,7 @@ def _stop(state_path: str) -> None:
 
 
 def local_upload(package_name: str, package_dir: str, cfg: dict) -> str:
-    files = _source_files(package_dir)
+    files = source_files(package_dir)
     if not any(f.endswith(".spec") for f in files):
         return f"Error: no .spec file in {package_dir}"
     local = cfg["local"]

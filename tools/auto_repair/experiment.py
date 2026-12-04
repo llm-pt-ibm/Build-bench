@@ -48,7 +48,7 @@ def run_experiment(package_name: str, workspace: str, command: str, timeout: int
     problem = container.check(cfg, env_name)
     if problem:
         return f"Error: commands cannot run: {problem}"
-    name = f"bench-{package_name}-exp-{os.getpid()}-{int(time.time() * 1000) % 1000000}"
+    name = container.name(cfg, package_name, f"exp-{os.getpid()}-{int(time.time() * 1000) % 1000000}")
     argv = container.command(cfg, name, env_name, mounts, env, scratch,
                              ["bash", runner, scratch, env_script, command_file],
                              network="none", drop_capabilities=True, tmpfs=hide)

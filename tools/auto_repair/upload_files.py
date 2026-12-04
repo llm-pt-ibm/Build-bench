@@ -6,19 +6,9 @@ import requests
 from requests.auth import HTTPBasicAuth
 from xml.etree import ElementTree
 
+from tools.auto_repair.local_build import source_files
 from tools.auto_repair.obs_config import load_obs_config
 from tools.auto_repair.obs_http import obs_request
-
-NOT_SOURCES = {"log_failed.txt", "log_failed_original.txt", "manifest.json", ".last_upload.json"}
-
-
-def _source_files(package_dir: str) -> list:
-    return sorted(
-        f for f in os.listdir(package_dir)
-        if os.path.isfile(os.path.join(package_dir, f))
-        and f not in NOT_SOURCES
-        and not f.startswith(".")
-    )
 
 
 def main_upload(package_name: str, package_dir: str) -> str:
@@ -28,7 +18,7 @@ def main_upload(package_name: str, package_dir: str) -> str:
     auth = HTTPBasicAuth(cfg["user"], cfg["password"])
     base = f"{cfg['api']}/source/{cfg['project']}/{package_name}"
 
-    files = _source_files(package_dir)
+    files = source_files(package_dir)
     if not any(f.endswith(".spec") for f in files):
         return f"Error: no .spec file in {package_dir}"
 
