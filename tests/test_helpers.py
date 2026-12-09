@@ -804,10 +804,13 @@ if _runtime:
         assert res.startswith("Build failed! The package was built, but its acceptance test failed"), res
         assert "Check failed: the program does not work" in res, res
         assert "the build succeeded" in open(os.path.join(pkg_dir, "log_failed.txt")).read()
+        _acceptance_status = os.path.join(script_build._dirs(rcfg, "r")["run"], "acceptance.status")
+        assert open(_acceptance_status).read() == "1\n", "the verdict, for the dashboard"
         open(os.path.join(pkg_dir, "src", "main.c"), "w").write("fixed, works\n")
         script_build.script_upload("r", pkg_dir, rcfg)
         res = script_build.script_check(pkg_dir, "r", rcfg)
         assert res == "Build succeeded! The build has been successfully completed and its acceptance test passed.", res
+        assert open(_acceptance_status).read() == "0\n"
         acceptance.ACCEPTANCE_DIR = _acceptance_dir
         print("  builds in a container: build.sh on a copy of the sources, its log in the workspace's paths, "
               "acceptance test")
@@ -970,5 +973,59 @@ from tools.auto_repair.container import network_log  # noqa: E402
 assert network_log(_tmp) == {"reached": [f"127.0.0.1:{_port}", f"localhost:{_port}"], "failed": ["127.0.0.1:1"]}
 shutil.rmtree(_tmp, ignore_errors=True)
 print("build network: OK (any host, through the socket and the forwarder, every connection logged)")
+
+# the dashboard's line of an acceptance test: the verdict the build backend
+# recorded, and what the output of the usual test runners says they ran
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import dashboard  # noqa: E402
+_runs = {
+    "ctest": ("80% tests passed, 1 tests failed out of 5\n...\n100% tests passed out of 2\n", [("ctest tests", 6, 7)]),
+    "pytest": ("2358 passed, 226 skipped in 22.25s\n==== 1 failed, 9 passed, 2 errors, 1 warning in 1.42s ====\n",
+               [("pytest tests", 2367, 2370)]),
+    "cargo": ("test result: ok. 13 passed; 0 failed; 0 ignored\ntest result: FAILED. 1 passed; 1 failed; 0 ignored\n",
+              [("cargo tests", 14, 15)]),
+    "meson": ("Ok:                 5\nExpected Fail:      1\nFail:               1\nUnexpected Pass:    0\n"
+              "Skipped:            2\nTimeout:            1\n", [("meson tests", 6, 8)]),
+    "make check": ("# TOTAL: 4\n# PASS:  2\n# SKIP:  0\n# XFAIL: 1\n# FAIL:  1\n# XPASS: 0\n# ERROR: 0\n",
+                   [("make check tests", 3, 4)]),
+    "go test": ("?   \tex.com/a\t[no test files]\nok  \tex.com/b\t0.003s\nFAIL\tex.com/c\t0.010s\nFAIL\n",
+                [("Go packages", 1, 2)]),
+    "gtest": ("[==========] 55 tests from 5 test suites ran. (1 ms total)\n[  PASSED  ] 53 tests.\n"
+              "[  FAILED  ] 2 tests, listed below:\n", [("gtest tests", 53, 55)]),
+    "Catch2": ("test cases:  11 |  10 passed | 1 failed\nassertions: 237 | 236 passed | 1 failed\n",
+               [("Catch2 test cases", 10, 11)]),
+    "uftrace": ("unit test stats\n====================\n106 ran successfully\n  2 failed\n  3 skipped\n",
+                [("unit tests", 106, 108)]),
+    "checks": ("PASS gg2_sse\nFAIL extz2_sse: wrong score\nPASS ksw2\n", [("checks", 1, 2)]),
+    "verdict only": ("checking the program\nPASS hatch\n", []),
+    "an alias": ("PASS zita-resampler\n", []),
+}
+for _runner, (_text, _expected) in _runs.items():
+    _package = "hatch" if _runner == "verdict only" else "libzita-resampler" if _runner == "an alias" else "ksw2"
+    assert dashboard.test_counts(_text, _package) == _expected, (_runner, dashboard.test_counts(_text, _package))
+_saved_stage = os.environ.pop("BENCH_STAGE_ROOT", None)   # local.mk's, which the config's would not override
+with _tempfile.TemporaryDirectory() as _stage:
+    _run = os.path.join(_stage, "demo", "run")
+    os.makedirs(_run)
+    open(os.path.join(_run, "build.log"), "w").write("built\n")
+    json.dump({"time": 1000}, open(os.path.join(_run, "state.json"), "w"))
+    open(os.path.join(_run, "status"), "w").write("0\n")
+    os.utime(os.path.join(_run, "status"), (1010, 1010))
+    open(os.path.join(_run, "acceptance.log"), "w").write("80% tests passed, 1 tests failed out of 5\n")
+    _dash_cfg = {"build": {"script": {"stage_root": _stage}}}
+    _line = lambda: dashboard.build_lines(_dash_cfg, "demo", 0)[-1]   # noqa: E731
+    assert _line() == "acceptance test finished: 4/5 ctest tests", "a run that did not record the verdict"
+    open(os.path.join(_run, "acceptance.status"), "w").write("1\n")
+    assert _line() == "acceptance test failed: 4/5 ctest tests", _line()
+    open(os.path.join(_run, "acceptance.log"), "w").write("100% tests passed out of 5\n")
+    open(os.path.join(_run, "acceptance.status"), "w").write("0\n")
+    assert _line() == "acceptance test passed: 5/5 ctest tests", _line()
+    os.utime(os.path.join(_run, "acceptance.status"), (1005, 1005))   # of an earlier build
+    open(os.path.join(_run, "acceptance.log"), "w").write("PASS x\nFAIL y\nacceptance: 1 check(s) failed\n")
+    assert _line() == "acceptance test failed: 1/2 checks", "jaxlib's and tensorflow's own verdict line"
+if _saved_stage is not None:
+    os.environ["BENCH_STAGE_ROOT"] = _saved_stage
+print("dashboard: OK (the acceptance test's recorded verdict; ctest, pytest, cargo, meson, make check, go test, "
+      "gtest, Catch2 and checks counted)")
 
 print("\nALL TESTS PASSED")

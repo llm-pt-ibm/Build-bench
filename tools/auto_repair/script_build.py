@@ -259,6 +259,9 @@ def script_check(temp_dir: str, package_name: str, cfg: dict, _retry: int = 0) -
             cfg["acceptance_timeout"], in_container)
         with open(os.path.join(dirs["run"], "acceptance.log"), "w", encoding="utf-8") as f:
             f.write(output)
+        # the verdict, as status holds the build's: 0 passed, 1 failed (scripts/dashboard.py reads it)
+        with open(os.path.join(dirs["run"], "acceptance.status"), "w") as f:
+            f.write("0\n" if passed else "1\n")
         if passed:
             return "Build succeeded! The build has been successfully completed and its acceptance test passed."
         output = to_workspace(output)

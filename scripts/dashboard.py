@@ -72,6 +72,92 @@ def build_dirs(cfg, package):
     return [host_path(os.path.join(dirs["stage_root"], package, "run"))]
 
 
+# the line of jaxlib's and tensorflow's tests that sums up a test suite they run
+SUITE = re.compile(r"^(?:PASS|FAIL) (\w*test_suite).*?: (.*)$", re.M)
+# the summaries the usual test runners print at the end
+CTEST = re.compile(r"^\d+% tests passed(?:, (\d+) tests? failed)? out of (\d+)", re.M)
+PYTEST = re.compile(r"^=*\s*((?:\d+ (?:passed|failed|errors?|skipped|xfailed|xpassed|warnings?|deselected|rerun)"
+                    r"(?:, )?)+) in [\d.]+s", re.M)
+CARGO = re.compile(r"^test result: \w+\. (\d+) passed; (\d+) failed;", re.M)
+MESON = re.compile(r"^(Ok|Expected Fail|Fail|Unexpected Pass|Timeout):\s+(\d+)\s*$", re.M)
+AUTOMAKE = re.compile(r"^# (PASS|XFAIL|FAIL|XPASS|ERROR):\s+(\d+)\s*$", re.M)
+GO_PACKAGE = re.compile(r"^(ok|FAIL)\s*\t\S+\t", re.M)
+UNIT_TESTS = re.compile(r"^unit test stats\n=+\n(\d+) ran successfully\n\s*(\d+) failed", re.M)
+GTEST_RAN = re.compile(r"^\[=+\] (\d+) tests? from \d+ test (?:suites?|cases?) ran", re.M)
+GTEST_PASSED = re.compile(r"^\[  PASSED  \] (\d+) tests?", re.M)
+CATCH2 = re.compile(r"^All tests passed \(\d+ assertions? in (\d+) test cases?\)|"
+                    r"^test cases:\s*(\d+) \|\s*(\d+) passed \|\s*\d+ failed", re.M)
+SQLITE = re.compile(r"^(\d+) errors? out of (\d+) tests", re.M)
+TYPST = re.compile(r"^(\d+) passed, (\d+) failed, \d+ skipped$", re.M)
+
+
+def test_counts(text, package):
+    """What the output of an acceptance test says it ran, as [(what, passed,
+    total)]: the summaries of the usual test runners (ctest, pytest, cargo
+    test, meson test, make check, go test, GoogleTest, Catch2, SQLite's
+    testfixture, typst's and uftrace's own), and the
+    checks of a test that prints one PASS or FAIL line per check (a single
+    such line, or one naming the package, is the test's own verdict)."""
+    counts = []
+
+    def add(what, passed, total):
+        if total:
+            counts.append((what, passed, total))
+
+    runs = [(int(m.group(2)) - int(m.group(1) or 0), int(m.group(2))) for m in CTEST.finditer(text)]
+    add("ctest tests", sum(p for p, _ in runs), sum(t for _, t in runs))
+    passed = failed = 0
+    for m in PYTEST.finditer(text):
+        words = {(w[:-1] if w == "errors" else w): int(n) for n, w in re.findall(r"(\d+) (\w+)", m.group(1))}
+        passed += words.get("passed", 0)
+        failed += words.get("failed", 0) + words.get("error", 0)
+    add("pytest tests", passed, passed + failed)
+    runs = [(int(p), int(f)) for p, f in CARGO.findall(text)]
+    add("cargo tests", sum(p for p, _ in runs), sum(p + f for p, f in runs))
+    meson = {}
+    for name, n in MESON.findall(text):
+        meson[name] = meson.get(name, 0) + int(n)
+    passed = meson.get("Ok", 0) + meson.get("Expected Fail", 0)
+    add("meson tests", passed, passed + meson.get("Fail", 0) + meson.get("Unexpected Pass", 0)
+        + meson.get("Timeout", 0))
+    make = {}
+    for name, n in AUTOMAKE.findall(text):
+        make[name] = make.get(name, 0) + int(n)
+    passed = make.get("PASS", 0) + make.get("XFAIL", 0)
+    add("make check tests", passed, passed + make.get("FAIL", 0) + make.get("XPASS", 0) + make.get("ERROR", 0))
+    go = GO_PACKAGE.findall(text)
+    add("Go packages", go.count("ok"), len(go))
+    unit = UNIT_TESTS.search(text)
+    if unit:
+        add("unit tests", int(unit.group(1)), int(unit.group(1)) + int(unit.group(2)))
+    add("gtest tests", sum(map(int, GTEST_PASSED.findall(text))), sum(map(int, GTEST_RAN.findall(text))))
+    runs = [(int(ok), int(ok)) if ok else (int(passed), int(total)) for ok, total, passed in CATCH2.findall(text)]
+    add("Catch2 test cases", sum(p for p, _ in runs), sum(t for _, t in runs))
+    runs = [(int(t) - int(e), int(t)) for e, t in SQLITE.findall(text)]
+    add("SQLite tests", sum(p for p, _ in runs), sum(t for _, t in runs))
+    runs = [(int(p), int(p) + int(f)) for p, f in TYPST.findall(text)]
+    add("tests", sum(p for p, _ in runs), sum(t for _, t in runs))
+    suite = SUITE.search(text)
+    checks = [(r, name.rstrip(":")) for r, name in re.findall(r"^(PASS|FAIL) (\S+)", text, re.M)]
+    checks = [c for c in checks if c[1] != package and (not suite or c[1] != suite.group(1))]
+    if len(checks) > 1:
+        add("checks", sum(r == "PASS" for r, _ in checks), len(checks))
+    return counts
+
+
+def acceptance_verdict(run, ended, text):
+    """True when the acceptance test after the build that ended at `ended`
+    passed, False when it failed, None when the run does not say: the verdict
+    the build backend records (acceptance.status), or for runs before it the
+    line jaxlib's and tensorflow's tests end with."""
+    status = os.path.join(run, "acceptance.status")
+    if os.path.exists(status) and os.path.getmtime(status) >= ended:
+        with open(status) as f:
+            return f.read().strip() == "0"
+    m = re.search(r"^acceptance: (\d+) check\(s\) failed", text, re.M)
+    return m.group(1) == "0" if m else None
+
+
 def build_lines(cfg, package, run_started):
     """The package's latest build and acceptance test, as dashboard lines."""
     for run in build_dirs(cfg, package):
@@ -108,12 +194,12 @@ def build_lines(cfg, package, run_started):
             else:
                 with open(acceptance, errors="replace") as f:
                     text = f.read()
-                suite = re.search(r"^(?:PASS|FAIL) (\w*test_suite).*?: (.*)$", text, re.M)
-                checks = [c for c in re.findall(r"^(PASS|FAIL) (\S+)", text, re.M)
-                          if not suite or c[1].rstrip(":") != suite.group(1)]
-                passed = sum(r == "PASS" for r, _ in checks)
-                verdict = green("passed") if "acceptance: 0 check(s) failed" in text else red("failed")
-                lines.append(f"acceptance test {verdict}: {passed}/{len(checks)} checks"
+                passed = acceptance_verdict(run, ended, text)
+                verdict = (green("passed") if passed else red("failed")) if passed is not None \
+                    else yellow("finished")
+                counts = " · ".join(f"{p}/{t} {what}" for what, p, t in test_counts(text, package))
+                suite = re.search(SUITE, text)
+                lines.append(f"acceptance test {verdict}" + (f": {counts}" if counts else "")
                              + (f" · test suite: {suite.group(2)[:60]}" if suite else ""))
         return lines
     return [dim("no build yet")]
