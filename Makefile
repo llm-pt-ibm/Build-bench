@@ -81,15 +81,15 @@ transcript: ## what the model did in RUN=<run|current>: overview, or ATTEMPT=n (
 	@$(BENCH) transcript $(RUN) $(if $(PACKAGE),--package $(PACKAGE)) $(if $(ATTEMPT),--attempt $(ATTEMPT)) \
 	    $(if $(REASONING),--reasoning) $(if $(FULL),--full) $(if $(TOOL),--tool $(TOOL)) $(if $(GREP),--grep '$(GREP)')
 
-new-env: ## start build environment ENV=<name> from the example (envs/env.example.yaml)
+new-env: 
 	@test -n "$(ENV)" || { echo "usage: make new-env ENV=<name>"; exit 2; }
 	@$(BENCH) new-env $(ENV)
 
-setup-env: ## make build environment ENV=<name> once, in BENCH_HOME/envs (BAZEL_BINARY=, WHEELS_FROM= reuse builds)
+setup-env:
 	@test -n "$(ENV)" || { echo "usage: make setup-env ENV=<name> [BAZEL_BINARY=<file>] [WHEELS_FROM=<dir>]"; exit 2; }
 	@BAZEL_BINARY="$(BAZEL_BINARY)" WHEELS_FROM="$(WHEELS_FROM)" $(BENCH) setup-env $(ENV)
 
-check-env: ## load build environment ENV=<name> as a build does and show what it provides
+check-env: 
 	@test -n "$(ENV)" || { echo "usage: make check-env ENV=<name>"; exit 2; }
 	@$(BENCH) check-env $(ENV)
 

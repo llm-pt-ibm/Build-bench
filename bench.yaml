@@ -1,7 +1,7 @@
 source_arch: x86_64
 target_arch: ppc64le
 suite: n1
-label: run30
+label: expansion_streamlake_3x20
 repeats: 1
 
 model: deepseek/deepseek-v4.1-flash
@@ -9,8 +9,8 @@ provider: streamlake/fp8
 temperature:
 
 llm:
-  max_build_attempts: 12
-  max_tool_rounds: 60
+  max_build_attempts: 3
+  max_tool_rounds: 20
   extra_tools: true
   max_context_chars: 600000
   keep_recent_tool_results: 8
@@ -38,17 +38,14 @@ obs:
 
 acceptance:
   timeout_seconds: 3600
-  # make gen-acceptance: the model that writes a case's acceptance test, as llm: has the
-  # benchmark's (MODEL=, PROVIDER=, TEMPERATURE=, ROUNDS=, UNBUILT_TIMEOUT=, FORCE=1 and OUT=
-  # override these)
   generation:
     model: anthropic/claude-opus-5.5
-    provider:                       # an OpenRouter provider to pin (no fallback); empty: OpenRouter chooses
-    temperature:                    # empty: the provider's default
-    rounds: 40                      # the most model calls; it ends when a test passes check_test
-    unbuilt_timeout_seconds: 600    # the run against the unbuilt package, where the test must fail
-    replace: false                  # true: replace the case's existing test
-    output_dir:                     # a directory for the tests (relative to the repository); empty: acceptance/
+    provider:                       
+    temperature:                    
+    rounds: 40                      
+    unbuilt_timeout_seconds: 600    
+    replace: false                  
+    output_dir:                    
 
 suites:
 
