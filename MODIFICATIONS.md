@@ -728,6 +728,15 @@ improvements` shows them file by file.
   last attempt's could be read, in `<package>_result.txt`. `make transcript`
   shows it as the final reply and counts rounds with tool calls only.
 
+- Relative paths in tool calls are taken from the package directory, as the
+  model means them (else from the workspace or the current directory, where
+  they exist); the server's check of the workspace still applies to the
+  result. They were taken from the framework's directory and refused as
+  outside the workspace: in the x86_64 → aarch64 comparison run every edit of
+  python-devpi-server's model was refused that way, and its sources went up
+  unchanged (the build then passed: its OBS failure is a flaky test); comet's
+  and zig0.14's models lost rounds the same way in the pilot.
+
 ### Planned
 - Count a repair as successful only if the package still builds on the source
   architecture.

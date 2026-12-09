@@ -466,6 +466,25 @@ _cut = client.cut_tool_result(_huge)
 assert len(_cut) < client.MAX_TOOL_RESULT_CHARS + 100 and _cut.endswith("END") and "chars cut by the framework" in _cut
 assert client.cut_tool_result("short") == "short"
 print("request limits: OK (invalid tool arguments kept as {}, oversized tool results cut)")
+
+# relative paths of a tool call are taken from the package directory, as the model means them
+with tempfile.TemporaryDirectory() as _tmp:
+    _ws = os.path.join(_tmp, "temp_workspace")
+    _pkg = os.path.join(_ws, "p")
+    os.makedirs(os.path.join(_pkg, "extracted"))
+    open(os.path.join(_pkg, "p.spec"), "w").close()
+    _cwd = os.getcwd()
+    os.chdir(_tmp)
+    try:
+        _r = client.resolve_paths({"file_path": "p.spec", "package_path": "temp_workspace/p", "input_dir": "p",
+                                   "path": "extracted/new.txt"}, _pkg, _ws)
+        assert client.resolve_paths({"file_path": "/abs/x"}, _pkg, _ws) == {"file_path": "/abs/x"}
+        assert client.resolve_paths({"file_path": "x"}, "", _ws) == {"file_path": "x"}
+    finally:
+        os.chdir(_cwd)
+    assert _r == {"file_path": os.path.join(_pkg, "p.spec"), "package_path": _pkg, "input_dir": _pkg,
+                  "path": os.path.join(_pkg, "extracted", "new.txt")}, _r
+print("tool paths: OK (relative paths from the package directory, else the workspace or the current directory)")
 print("round notices: OK (half and a quarter of the attempt's rounds)")
 
 # beyond max_context_chars the oldest tool results are shortened at once to
