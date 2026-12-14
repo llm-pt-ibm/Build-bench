@@ -1,11 +1,11 @@
 source_arch: x86_64
 target_arch: ppc64le
 suite: n1
-label: expansion_streamlake_3x20
+label: n1_deepinfra_3x20
 repeats: 1
 
 model: deepseek/deepseek-v4.1-flash
-provider: streamlake/fp8
+provider: deepinfra/fp8
 temperature:
 
 llm:

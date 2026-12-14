@@ -127,7 +127,7 @@ suite: n1                             # the cases to run: one of the suites belo
 label: run31                          # name of the run; archived as run31_1
 repeats: 1                            # how many times to repeat the run
 model: deepseek/deepseek-v4.1-flash   # model on OpenRouter
-provider: streamlake/fp8              # pinned provider (empty = OpenRouter's routing)
+provider: deepinfra/fp8               # pinned provider (empty = OpenRouter's routing)
 temperature:                          # empty = the provider's default
 llm:
   max_build_attempts: 12              # build attempts per package
