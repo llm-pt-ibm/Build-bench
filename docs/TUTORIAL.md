@@ -136,7 +136,7 @@ suites:                               # sets of cases, by difficulty level
   n2: [trigger-rally, bngblaster, xtensor-python, dav2d, ...]
   n3: [librealsense, schismtracker, noise-suppression-for-voice, ...]
   n4: [dealii, kluctl, gxhash, ...]
-  levels: [...]                       # all 55, n1 to n4
+  levels: [...]                       # all 54, n1 to n4
 ```
 
 A suite is a list of cases with a name, and a run runs one: `suite: n1`

@@ -211,7 +211,7 @@ so its acceptance test compares those `meow_example` gives its test buffer and
 37 files (0 bytes to 1 MiB) with upstream's x86_64 build; it passes the checks
 of `make gen-acceptance` (written by hand, not by the model) and fails against
 the unbuilt case. On x86_64 (`dataset/validate_on_x86.sh`) it builds and passes
-its test.
+its test. It left the suites on 2026-12-14 (below).
 
 ## Levels against the reference ports (2026-11-26)
 
@@ -269,6 +269,17 @@ other weak tests found above, got stronger tests and stay.
 Their data and tests stay in the repository; `dropped` in the json says why
 each left. The levels hold 13, 17, 12 and 13 cases (55); the results of the
 runs before keep them, so compare a model with others on the same cases.
+
+## meow_hash out: no run has it (2026-12-14)
+
+meow_hash, in the suites since it took python-PySDL2's place on 2026-11-26,
+left them. No run has it: the runs of deepseek-v4.1-flash on streamlake/fp8
+(3 attempts of 20 rounds), whose results cover the other 54 cases, were all
+made from 2026-11-17 to 24, before it came, and that provider no longer serves
+the model (on 2026-12-14 none of its 35 endpoints on OpenRouter is
+StreamLake's), so it cannot be run as they were. Its data, its acceptance test
+and its reference port stay; `dropped` in the json says why it left. The levels
+hold 13, 17, 12 and 12 cases (54).
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 

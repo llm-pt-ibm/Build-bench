@@ -56,7 +56,7 @@ suites:
   n3: [librealsense, schismtracker, noise-suppression-for-voice, connman, qcoan, awww, libvarlink,
        rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot, bwa-mem2]
   n4: [dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, uftrace,
-       meow_hash, wasm-micro-runtime, typst]
+       wasm-micro-runtime, typst]
 
   levels: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, wl-screenrec, backward-cpp,
            cpufetch, libzita-resampler, minigraph, fermi-lite, ssw, lite-xl-plugin-manager,
@@ -65,4 +65,4 @@ suites:
            librealsense, schismtracker, noise-suppression-for-voice, connman, qcoan, awww,
            libvarlink, rustdesk-server, python-mitmproxy-wireguard, dolphin, miniprot, bwa-mem2,
            dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer,
-           uftrace, meow_hash, wasm-micro-runtime, typst]
+           uftrace, wasm-micro-runtime, typst]

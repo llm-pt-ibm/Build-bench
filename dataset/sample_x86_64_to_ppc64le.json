@@ -731,7 +731,8 @@
   "steampipe": "a case until 2026-12-04 (N3, its acceptance test can check only --version: a query or its service needs Turbot's PostgreSQL (with its FDW), which has no ppc64le build; the model's pass in sample_streamlake_3x20_1 was right, but a wrong fix would pass too): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
   "ptcpdump": "a case until 2026-12-04 (N4, its acceptance test can check only --version: its fix is BPF objects and registers for ppc64le, and capturing packets needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
   "inspektor-gadget": "a case until 2026-12-04 (N4, its acceptance test can check only --help and version: its fix is BPF objects and a syscall table for ppc64le, and loading BPF programs needs root, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
-  "pwru": "a case until 2026-12-04 (N4, its acceptance test runs it and its Go tests but cannot trace: its fix is a vmlinux.h and the kprobe registers of PowerPC, and tracing needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)"
+  "pwru": "a case until 2026-12-04 (N4, its acceptance test runs it and its Go tests but cannot trace: its fix is a vmlinux.h and the kprobe registers of PowerPC, and tracing needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
+  "meow_hash": "a case from 2026-11-26 until 2026-12-14 (N4, the second N4 reserve of the expansion, in python-PySDL2's place): no run has it, since the runs of deepseek-v4.1-flash on streamlake/fp8 (3 attempts of 20 rounds, 2026-11-17 to 24), whose results cover the other 54 cases, came before it, and that provider no longer serves the model (on 2026-12-14 none of its 35 endpoints on OpenRouter is StreamLake's), so the case cannot be run as the others were; it left the suites (its data and test stay in the repository)"
  },
  "not_built": {
   "ensmallen": {
@@ -809,7 +810,7 @@
    "N3": "several spots or files, code bundled or vendored from a third party (or the version of a dependency that lacks ppc64le), or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package that the fix must work around (changing a dependency's version is N3)"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55).",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54).",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -1169,23 +1170,6 @@
     "notes": [
      "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; it is built without libpython and libncursesw, whose pkg-config flags (conda's own build flags) carry --gc-sections, which dropped its unit tests' section; the model made no build in expansion_streamlake_3x20_1, so its result stands"
     ]
-   },
-   "meow_hash": {
-    "level": "N4",
-    "group": "x86 SIMD (and PowerPC vector code)",
-    "evidence": "meow_hash_x64_aesni.h, a single header for x64 and x86 only (#error Cannot determine architecture to use!), on AES-NI's aesdec, which the compiler's x86 intrinsics for PowerPC do not emulate; upstream's build.sh passes -mavx -maes",
-    "origin": "upstream code (GitHub, no release tag: commit b080caa of 2021-07-02), the second N4 reserve of the expansion, in the place of python-PySDL2 after lurk (2026-11-26); its baseline confirms the cause",
-    "env": "c-power9",
-    "version": "git.b080caa",
-    "sources": [
-     "https://github.com/cmuratori/meow_hash/archive/b080caa7e51576fe3151c8976110df7966fa6a38.tar.gz"
-    ],
-    "new_case": "make new-case CASE=meow_hash SOURCE=\"https://github.com/cmuratori/meow_hash/archive/b080caa7e51576fe3151c8976110df7966fa6a38.tar.gz\" ENV=c-power9",
-    "notes": [
-     "its hashes are the same on every platform: the acceptance test compares those meow_example gives its test buffer and 37 files (0 bytes to 1 MiB) with upstream's build on x86_64, and needs the utilities upstream builds (meow_test, meow_search, meow_bench); it does not run meow_test, a 4-minute check of self-consistency that a wrong but consistent AES round passes",
-     "baseline, 2026-11-26: g++ rejects -mavx and -maes; past them (a probe without the flags) the header's #error and the x86 intrinsics, which GCC emulates on VSX (NO_WARN_X86_INTRINSICS) but for aesdec",
-     "x86_64, 2026-11-26 (dataset/validate_on_x86.sh, its environment solved for x86_64): builds and passes its acceptance test"
-    ]
    }
   },
   "reserves": {
@@ -1260,7 +1244,7 @@
     "sqlite"
    ],
    "unchecked_failures": [],
-   "note": "all 60 cases build on x86_64 in their environments and pass their acceptance tests (valid lists the 20 built by this script; the other 40 passed on ppc64le with the model, so their environment and test accept a fix). Of the failures on ppc64le, dealii and proot each had a build that compiled and was rejected by its case's defect, so their results need a new run; the other defects lay past where the model got, and change no result. built_with_host_tools lists the cases first built on x86_64 with the host's own tools, now checked in their environments; python-PySDL2 left the cases on 2026-11-26 (no fix in its package) for meow_hash, after lurk (dropped says why)",
+   "note": "all 60 cases build on x86_64 in their environments and pass their acceptance tests (valid lists the 20 built by this script; the other 40 passed on ppc64le with the model, so their environment and test accept a fix). Of the failures on ppc64le, dealii and proot each had a build that compiled and was rejected by its case's defect, so their results need a new run; the other defects lay past where the model got, and change no result. built_with_host_tools lists the cases first built on x86_64 with the host's own tools, now checked in their environments; python-PySDL2 left the cases on 2026-11-26 (no fix in its package) for meow_hash, after lurk (dropped says why); meow_hash left the suites on 2026-12-14 (dropped says why)",
    "rerun_on_ppc64le": [
     "dealii",
     "proot"
