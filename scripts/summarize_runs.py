@@ -1,7 +1,8 @@
 """Summarize archived benchmark runs.
 
 Usage: python scripts/summarize_runs.py <result_dir> [run_prefix]
-Reads <result_dir>/<run>/*_result.json and prints one row per package and run,
+Reads <result_dir>/<run>/<package>/result.json (<package>_result.json in runs
+archived before 2026-12-11) and prints one row per package and run,
 followed by the success rate and mean cost of each run prefix.
 """
 import glob
@@ -10,15 +11,17 @@ import os
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from tools.auto_repair import run_files  # noqa: E402
+
 result_dir = sys.argv[1]
 prefix = sys.argv[2] if len(sys.argv) > 2 else ""
 
 rows = []
-for path in sorted(glob.glob(os.path.join(result_dir, f"{prefix}*", "*_result.json"))):
-    with open(path) as f:
-        d = json.load(f)
-    run = os.path.basename(os.path.dirname(path))
-    rows.append((run, d))
+for run_dir in sorted(d for d in glob.glob(os.path.join(result_dir, f"{prefix}*")) if os.path.isdir(d)):
+    for _, path in run_files.package_files(run_dir, "result.json"):
+        with open(path) as f:
+            rows.append((os.path.basename(run_dir), json.load(f)))
 
 header = f"{'run':<28} {'package':<20} {'ok':<5} {'att':<4} {'by':<10} {'min':>6} {'calls':>6} {'cost $':>8}"
 print(header)

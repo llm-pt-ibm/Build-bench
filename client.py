@@ -12,7 +12,7 @@ import openai
 from openai import OpenAI
 from mcp.client.stdio import stdio_client
 from mcp import ClientSession, StdioServerParameters
-from tools.auto_repair import bench_config, container, obs_acceptance
+from tools.auto_repair import bench_config, container, obs_acceptance, run_files
 from tools.auto_repair.acceptance import ACCEPTANCE_DIR, acceptance_test
 from tools.auto_repair.case_type import case_environment, case_type
 from tools.auto_repair.leak_check import leak_report
@@ -628,14 +628,19 @@ class AutoRepairClient:
         the package so far (None when not continuing a run)."""
         if not RESUME_FROM:
             return None
-        with open(os.path.join(self.result_dir, RESUME_FROM, f"{package_name}_result.json")) as f:
+        path = run_files.find(os.path.join(self.result_dir, RESUME_FROM), package_name, "result.json")
+        if not path:
+            raise FileNotFoundError(f"{RESUME_FROM} has no result of {package_name}")
+        with open(path) as f:
             earlier = json.load(f)
         # the earlier run may itself continue another one
         done = int(earlier.get("previous_attempts") or 0) + len(earlier["attempts"])
         notes = ""
+        path = run_files.find(os.path.join(self.log_dir, RESUME_FROM), package_name, f"attempt{done}_messages.json")
         try:
-            with open(os.path.join(self.log_dir, RESUME_FROM, f"{package_name}_attempt{done}_messages.json")) as f:
-                notes = self._notes(json.load(f))
+            if path:
+                with open(path) as f:
+                    notes = self._notes(json.load(f))
         except (OSError, ValueError):
             pass
         work = RESUME_WORKSPACE or os.path.join(self.temp_work_dir, package_name)

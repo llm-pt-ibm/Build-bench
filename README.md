@@ -528,15 +528,19 @@ gives them to the model, `false` leaves it the paper's tools only.
 
 ## 📈 Results
 
-For every run, `result_text_res/<source>_to_<target>/<run>/` holds
-`<package>_result.json` (success, attempt, cost, tokens, timing, one summary
-per attempt, the run's git commit and settings, leak check findings) and
-`result_log_res/<source>_to_<target>/<run>/` the log, the conversation of
-every attempt (`<package>_attempt<N>_messages.json`, with the model's
-reasoning), the diff log of its edits and `config.yaml`, the copy of
-`bench.yaml` the run used. `make summary` and
-`make transcript` read them. They stay on the machine that ran the benchmark:
-git ignores both directories.
+Every run has a directory in `result_text_res/<source>_to_<target>/` and one
+in `result_log_res/<source>_to_<target>/`, and in both every package of the
+run has a directory of its own. The first holds the package's `result.json`
+(success, attempt, cost, tokens, timing, one summary per attempt, the run's
+git commit and settings, leak check findings); the second its log
+(`agent.log`), the conversation of every attempt (`attempt<N>_messages.json`,
+with the model's reasoning), the diff log of its edits (`diff.log`) and the
+log, acceptance test output and network log of its last build (`build.log`,
+`acceptance.log`, `acceptance.status`, `network.log`), next to the run's
+`config.yaml`, the copy of `bench.yaml` it used. `make summary` and
+`make transcript` read them, and also the runs archived before 2026-12-11,
+which keep every package's files at the top of the run's directory. They stay
+on the machine that ran the benchmark: git ignores both directories.
 
 ---
 

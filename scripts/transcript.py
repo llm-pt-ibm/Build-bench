@@ -18,6 +18,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from tools.auto_repair import run_files  # noqa: E402
+
 SHORT = {"reasoning": 700, "content": 700, "args": 300, "result": 500}
 EDITS = ("modify_file_tool", "replace_in_file_tool")
 
@@ -27,14 +30,6 @@ def shorten(text: str, limit: int, full: bool) -> str:
     if full or len(text) <= limit:
         return text
     return text[:limit] + f" […{len(text) - limit} more characters]"
-
-
-def attempt_files(run_dir: str, package: str) -> dict:
-    files = {}
-    for path in glob.glob(os.path.join(run_dir, f"{package}_attempt*_messages.json")):
-        m = re.search(r"_attempt(\d+)_messages\.json$", path)
-        files[int(m.group(1))] = path
-    return dict(sorted(files.items()))
 
 
 def rounds(messages: list) -> list:
@@ -63,8 +58,8 @@ def build_outcome(line: str) -> str:
 def overview(run_dir: str, package: str, files: dict) -> None:
     result = {}
     for d in (run_dir, run_dir.replace("result_log_res", "result_text_res")):
-        path = os.path.join(d, f"{package}_result.json")
-        if os.path.isfile(path):
+        path = run_files.find(d, package, "result.json")
+        if path:
             with open(path) as f:
                 result = json.load(f)
     summaries = {a["attempt"]: a for a in result.get("attempts") or []}
@@ -89,12 +84,12 @@ def overview(run_dir: str, package: str, files: dict) -> None:
     print("\n(show one attempt with --attempt N; ATTEMPT=N with make)")
 
 
-def show_attempt(path: str, args) -> None:
+def show_attempt(path: str, run_dir: str, args) -> None:
     with open(path) as f:
         messages = json.load(f)
     user = next((m.get("content") or "" for m in messages if m.get("role") == "user"), "")
     prompt = user if args.full else f"{user.splitlines()[0] if user else ''} [{len(user)} characters; --full shows them]"
-    print(f"=== {os.path.basename(path)}\n--- prompt: {prompt}\n")
+    print(f"=== {os.path.relpath(path, run_dir)}\n--- prompt: {prompt}\n")
     for number, (m, calls) in enumerate(rounds(messages), 1):
         if args.tool:
             calls = [(c, r) for c, r in calls if c["function"]["name"] == args.tool]
@@ -130,18 +125,17 @@ def main() -> None:
     if not os.path.isdir(run_dir):
         runs = sorted(os.path.basename(d) for d in glob.glob(os.path.join(args.log_dir, f"*{args.run}*")))
         sys.exit(f"error: no run {args.run} in {args.log_dir}" + (f"; did you mean: {', '.join(runs[:8])}" if runs else ""))
-    packages = sorted({re.sub(r"_attempt\d+_messages\.json$", "", os.path.basename(p))
-                       for p in glob.glob(os.path.join(run_dir, "*_attempt*_messages.json"))})
+    packages = run_files.attempt_packages(run_dir)
     package = args.package or (packages[0] if packages else None)
     if not package:
         sys.exit(f"error: no transcripts in {run_dir}")
-    files = attempt_files(run_dir, package)
+    files = run_files.attempt_files(run_dir, package)
     if args.attempt is None:
         overview(run_dir, package, files)
     elif args.attempt not in files:
         sys.exit(f"error: no attempt {args.attempt} of {package} (there are: {', '.join(map(str, files))})")
     else:
-        show_attempt(files[args.attempt], args)
+        show_attempt(files[args.attempt], run_dir, args)
 
 
 if __name__ == "__main__":

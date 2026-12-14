@@ -272,7 +272,13 @@ improvements` shows them file by file.
   the reasoning is not sent back to the model.
 - `scripts/run_repeats.sh <label> <n> [config]` runs the benchmark N times and
   archives each run in its own directory; `scripts/summarize_runs.py` prints a
-  table and the success rate per label.
+  table and the success rate per label. In a run's directory every package has
+  a directory of its own (`tools/auto_repair/run_files.py`; `make stop`
+  archives a stopped run the same way), which also keeps the last build log,
+  acceptance test output and verdict, and network log of the package if the
+  run built it, which the stage would overwrite at the package's next build.
+  Runs archived before 2026-12-11 keep every package's files at the top of the
+  run's directory; the commands read both layouts.
 - `make` and `bench.yaml`: the commands of the benchmark in one place
   (`scripts/bench.py`). `bench.yaml` says what to run (packages, model,
   provider, attempts, label, repeats; since the single config, everything

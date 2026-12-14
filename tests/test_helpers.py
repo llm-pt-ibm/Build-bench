@@ -255,17 +255,19 @@ with _tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(paths["base_dir"], "a"))
     os.makedirs(os.path.join(paths["log_dir"], "r0_1"))
     open(os.path.join(paths["log_dir"], "a.log"), "w").write("x")
+    open(os.path.join(paths["log_dir"], "global.log"), "w").write("g")
     open(os.path.join(paths["result_dir"], "a_result.json"), "w").write("{}")
-    assert len(bench.leftovers(paths, ["a"])) == 2, bench.leftovers(paths, ["a"])
+    assert len(bench.leftovers(paths, ["a"])) == 3, bench.leftovers(paths, ["a"])
     assert bench.archive(paths, ["a"], "r1_1_stopped")[0] == "r1_1_stopped"
     assert not bench.leftovers(paths, ["a"])
-    assert os.path.isfile(os.path.join(paths["log_dir"], "r1_1_stopped", "a.log"))
-    assert os.path.isfile(os.path.join(paths["result_dir"], "r1_1_stopped", "a_result.json"))
+    assert os.path.isfile(os.path.join(paths["log_dir"], "r1_1_stopped", "a", "agent.log"))
+    assert os.path.isfile(os.path.join(paths["log_dir"], "r1_1_stopped", "global.log")), "the run's own log"
+    assert os.path.isfile(os.path.join(paths["result_dir"], "r1_1_stopped", "a", "result.json"))
     # a second run stopped under the same name goes to a directory of its own
     open(os.path.join(paths["log_dir"], "a.log"), "w").write("second run")
     assert bench.archive(paths, ["a"], "r1_1_stopped")[0] == "r1_1_stopped2"
-    assert open(os.path.join(paths["log_dir"], "r1_1_stopped", "a.log")).read() == "x", "the first is kept"
-    assert open(os.path.join(paths["log_dir"], "r1_1_stopped2", "a.log")).read() == "second run"
+    assert open(os.path.join(paths["log_dir"], "r1_1_stopped", "a", "agent.log")).read() == "x", "the first is kept"
+    assert open(os.path.join(paths["log_dir"], "r1_1_stopped2", "a", "agent.log")).read() == "second run"
     assert bench.archive(paths, ["a"], "r1_1_stopped") == ("r1_1_stopped", []), "nothing left to archive"
     bench.STATE_DIR, bench.ACTIVE = tmp, os.path.join(tmp, "active.json")
     open(bench.ACTIVE, "w").write('{"label": "r1", "pid": 999999999}')
@@ -1027,5 +1029,89 @@ if _saved_stage is not None:
     os.environ["BENCH_STAGE_ROOT"] = _saved_stage
 print("dashboard: OK (the acceptance test's recorded verdict; ctest, pytest, cargo, meson, make check, go test, "
       "gtest, Catch2 and checks counted)")
+
+# run_repeats.sh archives a run with a directory for each package, which keeps the
+# logs of the package's last build in the run
+with _tempfile.TemporaryDirectory() as _tmp:
+    _out, _stage, _diffs = (os.path.join(_tmp, d) for d in ("out", "stage", "diffs"))
+    for _d in (_out, _diffs):
+        os.makedirs(_d)
+    _stage_logs = ("build.log", "acceptance.log", "acceptance.status", "network.log")
+    # cpufetch is built in the run; asl is in the run, but its last build is an earlier
+    # run's; ssw is built while the run runs, but not by it
+    for _pkg in ("cpufetch", "asl", "ssw"):
+        os.makedirs(os.path.join(_stage, _pkg, "run"))
+        for _f in _stage_logs:
+            _path = os.path.join(_stage, _pkg, "run", _f)
+            open(_path, "w").write("an earlier run\n")
+            os.utime(_path, (1000, 1000))
+    _raw = yaml.safe_load(open(os.path.join(ROOT, "bench.yaml")))
+    _raw.update(source_arch="x86_64", target_arch="ppc64le")
+    _config = os.path.join(_tmp, "bench.yaml")
+    yaml.safe_dump(_raw, open(_config, "w"))
+    _top = {d: os.path.join(_out, d, "x86_64_to_ppc64le") for d in ("result_text_res", "result_log_res")}
+    _result = json.dumps({"package": "cpufetch", "success": True, "minutes": 0.1, "llm_calls": 1, "cost_usd": 0.0})
+    _fake = os.path.join(_tmp, "python")   # as client.py, it writes what a run writes; otherwise it is Python
+    with open(_fake, "w") as f:
+        f.write("#!/bin/bash\n"
+                'if [ "$1" = client.py ]; then\n'
+                f"  for f in {' '.join(_stage_logs)}; do\n"
+                '    echo this run > "$BENCH_STAGE_ROOT/cpufetch/run/$f"; echo other > "$BENCH_STAGE_ROOT/ssw/run/$f"\n'
+                "  done\n"
+                f"  cd {_top['result_text_res']}\n"
+                f"  echo '{_result}' > cpufetch_result.json; echo ok > cpufetch_result.txt\n"
+                f"  cd {_top['result_log_res']}\n"
+                "  for f in cpufetch.log cpufetch_status.json cpufetch_attempt1_messages.json "
+                "cpufetch_attempt2_messages.json asl.log global.log; do echo x > $f; done\n"
+                '  echo edit > "$BENCH_DIFF_LOG_DIR/cpufetch_diff.log"\n'
+                "  exit 0\n"
+                "fi\n"
+                f'exec {sys.executable} "$@"\n')
+    os.chmod(_fake, 0o755)
+    _proc = subprocess.run(["bash", os.path.join(ROOT, "scripts", "run_repeats.sh"), "selftest-repeats", "1", _config],
+                           env=dict(os.environ, PY=_fake, BENCH_OUTPUT_ROOT=_out, BENCH_STAGE_ROOT=_stage,
+                                    BENCH_DIFF_LOG_DIR=_diffs),
+                           capture_output=True, text=True)
+    assert _proc.returncode == 0, _proc.stdout + _proc.stderr
+    _run_logs = os.path.join(_top["result_log_res"], "selftest-repeats_1")
+    assert sorted(os.listdir(_run_logs)) == ["asl", "config.yaml", "cpufetch", "global.log",
+                                             "pilot_selftest-repeats_1.log"], os.listdir(_run_logs)
+    assert sorted(os.listdir(os.path.join(_run_logs, "cpufetch"))) == sorted(
+        ("agent.log", "status.json", "attempt1_messages.json", "attempt2_messages.json", "diff.log") + _stage_logs)
+    for _f in _stage_logs:
+        assert open(os.path.join(_run_logs, "cpufetch", _f)).read() == "this run\n", _f
+    assert os.listdir(os.path.join(_run_logs, "asl")) == ["agent.log"], "an earlier run's build kept"
+    assert sorted(os.listdir(os.path.join(_top["result_text_res"], "selftest-repeats_1", "cpufetch"))) == \
+        ["result.json", "result.txt"]
+    assert not [f for d in (*_top.values(), _diffs) for f in os.listdir(d) if os.path.isfile(os.path.join(d, f))], \
+        "files left out of the archive"
+    assert "selftest-repeats: 1/1 successful" in _proc.stdout, _proc.stdout
+print("run archive: OK (a directory for each package, with the last build, acceptance test and network logs of "
+      "the packages the run built and the diff logs of BENCH_DIFF_LOG_DIR)")
+
+# runs archived before 2026-12-11, with the files of every package at the top of the
+# run's directory, are still read, and regroup() moves them into a directory for each package
+from tools.auto_repair import run_files  # noqa: E402
+with _tempfile.TemporaryDirectory() as _tmp:
+    _old, _new = os.path.join(_tmp, "old_1"), os.path.join(_tmp, "new_1")
+    os.makedirs(_old)
+    os.makedirs(os.path.join(_new, "meow_hash"))
+    for _f in ("meow_hash_result.json", "meow_hash_attempt1_messages.json", "meow_hash_attempt2_messages.json",
+               "meow_hash.log", "meow_result.json", "global.log"):
+        open(os.path.join(_old, _f), "w").write("{}")
+    for _f in ("result.json", "attempt1_messages.json"):
+        open(os.path.join(_new, "meow_hash", _f), "w").write("{}")
+    assert [p for p, _ in run_files.package_files(_old, "result.json")] == ["meow", "meow_hash"]
+    assert [p for p, _ in run_files.package_files(_new, "result.json")] == ["meow_hash"]
+    assert list(run_files.attempt_files(_old, "meow_hash")) == [1, 2] and not run_files.attempt_files(_old, "meow")
+    assert run_files.attempt_packages(_old) == ["meow_hash"] == run_files.attempt_packages(_new)
+    assert run_files.find(_old, "meow_hash", "agent.log") == os.path.join(_old, "meow_hash.log")
+    assert run_files.find(_new, "meow_hash", "result.json") == os.path.join(_new, "meow_hash", "result.json")
+    assert run_files.find(_new, "meow", "result.json") is None
+    assert len(run_files.regroup(_old, ["meow", "meow_hash"])) == 5
+    assert sorted(os.listdir(_old)) == ["global.log", "meow", "meow_hash"], os.listdir(_old)
+    assert sorted(os.listdir(os.path.join(_old, "meow_hash"))) == [
+        "agent.log", "attempt1_messages.json", "attempt2_messages.json", "result.json"]
+print("run files: OK (runs archived before 2026-12-11 read and regrouped; meow_hash's files are not meow's)")
 
 print("\nALL TESTS PASSED")

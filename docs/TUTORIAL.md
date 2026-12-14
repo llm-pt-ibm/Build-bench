@@ -201,8 +201,18 @@ left.
 ## Results
 
 Each archived run has two directories, named after the direction of the
-migration (`<source>_to_<target>`, e.g. `x86_64_to_ppc64le`) and the run;
+migration (`<source>_to_<target>`, e.g. `x86_64_to_ppc64le`) and the run, and
+in each of them every package of the run has a directory of its own;
 `make summary` lists them all with the result and the total cost.
+
+```
+result_text_res/x86_64_to_ppc64le/<run>/
+  cpufetch/    result.json  result.txt
+result_log_res/x86_64_to_ppc64le/<run>/
+  config.yaml  global.log  pilot_<run>.log
+  cpufetch/    agent.log  attempt1_messages.json  status.json  diff.log
+               build.log  acceptance.log  acceptance.status  network.log
+```
 
 ```bash
 make summary                  # every archived run, stopped ones included
@@ -212,11 +222,22 @@ make summary KEY=1            # plus the API key's usage on OpenRouter
 
 | File | What it has |
 |---|---|
-| `result_text_res/<direction>/<run>/<package>_result.json` | success and the attempt of the success, cost, tokens, times, a summary per attempt, the run's commit and settings, the environment and the container image, the hosts the builds reached, the leak check's result |
-| `result_log_res/<direction>/<run>/<package>.log` | the run's log: every round, tool call and build |
-| `result_log_res/<direction>/<run>/<package>_attempt<N>_messages.json` | the conversation of attempt N, with the model's reasoning |
-| `result_log_res/<direction>/<run>/<package>_diff.log` | the history of the edits to the files |
+| `result_text_res/<direction>/<run>/<package>/result.json` | success and the attempt of the success, cost, tokens, times, a summary per attempt, the run's commit and settings, the environment and the container image, the hosts the builds reached, the leak check's result |
+| `result_log_res/<direction>/<run>/<package>/agent.log` | the package's log: every round, tool call and build |
+| `result_log_res/<direction>/<run>/<package>/attempt<N>_messages.json` | the conversation of attempt N, with the model's reasoning |
+| `result_log_res/<direction>/<run>/<package>/status.json` | where the package was when the run last wrote it: attempt, round, builds, usage (`make summary` reads it for a run stopped before the package had a result) |
+| `result_log_res/<direction>/<run>/<package>/diff.log` | the history of the edits to the files |
+| `result_log_res/<direction>/<run>/<package>/build.log`, `acceptance.log`, `acceptance.status`, `network.log` | the package's last build in the run: its log, its acceptance test's output and verdict (`0` passed) and the network connections it made; the build directory keeps only these, and the package's next build overwrites them |
 | `result_log_res/<direction>/<run>/config.yaml` | the copy of `bench.yaml` the run used |
+| `result_log_res/<direction>/<run>/global.log`, `pilot_<run>.log` | the run's own log and the output of client.py |
+
+While a run runs, its files are at the top of the two directories, named after
+their package (`<package>_result.json`, `<package>.log`,
+`<package>_attempt<N>_messages.json`...); `make status`, `make watch` and
+`make transcript RUN=current` read them there. Runs archived before 2026-12-11
+keep that layout: `make summary` and `make transcript` read it too, and
+`python -m tools.auto_repair.run_files regroup bench.yaml <run directory>...`
+moves such a run's files into a directory for each package.
 
 `result_text_res/` and `result_log_res/` stay on the machine that ran the
 benchmark: git ignores them, and the results do not go to the public

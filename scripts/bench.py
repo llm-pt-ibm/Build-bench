@@ -19,6 +19,7 @@ import yaml
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 from tools.auto_repair.model_api import api_base  # noqa: E402
+from tools.auto_repair import run_files  # noqa: E402
 STATE_DIR = os.path.join(ROOT, ".bench")
 ACTIVE = os.path.join(STATE_DIR, "active.json")
 LOGS_DIR = os.path.join(ROOT, "logs")
@@ -278,7 +279,7 @@ def leftovers(paths: dict, packages: list) -> list:
     top of the result and log directories when a run ends."""
     files = [p for d in (paths["result_dir"], paths["log_dir"]) if os.path.isdir(d)
              for p in sorted(glob.glob(os.path.join(d, "*"))) if os.path.isfile(p)]
-    files += [p for p in (os.path.join(ROOT, "data", "case_study", f"{pkg}_diff.log")
+    files += [p for p in (os.path.join(run_files.diff_log_dir(), f"{pkg}_diff.log")
                           for pkg in case_names(paths, packages)) if os.path.isfile(p)]
     return files
 
@@ -294,27 +295,19 @@ def free_name(paths: dict, name: str) -> str:
     return candidate
 
 
-def archive(paths: dict, packages: list, name: str) -> tuple:
-    """Move the files an interrupted run left into a new run directory: name,
-    or name2, name3... so that an archive never mixes runs. Returns the
-    directory's name and the files moved."""
+def archive(paths: dict, packages: list, name: str, stage_root: str = None) -> tuple:
+    """Move the files an interrupted run left into a new run directory, a
+    directory for each package (tools/auto_repair/run_files.py): name, or
+    name2, name3... so that an archive never mixes runs. With stage_root, the
+    logs of the packages' last builds go with them. Returns the directory's
+    name and the files moved."""
     pilot = f"pilot_{name.removesuffix('_stopped')}.log"
     logs = glob.glob(os.path.join(LOGS_DIR, pilot)) + glob.glob(os.path.join(ROOT, pilot))
-    files = leftovers(paths, packages)
-    if not files and not logs:
+    if not leftovers(paths, packages) and not logs:
         return name, []
     name = free_name(paths, name)
-    moved = []
-    for path in files:
-        target = paths["result_dir"] if path.startswith(paths["result_dir"] + os.sep) else paths["log_dir"]
-        os.makedirs(os.path.join(target, name), exist_ok=True)
-        os.replace(path, os.path.join(target, name, os.path.basename(path)))
-        moved.append(os.path.relpath(path, ROOT))
-    for path in logs:
-        os.makedirs(os.path.join(paths["log_dir"], name), exist_ok=True)
-        os.replace(path, os.path.join(paths["log_dir"], name, os.path.basename(path)))
-        moved.append(os.path.relpath(path, ROOT))
-    return name, moved
+    moved = run_files.archive(paths, sorted(set(run_files.cases(paths)) | set(packages)), name, stage_root, logs)
+    return name, [os.path.relpath(p, ROOT) for p in moved]
 
 
 def fail(message: str) -> None:
@@ -454,7 +447,7 @@ def cmd_resume(profile: dict, source: str, workspace: str, background: bool, att
     profile["attempts"] = attempts
     paths = bench_paths(profile["config"])
     for pkg in case_names(paths, profile["packages"]):
-        if not os.path.isfile(os.path.join(paths["result_dir"], source, f"{pkg}_result.json")):
+        if not run_files.find(os.path.join(paths["result_dir"], source), pkg, "result.json"):
             fail(f"{source} has no result for {pkg}: it was stopped before its first attempt ended "
                  f"(see {os.path.relpath(paths['result_dir'], ROOT)}/)")
     if not profile.get("label") or profile["label"] == load_profile(CONFIG_PATH, {}).get("label"):
@@ -497,7 +490,7 @@ def cmd_stop(profile: dict) -> None:
     # the run of run_repeats.sh that was interrupted is the one whose log is still at the top
     current = sorted(glob.glob(os.path.join(LOGS_DIR, f"pilot_{run['label']}_*.log")))
     name = (os.path.basename(current[-1])[len("pilot_"):-len(".log")] if current else run["label"]) + "_stopped"
-    name, moved = archive(paths, packages, name)
+    name, moved = archive(paths, packages, name, obs_config(run["config"])["script"]["stage_root"])
     if os.path.exists(ACTIVE):
         os.remove(ACTIVE)
     print(f"stopped; {len(moved)} files archived as {name}" if moved else "stopped; nothing to archive")
@@ -518,7 +511,7 @@ def cmd_summary(profile: dict, prefix: str, key_usage: bool) -> None:
         run = os.path.basename(run_dir)
         if not os.path.isdir(run_dir) or any(r[0] == run for r in rows):
             continue
-        for path in sorted(glob.glob(os.path.join(paths["result_dir"], run, "*_result.json"))):
+        for _, path in run_files.package_files(os.path.join(paths["result_dir"], run), "result.json"):
             with open(path) as f:
                 d = json.load(f)
             ok = ("yes" if d["success"] else "INFRA" if d.get("infrastructure_error")
@@ -528,7 +521,7 @@ def cmd_summary(profile: dict, prefix: str, key_usage: bool) -> None:
             rows.append((run, d["package"], ok, str(d.get("success_attempt") or "-"), str(attempts),
                          minutes, float(d.get("cost_usd") or 0)))
         if not any(r[0] == run for r in rows):   # a stopped run: no result, the last status
-            for path in sorted(glob.glob(os.path.join(paths["log_dir"], run, "*_status.json"))):
+            for _, path in run_files.package_files(os.path.join(paths["log_dir"], run), "status.json"):
                 with open(path) as f:
                     d = json.load(f)
                 rows.append((run, d["package"], "stop", "-", str(d.get("attempt") or "-"), "-",
@@ -696,7 +689,7 @@ def cmd_archive(profile: dict, name: str) -> None:
     if run and run["alive"]:
         fail(f"run {run['label']} is active; stop it with `make stop`")
     paths = bench_paths(profile["config"])
-    name, moved = archive(paths, profile["packages"], name)
+    name, moved = archive(paths, profile["packages"], name, obs_config(profile["config"])["script"]["stage_root"])
     print(f"archived as {name}:\n" + "\n".join(f"  {p}" for p in moved) if moved else "nothing to archive")
 
 

@@ -13,7 +13,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from watch_run import CALL, PROGRESS, host_path, short, tail_text  # noqa: E402
-from tools.auto_repair import bench_config, paths  # noqa: E402
+from tools.auto_repair import bench_config, paths, run_files  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ATTEMPT = re.compile(r"--- Build attempt (\d+)/(\d+) ---")
@@ -224,7 +224,7 @@ def last_run_lines(result_dir):
         return [dim("no runs yet")]
     latest = max(runs, key=os.path.getmtime)
     out = [f"\n{dim('last run')} {bold(os.path.basename(latest))}"]
-    for path in sorted(glob.glob(os.path.join(latest, "*_result.json"))):
+    for _, path in run_files.package_files(latest, "result.json"):
         r = read_json(path)
         attempts = int(r.get("previous_attempts") or 0) + len(r.get("attempts") or [])
         verdict = (green(f"✓ success in attempt {r.get('success_attempt')}") if r.get("success")
