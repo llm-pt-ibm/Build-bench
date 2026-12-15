@@ -758,7 +758,7 @@ if _runtime:
         assert "timed out after 3 s" in run_experiment("demo", workspace, "sleep 60", 3, cfg)
         left = subprocess.run([_runtime, "ps", "-a", "--format", "{{.Names}}"], capture_output=True, text=True,
                               env=container_mod.runtime_env()).stdout
-        assert "bench-demo-exp" not in left, left
+        assert not [n for n in left.split() if n.startswith(container_mod.name(cfg, "demo", "exp"))], left
         # stopping a run stops its experiments too
         import threading  # noqa: E402
         import time  # noqa: E402
