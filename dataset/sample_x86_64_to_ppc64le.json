@@ -810,7 +810,7 @@
    "N3": "several spots or files, code bundled or vendored from a third party (or the version of a dependency that lacks ppc64le), or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package that the fix must work around (changing a dependency's version is N3)"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54).",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54). On 2026-12-16 the 43 reference ports that had started from a model's fix were written again with Claude Code, and the levels were checked against them: miniprot moved from N3 to N2 (its port is four lines in one file, a localized change that needs one fact of ppc64le, as those of ksw2 and minimap2), so the levels hold 13, 18, 11 and 12 cases (54).",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -881,11 +881,14 @@
     "env": "tools-power9"
    },
    "miniprot": {
-    "level": "N3",
+    "level": "N2",
     "group": "x86 SIMD (and PowerPC vector code)",
     "evidence": "__m128i with neither SSE nor NEON: an SSE emulation of the kernels (4 files, +214 lines in tools10_1)",
     "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
-    "env": "tools-power9"
+    "env": "tools-power9",
+    "notes": [
+     "N2 since 2026-12-16 (N3 before, from the fix of run tools10_1): its reference port, written again with Claude Code, is four lines in one file, a localized change that needs one fact of ppc64le, as those of ksw2 and minimap2"
+    ]
    },
    "hatch": {
     "level": "N2",

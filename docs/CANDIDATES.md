@@ -62,8 +62,9 @@ one fact of ppc64le or a workaround; N3, several files, vendored code (or the
 version of a dependency that lacks ppc64le), or ppc64le added to a build
 system; N4, a port of architecture-specific code (assembly, VSX, system call
 tables), generated code, or a cause outside the package that the fix must work
-around. The levels were checked against the reference ports on 2026-11-26
-(below). The sample's 33 were classified after the run
+around. The levels were checked against the reference ports on 2026-11-26,
+and again on 2026-12-16 after 43 ports were written again (below). The
+sample's 33 were classified after the run
 `sample_streamlake_3x20_1` (N1 7, N2 10, N3 10, N4 6), so not blindly.
 
 `expansion` in the json lists 27 candidates for 15 cases per level, each
@@ -280,6 +281,27 @@ the model (on 2026-12-14 none of its 35 endpoints on OpenRouter is
 StreamLake's), so it cannot be run as they were. Its data, its acceptance test
 and its reference port stay; `dropped` in the json says why it left. The levels
 hold 13, 17, 12 and 12 cases (54).
+
+## Ports written again; miniprot to N2 (2026-12-16)
+
+The 43 reference ports that had started from a model's fix in a benchmark run
+were written again with Claude Code, from the case and not from that fix, so
+that every port is made the same way; each passes its acceptance test. The
+levels were checked against them as on 2026-11-26, and one case moved:
+miniprot, from N3 to N2. Its port is four lines in one file, a localized
+change that needs one fact of ppc64le, as those of ksw2 and minimap2; its N3
+came from the fix of run `tools10_1` (4 files). The lines a port changes,
+every file of the patch counted:
+
+| Level | Median lines | Range |
+|---|---|---|
+| N1 | 3 | 1-14 |
+| N2 | 4.5 | 1-16 |
+| N3 | 11 | 5-31 |
+| N4 | 326 | 37-908 |
+
+The levels hold 13, 18, 11 and 12 cases (54). Results of runs made before
+this date count miniprot in N3.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
