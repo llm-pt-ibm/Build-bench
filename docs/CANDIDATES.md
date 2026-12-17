@@ -317,8 +317,8 @@ now fix that defect, and their ports keep only the architecture's part:
 | lite-xl-plugin-manager | N1 | links with `-pthread` (glibc 2.28 keeps pthread_join in libpthread) |
 | bngblaster | N2 | defines `PACKET_IGNORE_OUTGOING` (23), which the kernel headers 4.18 lack |
 | xtensor-python | N2 | builds with C++20, which xtensor 0.27 requires |
-| librealsense | N3 | builds the tools without the examples, which link `OpenGL::GL` without looking for it |
-| qcoan | N3 | `-include errno.h` (auxtypes.cpp uses `EBUSY`) |
+| librealsense | N2 (N3 until this date) | builds the tools without the examples, which link `OpenGL::GL` without looking for it |
+| qcoan | N2 (N3 until this date) | `-include errno.h` (auxtypes.cpp uses `EBUSY`) |
 | bwa-mem2 | N3 | `-include stdlib.h -include ctype.h` in safestringlib's `CFLAGS` (GCC 14 and later) |
 | libco | N4 | `co_comm.cpp` in the library of `CMakeLists.txt`, as its Makefile has it |
 
@@ -354,6 +354,29 @@ changes, with the reduced ports:
 
 The levels hold 12, 18, 10 and 12 cases (52). Runs made before this date built
 the seven cases with their earlier recipes, and include libvarlink and cpufetch.
+
+## librealsense and qcoan to N2 (2026-12-17)
+
+With the recipes fixed, the reduced ports of two N3 cases are the size of an
+N2 fix, and the levels were checked against them again. librealsense's port is
+one line in one file: the PowerPC branch of `CMake/unix_config.cmake` matches
+`powerpc64(le)?-linux-gnu`, which the conda triplet
+(`powerpc64le-conda-linux-gnu`) does not, so the build gets the x86 branch and
+`-mssse3`. The error does not point there (every CMake header check fails), so
+it is not N1. qcoan's port is four lines in two makefiles: ppc64le in its
+architecture detection, the `unknown arch` of the error, and `-fsigned-char`,
+since the code relies on a signed `char`, the fact of ppc64le that N2 names.
+Both move from N3 to N2. The lines a port changes:
+
+| Level | Median lines | Range |
+|---|---|---|
+| N1 | 3 | 2-14 |
+| N2 | 4 | 1-16 |
+| N3 | 15.5 | 6-31 |
+| N4 | 326 | 36-908 |
+
+The levels hold 12, 20, 8 and 12 cases (52). Results of runs made before this
+date count librealsense and qcoan in N3.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 

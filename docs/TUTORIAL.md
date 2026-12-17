@@ -134,7 +134,7 @@ llm:
 suites:                               # sets of cases, by difficulty level
   n1: [rtlsdr-airband, libbullet, clanlib, syncterm, ImHex, ...]
   n2: [trigger-rally, bngblaster, xtensor-python, dav2d, ...]
-  n3: [librealsense, schismtracker, noise-suppression-for-voice, ...]
+  n3: [schismtracker, noise-suppression-for-voice, connman, ...]
   n4: [dealii, kluctl, gxhash, ...]
   levels: [...]                       # all 52, n1 to n4
 ```
