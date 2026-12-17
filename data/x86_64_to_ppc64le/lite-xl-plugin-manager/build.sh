@@ -5,5 +5,7 @@
 # in the environment envs/lpm-power9, with $BENCH_JOBS parallel jobs.
 set -euo pipefail
 cd lite-xl-plugin-manager
-meson setup build -Dstatic=true
+# -pthread: lpm.c calls pthread_create and pthread_join, which the glibc of the
+# environment (2.28, the build container's) keeps in libpthread, not in libc
+LDFLAGS="${LDFLAGS:-} -pthread" meson setup build -Dstatic=true
 meson compile -C build -j "$BENCH_JOBS"

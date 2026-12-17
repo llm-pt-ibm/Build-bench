@@ -6,4 +6,8 @@
 # and $BENCH_JOBS.
 set -euo pipefail
 cd coan
+# auxtypes.cpp uses EBUSY without including <errno.h>, and no header of the
+# environment's C++ library (GCC 16) includes it for it; CPPFLAGS from the
+# environment, which its makefiles add to
+export CPPFLAGS="${CPPFLAGS:-} -include errno.h"
 make -f makefile.console main test_aux test_charset test_symtab

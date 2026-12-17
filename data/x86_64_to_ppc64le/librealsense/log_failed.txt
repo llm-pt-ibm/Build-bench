@@ -1,6 +1,6 @@
 === network: through the build host's proxy, which logs every connection
 === build environment: env
-environment gui-power9 07eba05c51b1 in /home/multiarq/.local/share/build-bench/envs/gui-power9
+environment gui-power9 21bf8578a5b9 in /home/multiarq/.local/share/build-bench/envs/gui-power9
 PYTHON=/home/multiarq/.local/share/build-bench/envs/gui-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/gui-power9/test/bin/python
 CC=gcc
 CXX=g++
@@ -10,7 +10,7 @@ PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/gui-power9/build/li
 CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/gui-power9/build
 LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/gui-power9/build/lib
 BENCH_CACHE_DIR=/home/multiarq/yalle/stage/librealsense/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/librealsense/shared (shared caches)
-=== build host: ppc64le, 160 cpus, 94 jobs
+=== build host: ppc64le, 160 cpus, 82 jobs
 === running ./build.sh
 -- The CXX compiler identification is GNU 16.2.0
 -- The C compiler identification is GNU 16.2.0

@@ -80,13 +80,24 @@ for e in $(printf '%s\n' "${envs[@]}" | sort -u); do
   rm -f "envs/$e/build.lock" "envs/$e/tools.lock"   # ppc64le packages
   # the glibc of the build container (RHEL 8: 2.28), as the ppc64le locks have
   # it (sysroot_linux-ppc64le 2.28): with a newer sysroot the compilers make
-  # programs the container cannot run (build scripts, tests)
-  "$py" - "envs/$e/env.yaml" <<'EOF'
-import sys, yaml
+  # programs the container cannot run (build scripts, tests); and each package
+  # env.yaml names without a version at the version of the ppc64le lock, so
+  # that a release newer than the lock's (ffmpeg 9.1 for 9.0.2) does not fail
+  # the case on x86_64 for what ppc64le never sees
+  "$py" - "envs/$e/env.yaml" "$here/envs/$e/build.lock" <<'EOF'
+import os, re, sys, yaml
 with open(sys.argv[1]) as f:
     c = yaml.safe_load(f)
-if c.get("conda") and not any(str(p).startswith("sysroot_linux-64") for p in c["conda"]):
-    c["conda"].append("sysroot_linux-64=2.28")
+locked = {}
+if os.path.isfile(sys.argv[2]):
+    for line in open(sys.argv[2]):
+        m = re.match(r"https://\S+/(?:linux-ppc64le|noarch)/(.+)-([^-]+)-([^-]+)\.(?:conda|tar\.bz2)#", line)
+        if m:
+            locked[m.group(1)] = m.group(2)
+if c.get("conda"):
+    c["conda"] = [f"{p}={locked[p]}" if isinstance(p, str) and p in locked else p for p in c["conda"]]
+    if not any(str(p).startswith("sysroot_linux-64") for p in c["conda"]):
+        c["conda"].append("sysroot_linux-64=2.28")
 with open(sys.argv[1], "w") as f:
     yaml.safe_dump(c, f, sort_keys=False)
 EOF

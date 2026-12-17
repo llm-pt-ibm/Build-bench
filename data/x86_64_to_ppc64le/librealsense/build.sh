@@ -7,8 +7,11 @@
 # $BENCH_JOBS.
 set -euo pipefail
 cd librealsense
+# the tools (rs-enumerate-devices) without the examples: with
+# BUILD_GRAPHICAL_EXAMPLES off, examples/CMakeLists.txt still links them with
+# OpenGL::GL, which only the graphical examples look for
 mkdir -p build/third-party
 ln -sfn ../../../fastcdr build/third-party/fastcdr
 ln -sfn ../../../libdeflate build/third-party/libdeflate
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCHECK_FOR_UPDATES=OFF -DIMPORT_DEPTH_CAM_FW=OFF -DUSE_EXTERNAL_NLOHMANN_JSON=ON -DBUILD_GRAPHICAL_EXAMPLES=OFF -DBUILD_EXAMPLES=ON
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCHECK_FOR_UPDATES=OFF -DIMPORT_DEPTH_CAM_FW=OFF -DUSE_EXTERNAL_NLOHMANN_JSON=ON -DBUILD_GRAPHICAL_EXAMPLES=OFF -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=ON
 cmake --build build --parallel "$BENCH_JOBS"

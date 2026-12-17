@@ -10,7 +10,7 @@ PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib
 CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build
 LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib
 BENCH_CACHE_DIR=/home/multiarq/yalle/stage/xtensor-python/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/yalle/stage/xtensor-python/shared (shared caches)
-=== build host: ppc64le, 160 cpus, 94 jobs
+=== build host: ppc64le, 160 cpus, 82 jobs
 === running ./build.sh
 -- The C compiler identification is GNU 16.2.0
 -- The CXX compiler identification is GNU 16.2.0

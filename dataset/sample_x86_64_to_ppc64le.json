@@ -86,7 +86,8 @@
    "new_case": "make new-case CASE=bngblaster SOURCE=\"https://github.com/rtbrick/bngblaster/archive/refs/tags/1.1.1.tar.gz\" ENV=c-power9",
    "notes": [
     "libdict is not on conda-forge: add github.com/rtbrick/libdict as a source",
-    "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
+    "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le",
+    "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe defines PACKET_IGNORE_OUTGOING (23, as Linux 4.20 defines it), which the kernel headers of the environment (4.18) lack. With the new recipe it builds and passes its acceptance test there; on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
    ],
    "level": "N2"
   },
@@ -113,7 +114,8 @@
    "new_case": "make new-case CASE=librealsense SOURCE=\"https://github.com/IntelRealSense/librealsense/archive/v2.59.1.tar.gz fastcdr=https://api.opensuse.org/public/source/openSUSE:Factory/librealsense/fastcdr-1.0.25.tar.xz?rev=7722a28b3ea2415a27f8a70b993770ff&expand=1 libdeflate=https://api.opensuse.org/public/source/openSUSE:Factory/librealsense/libdeflate-1.25.tar.xz?rev=7722a28b3ea2415a27f8a70b993770ff&expand=1\" ENV=gui-power9",
    "notes": [
     "fastcdr and libdeflate come from OBS as sources: CMake would download them",
-    "openSUSE carries 7 patch(es): apply only those the x86_64 build needs, none for ppc64le"
+    "openSUSE carries 7 patch(es): apply only those the x86_64 build needs, none for ppc64le",
+    "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe builds the tools without the examples (BUILD_EXAMPLES off): with BUILD_GRAPHICAL_EXAMPLES off the examples still link OpenGL::GL, which only the graphical examples look for. With the new recipe it builds and passes its acceptance test there; on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
    ],
    "level": "N3"
   },
@@ -138,7 +140,8 @@
    "new_case": "make new-case CASE=xtensor-python SOURCE=\"https://github.com/xtensor-stack/xtensor-python/archive/refs/tags/0.29.0/xtensor-python-0.29.0.tar.gz\" ENV=py-power9",
    "notes": [
     "doctest is not on conda-forge for ppc64le (header-only: add it as a source if the tests need it)",
-    "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le"
+    "openSUSE carries 1 patch(es): apply only those the x86_64 build needs, none for ppc64le",
+    "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe builds with C++20 (in the Release flags, after the -std of test/ and benchmark/), which the xtensor of the environment (0.27) requires. With the new recipe it builds and passes its acceptance test there; on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
    ],
    "level": "N2"
   },
@@ -349,7 +352,8 @@
    ],
    "new_case": "make new-case CASE=wl-screenrec SOURCE=\"https://api.opensuse.org/public/source/openSUSE:Factory/wl-screenrec/wl-screenrec-0.3.2%2Bgit.20260810T091406.73b5890.tar.gz?rev=daaae22e6ee02753bc85e6bdd7558e65&expand=1 vendor=https://api.opensuse.org/public/source/openSUSE:Factory/wl-screenrec/vendor.tar.zst?rev=daaae22e6ee02753bc85e6bdd7558e65&expand=1\" ENV=rust-power9",
    "notes": [
-    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)"
+    "vendored dependencies (vendor/) from OBS: build.sh points cargo at them (.cargo/config.toml, vendored-sources)",
+    "2026-12-17: on x86_64 it builds and passes its acceptance test once its environment has the ffmpeg of the ppc64le lock (9.0.2); with 9.1.0, bindgen fails on hwcontext_cuda.h (CUarray), which ffmpeg-sys-next's wrapper does not stub"
    ],
    "level": "N1"
   },
@@ -372,7 +376,9 @@
     "https://api.opensuse.org/public/source/science/qcoan/coan-v2.0.tar.bz2?rev=08d5be2f7603e9ba8c8984676d1edfee&expand=1"
    ],
    "new_case": "make new-case CASE=qcoan SOURCE=\"https://api.opensuse.org/public/source/science/qcoan/coan-v2.0.tar.bz2?rev=08d5be2f7603e9ba8c8984676d1edfee&expand=1\" ENV=c-power9",
-   "notes": [],
+   "notes": [
+    "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe adds -include errno.h to CPPFLAGS: auxtypes.cpp uses EBUSY without including <errno.h>. With the new recipe it builds and passes its acceptance test there; on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
+   ],
    "level": "N3"
   },
   "json-schema-validator": {
@@ -553,28 +559,6 @@
    ],
    "level": "N1"
   },
-  "libvarlink": {
-   "group": "system and CPU behavior tests",
-   "evidence": "test-symbols fails",
-   "cause_seen_in_log": true,
-   "env": "c-power9",
-   "version": "24",
-   "obs": {
-    "project": "openSUSE:Factory",
-    "rev": "c2c1ec55fc29ea09fa3162ce5291cea7",
-    "ppc64le_log": "https://api.opensuse.org/public/build/openSUSE:Factory:PowerPC/standard/ppc64le/libvarlink/_log"
-   },
-   "minutes": {
-    "x86_64": 0.5,
-    "ppc64le": 0.6
-   },
-   "sources": [
-    "https://github.com/varlink/libvarlink/archive/refs/tags/24.tar.gz"
-   ],
-   "new_case": "make new-case CASE=libvarlink SOURCE=\"https://github.com/varlink/libvarlink/archive/refs/tags/24.tar.gz\" ENV=c-power9",
-   "notes": [],
-   "level": "N3"
-  },
   "lpcnet": {
    "group": "system and CPU behavior tests",
    "evidence": "SIMD_functions test fails",
@@ -732,7 +716,9 @@
   "ptcpdump": "a case until 2026-12-04 (N4, its acceptance test can check only --version: its fix is BPF objects and registers for ppc64le, and capturing packets needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
   "inspektor-gadget": "a case until 2026-12-04 (N4, its acceptance test can check only --help and version: its fix is BPF objects and a syscall table for ppc64le, and loading BPF programs needs root, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
   "pwru": "a case until 2026-12-04 (N4, its acceptance test runs it and its Go tests but cannot trace: its fix is a vmlinux.h and the kprobe registers of PowerPC, and tracing needs root and BPF, which the containers do not give; the model failed it): a test that does not reach the code a fix changes cannot tell a right fix from a wrong one, so the case left the suites (its data and test stay in the repository)",
-  "meow_hash": "a case from 2026-11-26 until 2026-12-14 (N4, the second N4 reserve of the expansion, in python-PySDL2's place): no run has it, since the runs of deepseek-v4.1-flash on streamlake/fp8 (3 attempts of 20 rounds, 2026-11-17 to 24), whose results cover the other 54 cases, came before it, and that provider no longer serves the model (on 2026-12-14 none of its 35 endpoints on OpenRouter is StreamLake's), so the case cannot be run as the others were; it left the suites (its data and test stay in the repository)"
+  "meow_hash": "a case from 2026-11-26 until 2026-12-14 (N4, the second N4 reserve of the expansion, in python-PySDL2's place): no run has it, since the runs of deepseek-v4.1-flash on streamlake/fp8 (3 attempts of 20 rounds, 2026-11-17 to 24), whose results cover the other 54 cases, came before it, and that provider no longer serves the model (on 2026-12-14 none of its 35 endpoints on OpenRouter is StreamLake's), so the case cannot be run as the others were; it left the suites (its data and test stay in the repository)",
+  "libvarlink": "a case until 2026-12-17 (N3, test-symbols fails): on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline fails the same way, since the readelf of the environment (binutils 2.30, the build container's) cannot read what the build makes; its reference port was only that workaround, so its failure on ppc64le does not come from the architecture, and the case left the suites (its data and test stay in the repository)",
+  "cpufetch": "a case until 2026-12-17 (N1, an undeclared variable in its PowerPC code, src/ppc/udev.c, a defect of v1.07 only): it builds on x86_64, but cpufetch 1.07 stops with 'malloc failed' (get_topology_from_apic) on the hybrid Intel CPU of the only x86_64 host we had, outside the container too (upstream issue 323, open), so its recipe could not be shown to pass its acceptance test on x86_64; no other release fits (v1.07 is the latest, its later commit fails the same way, and v1.06 and before lack the PowerPC defect), and the case left the suites (its data and test stay in the repository)"
  },
  "not_built": {
   "ensmallen": {
@@ -810,20 +796,13 @@
    "N3": "several spots or files, code bundled or vendored from a third party (or the version of a dependency that lacks ppc64le), or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package that the fix must work around (changing a dependency's version is N3)"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54). On 2026-12-16 the 43 reference ports that had started from a model's fix were written again with Claude Code, and the levels were checked against them: miniprot moved from N3 to N2 (its port is four lines in one file, a localized change that needs one fact of ppc64le, as those of ksw2 and minimap2), so the levels hold 13, 18, 11 and 12 cases (54).",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54). On 2026-12-16 the 43 reference ports that had started from a model's fix were written again with Claude Code, and the levels were checked against them: miniprot moved from N3 to N2 (its port is four lines in one file, a localized change that needs one fact of ppc64le, as those of ksw2 and minimap2), so the levels hold 13, 18, 11 and 12 cases (54). On 2026-12-17 libvarlink (N3) left: its baseline fails on x86_64 too, for the readelf of the environment, so its failure on ppc64le does not come from the architecture; the recipes of 7 cases now fix a defect outside the architecture that their reference ports fixed (expansion.validation.recheck_2026_12_17), and the levels hold 13, 18, 10 and 12 cases (53). The same day cpufetch (N1) left: its test could not run on the hybrid Intel CPU of the only x86_64 host we had, a defect of cpufetch 1.07 there, so the levels hold 12, 18, 10 and 12 cases (52).",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
   "date": "2026-11-18",
   "note": "candidates to reach 15 cases per level with the sample; recipe cases may come from upstream (GitHub) sources, not only from OBS. Each one becomes a case with make new-case and make baseline, as the sample's; a candidate whose baseline does not fail for its cause gives its place to a reserve of its level.",
   "cases": {
-   "cpufetch": {
-    "level": "N1",
-    "group": "architecture detection and Linux headers",
-    "evidence": "an undeclared variable in the PowerPC code (src/ppc/udev.c)",
-    "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
-    "env": "tools-power9"
-   },
    "libzita-resampler": {
     "level": "N1",
     "group": "x86 compiler flags",
@@ -857,7 +836,10 @@
     "group": "architecture detection and Linux headers",
     "evidence": "no LPM_ARCH_PROCESSOR for ppc64le",
     "origin": "existing case of data/x86_64_to_ppc64le (tools-power9), level from its fix in run tools10_1",
-    "env": "tools-power9"
+    "env": "tools-power9",
+    "notes": [
+     "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe links with -pthread: lpm.c calls pthread_create and pthread_join, which glibc 2.28 (the environment's) keeps in libpthread. With the new recipe it builds and passes its acceptance test there, which now checks for the build host's architecture (on ppc64le the same as before: ppc64le Linux); on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
+    ]
    },
    "ksw2": {
     "level": "N2",
@@ -1035,7 +1017,8 @@
     ],
     "new_case": "make new-case CASE=bwa-mem2 SOURCE=\"https://github.com/bwa-mem2/bwa-mem2/archive/refs/tags/v2.3.tar.gz safestringlib=https://github.com/intel/safestringlib/archive/245c4b8cff1d2e7338b7f3a82828fc8e72b29549.tar.gz\" ENV=tools-power9",
     "notes": [
-     "safestringlib (git submodule ext/safestringlib, at the commit of the tag) is a second source"
+     "safestringlib (git submodule ext/safestringlib, at the commit of the tag) is a second source",
+     "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe adds -include stdlib.h -include ctype.h to safestringlib's CFLAGS: its sources call abort and toupper without including them, an error since GCC 14 (the environment has GCC 16). With the new recipe it builds and passes its acceptance test there; on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
     ]
    },
    "gxhash": {
@@ -1140,7 +1123,8 @@
     "new_case": "make new-case CASE=libco SOURCE=\"https://github.com/Tencent/libco/archive/dc6aafcc5e643d3b454a58acdc78e223634bbd1e.tar.gz\" ENV=c-power9",
     "notes": [
      "Tencent/libco, 8.7k stars, the coroutine library of WeChat's back end",
-     "like brpc's bthread, a context switch to port: two N4 cases of the same kind"
+     "like brpc's bthread, a context switch to port: two N4 cases of the same kind",
+     "2026-12-17: on x86_64, in its environment solved for x86_64 (dataset/validate_on_x86.sh), its baseline failed for a defect outside the architecture, which its reference port also fixed; its recipe adds co_comm.cpp to the library in CMakeLists.txt, as its Makefile has it: co_hook_sys_call.cpp uses its clsCoMutex. With the new recipe it builds and passes its acceptance test there; on ppc64le its baseline still fails for the architecture (log_failed.txt) and its reference port, now only the architecture's part, passes"
     ]
    },
    "minidump-writer": {
@@ -1251,7 +1235,62 @@
    "rerun_on_ppc64le": [
     "dealii",
     "proot"
-   ]
+   ],
+   "recheck_2026_12_17": {
+    "date": "2026-12-17",
+    "scope": "the 37 cases of the suites the script had not built on x86_64",
+    "pass": [
+     "rtlsdr-airband",
+     "libbullet",
+     "clanlib",
+     "syncterm",
+     "ImHex",
+     "backward-cpp",
+     "libzita-resampler",
+     "minigraph",
+     "fermi-lite",
+     "ssw",
+     "trigger-rally",
+     "dav2d",
+     "json-schema-validator",
+     "kpt-cli",
+     "lpcnet",
+     "iprange",
+     "bash-completion-doc",
+     "kismet",
+     "ksw2",
+     "minimap2",
+     "asl",
+     "sqlite",
+     "miniprot",
+     "schismtracker",
+     "noise-suppression-for-voice",
+     "connman",
+     "awww"
+    ],
+    "recipe_fixed": [
+     "lite-xl-plugin-manager",
+     "bngblaster",
+     "xtensor-python",
+     "librealsense",
+     "qcoan",
+     "bwa-mem2",
+     "libco"
+    ],
+    "dropped": [
+     "libvarlink",
+     "cpufetch"
+    ],
+    "note": "27 built and passed as they were. In 8 the baseline failed on x86_64 for a defect outside the architecture that the reference port also fixed: the recipes of 7 now fix it (notes of each case), and their ports keep only the architecture's part; libvarlink, whose port was only that defect, left the suites. The tests of cpufetch and lite-xl-plugin-manager checked for the ppc64le host and now check for the build host's architecture (on ppc64le the same as before), and wl-screenrec failed on a newer ffmpeg than its ppc64le lock's, which the script now pins. cpufetch builds, but could not be run on the hybrid CPU of the host we had, and no other release has its case, so it left the suites. With the 17 cases of valid, all 52 cases build and pass their acceptance test on x86_64",
+    "test_made_host_aware": [
+     "lite-xl-plugin-manager",
+     "cpufetch"
+    ],
+    "env_pinned": {
+     "wl-screenrec": "solved fresh for x86_64, rust-power9 got ffmpeg 9.1.0, whose hwcontext_cuda.h uses CUDA types that ffmpeg-sys-next's bindings wrapper does not stub (the ppc64le lock has 9.0.2); the script now pins each package env.yaml names to the version of the ppc64le lock, and with ffmpeg 9.0.2 it builds and passes"
+    },
+    "unchecked": {}
+   }
   }
  }
 }

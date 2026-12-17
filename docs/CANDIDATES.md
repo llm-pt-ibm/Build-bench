@@ -303,11 +303,63 @@ every file of the patch counted:
 The levels hold 13, 18, 11 and 12 cases (54). Results of runs made before
 this date count miniprot in N3.
 
+## x86_64 checked for every case; seven recipes fixed, libvarlink and cpufetch out (2026-12-17)
+
+`dataset/validate_on_x86.sh` built the 37 cases it had not built on x86_64,
+each in its environment solved for x86_64. 27 built and passed their
+acceptance tests as they were. In 8 the baseline failed on x86_64 too, for a
+defect outside the architecture that the reference port also fixed, so their
+failure on ppc64le was not only the architecture's. The recipes of 7 of them
+now fix that defect, and their ports keep only the architecture's part:
+
+| Case | Level | What its recipe now does |
+|---|---|---|
+| lite-xl-plugin-manager | N1 | links with `-pthread` (glibc 2.28 keeps pthread_join in libpthread) |
+| bngblaster | N2 | defines `PACKET_IGNORE_OUTGOING` (23), which the kernel headers 4.18 lack |
+| xtensor-python | N2 | builds with C++20, which xtensor 0.27 requires |
+| librealsense | N3 | builds the tools without the examples, which link `OpenGL::GL` without looking for it |
+| qcoan | N3 | `-include errno.h` (auxtypes.cpp uses `EBUSY`) |
+| bwa-mem2 | N3 | `-include stdlib.h -include ctype.h` in safestringlib's `CFLAGS` (GCC 14 and later) |
+| libco | N4 | `co_comm.cpp` in the library of `CMakeLists.txt`, as its Makefile has it |
+
+With the new recipes, all seven build and pass their tests on x86_64. On
+ppc64le each baseline still fails for the architecture (its `log_failed.txt` is
+the new one), and each reduced port passes its acceptance test. libvarlink left
+the suites: its test-symbols fails on x86_64 the same way, for the readelf of
+binutils 2.30, and its port was only that workaround.
+
+Three more needed a change to be checked on x86_64. The tests of
+lite-xl-plugin-manager and cpufetch checked for the ppc64le host (its default
+architecture, a POWER CPU), which no x86_64 host passes; they now check for the
+build host's architecture, the same as before on ppc64le, where both reference
+ports pass them. wl-screenrec failed in bindgen on the `hwcontext_cuda.h` of
+ffmpeg 9.1.0, which the x86_64 solve got where the ppc64le lock has 9.0.2:
+`dataset/validate_on_x86.sh` now pins each package `env.yaml` names to the
+version of the ppc64le lock, and with 9.0.2 it builds and passes. cpufetch
+builds on x86_64, but cpufetch 1.07 stops with "malloc failed" on the hybrid
+Intel CPU of the only x86_64 host we had, outside the container too (upstream
+issue 323). No other release fits: 1.07 is the latest, its later commit fails
+the same way, and 1.06 and before lack the PowerPC defect of the case. So
+cpufetch left the suites too.
+
+So all 52 cases build and pass their tests on x86_64. The lines a port
+changes, with the reduced ports:
+
+| Level | Median lines | Range |
+|---|---|---|
+| N1 | 3 | 2-14 |
+| N2 | 4 | 1-16 |
+| N3 | 11 | 2-31 |
+| N4 | 326 | 36-908 |
+
+The levels hold 12, 18, 10 and 12 cases (52). Runs made before this date built
+the seven cases with their earlier recipes, and include libvarlink and cpufetch.
+
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
 | Package | Status | Why it fails on ppc64le |
 |---|---|---|
-| cpufetch | case | an undeclared variable in the PowerPC code (`src/ppc/udev.c`) |
+| cpufetch | out (2026-12-17) | an undeclared variable in the PowerPC code (`src/ppc/udev.c`) |
 | asl | case | `-march=athlon64` in the x86_64 `Makefile.def`, then 64-bit types defined twice for PowerPC 64 |
 | libzita-resampler | case | `-march=native` and `-DENABLE_SSE2` |
 | lite-xl-plugin-manager | case | no `LPM_ARCH_PROCESSOR` for ppc64le |
