@@ -1,0 +1,36 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment py-power9 c7a487f382d0 in /home/multiarq/.local/share/build-bench/envs/py-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/py-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/py-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/py-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/py-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/reprozip/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/reprozip/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 81 jobs
+=== running ./build.sh
+/home/multiarq/.local/share/build-bench/envs/py-power9/build/lib/python3.12/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: BSD License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running build_ext
+building 'reprozip._pytracer' extension
+gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -O3 -Wall -mcpu=power8 -fPIC -O3 -fno-merge-constants -isystem /home/multiarq/.local/share/build-bench/envs/py-power9/build/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013985653/work=/usr/local/src/conda/python-split-3.12.16 -mcpu=power8 -fPIC -O3 -fno-merge-constants -isystem /home/multiarq/.local/share/build-bench/envs/py-power9/build/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013985653/work=/usr/local/src/conda/python-split-3.12.16 -fPIC -I/home/multiarq/.local/share/build-bench/envs/py-power9/build/include/python3.12 -c native/database.c -o build/temp.linux-ppc64le-cpython-312/native/database.o
+gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -O3 -Wall -mcpu=power8 -fPIC -O3 -fno-merge-constants -isystem /home/multiarq/.local/share/build-bench/envs/py-power9/build/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013985653/work=/usr/local/src/conda/python-split-3.12.16 -mcpu=power8 -fPIC -O3 -fno-merge-constants -isystem /home/multiarq/.local/share/build-bench/envs/py-power9/build/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013985653/work=/usr/local/src/conda/python-split-3.12.16 -fPIC -I/home/multiarq/.local/share/build-bench/envs/py-power9/build/include/python3.12 -c native/ptrace_utils.c -o build/temp.linux-ppc64le-cpython-312/native/ptrace_utils.o
+In file included from native/ptrace_utils.c:9:
+native/config.h:12:9: error: #error Unrecognized architecture!
+   12 | #       error Unrecognized architecture!
+      |         ^~~~~
+error: Command '['gcc', '-fno-strict-overflow', '-Wsign-compare', '-DNDEBUG', '-O3', '-Wall', '-mcpu=power8', '-fPIC', '-O3', '-fno-merge-constants', '-isystem', '/home/multiarq/.local/share/build-bench/envs/py-power9/build/include', '-fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013985653/work=/usr/local/src/conda/python-split-3.12.16', '-mcpu=power8', '-fPIC', '-O3', '-fno-merge-constants', '-isystem', '/home/multiarq/.local/share/build-bench/envs/py-power9/build/include', '-fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/python-split_1793013985653/work=/usr/local/src/conda/python-split-3.12.16', '-fPIC', '-I/home/multiarq/.local/share/build-bench/envs/py-power9/build/include/python3.12', '-c', 'native/ptrace_utils.c', '-o', 'build/temp.linux-ppc64le-cpython-312/native/ptrace_utils.o']' returned non-zero exit status 1.

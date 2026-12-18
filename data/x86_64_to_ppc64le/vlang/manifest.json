@@ -1,0 +1,14 @@
+{
+  "task": {
+    "package": "vlang",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "v": "https://github.com/vlang/v/archive/0.5.3/vlang-0.5.3.tar.gz",
+      "vc": "https://github.com/vlang/vc/archive/18557c3625aff4d8d11afe56d7a72a275d604ef1.tar.gz"
+    },
+    "version": "0.5.3"
+  },
+  "environment": "tools-power9",
+  "version": 1
+}

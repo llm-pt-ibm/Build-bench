@@ -1,0 +1,12 @@
+{
+  "task": {
+    "package": "bvh",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "bvh": "https://github.com/madmann91/bvh/archive/5a9d759c51d9028130b5f25733e2b4b2dc67718b.tar.gz"
+    }
+  },
+  "environment": "c-power9",
+  "version": 1
+}

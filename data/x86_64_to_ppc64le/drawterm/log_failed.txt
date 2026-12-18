@@ -1,0 +1,364 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment gui-power9 21bf8578a5b9 in /home/multiarq/.local/share/build-bench/envs/gui-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/gui-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/gui-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/gui-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/gui-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/gui-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/gui-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/gui-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/gui-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/drawterm/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/drawterm/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 82 jobs
+=== running ./build.sh
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I. -I./include -I./kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 main.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I. -I./include -I./kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 cpu.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I. -I./include -I./kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 readcons.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I. -I./include -I./kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 secstore.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I. -I./include -I./kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 latin1.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I. -I./include -I./kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 posix-factotum.c
+(cd kern; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/kern'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 allocb.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 cache.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 chan.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 data.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dev.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devaudio.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devaudio-unix.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devcons.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devdraw.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devfs-posix.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devip.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devip-posix.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devlfd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devmnt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devmouse.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devpipe.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devroot.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devssl.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devtls.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 devtab.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 error.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 parse.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 pgrp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 procinit.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rwlock.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sleep.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 smalloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 stub.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sysfile.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sysproc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 qio.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 qlock.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 term.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 uart.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 waserror.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 posix.c
+ar r libkern.a allocb.o cache.o chan.o data.o dev.o devaudio.o devaudio-unix.o devcons.o devdraw.o devfs-posix.o devip.o devip-posix.o devlfd.o devmnt.o devmouse.o devpipe.o devroot.o devssl.o devtls.o devtab.o error.o parse.o pgrp.o procinit.o rwlock.o sleep.o smalloc.o stub.o sysfile.o sysproc.o qio.o qlock.o term.o uart.o waserror.o posix.o
+ar: creating libkern.a
+ranlib libkern.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/kern'
+(cd exportfs; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/exportfs'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 exportfs.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 exportsrv.c
+ar r libexportfs.a exportfs.o exportsrv.o
+ar: creating libexportfs.a
+ranlib libexportfs.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/exportfs'
+(cd libauth; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libauth'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 attr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_attr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_challenge.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_getuserpasswd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_proxy.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_respond.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_rpc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 auth_userpasswd.c
+ar r libauth.a attr.o auth_attr.o auth_challenge.o auth_getuserpasswd.o auth_proxy.o auth_respond.o auth_rpc.o auth_userpasswd.o 
+ar: creating libauth.a
+ranlib libauth.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libauth'
+(cd libauthsrv; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libauthsrv'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 _asgetticket.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 _asrdresp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convA2M.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convM2A.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convM2PR.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convM2T.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convM2TR.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convPR2M.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convT2M.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convTR2M.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 nvcsum.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 opasstokey.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 passtokey.c
+ar r libauthsrv.a _asgetticket.o _asrdresp.o convA2M.o convM2A.o convM2PR.o convM2T.o convM2TR.o convPR2M.o convT2M.o convTR2M.o nvcsum.o opasstokey.o passtokey.o 
+ar: creating libauthsrv.a
+ranlib libauthsrv.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libauthsrv'
+(cd libsec; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libsec'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 aes.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 blowfish.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 chacha.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 decodepem.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 des.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 des3CBC.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 des3ECB.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 desCBC.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 desECB.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 desmodes.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dsaalloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dsagen.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dsaprimes.c
+dsaprimes.c: In function 'DSAprimes':
+dsaprimes.c:36:16: warning: variable 'j' set but not used [-Wunused-but-set-variable=]
+   36 |         int i, j, k, n = 6, b = 63;
+      |                ^
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dsaprivtopub.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dsasign.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dsaverify.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 egalloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 egdecrypt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 egencrypt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 eggen.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 egprivtopub.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 egsign.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 egverify.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fastrand.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 genprime.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 genrandom.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 gensafeprime.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 genstrongprime.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 hmac.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 md4.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 md5.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 md5pickle.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 nfastrand.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 prng.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 probably_prime.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rc4.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rsaalloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rsadecrypt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rsaencrypt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rsafill.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rsagen.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rsaprivtopub.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sha1.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sha1pickle.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sha2_64.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sha2block64.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sha2_128.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sha2block128.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 smallprimes.c
+ar r libsec.a aes.o blowfish.o chacha.o decodepem.o des.o des3CBC.o des3ECB.o desCBC.o desECB.o desmodes.o dsaalloc.o dsagen.o dsaprimes.o dsaprivtopub.o dsasign.o dsaverify.o egalloc.o egdecrypt.o egencrypt.o eggen.o egprivtopub.o egsign.o egverify.o fastrand.o genprime.o genrandom.o gensafeprime.o genstrongprime.o hmac.o md4.o md5.o md5pickle.o nfastrand.o prng.o probably_prime.o rc4.o rsaalloc.o rsadecrypt.o rsaencrypt.o rsafill.o rsagen.o rsaprivtopub.o sha1.o sha1pickle.o sha2_64.o sha2block64.o sha2_128.o sha2block128.o smallprimes.o 
+ar: creating libsec.a
+ranlib libsec.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libsec'
+(cd libmp; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libmp'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 betomp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 crt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 letomp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpadd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpaux.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpcmp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpfactorial.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpdigdiv.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpdiv.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpeuclid.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpexp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpextendedgcd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpfmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpinvert.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpleft.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpmod.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpmul.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mprand.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpright.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpsub.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mptobe.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mptoi.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mptole.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mptoui.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mptouv.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mptov.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpvecadd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpveccmp.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpvecdigmuladd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mpvecsub.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 strtomp.c
+ar r libmp.a betomp.o crt.o letomp.o mpadd.o mpaux.o mpcmp.o mpfactorial.o mpdigdiv.o mpdiv.o mpeuclid.o mpexp.o mpextendedgcd.o mpfmt.o mpinvert.o mpleft.o mpmod.o mpmul.o mprand.o mpright.o mpsub.o mptobe.o mptoi.o mptole.o mptoui.o mptouv.o mptov.o mpvecadd.o mpveccmp.o mpvecdigmuladd.o mpvecsub.o strtomp.o
+ar: creating libmp.a
+ranlib libmp.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libmp'
+(cd libmemdraw; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libmemdraw'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 alloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 arc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 cload.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 cmap.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 cread.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 defont.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 draw.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 ellipse.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fillpoly.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 hwdraw.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 line.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 load.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 openmemsubfont.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 poly.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 read.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 string.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 subfont.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 unload.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 write.c
+ar r libmemdraw.a alloc.o arc.o cload.o cmap.o cread.o defont.o draw.o ellipse.o fillpoly.o hwdraw.o line.o load.o openmemsubfont.o poly.o read.o string.o subfont.o unload.o write.o
+ar: creating libmemdraw.a
+ranlib libmemdraw.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libmemdraw'
+(cd libmemlayer; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libmemlayer'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 draw.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 lalloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 layerop.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 ldelete.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 lhide.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 line.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 load.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 lorigin.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 lsetrefresh.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 ltofront.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 ltorear.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 unload.c
+ar r libmemlayer.a draw.o lalloc.o layerop.o ldelete.o lhide.o line.o load.o lorigin.o lsetrefresh.o ltofront.o ltorear.o unload.o
+ar: creating libmemlayer.a
+ranlib libmemlayer.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libmemlayer'
+(cd libdraw; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libdraw'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 alloc.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 arith.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 bytesperline.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 chan.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 defont.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 drawrepl.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 icossin.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 icossin2.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rectclip.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rgb.c
+ar r libdraw.a alloc.o arith.o bytesperline.o chan.o defont.o drawrepl.o icossin.o icossin2.o rectclip.o rgb.o
+ar: creating libdraw.a
+ranlib libdraw.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libdraw'
+(cd gui-x11; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/gui-x11'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2   -c -o x11.o x11.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2   -c -o keysym2ucs-x11.o keysym2ucs-x11.c
+ar r libgui.a x11.o keysym2ucs-x11.o
+ranlib libgui.a
+ar: creating libgui.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/gui-x11'
+(cd libc; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libc'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 charstod.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 cleanname.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convD2M.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convM2D.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convM2S.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 convS2M.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 crypt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dial.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dirfstat.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dirfwstat.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dirmodefmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dirstat.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dirwstat.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dofmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 dorfmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 encodefmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fcallfmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fltfmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtfd.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtfdflush.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtlock.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtquote.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtrune.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtstr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fmtvprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 fprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 getfields.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 getpid.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 lock.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 mallocz.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 nan64.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 netmkaddr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 nsec.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 pow10.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 pushssl.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 pushtls.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 read9pmsg.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 readn.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 rune.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runefmtstr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runeseprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runesmprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runesnprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runesprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runestrchr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runestrlen.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runestrstr.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runetype.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runevseprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runevsmprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 runevsnprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 seprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 smprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 snprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 strecpy.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 strtod.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 strtoll.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 sysfatal.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 time.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 tokenize.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 truerand.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 u16.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 u32.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 u64.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 utfecpy.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 utflen.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 utfnlen.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 utfrrune.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 utfrune.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 utfutf.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 vfprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 vseprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 vsmprint.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 vsnprint.c
+ar r libc.a charstod.o cleanname.o convD2M.o convM2D.o convM2S.o convS2M.o crypt.o dial.o dirfstat.o dirfwstat.o dirmodefmt.o dirstat.o dirwstat.o dofmt.o dorfmt.o encodefmt.o fcallfmt.o fltfmt.o fmt.o fmtfd.o fmtfdflush.o fmtlock.o fmtprint.o fmtquote.o fmtrune.o fmtstr.o fmtvprint.o fprint.o getfields.o getpid.o lock.o mallocz.o nan64.o netmkaddr.o nsec.o pow10.o pushssl.o pushtls.o read9pmsg.o readn.o rune.o runefmtstr.o runeseprint.o runesmprint.o runesnprint.o runesprint.o runestrchr.o runestrlen.o runestrstr.o runetype.o runevseprint.o runevsmprint.o runevsnprint.o seprint.o smprint.o snprint.o sprint.o strecpy.o strtod.o strtoll.o sysfatal.o time.o tokenize.o truerand.o u16.o u32.o u64.o utfecpy.o utflen.o utfnlen.o utfrrune.o utfrune.o utfutf.o vfprint.o vseprint.o vsmprint.o vsnprint.o
+ar: creating libc.a
+ranlib libc.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libc'
+(cd libip; make)
+make[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libip'
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 eipfmt.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 parseip.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 classmask.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 bo.c
+gcc -Wall -Wno-missing-braces -fno-strict-aliasing -ggdb -I.. -I../include -I../kern -c -I/usr/X11R6/include -D_THREAD_SAFE -pthread -O2 ipaux.c
+ar r libip.a eipfmt.o parseip.o classmask.o bo.o ipaux.o 
+ar: creating libip.a
+ranlib libip.a
+make[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/drawterm/drawterm/libip'
+arch=`uname -m|sed 's/i.86/386/;s/Power Macintosh/power/; s/x86_64/amd64/'`; \
+(cd posix-$arch &&  make)
+/bin/sh: line 1: cd: posix-ppc64le: No such file or directory
+make: *** [Make.unix:22: libmachdep.a] Error 1

@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "reprozip",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "reprozip": "https://github.com/VIDA-NYU/reprozip/archive/refs/tags/1.3.2.tar.gz"
+    },
+    "version": "1.3.2"
+  },
+  "environment": "py-power9",
+  "version": 1
+}

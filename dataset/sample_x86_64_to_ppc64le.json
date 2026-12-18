@@ -1219,22 +1219,25 @@
   },
   "reserves": {
    "N1": {
-    "megahit": "upstream: CMakeLists.txt builds megahit_core with -mbmi2 -DUSE_BMI2 -mpopcnt (730 stars)",
-    "qore-ncurses-module": "OBS: configure's config.guess (2008) cannot guess ppc64le; needs the qore interpreter, not on conda-forge"
+    "qore-ncurses-module": "OBS: configure's config.guess (2008) cannot guess ppc64le; needs the qore interpreter, not on conda-forge",
+    "libultrahdr": "upstream (v2.0.2, gui-power9): CMake's architecture detection stops at ppc64le (\"Architecture: ppc64le not recognized\"); a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet; its unit tests clone googletest, so a test would round-trip its sample application (ultrahdr_app) instead",
+    "bvh": "upstream (commit 5a9d759, c-power9): -march=native in the CMake file of its tests; a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet"
    },
    "N2": {
     "PrusaSlicer": "OBS: narrowing conversion in boost/numeric/interval/detail/ppc_rounding_control.hpp; heavy dependencies (CGAL, OpenVDB, wxWidgets)",
-    "massivethreads": "upstream: context switch for x86, SPARC and aarch64, with a portable MYTH_ARCH_UNIVERSAL fallback"
+    "massivethreads": "upstream: context switch for x86, SPARC and aarch64, with a portable MYTH_ARCH_UNIVERSAL fallback",
+    "megahit": "upstream (1.2.9, c-power9): megahit_core builds with -mbmi2 -DUSE_BMI2 -mpopcnt, and its code has x86 cpuid assembly (cpu_dispatch.h) and BMI2's _pdep (kmrns.h), more than one spot: N2, not N1 as first thought; a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet",
+    "drawterm": "upstream (commit 77d5a79, gui-power9): make CONF=unix wants a posix-ppc64le directory; its Make.pthread with the portable posix-port fits; a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet"
    },
-   "N3": {
-    "cen64": "upstream: SSE intrinsics throughout (Debian: amd64 only)",
-    "SPTAG": "upstream: SSE/AVX distance functions (InstructionUtils.h)"
-   },
+   "N3": {},
    "N4": {
     "godot3": "OBS: thirdparty/libvpx's x86 MMX/SSE sources built on ppc64; SCons build of the whole engine (49 min on OBS x86_64)",
     "nodejs26": "OBS: V8's generated assembly has offsets out of range (operand out of range); a build of about an hour",
     "jaxlib": "existing case (Bazel, hours)",
-    "tensorflow": "existing case (Bazel, hours)"
+    "tensorflow": "existing case (Bazel, hours)",
+    "vlang": "upstream (0.5.3 with the bootstrap C of vc at 18557c3, tools-power9): V's generated bootstrap compiler (vc/v.c) and its vlib have no struct stat layout and no gettid system call number for ppc64le (#error); a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet",
+    "reprozip": "upstream (1.3.2, py-power9): its ptrace tracer knows x86 registers and system call tables only (native/config.h: #error Unrecognized architecture); a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet; a test must trace a program with ptrace",
+    "cen64": "upstream (commit e0641c8, gui-power9): its RSP has a directory per architecture, x86_64's only, of SSE intrinsics; with GCC's emulation they clash with AltiVec's vector keywords and x86 inline assembly (Debian: amd64 only); a case directory since 2026-12-17 (make new-case and make baseline: build.sh, manifest.json, log_failed.txt), without an acceptance test or a reference port yet; the emulator runs nothing without the N64's boot ROM (PIF), so a test would have to drive the RSP directly"
    }
   },
   "validation": {

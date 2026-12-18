@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "megahit",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "megahit": "https://github.com/voutcn/megahit/archive/refs/tags/v1.2.9.tar.gz"
+    },
+    "version": "1.2.9"
+  },
+  "environment": "c-power9",
+  "version": 1
+}

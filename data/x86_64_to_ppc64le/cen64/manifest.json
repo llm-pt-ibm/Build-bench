@@ -1,0 +1,12 @@
+{
+  "task": {
+    "package": "cen64",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "cen64": "https://github.com/n64dev/cen64/archive/e0641c8452a3ae8edcd2bf4e46794bb4eaafc076.tar.gz"
+    }
+  },
+  "environment": "gui-power9",
+  "version": 1
+}

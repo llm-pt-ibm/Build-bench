@@ -1,0 +1,1170 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/megahit/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/megahit/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 82 jobs
+=== running ./build.sh
+CMake Warning (deprecated) at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ZLIB: /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/libz.so (found version "1.3.2")
+-- Found OpenMP_C: -fopenmp (found version "5.2")
+-- Found OpenMP_CXX: -fopenmp (found version "5.2")
+-- Found OpenMP: TRUE (found version "5.2")
+-- Build type: Release:  -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"'
+-- Configuring done (1.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -S/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit -B/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build --check-build-system CMakeFiles/Makefile.cmake 0
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -E cmake_progress_start /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build/CMakeFiles /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build//CMakeFiles/progress.marks
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_core.dir/build.make CMakeFiles/megahit_core.dir/depend
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_core_popcnt.dir/build.make CMakeFiles/megahit_core_popcnt.dir/depend
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_core_no_hw_accel.dir/build.make CMakeFiles/megahit_core_no_hw_accel.dir/depend
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_toolkit.dir/build.make CMakeFiles/megahit_toolkit.dir/depend
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+cd /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build && /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -E cmake_depends "Unix Makefiles" /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build/CMakeFiles/megahit_toolkit.dir/DependInfo.cmake "--color=" megahit_toolkit
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+cd /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build && /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -E cmake_depends "Unix Makefiles" /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build/CMakeFiles/megahit_core.dir/DependInfo.cmake "--color=" megahit_core
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+cd /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build && /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -E cmake_depends "Unix Makefiles" /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build/CMakeFiles/megahit_core_popcnt.dir/DependInfo.cmake "--color=" megahit_core_popcnt
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+cd /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build && /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -E cmake_depends "Unix Makefiles" /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build/CMakeFiles/megahit_core_no_hw_accel.dir/DependInfo.cmake "--color=" megahit_core_no_hw_accel
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_toolkit.dir/build.make CMakeFiles/megahit_toolkit.dir/build
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_core.dir/build.make CMakeFiles/megahit_core.dir/build
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_core_popcnt.dir/build.make CMakeFiles/megahit_core_popcnt.dir/build
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gmake  -f CMakeFiles/megahit_core_no_hw_accel.dir/build.make CMakeFiles/megahit_core_no_hw_accel.dir/build
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/cmake -E create_symlink megahit_core_no_hw_accel megahit_toolkit
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[2]: Entering directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+[  0%] Building CXX object CMakeFiles/megahit_core.dir/src/main.cpp.o
+[  3%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/main.cpp.o
+[  3%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/main.cpp.o
+[  3%] Building CXX object CMakeFiles/megahit_core.dir/src/main_assemble.cpp.o
+[  4%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/main_buildlib.cpp.o
+[  5%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/main_assemble.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/main.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/main.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/main.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/main.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/main.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/main.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/main.cpp.o -MF CMakeFiles/megahit_core.dir/src/main.cpp.o.d -o CMakeFiles/megahit_core.dir/src/main.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main.cpp
+[  7%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/main_buildlib.cpp.o
+[  7%] Building CXX object CMakeFiles/megahit_core.dir/src/main_local_assemble.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/main_assemble.cpp.o -MF CMakeFiles/megahit_core.dir/src/main_assemble.cpp.o.d -o CMakeFiles/megahit_core.dir/src/main_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_assemble.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/main_assemble.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/main_assemble.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/main_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_assemble.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/main_buildlib.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/main_buildlib.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/main_buildlib.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_buildlib.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/main_local_assemble.cpp.o -MF CMakeFiles/megahit_core.dir/src/main_local_assemble.cpp.o.d -o CMakeFiles/megahit_core.dir/src/main_local_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp
+[  8%] Building CXX object CMakeFiles/megahit_core.dir/src/main_buildlib.cpp.o
+[  9%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/main_assemble.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/main_buildlib.cpp.o -MF CMakeFiles/megahit_core.dir/src/main_buildlib.cpp.o.d -o CMakeFiles/megahit_core.dir/src/main_buildlib.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_buildlib.cpp
+[ 10%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/main_iterate.cpp.o
+[ 10%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/main_local_assemble.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/main_assemble.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/main_assemble.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/main_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_assemble.cpp
+[ 12%] Building CXX object CMakeFiles/megahit_core.dir/src/main_iterate.cpp.o
+[ 12%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/main_local_assemble.cpp.o
+[ 13%] Building CXX object CMakeFiles/megahit_core.dir/src/utils/options_description.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/main_iterate.cpp.o -MF CMakeFiles/megahit_core.dir/src/main_iterate.cpp.o.d -o CMakeFiles/megahit_core.dir/src/main_iterate.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_iterate.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/main_buildlib.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/main_buildlib.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/main_buildlib.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_buildlib.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/main_iterate.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/main_iterate.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/main_iterate.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_iterate.cpp
+[ 14%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/main_iterate.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/utils/options_description.cpp.o -MF CMakeFiles/megahit_core.dir/src/utils/options_description.cpp.o.d -o CMakeFiles/megahit_core.dir/src/utils/options_description.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/utils/options_description.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/main_local_assemble.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/main_local_assemble.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/main_local_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp
+[ 15%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/main_sdbg_build.cpp.o
+[ 18%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/main_sdbg_build.cpp.o
+[ 18%] Building CXX object CMakeFiles/megahit_core.dir/src/main_sdbg_build.cpp.o
+[ 18%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/bubble_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/main_iterate.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/main_iterate.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/main_iterate.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_iterate.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/main_local_assemble.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/main_local_assemble.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/main_local_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/main_sdbg_build.cpp.o -MF CMakeFiles/megahit_core.dir/src/main_sdbg_build.cpp.o.d -o CMakeFiles/megahit_core.dir/src/main_sdbg_build.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_sdbg_build.cpp
+[ 19%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/utils/options_description.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/main_sdbg_build.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/main_sdbg_build.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/main_sdbg_build.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_sdbg_build.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/main_sdbg_build.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/main_sdbg_build.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/main_sdbg_build.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_sdbg_build.cpp
+[ 20%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/utils/options_description.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/bubble_remover.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/bubble_remover.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/bubble_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/bubble_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/utils/options_description.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/utils/options_description.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/utils/options_description.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/utils/options_description.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/utils/options_description.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/utils/options_description.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/utils/options_description.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/utils/options_description.cpp
+[ 21%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/contig_output.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/contig_output.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/contig_output.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/contig_output.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/contig_output.cpp
+[ 23%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/bubble_remover.cpp.o
+[ 23%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/sdbg_pruning.cpp.o
+[ 25%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/contig_output.cpp.o
+[ 25%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/bubble_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/bubble_remover.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/bubble_remover.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/bubble_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/bubble_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/sdbg_pruning.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/sdbg_pruning.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/sdbg_pruning.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/sdbg_pruning.cpp
+[ 27%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/low_depth_remover.cpp.o
+[ 29%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/low_depth_remover.cpp.o
+[ 29%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/low_depth_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/bubble_remover.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/bubble_remover.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/bubble_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/bubble_remover.cpp
+[ 29%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/contig_output.cpp.o
+[ 29%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/tip_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/contig_output.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/contig_output.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/contig_output.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/contig_output.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/low_depth_remover.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/low_depth_remover.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/low_depth_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/low_depth_remover.cpp
+[ 30%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/unitig_graph.cpp.o
+[ 31%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/sdbg_pruning.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/low_depth_remover.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/low_depth_remover.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/low_depth_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/low_depth_remover.cpp
+[ 32%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/sdbg_pruning.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/low_depth_remover.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/low_depth_remover.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/low_depth_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/low_depth_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/contig_output.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/contig_output.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/contig_output.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/contig_output.cpp
+[ 33%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/tip_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/tip_remover.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/tip_remover.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/tip_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/tip_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/sdbg_pruning.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/sdbg_pruning.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/sdbg_pruning.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/sdbg_pruning.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/sdbg_pruning.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/sdbg_pruning.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/sdbg_pruning.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/sdbg_pruning.cpp
+[ 34%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/tip_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/unitig_graph.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/unitig_graph.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/unitig_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.cpp
+g++: error: unrecognized command-line option '-mbmi2'
+[ 34%] Built target megahit_toolkit
+[ 34%] Building CXX object CMakeFiles/megahit_core.dir/src/assembly/weak_link_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/tip_remover.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/tip_remover.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/tip_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/tip_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/assembly/weak_link_remover.cpp.o -MF CMakeFiles/megahit_core.dir/src/assembly/weak_link_remover.cpp.o.d -o CMakeFiles/megahit_core.dir/src/assembly/weak_link_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/weak_link_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/tip_remover.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/tip_remover.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/tip_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/tip_remover.cpp
+[ 36%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/unitig_graph.cpp.o
+[ 36%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph.cpp.o
+[ 38%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/unitig_graph.cpp.o
+[ 38%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/assembly/weak_link_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+[ 40%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/weak_link_remover.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/unitig_graph.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/unitig_graph.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/unitig_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.cpp
+[ 40%] Building CXX object CMakeFiles/megahit_core.dir/src/idba/contig_graph.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/unitig_graph.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/unitig_graph.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/unitig_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.cpp
+[ 41%] Building CXX object CMakeFiles/megahit_core.dir/src/idba/hash_graph.cpp.o
+[ 43%] Building CXX object CMakeFiles/megahit_core.dir/src/idba/contig_graph_branch_group.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/weak_link_remover.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/weak_link_remover.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/weak_link_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/weak_link_remover.cpp
+[ 43%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/assembly/weak_link_remover.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/assembly/weak_link_remover.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/assembly/weak_link_remover.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/weak_link_remover.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.cpp
+g++: error: unrecognized command-line option '-mbmi2'
+[ 45%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph_branch_group.cpp.o
+[ 45%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/hash_graph.cpp.o
+[ 46%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph_branch_group.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/idba/contig_graph.cpp.o -MF CMakeFiles/megahit_core.dir/src/idba/contig_graph.cpp.o.d -o CMakeFiles/megahit_core.dir/src/idba/contig_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph_branch_group.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph_branch_group.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/contig_graph_branch_group.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph_branch_group.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph_branch_group.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph_branch_group.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph_branch_group.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph_branch_group.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/idba/contig_graph_branch_group.cpp.o -MF CMakeFiles/megahit_core.dir/src/idba/contig_graph_branch_group.cpp.o.d -o CMakeFiles/megahit_core.dir/src/idba/contig_graph_branch_group.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph_branch_group.cpp
+[ 47%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/idba/hash_graph.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/hash_graph.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/hash_graph.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/hash_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_graph.cpp
+[ 48%] Building CXX object CMakeFiles/megahit_core.dir/src/sdbg/sdbg_meta.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/idba/hash_graph.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/idba/hash_graph.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/idba/hash_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_graph.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/idba/hash_graph.cpp.o -MF CMakeFiles/megahit_core.dir/src/idba/hash_graph.cpp.o.d -o CMakeFiles/megahit_core.dir/src/idba/hash_graph.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_graph.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mbmi2'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/sdbg/sdbg_meta.cpp.o -MF CMakeFiles/megahit_core.dir/src/sdbg/sdbg_meta.cpp.o.d -o CMakeFiles/megahit_core.dir/src/sdbg/sdbg_meta.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_meta.cpp
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:82: CMakeFiles/megahit_core_popcnt.dir/src/main.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:82: CMakeFiles/megahit_core.dir/src/main.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+[ 49%] Building CXX object CMakeFiles/megahit_core.dir/src/idba/sequence.cpp.o
+[ 51%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/sequence.cpp.o
+[ 51%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_raw_content.cpp.o
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:96: CMakeFiles/megahit_core.dir/src/main_assemble.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/idba/sequence.cpp.o -MF CMakeFiles/megahit_core.dir/src/idba/sequence.cpp.o.d -o CMakeFiles/megahit_core.dir/src/idba/sequence.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/sequence.cpp
+[ 54%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/fastx_reader.cpp.o
+[ 54%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_meta.cpp.o
+[ 55%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/idba/sequence.cpp.o
+[ 55%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_raw_content.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/fastx_reader.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/fastx_reader.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/fastx_reader.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/fastx_reader.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/sequence.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/sequence.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/idba/sequence.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/sequence.cpp
+[ 55%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_meta.cpp.o
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mbmi2'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/idba/sequence.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/idba/sequence.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/idba/sequence.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/sequence.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_raw_content.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_raw_content.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_raw_content.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_raw_content.cpp
+[ 56%] Building CXX object CMakeFiles/megahit_core.dir/src/sdbg/sdbg_raw_content.cpp.o
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+[ 57%] Building CXX object CMakeFiles/megahit_core.dir/src/sdbg/sdbg_writer.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_meta.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_meta.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_meta.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_meta.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/sdbg/sdbg_raw_content.cpp.o -MF CMakeFiles/megahit_core.dir/src/sdbg/sdbg_raw_content.cpp.o.d -o CMakeFiles/megahit_core.dir/src/sdbg/sdbg_raw_content.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_raw_content.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_meta.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_meta.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_meta.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_meta.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+[ 58%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_writer.cpp.o
+[ 58%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/localasm/local_assemble.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/sdbg/sdbg_writer.cpp.o -MF CMakeFiles/megahit_core.dir/src/sdbg/sdbg_writer.cpp.o.d -o CMakeFiles/megahit_core.dir/src/sdbg/sdbg_writer.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_writer.cpp
+[ 60%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/localasm/hash_mapper.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_raw_content.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_raw_content.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_raw_content.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_raw_content.cpp
+[ 60%] Building CXX object CMakeFiles/megahit_core.dir/src/localasm/local_assemble.cpp.o
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:138: CMakeFiles/megahit_core.dir/src/main_local_assemble.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_writer.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_writer.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sdbg/sdbg_writer.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_writer.cpp
+[ 63%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_writer.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/localasm/local_assemble.cpp.o -MF CMakeFiles/megahit_core.dir/src/localasm/local_assemble.cpp.o.d -o CMakeFiles/megahit_core.dir/src/localasm/local_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp
+[ 63%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/local_assemble.cpp.o
+[ 63%] Building CXX object CMakeFiles/megahit_core.dir/src/localasm/hash_mapper.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/localasm/hash_mapper.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/localasm/hash_mapper.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/localasm/hash_mapper.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/hash_mapper.cpp
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+[ 64%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/hash_mapper.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/localasm/hash_mapper.cpp.o -MF CMakeFiles/megahit_core.dir/src/localasm/hash_mapper.cpp.o.d -o CMakeFiles/megahit_core.dir/src/localasm/hash_mapper.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/hash_mapper.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_writer.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_writer.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_writer.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_writer.cpp
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:166: CMakeFiles/megahit_core.dir/src/utils/options_description.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/hash_mapper.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/hash_mapper.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/hash_mapper.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/hash_mapper.cpp
+[ 65%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/fastx_reader.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/localasm/local_assemble.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/localasm/local_assemble.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/localasm/local_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:124: CMakeFiles/megahit_core.dir/src/main_iterate.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:110: CMakeFiles/megahit_core.dir/src/main_buildlib.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:96: CMakeFiles/megahit_core_popcnt.dir/src/main_assemble.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/local_assemble.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/local_assemble.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/local_assemble.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:110: CMakeFiles/megahit_core_popcnt.dir/src/main_buildlib.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:138: CMakeFiles/megahit_core_popcnt.dir/src/main_local_assemble.cpp.o] Error 1
+[ 67%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/sequence_lib.cpp.o
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:124: CMakeFiles/megahit_core_popcnt.dir/src/main_iterate.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:166: CMakeFiles/megahit_core_popcnt.dir/src/utils/options_description.cpp.o] Error 1
+[ 67%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/paired_fastx_reader.cpp.o
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:152: CMakeFiles/megahit_core_popcnt.dir/src/main_sdbg_build.cpp.o] Error 1
+[ 68%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/paired_fastx_reader.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/paired_fastx_reader.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/paired_fastx_reader.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/paired_fastx_reader.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/paired_fastx_reader.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/fastx_reader.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/fastx_reader.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/fastx_reader.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/fastx_reader.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/paired_fastx_reader.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/paired_fastx_reader.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/paired_fastx_reader.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/paired_fastx_reader.cpp
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:152: CMakeFiles/megahit_core.dir/src/main_sdbg_build.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:180: CMakeFiles/megahit_core_popcnt.dir/src/assembly/bubble_remover.cpp.o] Error 1
+[ 69%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/base_engine.cpp.o
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+[ 71%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/sequence_lib.cpp.o
+[ 71%] Building CXX object CMakeFiles/megahit_core.dir/src/sequence/io/fastx_reader.cpp.o
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:180: CMakeFiles/megahit_core.dir/src/assembly/bubble_remover.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/sequence_lib.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/sequence_lib.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sequence/io/sequence_lib.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.cpp
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:222: CMakeFiles/megahit_core.dir/src/assembly/sdbg_pruning.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/sequence_lib.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/sequence_lib.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/sequence_lib.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mbmi2 -DUSE_BMI2 -mpopcnt -MD -MT CMakeFiles/megahit_core.dir/src/sequence/io/fastx_reader.cpp.o -MF CMakeFiles/megahit_core.dir/src/sequence/io/fastx_reader.cpp.o.d -o CMakeFiles/megahit_core.dir/src/sequence/io/fastx_reader.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/fastx_reader.cpp
+[ 72%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sorting/base_engine.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/base_engine.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/base_engine.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/base_engine.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/base_engine.cpp
+[ 73%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmsort_selector.cpp.o
+g++: error: unrecognized command-line option '-mbmi2'
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sorting/base_engine.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sorting/base_engine.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sorting/base_engine.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/base_engine.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:222: CMakeFiles/megahit_core_popcnt.dir/src/assembly/sdbg_pruning.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:208: CMakeFiles/megahit_core_popcnt.dir/src/assembly/low_depth_remover.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:194: CMakeFiles/megahit_core_popcnt.dir/src/assembly/contig_output.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmsort_selector.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmsort_selector.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmsort_selector.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/kmsort_selector.cpp
+[ 74%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmer_counter.cpp.o
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:194: CMakeFiles/megahit_core.dir/src/assembly/contig_output.cpp.o] Error 1
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmer_counter.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmer_counter.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/kmer_counter.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/kmer_counter.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:208: CMakeFiles/megahit_core.dir/src/assembly/low_depth_remover.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:264: CMakeFiles/megahit_core.dir/src/assembly/weak_link_remover.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:236: CMakeFiles/megahit_core_popcnt.dir/src/assembly/tip_remover.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:250: CMakeFiles/megahit_core.dir/src/assembly/unitig_graph.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:292: CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph_branch_group.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:264: CMakeFiles/megahit_core_popcnt.dir/src/assembly/weak_link_remover.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:236: CMakeFiles/megahit_core.dir/src/assembly/tip_remover.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:306: CMakeFiles/megahit_core.dir/src/idba/hash_graph.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:250: CMakeFiles/megahit_core_popcnt.dir/src/assembly/unitig_graph.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:292: CMakeFiles/megahit_core.dir/src/idba/contig_graph_branch_group.cpp.o] Error 1
+[ 75%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s1.cpp.o
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s1.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s1.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s1.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg_s1.cpp
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:334: CMakeFiles/megahit_core.dir/src/sdbg/sdbg_meta.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:278: CMakeFiles/megahit_core_popcnt.dir/src/idba/contig_graph.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:348: CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_raw_content.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:306: CMakeFiles/megahit_core_popcnt.dir/src/idba/hash_graph.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:278: CMakeFiles/megahit_core.dir/src/idba/contig_graph.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:320: CMakeFiles/megahit_core.dir/src/idba/sequence.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:390: CMakeFiles/megahit_core_popcnt.dir/src/localasm/local_assemble.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:320: CMakeFiles/megahit_core_popcnt.dir/src/idba/sequence.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:376: CMakeFiles/megahit_core_popcnt.dir/src/localasm/hash_mapper.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:334: CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_meta.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:362: CMakeFiles/megahit_core.dir/src/sdbg/sdbg_writer.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:348: CMakeFiles/megahit_core.dir/src/sdbg/sdbg_raw_content.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:418: CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/paired_fastx_reader.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:390: CMakeFiles/megahit_core.dir/src/localasm/local_assemble.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mbmi2'
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:404: CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/fastx_reader.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:446: CMakeFiles/megahit_core_popcnt.dir/src/sorting/base_engine.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:432: CMakeFiles/megahit_core_popcnt.dir/src/sequence/io/sequence_lib.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:404: CMakeFiles/megahit_core.dir/src/sequence/io/fastx_reader.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:362: CMakeFiles/megahit_core_popcnt.dir/src/sdbg/sdbg_writer.cpp.o] Error 1
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core.dir/build.make:376: CMakeFiles/megahit_core.dir/src/localasm/hash_mapper.cpp.o] Error 1
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[1]: *** [CMakeFiles/Makefile2:103: CMakeFiles/megahit_core.dir/all] Error 2
+gmake[1]: *** Waiting for unfinished jobs....
+[ 76%] Building CXX object CMakeFiles/megahit_core_popcnt.dir/src/sorting/kmer_counter.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -mpopcnt -MD -MT CMakeFiles/megahit_core_popcnt.dir/src/sorting/kmer_counter.cpp.o -MF CMakeFiles/megahit_core_popcnt.dir/src/sorting/kmer_counter.cpp.o.d -o CMakeFiles/megahit_core_popcnt.dir/src/sorting/kmer_counter.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/kmer_counter.cpp
+[ 78%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/filter_by_len.cpp.o
+[ 78%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/seq_to_sdbg.cpp.o
+[ 79%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/read_stat.cpp.o
+[ 79%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s2.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/filter_by_len.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/filter_by_len.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/filter_by_len.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/tools/filter_by_len.cpp
+[ 80%] Building CXX object CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/contigs_to_fastg.cpp.o
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s2.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s2.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/read_to_sdbg_s2.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg_s2.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/seq_to_sdbg.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/seq_to_sdbg.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/sorting/seq_to_sdbg.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/seq_to_sdbg.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/contigs_to_fastg.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/contigs_to_fastg.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/contigs_to_fastg.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/tools/contigs_to_fastg.cpp
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++  -I/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src -fopenmp -DXXH_INLINE_ALL -ftemplate-depth=3000 -Wall -Wno-unused-function -fprefetch-loop-arrays -funroll-loops -D__XROOT__='"/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src"' -O3 -DNDEBUG -std=gnu++11 -MD -MT CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/read_stat.cpp.o -MF CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/read_stat.cpp.o.d -o CMakeFiles/megahit_core_no_hw_accel.dir/src/tools/read_stat.cpp.o -c /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/tools/read_stat.cpp
+g++: error: unrecognized command-line option '-mpopcnt'; did you mean '-mpopcntb'?
+gmake[2]: *** [CMakeFiles/megahit_core_popcnt.dir/build.make:460: CMakeFiles/megahit_core_popcnt.dir/src/sorting/kmer_counter.cpp.o] Error 1
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[1]: *** [CMakeFiles/Makefile2:135: CMakeFiles/megahit_core_popcnt.dir/all] Error 2
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/low_depth_remover.cpp:6:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/sdbg_pruning.h:27,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/sdbg_pruning.cpp:22:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/weak_link_remover.cpp:6:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/tip_remover.cpp:6:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.cpp:5:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/bubble_remover.h:10,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/bubble_remover.cpp:5:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/bubble_remover.h:10,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/all_algo.h:8,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_assemble.cpp:29:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/kmlib/kmrns.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/unitig_graph.h:11,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/assembly/contig_output.cpp:8:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:32:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   32 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:29,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/x86intrin.h:39:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:31:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:79:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/mmintrin.h:52:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   52 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:33:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:66:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/xmmintrin.h:54:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   54 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:35:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:56:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/emmintrin.h:56:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+   56 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this error."
+      |  ^~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/tmmintrin.h:44,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/immintrin.h:37:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/pmmintrin.h:49:2: error: #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+   49 | #error "Please read comment above.  Use -DNO_WARN_X86_INTRINSICS to disable this warning."
+      |  ^~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:27:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:31:3: error: 'uint32_t' does not name a type
+   31 |   uint32_t kmin{11};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:1:1: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+  +++ |+#include <cstdint>
+    1 | /*
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:32:3: error: 'uint32_t' does not name a type
+   32 |   uint32_t kmax{41};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:32:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:33:3: error: 'uint32_t' does not name a type
+   33 |   uint32_t step{6};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:33:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:34:3: error: 'uint32_t' does not name a type
+   34 |   uint32_t seed_kmer{31};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:34:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:36:3: error: 'uint32_t' does not name a type
+   36 |   uint32_t min_contig_len{200};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:36:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:37:3: error: 'uint32_t' does not name a type
+   37 |   uint32_t sparsity{8};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:37:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:39:3: error: 'uint32_t' does not name a type
+   39 |   uint32_t min_mapping_len{75};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:39:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:41:3: error: 'uint32_t' does not name a type
+   41 |   uint32_t num_threads{0};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:41:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp: In function 'LocalAsmOption {anonymous}::ParseLocalAsmOptions(int, char**)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:40:34: error: 'struct LocalAsmOption' has no member named 'kmin'
+   40 |   desc.AddOption("kmin", "", opt.kmin, "");
+      |                                  ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:41:34: error: 'struct LocalAsmOption' has no member named 'kmax'
+   41 |   desc.AddOption("kmax", "", opt.kmax, "");
+      |                                  ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:42:34: error: 'struct LocalAsmOption' has no member named 'step'
+   42 |   desc.AddOption("step", "", opt.step, "");
+      |                                  ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:43:39: error: 'struct LocalAsmOption' has no member named 'seed_kmer'
+   43 |   desc.AddOption("seed_kmer", "", opt.seed_kmer,
+      |                                       ^~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:45:44: error: 'struct LocalAsmOption' has no member named 'min_contig_len'
+   45 |   desc.AddOption("min_contig_len", "", opt.min_contig_len, "");
+      |                                            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:46:45: error: 'struct LocalAsmOption' has no member named 'min_mapping_len'
+   46 |   desc.AddOption("min_mapping_len", "", opt.min_mapping_len, "");
+      |                                             ^~~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:47:38: error: 'struct LocalAsmOption' has no member named 'sparsity'
+   47 |   desc.AddOption("sparsity", "", opt.sparsity, "sparsity of hash mapper");
+      |                                      ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:50:42: error: 'struct LocalAsmOption' has no member named 'num_threads'
+   50 |   desc.AddOption("num_threads", "t", opt.num_threads, "");
+      |                                          ^~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:64:13: error: 'struct LocalAsmOption' has no member named 'num_threads'
+   64 |     if (opt.num_threads == 0) {
+      |             ^~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:65:11: error: 'struct LocalAsmOption' has no member named 'num_threads'
+   65 |       opt.num_threads = omp_get_max_threads();
+      |           ^~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp: In function 'int main_local(int, char**)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_local_assemble.cpp:83:27: error: 'struct LocalAsmOption' has no member named 'num_threads'
+   83 |   omp_set_num_threads(opt.num_threads);
+      |                           ^~~~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:1:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:31:3: error: 'uint32_t' does not name a type
+   31 |   uint32_t kmin{11};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:26:1: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+   25 | #include <string>
+  +++ |+#include <cstdint>
+   26 | 
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:32:3: error: 'uint32_t' does not name a type
+   32 |   uint32_t kmax{41};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:32:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:33:3: error: 'uint32_t' does not name a type
+   33 |   uint32_t step{6};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:33:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:34:3: error: 'uint32_t' does not name a type
+   34 |   uint32_t seed_kmer{31};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:34:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:36:3: error: 'uint32_t' does not name a type
+   36 |   uint32_t min_contig_len{200};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:36:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:37:3: error: 'uint32_t' does not name a type
+   37 |   uint32_t sparsity{8};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:37:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:39:3: error: 'uint32_t' does not name a type
+   39 |   uint32_t min_mapping_len{75};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:39:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:41:3: error: 'uint32_t' does not name a type
+   41 |   uint32_t num_threads{0};
+      |   ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:41:3: note: 'uint32_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:138: CMakeFiles/megahit_core_no_hw_accel.dir/src/main_local_assemble.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_table.h:22,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_graph.h:20,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_graph.cpp:9:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:19:27: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   19 | struct Hash : public std::unary_function<T, uint64_t> {
+      |                           ^~~~~~~~~~~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/predefined_ops.h:33,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_algobase.h:70,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/deque:65,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash_graph.h:13:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:24:35: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   24 | struct Hash<int8_t> : public std::unary_function<int8_t, uint64_t> {
+      |                                   ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:31:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   31 | struct Hash<uint8_t> : public std::unary_function<uint8_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:38:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   38 | struct Hash<int16_t> : public std::unary_function<int16_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/async_sequence_reader.h:10,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/seq_to_sdbg.cpp:30:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:45:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   45 | struct Hash<uint16_t> : public std::unary_function<uint16_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:52:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   52 | struct Hash<int32_t> : public std::unary_function<int32_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:59:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   59 | struct Hash<uint32_t> : public std::unary_function<uint32_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:66:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   66 | struct Hash<int64_t> : public std::unary_function<int64_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:73:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   73 | struct Hash<uint64_t> : public std::unary_function<uint64_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.h:31,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.cpp:5:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.h:31,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_buildlib.cpp:1:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.h:31,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg.h:33,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg_s1.cpp:22:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+/tmp/ccm1H2hx.s: Assembler messages:
+/tmp/ccm1H2hx.s:254: Error: unrecognized opcode: `cpuid'
+/tmp/ccm1H2hx.s:267: Error: unrecognized opcode: `cpuid'
+/tmp/ccm1H2hx.s:491: Error: unrecognized opcode: `cpuid'
+/tmp/ccm1H2hx.s:507: Error: unrecognized opcode: `cpuid'
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:82: CMakeFiles/megahit_core_no_hw_accel.dir/src/main.cpp.o] Error 1
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/async_sequence_reader.h:10,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_iterate.cpp:38:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.h:31,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg.h:33,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg_s2.cpp:22:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.h:31,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/kmer_counter.cpp:6:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/sequence_lib.h:31,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/read_to_sdbg.h:33,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/main_sdbg_build.cpp:30:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h: In member function 'virtual int64_t BinaryReader::Read(SeqPackage*, int64_t, int64_t, bool)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sequence/io/binary_reader.h:26:13: warning: variable 'num_bases' set but not used [-Wunused-but-set-variable=]
+   26 |     int64_t num_bases = 0;
+      |             ^~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_raw_content.cpp: In function 'void LoadSdbgRawContent(SdbgRawContent*, const std::string&)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sdbg/sdbg_raw_content.cpp:39:10: warning: variable 'file_offset' set but not used [-Wunused-but-set-variable=]
+   39 |   size_t file_offset = 0;
+      |          ^~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/base_engine.cpp: In member function 'void BaseSequenceSortingEngine::Run()':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/sorting/base_engine.cpp:173:7: warning: variable 'lv1_iteration' set but not used [-Wunused-but-set-variable=]
+  173 |   int lv1_iteration = 0;
+      |       ^~~~~~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.h:22,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph_branch_group.h:15,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph_branch_group.cpp:9:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:19:27: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   19 | struct Hash : public std::unary_function<T, uint64_t> {
+      |                           ^~~~~~~~~~~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/predefined_ops.h:33,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_algobase.h:70,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/vector:64,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph_branch_group.h:13:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:24:35: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   24 | struct Hash<int8_t> : public std::unary_function<int8_t, uint64_t> {
+      |                                   ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:31:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   31 | struct Hash<uint8_t> : public std::unary_function<uint8_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:38:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   38 | struct Hash<int16_t> : public std::unary_function<int16_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:45:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   45 | struct Hash<uint16_t> : public std::unary_function<uint16_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:52:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   52 | struct Hash<int32_t> : public std::unary_function<int32_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:59:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   59 | struct Hash<uint32_t> : public std::unary_function<uint32_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:66:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   66 | struct Hash<int64_t> : public std::unary_function<int64_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:73:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   73 | struct Hash<uint64_t> : public std::unary_function<uint64_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.h:22,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.cpp:9:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:19:27: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   19 | struct Hash : public std::unary_function<T, uint64_t> {
+      |                           ^~~~~~~~~~~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/predefined_ops.h:33,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_algobase.h:70,
+                 from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/algorithm:62,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.h:13:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:24:35: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   24 | struct Hash<int8_t> : public std::unary_function<int8_t, uint64_t> {
+      |                                   ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:31:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   31 | struct Hash<uint8_t> : public std::unary_function<uint8_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:38:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   38 | struct Hash<int16_t> : public std::unary_function<int16_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:45:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   45 | struct Hash<uint16_t> : public std::unary_function<uint16_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:52:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   52 | struct Hash<int32_t> : public std::unary_function<int32_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:59:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   59 | struct Hash<uint32_t> : public std::unary_function<uint32_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:66:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   66 | struct Hash<int64_t> : public std::unary_function<int64_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:73:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   73 | struct Hash<uint64_t> : public std::unary_function<uint64_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+In file included from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/contig_graph.h:22,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:10:
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:19:27: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   19 | struct Hash : public std::unary_function<T, uint64_t> {
+      |                           ^~~~~~~~~~~~~~
+In file included from /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/string:52,
+                 from /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.h:25:
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:24:35: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   24 | struct Hash<int8_t> : public std::unary_function<int8_t, uint64_t> {
+      |                                   ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:31:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   31 | struct Hash<uint8_t> : public std::unary_function<uint8_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:38:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   38 | struct Hash<int16_t> : public std::unary_function<int16_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:45:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   45 | struct Hash<uint16_t> : public std::unary_function<uint16_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:52:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   52 | struct Hash<int32_t> : public std::unary_function<int32_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:59:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   59 | struct Hash<uint32_t> : public std::unary_function<uint32_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:66:36: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   66 | struct Hash<int64_t> : public std::unary_function<int64_t, uint64_t> {
+      |                                    ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/idba/hash.h:73:37: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [-Wdeprecated-declarations]
+   73 | struct Hash<uint64_t> : public std::unary_function<uint64_t, uint64_t> {
+      |                                     ^~~~~~~~~~~~~~
+/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/gcc/powerpc64le-conda-linux-gnu/16.2.0/include/c++/bits/stl_function.h:120:12: note: declared here
+  120 |     struct unary_function
+      |            ^~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:194: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/contig_output.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:208: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/low_depth_remover.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:264: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/weak_link_remover.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:236: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/tip_remover.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:222: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/sdbg_pruning.cpp.o] Error 1
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp: In function 'void {anonymous}::AssembleAndOutput(const HashMapper&, const SeqPackage&, MappingResultCollector&, const std::string&, int32_t, const LocalAsmOption&)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:290:72: error: 'const struct LocalAsmOption' has no member named 'kmin'
+  290 |       LaunchIDBA(reads, contig_end, out_contigs, out_contig_infos, opt.kmin,
+      |                                                                        ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:291:22: error: 'const struct LocalAsmOption' has no member named 'kmax'
+  291 |                  opt.kmax, opt.step, contig_graph);
+      |                      ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:291:32: error: 'const struct LocalAsmOption' has no member named 'step'
+  291 |                  opt.kmax, opt.step, contig_graph);
+      |                                ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:294:41: error: 'const struct LocalAsmOption' has no member named 'min_contig_len'
+  294 |         if (out_contigs[j].size() > opt.min_contig_len &&
+      |                                         ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:295:41: error: 'const struct LocalAsmOption' has no member named 'kmax'
+  295 |             out_contigs[j].size() > opt.kmax) {
+      |                                         ^~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp: In function 'void RunLocalAssembly(const LocalAsmOption&)':
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:311:44: error: 'const struct LocalAsmOption' has no member named 'min_contig_len'
+  311 |   mapper.LoadAndBuild(opt.contig_file, opt.min_contig_len, opt.seed_kmer,
+      |                                            ^~~~~~~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:311:64: error: 'const struct LocalAsmOption' has no member named 'seed_kmer'
+  311 |   mapper.LoadAndBuild(opt.contig_file, opt.min_contig_len, opt.seed_kmer,
+      |                                                                ^~~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:312:27: error: 'const struct LocalAsmOption' has no member named 'sparsity'
+  312 |                       opt.sparsity);
+      |                           ^~~~~~~~
+/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/src/localasm/local_assemble.cpp:313:34: error: 'const struct LocalAsmOption' has no member named 'min_mapping_len'
+  313 |   mapper.SetMappingThreshold(opt.min_mapping_len, opt.similarity);
+      |                                  ^~~~~~~~~~~~~~~
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:250: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/unitig_graph.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:180: CMakeFiles/megahit_core_no_hw_accel.dir/src/assembly/bubble_remover.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:96: CMakeFiles/megahit_core_no_hw_accel.dir/src/main_assemble.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/megahit_core_no_hw_accel.dir/build.make:390: CMakeFiles/megahit_core_no_hw_accel.dir/src/localasm/local_assemble.cpp.o] Error 1
+gmake[2]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[1]: Leaving directory '/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/megahit/megahit/_build'
+gmake[1]: *** [CMakeFiles/Makefile2:167: CMakeFiles/megahit_core_no_hw_accel.dir/all] Error 2
+gmake: *** [Makefile:139: all] Error 2

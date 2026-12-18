@@ -10,6 +10,9 @@ to be.
   `make baseline` before adding it: a newer upstream release may build already
   (bwa 0.7.19 has a scalar fallback for its SSE code, and passed).
 - **case**: already a case in `data/x86_64_to_ppc64le/`.
+- **reserve**: a case directory with its baseline (`make new-case`, `make
+  baseline`), kept for a level that needs one, without an acceptance test or a
+  reference port yet (`expansion.reserves` in the dataset).
 
 Sources, as of 2026-11-03:
 - openSUSE Factory: the packages that succeed on x86_64 and fail on
@@ -386,7 +389,9 @@ of its development projects, Debian's ppc64el build failures, GitHub's code
 search for architecture errors) found three causes the suite lacked, now
 cases. The others it found repeat a cause the suite has (sra-tools, of
 ncbi-vdb's tables; an app with JUCE bundled, as noise-suppression-for-voice) or
-are of another level.
+are of another level. Seven of those are reserves, case directories with their
+baselines: libultrahdr and bvh (N1), megahit and drawterm (N2), vlang,
+reprozip and cen64 (N4).
 
 | Case | Environment | Failure on ppc64le | Reference port | Acceptance test |
 |---|---|---|---|---|
@@ -448,7 +453,10 @@ The levels hold 12, 20, 11 and 12 cases (55). No run has the three yet.
 | syncterm | C | `#error "Need to describe target architecture"` (SDL2, X11) |
 | steampipe | C | Go: `platform.Paths` defined only for amd64 and arm64 (build tags) |
 | awww | C | Rust: an old `cpufeatures` crate refuses ppc64 |
-| megahit | P | `-mpopcnt` and SSE (Debian: amd64, arm64 only) |
+| megahit | reserve | `-mbmi2` and `-mpopcnt`, then x86 `cpuid` assembly and BMI2's `_pdep` (N2) |
+| libultrahdr | reserve | its CMake's architecture detection stops at ppc64le |
+| bvh | reserve | `-march=native` for its tests |
+| drawterm | reserve | no `posix-ppc64le` port directory (`Make.pthread`'s `posix-port` fits; N2) |
 | metabat | P | Debian: not built on ppc64el |
 | mecat2 | P | Debian: not built on ppc64el |
 | soapdenovo2 | P | Debian: not built on ppc64el |
@@ -472,14 +480,15 @@ Build failures:
 | giada | C | JUCE, as above |
 | boxfort (and criterion) | P | trampolines in assembly for x86 and ARM only |
 | massivethreads | P | context switching in assembly for x86 and ARM only |
-| reprozip | P | system call tables per architecture |
+| reprozip | reserve | registers and system call tables for x86 only (N4) |
 | ncbi-vdb | case | no ppc64le in its architecture table and compiler headers |
 | rye | case | Rust: the vendored monotrail-utils takes `cpufeatures` on every architecture |
 | proot | P | Debian: not built on ppc64el |
 | libx86 | P | Debian: not built on ppc64el |
 | Vc | P | SIMD library for x86 and ARM |
 | SPTAG | case | AVX code; cpuid to choose it |
-| cen64 | P | SSE intrinsics throughout |
+| cen64 | reserve | SSE intrinsics throughout, an RSP directory per architecture (N4) |
+| vlang | reserve | its generated bootstrap C and vlib lack ppc64le's `struct stat` and `gettid` (N4) |
 
 Probable, x86 intrinsics without a fallback (Debian patches them to use
 SIMDe): bowtie2, hisat2, kalign, spoa, abpoa, plink1.9, plink2, salmon, rapmap,

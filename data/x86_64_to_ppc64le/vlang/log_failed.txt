@@ -1,0 +1,249 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment tools-power9 cce318f90590 in /home/multiarq/.local/share/build-bench/envs/tools-power9
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/tools-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/tools-power9/build/lib
+LDFLAGS=-Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/tools-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/vlang/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/vlang/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 81 jobs
+=== running ./build.sh
+../vc/v.c:2253:2: error: #error unsupported Linux struct stat layout for this architecture
+ 2253 | #error unsupported Linux struct stat layout for this architecture
+      |  ^~~~~
+../vc/v.c: In function 'v3_modulecache_file_metadata':
+../vc/v.c:6545:21: error: storage size of 'info' isn't known
+ 6545 |         struct stat info;
+      |                     ^~~~
+../vc/v.c: At top level:
+../vc/v.c:22761:2: error: #error unsupported Linux gettid syscall number for this architecture
+22761 | #error unsupported Linux gettid syscall number for this architecture
+      |  ^~~~~
+../vc/v.c: In function 'v3_gettid':
+../vc/v.c:22768:29: error: 'SYS_gettid' undeclared (first use in this function); did you mean 'v3_gettid'?
+22768 |         return (u32)syscall(SYS_gettid);
+      |                             ^~~~~~~~~~
+      |                             v3_gettid
+../vc/v.c:22768:29: note: each undeclared identifier is reported only once for each function it appears in
+../vc/v.c: In function 'ToolCacheEntryDir__read_metadata':
+../vc/v.c:67843:82: error: invalid use of undefined type 'struct stat'
+67843 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+      |                                                                                  ^
+../vc/v.c:67843:94: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+67843 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+      |                                                                                              ^~~~~~
+../vc/v.c:67843:120: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+67843 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+      |                                                                                                                        ^~~~~~
+../vc/v.c:67844:24: error: passing argument 2 of 'fstat' from incompatible pointer type [-Wincompatible-pointer-types]
+67844 |         if ((fstat(fd, information) != 0) || (({ u32 _t1 = (u32)((u32)(information->st_uid)); __v_int _t2 = (__v_int)(os__getuid()); _t2 < 0 ? 1 : ((u64)(_t1) != (u64)(_t2)); })) || (({ u32 _t3 = (u32)(information->st_mode & S_IFMT); __v_int _t4 = (__v_int)(S_IFREG); _t4 < 0 ? 1 : ((u64)(_t3) != (u64)(_t4)); }))) {
+      |                        ^~~~~~~~~~~
+      |                        |
+      |                        struct stat *
+../vc/v.c:22626:32: note: expected 'struct stat *' but argument is of type 'struct stat *'
+22626 | i32 fstat(i32 fd, struct stat* information);
+      |                   ~~~~~~~~~~~~~^~~~~~~~~~~
+../vc/v.c:67844:83: error: invalid use of undefined type 'struct stat'
+67844 |         if ((fstat(fd, information) != 0) || (({ u32 _t1 = (u32)((u32)(information->st_uid)); __v_int _t2 = (__v_int)(os__getuid()); _t2 < 0 ? 1 : ((u64)(_t1) != (u64)(_t2)); })) || (({ u32 _t3 = (u32)(information->st_mode & S_IFMT); __v_int _t4 = (__v_int)(S_IFREG); _t4 < 0 ? 1 : ((u64)(_t3) != (u64)(_t4)); }))) {
+      |                                                                                   ^~
+../vc/v.c:67844:214: error: invalid use of undefined type 'struct stat'
+67844 |         if ((fstat(fd, information) != 0) || (({ u32 _t1 = (u32)((u32)(information->st_uid)); __v_int _t2 = (__v_int)(os__getuid()); _t2 < 0 ? 1 : ((u64)(_t1) != (u64)(_t2)); })) || (({ u32 _t3 = (u32)(information->st_mode & S_IFMT); __v_int _t4 = (__v_int)(S_IFREG); _t4 < 0 ? 1 : ((u64)(_t3) != (u64)(_t4)); }))) {
+      |                                                                                                                                                                                                                      ^~
+../vc/v.c: In function 'make_tool_cache_root_private':
+../vc/v.c:251651:82: error: invalid use of undefined type 'struct stat'
+251651 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                  ^
+../vc/v.c:251651:94: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+251651 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                              ^~~~~~
+../vc/v.c:251651:120: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+251651 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                        ^~~~~~
+../vc/v.c:251652:23: error: passing argument 2 of 'fstat' from incompatible pointer type [-Wincompatible-pointer-types]
+251652 |         if (fstat(fd, information) != 0) {
+       |                       ^~~~~~~~~~~
+       |                       |
+       |                       struct stat *
+../vc/v.c:22626:32: note: expected 'struct stat *' but argument is of type 'struct stat *'
+22626 | i32 fstat(i32 fd, struct stat* information);
+      |                   ~~~~~~~~~~~~~^~~~~~~~~~~
+../vc/v.c:251658:37: error: invalid use of undefined type 'struct stat'
+251658 |         u32 mode = (u32)(information->st_mode);
+       |                                     ^~
+../vc/v.c:251659:50: error: invalid use of undefined type 'struct stat'
+251659 |         if ((({ u32 _t1 = (u32)((u32)(information->st_uid)); __v_int _t2 = (__v_int)(os__getuid()); _t2 < 0 ? 1 : ((u64)(_t1) != (u64)(_t2)); })) || ((mode & 01000) != 0)) {
+       |                                                  ^~
+../vc/v.c: In function 'open_tool_cache_entry_dir':
+../vc/v.c:279976:82: error: invalid use of undefined type 'struct stat'
+279976 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                  ^
+../vc/v.c:279976:94: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+279976 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                              ^~~~~~
+../vc/v.c:279976:120: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+279976 |         struct stat* information = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                        ^~~~~~
+../vc/v.c:279977:24: error: passing argument 2 of 'fstat' from incompatible pointer type [-Wincompatible-pointer-types]
+279977 |         if ((fstat(fd, information) != 0) || (({ u32 _t3 = (u32)((u32)(information->st_uid)); __v_int _t4 = (__v_int)(os__getuid()); _t4 < 0 ? 1 : ((u64)(_t3) != (u64)(_t4)); })) || (fchmod(fd, 0700) != 0)) {
+       |                        ^~~~~~~~~~~
+       |                        |
+       |                        struct stat *
+../vc/v.c:22626:32: note: expected 'struct stat *' but argument is of type 'struct stat *'
+22626 | i32 fstat(i32 fd, struct stat* information);
+      |                   ~~~~~~~~~~~~~^~~~~~~~~~~
+../vc/v.c:279977:83: error: invalid use of undefined type 'struct stat'
+279977 |         if ((fstat(fd, information) != 0) || (({ u32 _t3 = (u32)((u32)(information->st_uid)); __v_int _t4 = (__v_int)(os__getuid()); _t4 < 0 ? 1 : ((u64)(_t3) != (u64)(_t4)); })) || (fchmod(fd, 0700) != 0)) {
+       |                                                                                   ^~
+../vc/v.c: In function 'os__lstat':
+../vc/v.c:282599:80: error: invalid use of undefined type 'struct stat'
+282599 |                 struct stat* s = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                ^
+../vc/v.c:282599:92: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+282599 |                 struct stat* s = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                            ^~~~~~
+../vc/v.c:282599:118: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+282599 |                 struct stat* s = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                      ^~~~~~
+../vc/v.c:282601:60: error: passing argument 2 of 'lstat' from incompatible pointer type [-Wincompatible-pointer-types]
+282601 |                         i32 res = lstat((char*)(path.str), s);
+       |                                                            ^
+       |                                                            |
+       |                                                            struct stat *
+../vc/v.c:22645:36: note: expected 'struct stat *' but argument is of type 'struct stat *'
+22645 | i32 lstat(char* path, struct stat* buf);
+      |                       ~~~~~~~~~~~~~^~~
+../vc/v.c:282605:100: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                    ^~
+../vc/v.c:282605:121: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                         ^~
+../vc/v.c:282605:141: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                             ^~
+../vc/v.c:282605:162: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                  ^~
+../vc/v.c:282605:181: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                     ^~
+../vc/v.c:282605:199: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                       ^~
+../vc/v.c:282605:224: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                ^~
+../vc/v.c:282605:251: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                           ^~
+../vc/v.c:282605:273: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                                                 ^~
+../vc/v.c:282605:295: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                                                                       ^~
+../vc/v.c:282605:317: error: invalid use of undefined type 'struct stat'
+282605 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                                                                                             ^~
+../vc/v.c: In function 'os__stat':
+../vc/v.c:283984:80: error: invalid use of undefined type 'struct stat'
+283984 |                 struct stat* s = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                ^
+../vc/v.c:283984:92: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+283984 |                 struct stat* s = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                            ^~~~~~
+../vc/v.c:283984:118: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+283984 |                 struct stat* s = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                      ^~~~~~
+../vc/v.c:283990:100: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                    ^~
+../vc/v.c:283990:121: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                         ^~
+../vc/v.c:283990:141: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                             ^~
+../vc/v.c:283990:162: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                  ^~
+../vc/v.c:283990:181: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                     ^~
+../vc/v.c:283990:199: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                       ^~
+../vc/v.c:283990:224: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                ^~
+../vc/v.c:283990:251: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                           ^~
+../vc/v.c:283990:273: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                                                 ^~
+../vc/v.c:283990:295: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                                                                       ^~
+../vc/v.c:283990:317: error: invalid use of undefined type 'struct stat'
+283990 |                         return (__v_result_os__Stat){.ok = true, .value = (os__Stat){.dev = (u64)(s->st_dev), .inode = s->st_ino, .nlink = s->st_nlink, .mode = s->st_mode, .uid = s->st_uid, .gid = s->st_gid, .rdev = (u64)(s->st_rdev), .size = (u64)(s->st_size), .atime = s->st_atime, .mtime = s->st_mtime, .ctime = s->st_ctime}};
+       |                                                                                                                                                                                                                                                                                                                             ^~
+../vc/v.c: In function 'os__working_directory_is':
+../vc/v.c:284436:76: error: invalid use of undefined type 'struct stat'
+284436 |         struct stat* named = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                            ^
+../vc/v.c:284436:88: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+284436 |         struct stat* named = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                        ^~~~~~
+../vc/v.c:284436:114: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+284436 |         struct stat* named = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                  ^~~~~~
+../vc/v.c:284437:78: error: invalid use of undefined type 'struct stat'
+284437 |         struct stat* current = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                              ^
+../vc/v.c:284437:90: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+284437 |         struct stat* current = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                          ^~~~~~
+../vc/v.c:284437:116: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+284437 |         struct stat* current = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                    ^~~~~~
+../vc/v.c:284438:79: error: invalid use of undefined type 'struct stat'
+284438 |         return (stat(path, named) == 0) && (stat(".", current) == 0) && (named->st_dev == current->st_dev) && (named->st_ino == current->st_ino);
+       |                                                                               ^~
+../vc/v.c:284438:98: error: invalid use of undefined type 'struct stat'
+284438 |         return (stat(path, named) == 0) && (stat(".", current) == 0) && (named->st_dev == current->st_dev) && (named->st_ino == current->st_ino);
+       |                                                                                                  ^~
+../vc/v.c:284438:117: error: invalid use of undefined type 'struct stat'
+284438 |         return (stat(path, named) == 0) && (stat(".", current) == 0) && (named->st_dev == current->st_dev) && (named->st_ino == current->st_ino);
+       |                                                                                                                     ^~
+../vc/v.c:284438:136: error: invalid use of undefined type 'struct stat'
+284438 |         return (stat(path, named) == 0) && (stat(".", current) == 0) && (named->st_dev == current->st_dev) && (named->st_ino == current->st_ino);
+       |                                                                                                                                        ^~
+../vc/v.c: In function 'parser__read_batch_source':
+../vc/v.c:308768:81: error: invalid use of undefined type 'struct stat'
+308768 |                 struct stat* st = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                 ^
+../vc/v.c:308768:93: error: invalid application of 'sizeof' to incomplete type 'struct stat'
+308768 |                 struct stat* st = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                             ^~~~~~
+../vc/v.c:308768:119: error: invalid application of '__alignof__' to incomplete type 'struct stat'
+308768 |                 struct stat* st = (struct stat*)v3_aligned_memdup(&(struct stat){0}, sizeof(struct stat), __alignof__(struct stat));
+       |                                                                                                                       ^~~~~~
+../vc/v.c:308769:32: error: passing argument 2 of 'fstat' from incompatible pointer type [-Wincompatible-pointer-types]
+308769 |                 if ((fstat(fd, st) != 0) || (((u32)(st->st_mode) & (u32)(S_IFMT)) != (u32)(S_IFREG)) || ((i64)(st->st_size) <= 0)) {
+       |                                ^~
+       |                                |
+       |                                struct stat *
+../vc/v.c:22626:32: note: expected 'struct stat *' but argument is of type 'struct stat *'
+22626 | i32 fstat(i32 fd, struct stat* information);
+      |                   ~~~~~~~~~~~~~^~~~~~~~~~~
+../vc/v.c:308769:55: error: invalid use of undefined type 'struct stat'
+308769 |                 if ((fstat(fd, st) != 0) || (((u32)(st->st_mode) & (u32)(S_IFMT)) != (u32)(S_IFREG)) || ((i64)(st->st_size) <= 0)) {
+       |                                                       ^~
+../vc/v.c:308769:114: error: invalid use of undefined type 'struct stat'
+308769 |                 if ((fstat(fd, st) != 0) || (((u32)(st->st_mode) & (u32)(S_IFMT)) != (u32)(S_IFREG)) || ((i64)(st->st_size) <= 0)) {
+       |                                                                                                                  ^~
+../vc/v.c:308773:36: error: invalid use of undefined type 'struct stat'
+308773 |                 i64 size = (i64)(st->st_size);
+       |                                    ^~

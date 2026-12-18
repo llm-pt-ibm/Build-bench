@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "libultrahdr",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "libultrahdr": "https://github.com/google/libultrahdr/archive/refs/tags/v2.0.2.tar.gz"
+    },
+    "version": "2.0.2"
+  },
+  "environment": "gui-power9",
+  "version": 1
+}

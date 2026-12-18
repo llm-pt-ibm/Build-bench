@@ -1,0 +1,12 @@
+{
+  "task": {
+    "package": "drawterm",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "drawterm": "https://github.com/9fans/drawterm/archive/77d5a793956cd61a63252965fe577912583aafb1.tar.gz"
+    }
+  },
+  "environment": "gui-power9",
+  "version": 1
+}
