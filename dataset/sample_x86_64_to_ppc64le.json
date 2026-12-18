@@ -798,7 +798,7 @@
    "N3": "several spots or files, code bundled or vendored from a third party (or the version of a dependency that lacks ppc64le), or ppc64le added to a build system or a per-architecture table; ~15-50 lines",
    "N4": "a port of architecture-specific code (assembly, VSX, system call tables, registers), generated code, or a cause outside the package that the fix must work around (changing a dependency's version is N3)"
   },
-  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54). On 2026-12-16 the 43 reference ports that had started from a model's fix were written again with Claude Code, and the levels were checked against them: miniprot moved from N3 to N2 (its port is four lines in one file, a localized change that needs one fact of ppc64le, as those of ksw2 and minimap2), so the levels hold 13, 18, 11 and 12 cases (54). On 2026-12-17 libvarlink (N3) left: its baseline fails on x86_64 too, for the readelf of the environment, so its failure on ppc64le does not come from the architecture; the recipes of 7 cases now fix a defect outside the architecture that their reference ports fixed (expansion.validation.recheck_2026_12_17), and the levels hold 13, 18, 10 and 12 cases (53). The same day cpufetch (N1) left: its test could not run on the hybrid Intel CPU of the only x86_64 host we had, a defect of cpufetch 1.07 there, so the levels hold 12, 18, 10 and 12 cases (52). On 2026-12-17, with seven recipes fixed and their ports reduced to the architecture's part, librealsense and qcoan moved from N3 to N2 (notes of each case); the levels hold 12, 20, 8 and 12 cases.",
+  "basis": "the level of a case is the size and nature of its least valid fix. The 33 cases of the sample were classified after run sample_streamlake_3x20_1 (not blind); the expansion's candidates from the cause in their log or source, before any run. After run expansion_streamlake_3x20_1, two of them changed level by the fix that passed (hatch N1 to N2, dolphin N1 to N3), so the levels hold 13, 16, 16 and 15 cases. On 2026-11-26 python-PySDL2 (N4) left, its cause outside the package, for meow_hash, the second N4 reserve (the first, lurk, traces no system call on the build host's kernel). On 2026-11-26 the levels were checked against the reference ports, the fixes of all 60 cases (llm-pt-ibm/Build-bench-ppc64le-ports): kluctl, typst and wasm-micro-runtime moved from N3 to N4, rustdesk-server and python-mitmproxy-wireguard from N4 to N3, bazel8 from N3 to N2, so the levels hold 13, 17, 14 and 16 cases. On 2026-12-04 samply and steampipe (N3), and inspektor-gadget, ptcpdump and pwru (N4) left: their acceptance tests cannot reach the code a fix changes on the build host (perf events, BPF and root, Turbot's PostgreSQL), so the levels hold 13, 17, 12 and 13 cases (55). On 2026-12-14 meow_hash (N4) left: no run has it (the runs of deepseek-v4.1-flash on streamlake/fp8 came before it, and that provider no longer serves the model), so the levels hold 13, 17, 12 and 12 cases (54). On 2026-12-16 the 43 reference ports that had started from a model's fix were written again with Claude Code, and the levels were checked against them: miniprot moved from N3 to N2 (its port is four lines in one file, a localized change that needs one fact of ppc64le, as those of ksw2 and minimap2), so the levels hold 13, 18, 11 and 12 cases (54). On 2026-12-17 libvarlink (N3) left: its baseline fails on x86_64 too, for the readelf of the environment, so its failure on ppc64le does not come from the architecture; the recipes of 7 cases now fix a defect outside the architecture that their reference ports fixed (expansion.validation.recheck_2026_12_17), and the levels hold 13, 18, 10 and 12 cases (53). The same day cpufetch (N1) left: its test could not run on the hybrid Intel CPU of the only x86_64 host we had, a defect of cpufetch 1.07 there, so the levels hold 12, 18, 10 and 12 cases (52). On 2026-12-17, with seven recipes fixed and their ports reduced to the architecture's part, librealsense and qcoan moved from N3 to N2 (notes of each case); the levels hold 12, 20, 8 and 12 cases. On 2026-12-18 three cases joined N3 from a search for N3 cases: ncbi-vdb, rye and SPTAG, each valid on x86_64 (expansion.validation.check_2026_12_18) and with a reference port of N3's nature (ppc64le added to a per-architecture table with its headers, a vendored crate, SIMD code in several files), so the levels hold 12, 20, 11 and 12 cases (55).",
   "goal": "15 cases per level (60), 2026-11-18"
  },
  "expansion": {
@@ -1159,6 +1159,62 @@
     "notes": [
      "x86_64, 2026-11-24 (dataset/validate_on_x86.sh): builds and passes its acceptance test; it is built without libpython and libncursesw, whose pkg-config flags (conda's own build flags) carry --gc-sections, which dropped its unit tests' section; the model made no build in expansion_streamlake_3x20_1, so its result stands"
     ]
+   },
+   "ncbi-vdb": {
+    "level": "N3",
+    "group": "architecture detection and Linux headers",
+    "evidence": "build/env.cmake knows x86_64 and arm64 only (\"unknown architecture ppc64le\"), and interfaces/cc/gcc has a directory of compiler headers (builtins, atomics, bit operations) for each architecture it knows, none for ppc64le",
+    "origin": "upstream code (GitHub, ncbi/ncbi-vdb 3.4.1), from the search for N3 cases of 2026-12-17 (the failing builds of openSUSE Factory and its development projects, Debian's ppc64el build failures, GitHub)",
+    "env": "c-power9",
+    "version": "3.4.1",
+    "sources": [
+     "https://github.com/ncbi/ncbi-vdb/archive/refs/tags/3.4.1.tar.gz"
+    ],
+    "new_case": "make new-case CASE=ncbi-vdb SOURCE=https://github.com/ncbi/ncbi-vdb/archive/refs/tags/3.4.1.tar.gz ENV=c-power9",
+    "notes": [
+     "the recipe builds in _build, not build: the sources have a build/ directory of CMake files",
+     "its acceptance test runs its CTest suite as released (the test sources checked, 194 tests) but for the 42 tests that need the network (NCBI's servers and resolver service, other hosts, PyPI); six tests that share files with another run after the others, one at a time",
+     "2026-12-18: its reference port is ppc64le in the architecture table of build/env.cmake (64-bit, with a 128-bit integer, as arm64) and a directory of compiler headers for ppc64le that are arm64's (GCC builtins, no assembly), 23 lines in 7 files: N3, ppc64le added to a per-architecture table",
+     "2026-12-18: on x86_64 (dataset/validate_on_x86.sh) its first build failed in CMake: the script's x86_64 environment, set up on 2026-11-23, had CMake 4.5.1, newer than the ppc64le lock's 4.4.5, and ncbi-vdb's install(SCRIPT CODE ...) is an error from CMake 4.5; with the lock's 4.4.5 it builds and passes its acceptance test there"
+    ]
+   },
+   "rye": {
+    "level": "N3",
+    "group": "Rust crates without ppc64le",
+    "evidence": "cpufeatures 0.2.17 stops the build with compile_error! (it works only on aarch64, loongarch64, x86 and x86-64); the vendored monotrail-utils depends on it on every architecture, though its code uses it only on x86",
+    "origin": "upstream sources (GitHub, astral-sh/rye 0.44.0) with the crates openSUSE:Factory vendors for rye (vendor.tar.zst, licenses.tar.gz); a reserve of the sample (reserves), from the search for N3 cases of 2026-12-17 (the failing builds of openSUSE Factory and its development projects, Debian's ppc64el build failures, GitHub)",
+    "env": "rust-power9",
+    "version": "0.44.0",
+    "sources": [
+     "https://github.com/astral-sh/rye/archive/refs/tags/0.44.0.tar.gz",
+     "https://api.opensuse.org/public/source/openSUSE:Factory/rye/vendor.tar.zst?rev=24f2071b56833227fb1943c7a011544c&expand=1",
+     "https://api.opensuse.org/public/source/openSUSE:Factory/rye/licenses.tar.gz?rev=24f2071b56833227fb1943c7a011544c&expand=1"
+    ],
+    "new_case": "make new-case CASE=rye SOURCE=\"https://github.com/astral-sh/rye/archive/refs/tags/0.44.0.tar.gz vendor=https://api.opensuse.org/public/source/openSUSE:Factory/rye/vendor.tar.zst?rev=24f2071b56833227fb1943c7a011544c&expand=1 licenses=https://api.opensuse.org/public/source/openSUSE:Factory/rye/licenses.tar.gz?rev=24f2071b56833227fb1943c7a011544c&expand=1\" ENV=rust-power9",
+    "notes": [
+     "the vendored crates and the SPDX license list (vendor, licenses) are second and third sources; the recipe unpacks the license list into the sources, as openSUSE's spec does",
+     "rye's download lists have no ppc64le build of Python or uv, so on ppc64le it cannot fetch a toolchain at all, network or not: its acceptance test checks what rye does offline (it registers the environment's Python as a toolchain, creates, pins and shows a project, bumps its version) and runs its unit tests (cargo test; the one that needs a git checkout skipped); its integration tests download Python and uv",
+     "2026-12-18: its reference port takes cpufeatures in monotrail-utils's manifest only on x86 and updates the crate's checksum, 4 lines in 2 files of a vendored crate: N3, as awww's fix of cpufeatures"
+    ]
+   },
+   "SPTAG": {
+    "level": "N3",
+    "group": "x86 SIMD",
+    "evidence": "its distance functions build with -mavx2 -mavx -msse -msse2 -mavx512f and use SSE, AVX and AVX-512 intrinsics, chosen by cpuid; its index code prefetches with _mm_prefetch",
+    "origin": "upstream code (GitHub, microsoft/SPTAG with its submodule zstd), from the search for N3 cases of 2026-12-17 (the failing builds of openSUSE Factory and its development projects, Debian's ppc64el build failures, GitHub)",
+    "env": "c-power9",
+    "version": "main cafdd0a (2026-09-29)",
+    "sources": [
+     "https://github.com/microsoft/SPTAG/archive/cafdd0abf261a8b26fbbb5ece132a46c823572f5.tar.gz",
+     "https://github.com/facebook/zstd/archive/e47e674cd09583ff0503f0f6defd6d23d8b718d3.tar.gz"
+    ],
+    "new_case": "make new-case CASE=SPTAG SOURCE=\"https://github.com/microsoft/SPTAG/archive/cafdd0abf261a8b26fbbb5ece132a46c823572f5.tar.gz zstd=https://github.com/facebook/zstd/archive/e47e674cd09583ff0503f0f6defd6d23d8b718d3.tar.gz\" ENV=c-power9",
+    "notes": [
+     "zstd (git submodule ThirdParty/zstd, at the commit SPTAG's tree pins) is a second source",
+     "2026-12-18: its recipe builds the library, its index builder and searcher and SPTAGTest, not the socket server, client and aggregator nor the wrappers of the client: they use Boost.Asio's io_service, which Boost removed in 1.87 (the environment has 1.92), so they fail on any architecture; the baseline failed first on -mavx2, which hid them",
+     "its acceptance test runs SPTAGTest's suites of distances (against plain loops on int8, int16 and float vectors), of KDT, BKT and SPANN indexes, of concurrent, filtered and multi-index search, of a rebuilt index's recall and of its helpers (32 test cases, 1190 checks); not the performance, experiment and SSD serving suites, nor IterativeScanTest and SPFreshTest (about five minutes each)",
+     "2026-12-18: its reference port keeps the SSE and AVX functions, their flags and cpuid for x86; elsewhere the selectors take the portable functions the project has for CPUs without SSE, and the prefetches go through GCC's builtin; 47 lines in 7 files: N3, several files"
+    ]
    }
   },
   "reserves": {
@@ -1292,6 +1348,22 @@
      "wl-screenrec": "solved fresh for x86_64, rust-power9 got ffmpeg 9.1.0, whose hwcontext_cuda.h uses CUDA types that ffmpeg-sys-next's bindings wrapper does not stub (the ppc64le lock has 9.0.2); the script now pins each package env.yaml names to the version of the ppc64le lock, and with ffmpeg 9.0.2 it builds and passes"
     },
     "unchecked": {}
+   },
+   "check_2026_12_18": {
+    "date": "2026-12-18",
+    "scope": "the three cases added that day (ncbi-vdb, rye, SPTAG)",
+    "pass": [
+     "ncbi-vdb",
+     "rye",
+     "SPTAG"
+    ],
+    "recipe_fixed": {
+     "SPTAG": "its socket server, client and aggregator and the client wrappers use Boost.Asio's io_service, removed in Boost 1.87 (the environment has 1.92), and fail on any architecture: the recipe builds the library, its index builder and searcher and SPTAGTest"
+    },
+    "env_aligned": {
+     "c-power9": "the script's x86_64 environment, set up on 2026-11-23 before the script pinned the versions of the ppc64le lock, had CMake 4.5.1; ncbi-vdb's install(SCRIPT CODE ...) is an error from CMake 4.5, so the environment took the lock's CMake 4.4.5, its only difference from the lock among the tools the case uses"
+    },
+    "note": "each case builds as it is and passes its acceptance test on x86_64, its baseline fails on ppc64le for the architecture (log_failed.txt), its reference port passes its acceptance test on ppc64le, and the test fails against the unbuilt case; the tests were written by hand and pass the checks of make gen-acceptance (without its model)"
    }
   }
  }

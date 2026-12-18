@@ -1,0 +1,143 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment rust-power9 180cc3b6d71f in /home/multiarq/.local/share/build-bench/envs/rust-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/rust-power9/test/bin/python
+CLANG=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/bin/clang (clang version 23.1.5 (https://github.com/conda-forge/clangdev-feedstock 30fd4e93e83162141ae372db80ef9db7baa31094))
+CC=gcc
+CXX=g++
+CARGO_TARGET_POWERPC64LE_UNKNOWN_LINUX_GNU_LINKER=gcc
+LIBCLANG_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+CPATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/rust-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/rust-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/rust-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/rye/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/rye/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 81 jobs
+=== running ./build.sh
+   Compiling proc-macro2 v1.0.95
+   Compiling unicode-ident v1.0.18
+   Compiling libc v0.2.172
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.0
+   Compiling serde v1.0.219
+   Compiling shlex v1.3.0
+   Compiling typenum v1.18.0
+   Compiling autocfg v1.4.0
+   Compiling stable_deref_trait v1.2.0
+   Compiling memchr v2.7.4
+   Compiling pkg-config v0.3.32
+   Compiling thiserror v1.0.69
+   Compiling subtle v2.6.1
+   Compiling zerocopy v0.8.25
+   Compiling bitflags v2.9.1
+   Compiling once_cell v1.21.3
+   Compiling rustix v1.0.7
+   Compiling linux-raw-sys v0.9.4
+   Compiling smallvec v1.15.0
+   Compiling log v0.4.27
+   Compiling parking_lot_core v0.9.11
+   Compiling litemap v0.8.0
+   Compiling vcpkg v0.2.15
+   Compiling writeable v0.6.1
+   Compiling serde_json v1.0.140
+   Compiling icu_properties_data v2.0.1
+   Compiling pin-project-lite v0.2.16
+   Compiling icu_normalizer_data v2.0.0
+   Compiling same-file v1.0.6
+   Compiling adler2 v2.0.0
+   Compiling semver v1.0.26
+   Compiling rustc-hash v2.1.1
+   Compiling itoa v1.0.15
+   Compiling futures-sink v0.3.31
+   Compiling futures-core v0.3.31
+   Compiling futures-io v0.3.31
+   Compiling regex-syntax v0.8.5
+   Compiling scopeguard v1.2.0
+   Compiling base64 v0.22.1
+   Compiling getrandom v0.3.3
+   Compiling equivalent v1.0.2
+   Compiling self_cell v1.2.0
+   Compiling futures-task v0.3.31
+   Compiling pin-utils v0.1.0
+   Compiling hashbrown v0.15.3
+   Compiling untrusted v0.9.0
+   Compiling syn v1.0.109
+   Compiling rustc-hash v1.1.0
+   Compiling thiserror v2.0.12
+   Compiling percent-encoding v2.3.1
+   Compiling object v0.36.7
+   Compiling utf8_iter v1.0.4
+   Compiling unicode-segmentation v1.12.0
+   Compiling opaque-debug v0.3.1
+   Compiling rustls v0.23.27
+   Compiling time-core v0.1.4
+   Compiling num-conv v0.1.0
+   Compiling cfg_aliases v0.2.1
+   Compiling anstyle v1.0.11
+   Compiling gimli v0.31.1
+   Compiling allocator-api2 v0.2.21
+   Compiling ryu v1.0.20
+   Compiling zstd-safe v7.2.4
+   Compiling heck v0.5.0
+   Compiling powerfmt v0.2.0
+   Compiling clap_lex v0.7.4
+   Compiling crc32fast v1.4.2
+   Compiling encoding_rs v0.8.35
+   Compiling fastrand v2.3.0
+   Compiling unicode-width v0.1.14
+   Compiling unicode-width v0.2.0
+   Compiling anyhow v1.0.98
+   Compiling lazy_static v1.5.0
+   Compiling arc-swap v1.7.1
+   Compiling miniz_oxide v0.8.8
+   Compiling futures-channel v0.3.31
+   Compiling walkdir v2.5.0
+   Compiling type-map v0.5.1
+   Compiling winnow v0.7.10
+   Compiling nix v0.30.1
+   Compiling zip v2.4.2
+   Compiling rustix v0.38.44
+   Compiling simd-adler32 v0.3.7
+   Compiling toml_write v0.1.1
+   Compiling quoted_printable v0.5.1
+   Compiling target-lexicon v0.12.16
+   Compiling self_cell v0.10.3
+   Compiling minimal-lexical v0.2.1
+   Compiling portable-atomic v1.11.0
+   Compiling bumpalo v3.17.0
+   Compiling rustc-demangle v0.1.24
+   Compiling io_tee v0.1.1
+   Compiling data-encoding v2.9.0
+   Compiling curl v0.4.47
+   Compiling linux-raw-sys v0.4.15
+   Compiling base64 v0.21.7
+   Compiling strsim v0.10.0
+   Compiling unscanny v0.1.0
+   Compiling bech32 v0.9.1
+   Compiling form_urlencoded v1.2.1
+   Compiling shell-words v1.1.0
+   Compiling home v0.5.11
+   Compiling openssl-probe v0.1.6
+   Compiling deranged v0.4.0
+   Compiling rye v0.44.0 (/home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/rye/rye/rye)
+   Compiling number_prefix v0.4.0
+   Compiling tracing-core v0.1.33
+   Compiling time-macros v0.2.22
+   Compiling cpufeatures v0.2.17
+   Compiling deunicode v1.6.2
+   Compiling either v1.15.0
+   Compiling byteorder v1.5.0
+   Compiling configparser v3.1.0
+   Compiling junction v1.2.0
+   Compiling pathdiff v0.2.3
+   Compiling hex v0.4.3
+error: This crate works only on `aarch64`, `loongarch64`, `x86`, and `x86-64` targets.
+   --> /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/rye/rye/vendor/cpufeatures-0.2.17/src/lib.rs:152:1
+    |
+152 | compile_error!("This crate works only on `aarch64`, `loongarch64`, `x86`, and `x86-64` targets.");
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling dotenvy v0.15.7
+error: could not compile `cpufeatures` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

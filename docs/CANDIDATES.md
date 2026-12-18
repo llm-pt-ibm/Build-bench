@@ -378,6 +378,56 @@ Both move from N3 to N2. The lines a port changes:
 The levels hold 12, 20, 8 and 12 cases (52). Results of runs made before this
 date count librealsense and qcoan in N3.
 
+## Three N3 cases: ncbi-vdb, rye and SPTAG (2026-12-18)
+
+To compare models level by level, each level should hold about 15 cases; N3
+held 8. A search for N3 candidates (the failing builds of openSUSE Factory and
+of its development projects, Debian's ppc64el build failures, GitHub's code
+search for architecture errors) found three causes the suite lacked, now
+cases. The others it found repeat a cause the suite has (sra-tools, of
+ncbi-vdb's tables; an app with JUCE bundled, as noise-suppression-for-voice) or
+are of another level.
+
+| Case | Environment | Failure on ppc64le | Reference port | Acceptance test |
+|---|---|---|---|---|
+| ncbi-vdb 3.4.1 | `c-power9` | `unknown architecture ppc64le` in `build/env.cmake` | ppc64le in that architecture table (64-bit, with a 128-bit integer) and a directory of compiler headers for it, those of arm64 (GCC builtins, no assembly): 23 lines, 7 files | its CTest suite as released (194 tests, their sources checked) but for the 42 that need the network: 152 tests |
+| rye 0.44.0 | `rust-power9` | `cpufeatures`'s `compile_error!` (aarch64, loongarch64 and x86 only) | the vendored monotrail-utils takes `cpufeatures` only on x86, where its code uses it (its manifest and checksum): 4 lines, 2 files | rye registers the environment's Python, creates, pins and shows a project and bumps its version, offline; its unit tests (24) |
+| SPTAG (main `cafdd0a`) | `c-power9` | `-mavx2` and `-mavx` for its distance functions | the SSE and AVX functions, their flags and `cpuid` on x86 only; elsewhere the portable functions the project has for CPUs without SSE: 47 lines, 7 files | SPTAGTest: distances against plain loops, KDT, BKT and SPANN indexes, concurrent, filtered and multi-index search, a rebuilt index's recall (32 test cases) |
+
+Each case's baseline fails on ppc64le for the architecture, its reference port
+passes its acceptance test there, and the test fails against the unbuilt case.
+On x86_64 (`dataset/validate_on_x86.sh`) each builds as it is and passes its
+test. Two needed more than the cause their baseline showed:
+
+- SPTAG's socket server, client and aggregator, and the wrappers of the client,
+  use Boost.Asio's `io_service`, which Boost removed in 1.87 (the environment
+  has 1.92): they fail on any architecture, hidden on ppc64le by the earlier
+  `-mavx2`. The recipe builds the library, its index builder and searcher and
+  SPTAGTest.
+- ncbi-vdb's first build on x86_64 failed in CMake: the script's x86_64
+  environment, set up on 2026-11-23 before the script pinned the versions of
+  the ppc64le lock, had CMake 4.5.1, and ncbi-vdb's `install(SCRIPT CODE ...)`
+  is an error from CMake 4.5. With the lock's 4.4.5 there it builds and passes.
+
+The tests were written by hand, with the checks of `make gen-acceptance`
+(`bash -n`, its conventions and static rules, and a run against the unbuilt
+case) but without its model. ncbi-vdb's leaves out the tests that read SRA,
+WGS and RefSeq data from NCBI's servers or ask its resolver service, those
+that connect to other hosts (KNS, cloud, mbedtls) and one that installs a
+package from PyPI; it runs six tests that share files with another after the
+others, one at a time. rye has no ppc64le build of Python or uv in its download
+lists, so on ppc64le it fetches no toolchain, network or not, and its test
+checks what it does offline. Its fix lies in a vendored crate's manifest, which
+no run on ppc64le executes: its test checks that rye works, as those of the
+other cases whose fix is a dependency (awww, rustdesk-server).
+
+The ports put the three in N3 by their nature: ppc64le added to a
+per-architecture table with its headers (ncbi-vdb), a vendored crate (rye), SIMD
+code in several files (SPTAG). rye's port is the smallest of N3, 4 lines, as
+awww's same fix of `cpufeatures`, but it is in a vendored crate, which N3
+names. With them the lines a port changes in N3 have a median of 17 (4-47).
+The levels hold 12, 20, 11 and 12 cases (55). No run has the three yet.
+
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
 | Package | Status | Why it fails on ppc64le |
@@ -423,10 +473,12 @@ Build failures:
 | boxfort (and criterion) | P | trampolines in assembly for x86 and ARM only |
 | massivethreads | P | context switching in assembly for x86 and ARM only |
 | reprozip | P | system call tables per architecture |
+| ncbi-vdb | case | no ppc64le in its architecture table and compiler headers |
+| rye | case | Rust: the vendored monotrail-utils takes `cpufeatures` on every architecture |
 | proot | P | Debian: not built on ppc64el |
 | libx86 | P | Debian: not built on ppc64el |
 | Vc | P | SIMD library for x86 and ARM |
-| sptag | P | AVX code |
+| SPTAG | case | AVX code; cpuid to choose it |
 | cen64 | P | SSE intrinsics throughout |
 
 Probable, x86 intrinsics without a fallback (Debian patches them to use

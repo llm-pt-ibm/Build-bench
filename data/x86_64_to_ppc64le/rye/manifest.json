@@ -1,0 +1,15 @@
+{
+  "task": {
+    "package": "rye",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "rye": "https://github.com/astral-sh/rye/archive/refs/tags/0.44.0.tar.gz",
+      "vendor": "https://api.opensuse.org/public/source/openSUSE:Factory/rye/vendor.tar.zst?rev=24f2071b56833227fb1943c7a011544c&expand=1",
+      "licenses": "https://api.opensuse.org/public/source/openSUSE:Factory/rye/licenses.tar.gz?rev=24f2071b56833227fb1943c7a011544c&expand=1"
+    },
+    "version": "0.44.0"
+  },
+  "environment": "rust-power9",
+  "version": 1
+}

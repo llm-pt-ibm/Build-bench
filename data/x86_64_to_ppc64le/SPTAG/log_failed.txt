@@ -1,0 +1,219 @@
+=== network: through the build host's proxy, which logs every connection
+=== build environment: env
+environment c-power9 60f318ec6cb4 in /home/multiarq/.local/share/build-bench/envs/c-power9
+PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/python (Python 3.12.16); TEST_PYTHON=/home/multiarq/.local/share/build-bench/envs/c-power9/test/bin/python
+CC=gcc
+CXX=g++
+CPATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+LIBRARY_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+PKG_CONFIG_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/pkgconfig:/home/multiarq/.local/share/build-bench/envs/c-power9/build/share/pkgconfig
+CMAKE_PREFIX_PATH=/home/multiarq/.local/share/build-bench/envs/c-power9/build
+LDFLAGS=-pthread -Wl,-rpath,/home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+BENCH_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/SPTAG/cache (build state of this run); BENCH_SHARED_CACHE_DIR=/home/multiarq/.local/share/build-bench/stage/SPTAG/shared (shared caches)
+=== build host: ppc64le, 160 cpus, 81 jobs
+=== running ./build.sh
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (policy) at CMakeLists.txt:9 (exec_program):
+  Policy CMP0153 is not set: The exec_program command should not be called.
+  Run "cmake --help-policy CMP0153" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+  Use execute_process() instead.
+Call Stack (most recent call first):
+  CMakeLists.txt:18 (CXX_COMPILER_DUMPVERSION)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- WARNING: Numa library not found.
+-- Try: 'sudo yum install numactl numactl-devel' (or sudo apt-get install libnuma libnuma-dev)
+-- Build type: Release
+-- Platform type: x64
+-- Found OpenMP_C: -fopenmp (found version "5.2")
+-- Found OpenMP_CXX: -fopenmp (found version "5.2")
+-- Found OpenMP: TRUE (found version "5.2")
+-- Found openmp.
+CMake Warning (policy) at CMakeLists.txt:115 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found Boost: /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/cmake/Boost-1.92.0/BoostConfig.cmake (found suitable version "1.92.0", minimum required is "1.66") found components: system thread serialization wserialization regex filesystem
+-- Found Boost.
+-- Include Path: /home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+-- Library Path: /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+-- Library: Boost::system;Boost::thread;Boost::serialization;Boost::wserialization;Boost::regex;Boost::filesystem
+CMake Warning (deprecated) at ThirdParty/zstd/build/cmake/CMakeLists.txt:10 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- ZSTD VERSION: 1.5.2
+-- Performing Test CXX_FLAG_STD_CPLUSPLUS11
+-- Performing Test CXX_FLAG_STD_CPLUSPLUS11 - Success
+-- Performing Test C_FLAG_STD_C99
+-- Performing Test C_FLAG_STD_C99 - Success
+-- Performing Test C_FLAG_WALL
+-- Performing Test C_FLAG_WALL - Success
+-- Performing Test CXX_FLAG_WALL
+-- Performing Test CXX_FLAG_WALL - Success
+-- Performing Test C_FLAG_WEXTRA
+-- Performing Test C_FLAG_WEXTRA - Success
+-- Performing Test CXX_FLAG_WEXTRA
+-- Performing Test CXX_FLAG_WEXTRA - Success
+-- Performing Test C_FLAG_WUNDEF
+-- Performing Test C_FLAG_WUNDEF - Success
+-- Performing Test CXX_FLAG_WUNDEF
+-- Performing Test CXX_FLAG_WUNDEF - Success
+-- Performing Test C_FLAG_WSHADOW
+-- Performing Test C_FLAG_WSHADOW - Success
+-- Performing Test CXX_FLAG_WSHADOW
+-- Performing Test CXX_FLAG_WSHADOW - Success
+-- Performing Test C_FLAG_WCAST_ALIGN
+-- Performing Test C_FLAG_WCAST_ALIGN - Success
+-- Performing Test CXX_FLAG_WCAST_ALIGN
+-- Performing Test CXX_FLAG_WCAST_ALIGN - Success
+-- Performing Test C_FLAG_WCAST_QUAL
+-- Performing Test C_FLAG_WCAST_QUAL - Success
+-- Performing Test CXX_FLAG_WCAST_QUAL
+-- Performing Test CXX_FLAG_WCAST_QUAL - Success
+-- Performing Test C_FLAG_WSTRICT_PROTOTYPES
+-- Performing Test C_FLAG_WSTRICT_PROTOTYPES - Success
+-- CMAKE_INSTALL_PREFIX: /usr/local
+-- CMAKE_INSTALL_LIBDIR: lib64
+-- ZSTD_LEGACY_SUPPORT not defined!
+-- ZSTD_MULTITHREAD_SUPPORT is enabled
+-- Found Threads: TRUE
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/multiarq/.local/share/build-bench/envs/c-power9/build/bin/gcc
+-- Checking for module 'mpi-c'
+--   No package 'mpi-c' found
+-- Could NOT find MPI_C (missing: MPI_C_LIB_NAMES MPI_C_HEADER_DIR MPI_C_WORKS) 
+-- Checking for module 'mpi-cxx'
+--   No package 'mpi-cxx' found
+-- Could NOT find MPI_CXX (missing: MPI_CXX_LIB_NAMES MPI_CXX_HEADER_DIR MPI_CXX_WORKS) 
+-- Could NOT find MPI (missing: MPI_C_FOUND MPI_CXX_FOUND) 
+-- BOOST_TEST_DYN_LINK
+CMake Warning (policy) at Test/CMakeLists.txt:10 (find_package):
+  Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+  --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Found Boost: /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/cmake/Boost-1.92.0/BoostConfig.cmake (found suitable version "1.92.0", minimum required is "1.66") found components: system thread serialization wserialization regex filesystem unit_test_framework
+-- Found Boost.
+-- Include Path: /home/multiarq/.local/share/build-bench/envs/c-power9/build/include
+-- Library Path: /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib
+-- Library: Boost::system;Boost::thread;Boost::serialization;Boost::wserialization;Boost::regex;Boost::filesystem;Boost::unit_test_framework
+CMake Warning (policy) at GPUSupport/CMakeLists.txt:4 (find_package):
+  Policy CMP0146 is not set: The FindCUDA module is removed.  Run "cmake
+  --help-policy CMP0146" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CUDA_TOOLKIT_ROOT_DIR not found or specified
+-- Could NOT find CUDA (missing: CUDA_TOOLKIT_ROOT_DIR CUDA_NVCC_EXECUTABLE CUDA_INCLUDE_DIRS CUDA_CUDART_LIBRARY) 
+-- Could not find cuda.
+-- Found Python3: /home/multiarq/.local/share/build-bench/envs/c-power9/build/include/python3.12 (found version "3.12.16") found components: Development Development.Module Development.Embed
+CMake Warning (policy) at Wrappers/CMakeLists.txt:7 (find_package):
+  Policy CMP0146 is not set: The FindCUDA module is removed.  Run "cmake
+  --help-policy CMP0146" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+CUDA_TOOLKIT_ROOT_DIR not found or specified
+-- Could NOT find CUDA (missing: CUDA_TOOLKIT_ROOT_DIR CUDA_NVCC_EXECUTABLE CUDA_INCLUDE_DIRS CUDA_CUDART_LIBRARY) 
+-- Could not find cuda.
+-- Found Python.
+-- Include Path: /home/multiarq/.local/share/build-bench/envs/c-power9/build/include/python3.12
+-- Library Path: /home/multiarq/.local/share/build-bench/envs/c-power9/build/lib/libpython3.12.so
+-- Could NOT find JNI (missing: JAVA_INCLUDE_PATH JAVA_INCLUDE_PATH2 AWT JVM) 
+-- Could not find JNI.
+-- Could not find C#.
+-- Configuring done (4.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/SPTAG/SPTAG/_build
+[  0%] Building CXX object AnnService/CMakeFiles/DistanceUtils.dir/src/Core/Common/DistanceUtils.cpp.o
+[  0%] Building CXX object AnnService/CMakeFiles/DistanceUtils.dir/src/Core/Common/SIMDUtils.cpp.o
+[  4%] Building CXX object AnnService/CMakeFiles/DistanceUtils.dir/src/Core/Common/InstructionUtils.cpp.o
+[  4%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/debug.c.o
+[  4%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/error_private.c.o
+[  8%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/entropy_common.c.o
+g++: error: unrecognized command-line option '-mavx2'
+g++: error: unrecognized command-line option '-mavx'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-mavx2'
+[ 12%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/fse_decompress.c.o
+g++: error: unrecognized command-line option '-mavx'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+g++: error: unrecognized command-line option '-mavx2'
+[ 12%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/zstd_common.c.o
+[ 12%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/threading.c.o
+[ 12%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/pool.c.o
+g++: error: unrecognized command-line option '-mavx'
+g++: error: unrecognized command-line option '-msse'
+g++: error: unrecognized command-line option '-msse2'
+[ 20%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/common/xxhash.c.o
+[ 20%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/fse_compress.c.o
+[ 20%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/hist.c.o
+g++: error: unrecognized command-line option '-mavx512f'
+[ 20%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_compress.c.o
+[ 24%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/huf_compress.c.o
+[ 28%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_compress_literals.c.o
+g++: error: unrecognized command-line option '-mavx512f'
+[ 28%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_compress_sequences.c.o
+g++: error: unrecognized command-line option '-mavx512f'
+[ 32%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_double_fast.c.o
+[ 32%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_compress_superblock.c.o
+[ 36%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_lazy.c.o
+[ 36%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_fast.c.o
+[ 36%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_ldm.c.o
+[ 36%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstdmt_compress.c.o
+[ 40%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/compress/zstd_opt.c.o
+[ 40%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/decompress/huf_decompress.c.o
+g++: error: unrecognized command-line option '-mavx512bw'
+[ 44%] Building ASM object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/decompress/huf_decompress_amd64.S.o
+[ 44%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/decompress/zstd_ddict.c.o
+[ 48%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/decompress/zstd_decompress.c.o
+g++: error: unrecognized command-line option '-mavx512bw'
+g++: error: unrecognized command-line option '-mavx512bw'
+[ 48%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/decompress/zstd_decompress_block.c.o
+[ 52%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/dictBuilder/cover.c.o
+[ 52%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/dictBuilder/divsufsort.c.o
+[ 52%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/dictBuilder/fastcover.c.o
+[ 56%] Building C object ThirdParty/zstd/build/cmake/lib/CMakeFiles/libzstd_shared.dir/__/__/__/lib/dictBuilder/zdict.c.o
+g++: error: unrecognized command-line option '-mavx512dq'
+gmake[3]: *** [AnnService/CMakeFiles/DistanceUtils.dir/build.make:79: AnnService/CMakeFiles/DistanceUtils.dir/src/Core/Common/DistanceUtils.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+g++: error: unrecognized command-line option '-mavx512dq'
+g++: error: unrecognized command-line option '-mavx512dq'
+gmake[3]: *** [AnnService/CMakeFiles/DistanceUtils.dir/build.make:93: AnnService/CMakeFiles/DistanceUtils.dir/src/Core/Common/SIMDUtils.cpp.o] Error 1
+gmake[3]: *** [AnnService/CMakeFiles/DistanceUtils.dir/build.make:107: AnnService/CMakeFiles/DistanceUtils.dir/src/Core/Common/InstructionUtils.cpp.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:762: AnnService/CMakeFiles/DistanceUtils.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+[ 56%] Linking C shared library /home/multiarq/yalle/build-bench/.claude/worktrees/eloquent-thompson-5c7f2a/temp_workspace/SPTAG/SPTAG/Release/libzstd.so
+[ 56%] Built target libzstd_shared
+gmake[1]: *** [CMakeFiles/Makefile2:802: AnnService/CMakeFiles/SPTAGLib.dir/rule] Error 2
+gmake: *** [Makefile:364: SPTAGLib] Error 2

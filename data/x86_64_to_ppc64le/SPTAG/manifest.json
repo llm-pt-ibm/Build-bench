@@ -1,0 +1,13 @@
+{
+  "task": {
+    "package": "SPTAG",
+    "direction": "x86_64_to_ppc64le",
+    "type": "recipe",
+    "sources": {
+      "SPTAG": "https://github.com/microsoft/SPTAG/archive/cafdd0abf261a8b26fbbb5ece132a46c823572f5.tar.gz",
+      "zstd": "https://github.com/facebook/zstd/archive/e47e674cd09583ff0503f0f6defd6d23d8b718d3.tar.gz"
+    }
+  },
+  "environment": "c-power9",
+  "version": 1
+}

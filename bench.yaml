@@ -55,7 +55,7 @@ suites:
        iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada, bazel8,
        miniprot, librealsense, qcoan]
   n3: [schismtracker, noise-suppression-for-voice, connman, awww,
-       rustdesk-server, python-mitmproxy-wireguard, dolphin, bwa-mem2]
+       rustdesk-server, python-mitmproxy-wireguard, dolphin, bwa-mem2, ncbi-vdb, rye, SPTAG]
   n4: [dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer, uftrace,
        wasm-micro-runtime, typst]
 
@@ -64,6 +64,6 @@ suites:
            trigger-rally, bngblaster, xtensor-python, dav2d, json-schema-validator, kpt-cli, lpcnet,
            iprange, bash-completion-doc, kismet, hatch, ksw2, minimap2, asl, sqlite, giada, bazel8,
            miniprot, librealsense, qcoan, schismtracker, noise-suppression-for-voice, connman, awww,
-           rustdesk-server, python-mitmproxy-wireguard, dolphin, bwa-mem2,
+           rustdesk-server, python-mitmproxy-wireguard, dolphin, bwa-mem2, ncbi-vdb, rye, SPTAG,
            dealii, kluctl, gxhash, brpc, criterion, proot, breakpad, libco, minidump-writer,
            uftrace, wasm-micro-runtime, typst]
