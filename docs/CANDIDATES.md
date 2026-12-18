@@ -419,8 +419,10 @@ The tests were written by hand, with the checks of `make gen-acceptance`
 case) but without its model. ncbi-vdb's leaves out the tests that read SRA,
 WGS and RefSeq data from NCBI's servers or ask its resolver service, those
 that connect to other hosts (KNS, cloud, mbedtls) and one that installs a
-package from PyPI; it runs six tests that share files with another after the
-others, one at a time. rye has no ppc64le build of Python or uv in its download
+package from PyPI; it runs eight tests that share files with another after
+the others, one at a time (two of them, VDB-3060 and VDB-3061, both clear
+`$HOME/test_root_history`, and once failed a port's build when they ran
+together). rye has no ppc64le build of Python or uv in its download
 lists, so on ppc64le it fetches no toolchain, network or not, and its test
 checks what it does offline. Its fix lies in a vendored crate's manifest, which
 no run on ppc64le executes: its test checks that rye works, as those of the

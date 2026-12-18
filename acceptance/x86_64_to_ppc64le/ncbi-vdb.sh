@@ -5,10 +5,11 @@
 # network, which the test has not: they read SRA, WGS and RefSeq data from
 # NCBI's servers or ask its resolver service, connect to other hosts (the
 # KNS, cloud and mbedtls tests) or install a Python package from PyPI
-# (Test_CIPHER). Six tests that share files with another (the cache-tee,
-# krypto and stdin observer tests) run after the others, one at a time. It
-# runs without network on what build.sh left in $BENCH_SRC_DIR
-# ($BENCH_CACHE_DIR: scratch space) and passes with exit status 0.
+# (Test_CIPHER). Eight tests that share files with another (the cache-tee,
+# krypto and stdin observer tests, and VDB-3060 and VDB-3061, which both clear
+# $HOME/test_root_history) run after the others, one at a time. It runs
+# without network on what build.sh left in $BENCH_SRC_DIR ($BENCH_CACHE_DIR:
+# scratch space) and passes with exit status 0.
 set -euo pipefail
 src=$BENCH_SRC_DIR/ncbi-vdb
 build=$src/_build
@@ -37,7 +38,7 @@ network=(Test_EXT_mbedtls SlowTest_KFS_cachetee3 Test_CLOUD_gcp Test_CIPHER
   Test_Align_Config_3 Test_KNS_dflt SlowTest_KNS_http Test_KNS_http_request Test_KNS_connect
   Test_KNS_timeouts Test_KNS_aws-proxy)
 serial=(Test_KFS_cachetee Test_KFS_cachetee2 Test_KRYPTO_encdec Test_KRYPTO_reenc
-  Test_KNS_stdin-observer-empty Test_KNS_stdin-observer-not_empty)
+  Test_KNS_stdin-observer-empty Test_KNS_stdin-observer-not_empty Test_VDB_VDB-3060 Test_VDB_VDB-3061)
 alternatives() { local IFS='|'; echo "^($*)\$"; }
 
 export HOME=$BENCH_CACHE_DIR/home   # the tests' user configuration

@@ -1173,7 +1173,7 @@
     "new_case": "make new-case CASE=ncbi-vdb SOURCE=https://github.com/ncbi/ncbi-vdb/archive/refs/tags/3.4.1.tar.gz ENV=c-power9",
     "notes": [
      "the recipe builds in _build, not build: the sources have a build/ directory of CMake files",
-     "its acceptance test runs its CTest suite as released (the test sources checked, 194 tests) but for the 42 tests that need the network (NCBI's servers and resolver service, other hosts, PyPI); six tests that share files with another run after the others, one at a time",
+     "its acceptance test runs its CTest suite as released (the test sources checked, 194 tests) but for the 42 tests that need the network (NCBI's servers and resolver service, other hosts, PyPI); eight tests that share files with another (VDB-3060 and VDB-3061 both clear $HOME/test_root_history) run after the others, one at a time",
      "2026-12-18: its reference port is ppc64le in the architecture table of build/env.cmake (64-bit, with a 128-bit integer, as arm64) and a directory of compiler headers for ppc64le that are arm64's (GCC builtins, no assembly), 23 lines in 7 files: N3, ppc64le added to a per-architecture table",
      "2026-12-18: on x86_64 (dataset/validate_on_x86.sh) its first build failed in CMake: the script's x86_64 environment, set up on 2026-11-23, had CMake 4.5.1, newer than the ppc64le lock's 4.4.5, and ncbi-vdb's install(SCRIPT CODE ...) is an error from CMake 4.5; with the lock's 4.4.5 it builds and passes its acceptance test there"
     ]
