@@ -433,7 +433,13 @@ per-architecture table with its headers (ncbi-vdb), a vendored crate (rye), SIMD
 code in several files (SPTAG). rye's port is the smallest of N3, 4 lines, as
 awww's same fix of `cpufeatures`, but it is in a vendored crate, which N3
 names. With them the lines a port changes in N3 have a median of 17 (4-47).
-The levels hold 12, 20, 11 and 12 cases (55). No run has the three yet.
+The levels hold 12, 20, 11 and 12 cases (55). DeepSeek V4.1 Flash on
+DeepInfra, with the budget of the other runs, repaired all three
+(`n3new_deepinfra_3x20_1`, at 474c39e): rye in its first attempt, SPTAG in its
+second and ncbi-vdb in its third. Its fix of ncbi-vdb is the port's, in three
+spots of `build/env.cmake` (the table, the bits, arm64's headers as
+ppc64le's); of rye, a fallback in the vendored `cpufeatures` itself; of
+SPTAG, a compatibility header and the dispatch in five files.
 
 ## Simple: a few lines (a compiler flag, a macro, a list of architectures)
 
